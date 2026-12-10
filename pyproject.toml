@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lecture-navigator"
+version = "0.1.0"
+description = "Lecture Navigator: topic segmentation, title generation and semantic search for lecture video (AAI6620 Group 9)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "datasets>=2.19",
+    "accelerate>=0.30",
+    "sentence-transformers>=3.0",
+    "rank-bm25>=0.2.2",
+    "numpy",
+    "scikit-learn",
+    "pyyaml",
+    "fastapi>=0.110",
+    "uvicorn[standard]",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+asr = ["faster-whisper", "nltk"]
+eval = ["rouge-score", "bert-score", "segeval", "nltk"]
+tracking = ["wandb", "tensorboard"]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

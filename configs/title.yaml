@@ -1,0 +1,17 @@
+# Title generator: T5-small on YTSeg segment-title pairs (Bijay).
+model_name: t5-small
+train_file: data/processed/ytseg_titles_train.jsonl
+val_file: data/processed/ytseg_titles_val.jsonl
+output_dir: outputs/title
+max_input_len: 512
+max_target_len: 32
+epochs: 3
+batch_size: 16
+learning_rate: 3.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.05
+bf16: false
+seed: 42
+report_to: none
+# max_train_examples: 2000
+# max_val_examples: 200

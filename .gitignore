@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data and artifacts (large / licensed; never commit)
+data/raw/
+data/processed/
+data/eval/*.wav
+data/eval/*.mp4
+data/eval/*.mp3
+outputs/
+wandb/
+runs/
+*.pt
+*.bin
+*.safetensors
+.env

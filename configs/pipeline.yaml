@@ -1,0 +1,22 @@
+# End-to-end serving config (Bijay).
+index_path: outputs/index.json   # loaded at API startup if it exists
+
+segmentation:
+  model_dir: outputs/boundary/best
+  left_context: 3
+  right_context: 3
+  max_length: 256
+  threshold: 0.5            # tune on YTSeg validation split
+  min_segment_sentences: 10
+  local_window: 5
+
+titling:
+  model_dir: outputs/title/best
+
+retrieval:
+  default_method: dense_rerank       # bm25 | dense | dense_rerank | hybrid
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  recall_k: 20          # candidates passed to the reranker; tune on the 20 dev queries
+  rrf_k: 60
+  hybrid_rerank: true

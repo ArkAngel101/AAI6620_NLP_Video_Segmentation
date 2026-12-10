@@ -1,0 +1,20 @@
+# Boundary classifier fine-tuning (Bijay). Tune ONLY on the validation split.
+model_name: microsoft/MiniLM-L12-H384-uncased   # alt: bert-base-uncased
+train_file: data/processed/ytseg_train.jsonl
+val_file: data/processed/ytseg_val.jsonl
+output_dir: outputs/boundary
+left_context: 3        # sentences left of the gap
+right_context: 3       # sentences right of the gap
+max_length: 256
+neg_pos_ratio: 5       # subsample negatives in training (boundaries are rare)
+pos_weight: 2.0
+epochs: 3
+batch_size: 32
+learning_rate: 5.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+seed: 42
+report_to: none        # none | wandb | tensorboard
+# Smoke-test knobs (uncomment for a quick CPU run):
+# max_train_videos: 50
+# max_val_videos: 10

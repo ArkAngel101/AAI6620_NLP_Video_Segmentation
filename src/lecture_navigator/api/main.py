@@ -1,0 +1,65 @@
+"""FastAPI backend: the retrieval API consumed by the JS plugin (Abhishek's plugin/ folder).
+
+Run:  uvicorn lecture_navigator.api.main:app --reload     (or scripts/serve.py)
+"""
+
+from __future__ import annotations
+
+import os
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+from lecture_navigator.pipeline import LectureNavigator
+from lecture_navigator.schemas import Segment, SearchRequest, SearchResponse, Transcript
+
+state: dict[str, LectureNavigator] = {}
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    nav = LectureNavigator.from_config(os.environ.get("LN_CONFIG", "configs/pipeline.yaml"))
+    index_path = nav.cfg.get("index_path")
+    if index_path and os.path.exists(index_path):
+        nav.load_index(index_path)
+    state["nav"] = nav
+    yield
+    state.clear()
+
+
+app = FastAPI(title="Lecture Navigator", version="0.1.0", lifespan=lifespan)
+# The demo plugin runs on a different origin (a study page), so allow CORS.
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+@app.get("/health")
+def health():
+    nav = state["nav"]
+    return {"status": "ok", "lectures": {k: len(v) for k, v in nav.segments.items()}}
+
+
+@app.post("/lectures", response_model=list[Segment])
+def index_lecture(transcript: Transcript, titles: bool = True):
+    """Segment + title + index a transcript (sentences with timestamps)."""
+    if not transcript.sentences:
+        raise HTTPException(422, "transcript has no sentences")
+    return state["nav"].process_lecture(transcript, generate_titles=titles)
+
+
+@app.get("/lectures/{lecture_id}/segments", response_model=list[Segment])
+def get_segments(lecture_id: str):
+    segs = state["nav"].segments.get(lecture_id)
+    if segs is None:
+        raise HTTPException(404, f"lecture {lecture_id!r} not indexed")
+    return segs
+
+
+@app.post("/search", response_model=SearchResponse)
+def search(req: SearchRequest):
+    try:
+        return state["nav"].search(req.query, req.lecture_id, req.top_k, req.method)
+    except KeyError as e:
+        raise HTTPException(404, str(e)) from e
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
