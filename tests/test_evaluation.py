@@ -1,0 +1,184 @@
+import math
+import random
+
+import numpy as np
+import pytest
+
+from lecture_navigator.evaluation.agreement import agreement_report, fmt_time, parse_time, temporal_iou
+from lecture_navigator.evaluation.retrieval import (
+    Query,
+    compare_to_baseline,
+    evaluate_retrieval,
+    is_hit,
+    oracle_segment_ceiling,
+    summarize,
+)
+from lecture_navigator.evaluation.segmentation import (
+    boundary_counts,
+    evaluate_segmenter,
+    labels_to_starts,
+    pk,
+    starts_to_labels,
+    windowdiff,
+)
+from lecture_navigator.evaluation.stats import bootstrap_ci, cohens_kappa, holm_bonferroni, paired_bootstrap
+from lecture_navigator.evaluation.tables import to_markdown, write_table
+from lecture_navigator.evaluation.titles import make_rating_sheet, rouge_l, rouge_l_fallback, score_rating_sheets
+from lecture_navigator.retrieval.bm25 import BM25Retriever
+from lecture_navigator.segmentation.baselines import FixedWindowSegmenter
+from tests.conftest import make_segments
+
+
+# ---------------- segmentation metrics ----------------
+def test_perfect_and_degenerate_segmentations():
+    ref = [0, 10, 20, 30]
+    assert pk(ref, ref, 40) == 0 and windowdiff(ref, ref, 40) == 0
+    assert pk(ref, [0], 40) > 0.3 and windowdiff(ref, [0], 40) > 0.3
+
+
+def test_boundary_counts_strict_and_tolerant():
+    assert boundary_counts([0, 10, 20], [0, 11, 20, 25]) == (1, 2, 1)
+    assert boundary_counts([0, 10, 20], [0, 11, 20, 25], tolerance=1) == (2, 1, 0)
+    # one-to-one: two hyps near one ref -> only one TP
+    assert boundary_counts([0, 10], [0, 9, 11], tolerance=1) == (1, 1, 0)
+
+
+def _masses(starts, n):
+    s = sorted(set(starts) | {0}) + [n]
+    return [b - a for a, b in zip(s, s[1:])]
+
+
+def test_pk_windowdiff_match_segeval():
+    segeval = pytest.importorskip("segeval")
+    rng = random.Random(0)
+    for _ in range(40):
+        n = rng.randint(30, 120)
+        ref = [0] + sorted(rng.sample(range(1, n), rng.randint(1, 6)))
+        hyp = [0] + sorted(rng.sample(range(1, n), rng.randint(0, 8)))
+        k = 4
+        ours_pk, ours_wd = pk(ref, hyp, n, k), windowdiff(ref, hyp, n, k)
+        ref_pk = float(segeval.pk(_masses(hyp, n), _masses(ref, n), window_size=k))
+        ref_wd = float(segeval.window_diff(_masses(hyp, n), _masses(ref, n), window_size=k))
+        assert ours_pk == pytest.approx(ref_pk, abs=1e-9)
+        assert ours_wd == pytest.approx(ref_wd, abs=1e-9)
+
+
+def test_label_roundtrip():
+    assert labels_to_starts(starts_to_labels([0, 3, 7], 9)) == [0, 3, 7]
+
+
+def test_evaluate_segmenter_and_aggregate():
+    docs = [(f"d{i}", ["s"] * 40, starts_to_labels([0, 10, 20, 30], 40)) for i in range(5)]
+    agg, per = evaluate_segmenter(FixedWindowSegmenter(10), docs, n_boot=200)
+    assert agg["f1"].estimate == 1.0 and agg["pk"].estimate == 0.0 and len(per) == 5
+    agg2, _ = evaluate_segmenter(FixedWindowSegmenter(13), docs, n_boot=200)
+    assert agg2["f1"].estimate < 1.0 and agg2["windowdiff"].estimate > 0
+    assert agg2["f1_tol2"].estimate >= agg2["f1"].estimate
+
+
+# ---------------- stats ----------------
+def test_bootstrap_ci_contains_mean_and_is_deterministic():
+    x = np.random.default_rng(1).normal(0.5, 0.1, 200)
+    a, b = bootstrap_ci(x, seed=3), bootstrap_ci(x, seed=3)
+    assert a.low < x.mean() < a.high and a == b
+    assert math.isnan(bootstrap_ci([]).estimate)
+
+
+def test_paired_bootstrap_detects_difference():
+    rng = np.random.default_rng(0)
+    base = rng.random(60)
+    better = base + 0.2
+    res = paired_bootstrap(better, base)
+    assert res.mean_diff == pytest.approx(0.2) and res.p_value < 0.01 and res.wins == 60
+    same = paired_bootstrap(base, base)
+    assert same.p_value == 1.0
+
+
+def test_kappa_matches_sklearn():
+    from sklearn.metrics import cohen_kappa_score
+    rng = random.Random(0)
+    a = [rng.choice("xyz") for _ in range(200)]
+    b = [x if rng.random() < 0.7 else rng.choice("xyz") for x in a]
+    assert cohens_kappa(a, b) == pytest.approx(cohen_kappa_score(a, b))
+
+
+def test_holm():
+    out = holm_bonferroni({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert out["a"]["reject"] and not out["b"]["reject"] and out["a"]["p_holm"] == pytest.approx(0.03)
+
+
+# ---------------- retrieval ----------------
+def test_hit_rule_matches_proposal_figure3():
+    # labelled answer 312-368 s, +/-15 s tolerance
+    assert is_hit(305, 312, 368) and is_hit(378, 312, 368) and not is_hit(450, 312, 368)
+    assert is_hit(297, 312, 368) and not is_hit(296.9, 312, 368)
+
+
+def test_evaluate_retrieval_end_to_end(lecture):
+    segs = {"L1": make_segments(lecture, [0, 12, 24, 36])}
+    qs = [
+        Query("q1", "L1", "eigenvalue of a matrix", 120.0, 175.0),   # topic 3 starts at 120 s
+        Query("q2", "L1", "posterior likelihood", 180.0, 235.0),     # topic 4 starts at 180 s
+        Query("q3", "L1", "zebra", 60.0, 100.0),                       # unanswerable lexically
+    ]
+    def factory(lid):
+        r = BM25Retriever()
+        r.index(segs[lid])
+        return r
+    rows = evaluate_retrieval("bm25", factory, qs, top_k=4)
+    assert rows[0].first_hit_rank == 1 and rows[1].first_hit_rank == 1
+    s = summarize(rows, n_boot=500)
+    assert s["hit@1"].estimate == pytest.approx(2 / 3)
+    assert oracle_segment_ceiling(segs, qs) == 1.0
+    # fixed 15-sentence windows start at 0, 75, 150, 225 s -> q1's answer (120-175) can still hit at 150? no: 150 within [105, 190]
+    coarse = {"L1": make_segments(lecture, [0, 15, 30, 45])}
+    assert oracle_segment_ceiling(coarse, qs[:2]) == 1.0
+    cmp = compare_to_baseline({"bm25": rows, "copy": rows}, baseline="bm25")
+    assert cmp["copy"]["mean_diff"] == 0
+
+
+# ---------------- agreement ----------------
+def test_time_parsing():
+    assert parse_time("2:03") == 123 and parse_time("1:02:03") == 3723 and parse_time("12.5") == 12.5
+    assert fmt_time(3723) == "1:02:03" and fmt_time(65) == "1:05"
+
+
+def test_agreement_report():
+    pairs = [
+        {"query_id": "q1", "lecture_id": "L", "a_start": 100, "a_end": 160, "b_start": 105, "b_end": 170},
+        {"query_id": "q2", "lecture_id": "L", "a_start": 400, "a_end": 460, "b_start": 900, "b_end": 950},
+    ]
+    rep = agreement_report(pairs, {"L": 1200})
+    assert rep["per_query"][0]["rule_agree"] and not rep["per_query"][1]["rule_agree"]
+    assert 0 < rep["cohens_kappa_binned"] < 1
+    assert temporal_iou((0, 10), (5, 15)) == pytest.approx(1 / 3)
+
+
+# ---------------- titles ----------------
+def test_rouge_fallback_close_to_rouge_score():
+    preds = ["gradient descent update rule", "Introduction", "eigenvalues of symmetric matrices"]
+    refs = ["The gradient descent rule", "Intro and overview", "Symmetric matrices and their eigenvalues"]
+    official = rouge_l(preds, refs)
+    ours = [rouge_l_fallback(p, r) for p, r in zip(preds, refs)]
+    assert np.allclose(official, ours, atol=0.05)
+
+
+def test_rating_sheet_blinded_roundtrip():
+    items = [{"id": f"i{k}", "text": "segment text " * 10, "reference": f"ref {k}", "t5": f"t5 {k}", "tfidf": f"tf {k}"} for k in range(40)]
+    sheet, key = make_rating_sheet(items, ["t5", "tfidf"], n=30)
+    assert len(sheet) == 90 and "system" not in sheet[0]
+    r1 = [{**row, "rating_1to3": "3"} for row in sheet]
+    r2 = [{**row, "rating_1to3": "3" if i % 5 else "2"} for i, row in enumerate(sheet)]
+    out = score_rating_sheets([r1, r2], key)
+    assert set(out) >= {"t5", "tfidf", "reference", "_agreement"}
+
+
+# ---------------- tables ----------------
+def test_tables(tmp_path):
+    from lecture_navigator.evaluation.stats import CI
+    rows = [{"system": "a", "mrr": CI(0.5, 0.4, 0.6, 40), "pk": 0.3}, {"system": "b", "mrr": CI(0.6, 0.5, 0.7, 40), "pk": 0.2}]
+    md = to_markdown(rows, ["mrr", "pk"])
+    assert "**0.600 [0.500, 0.700]**" in md and "**0.200**" in md
+    write_table(tmp_path / "t", rows, ["mrr", "pk"], caption="x")
+    assert (tmp_path / "t.csv").read_text().startswith("system,mrr,mrr_low,mrr_high,pk")
+    assert r"\textbf" in (tmp_path / "t.tex").read_text()

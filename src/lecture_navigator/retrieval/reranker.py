@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from lecture_navigator.retrieval.dense import DenseRetriever
-from lecture_navigator.schemas import Segment, SearchResult
+from lecture_navigator.schemas import SearchResult, Segment
 
 
 class CrossEncoderReranker:

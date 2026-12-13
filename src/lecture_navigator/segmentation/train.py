@@ -17,6 +17,7 @@ from transformers import (
 
 from lecture_navigator.segmentation.dataset import BoundaryDataset
 from lecture_navigator.segmentation.model import build_boundary_model
+from lecture_navigator.utils.compat import warmup_kwargs
 from lecture_navigator.utils.seed import set_seed
 
 
@@ -74,7 +75,7 @@ def train(cfg: dict) -> None:
         per_device_eval_batch_size=cfg["batch_size"] * 2,
         learning_rate=cfg["learning_rate"],
         weight_decay=cfg.get("weight_decay", 0.01),
-        warmup_ratio=cfg.get("warmup_ratio", 0.06),
+        **warmup_kwargs(cfg.get("warmup_ratio", 0.06)),
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,

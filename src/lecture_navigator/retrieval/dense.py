@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from lecture_navigator.retrieval.base import to_results
-from lecture_navigator.schemas import Segment, SearchResult
+from lecture_navigator.schemas import SearchResult, Segment
 
 
 class DenseRetriever:

@@ -46,10 +46,21 @@ keep `video_id` + an `offset` field so the evaluator can stitch predictions back
 `LectureNavigator.add_segments(lecture_id, segments)` lets the segmentation→retrieval ablation
 inject fixed-window segments (Abhishek's baseline) in place of learned ones.
 
-## 3. Abhishek must implement (consumed by Bijay's code)
+## 3. Implemented by Abhishek (consumed by Bijay's code and the evaluator)
 
-- `retrieval/bm25.py::BM25Retriever` (used by `bm25` and `hybrid` methods in the pipeline)
-- Segmentation baselines returning segment-start indices (same format as `pick_boundaries`)
+| Component | Import | Contract |
+|---|---|---|
+| BM25 baseline | `retrieval.bm25.BM25Retriever` | `Retriever` protocol; indexes `title + text`; used by `bm25` and `hybrid` |
+| Raw-transcript keyword search | `retrieval.bm25.KeywordSearchRetriever.from_transcript(t)` | `Retriever` over one-sentence units; literal matching; no result if no overlap |
+| Segmenter protocol | `segmentation.baselines.base.Segmenter` | `.segment(sentences, times=None) -> list[int]` sorted starts beginning with 0 (same as `pick_boundaries`) |
+| Baselines | `segmentation.baselines.{FixedWindowSegmenter, TextTilingSegmenter, EmbeddingSimilaritySegmenter}` | `build_segmenter(name, **params)` |
+| Learned-model adapter | `segmentation.baselines.LearnedSegmenter(model_dir, threshold, min_len, local_window)` | wraps `BoundaryPredictor` + `pick_boundaries`; caches probabilities for threshold sweeps |
+| TF-IDF titles | `titling.tfidf.TfidfTitleGenerator().generate(texts)` | same signature as `TitleGenerator.generate` |
+| Windowed files (optional) | `data.ytseg.window_video` / `stitch_window_probs` | rows carry `video_id` + `offset`; stitching averages overlaps |
+
+Additional on-disk outputs: `data/processed/ytseg_test_{wt,wl}.jsonl` (ASR variants, same schema),
+`data/processed/manifest.json` (label-convention decision + checksums),
+`outputs/results/*` (tables as .md/.csv/.tex + JSON with CIs), `outputs/results/test_ledger.jsonl`.
 
 ## 4. REST API (plugin ↔ backend)
 

@@ -11,7 +11,7 @@ from collections import defaultdict
 
 from lecture_navigator.retrieval.base import Retriever
 from lecture_navigator.retrieval.reranker import CrossEncoderReranker
-from lecture_navigator.schemas import Segment, SearchResult
+from lecture_navigator.schemas import SearchResult, Segment
 
 
 class HybridRetriever:

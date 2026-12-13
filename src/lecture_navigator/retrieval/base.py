@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from lecture_navigator.schemas import Segment, SearchResult
+from lecture_navigator.schemas import SearchResult, Segment
 
 
 class Retriever(Protocol):

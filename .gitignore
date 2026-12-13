@@ -20,3 +20,9 @@ runs/
 *.bin
 *.safetensors
 .env
+
+# caches and generated artefacts
+data/cache/
+data/eval/media/
+smoke/
+docs/report/results_tables.md

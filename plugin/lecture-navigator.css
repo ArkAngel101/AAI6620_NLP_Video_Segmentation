@@ -1,0 +1,69 @@
+/* Lecture Navigator widget. Scoped under .ln-widget; override the custom properties to theme. */
+.ln-widget, .ln-panel, .ln-timeline {
+  --ln-bg: #ffffff;
+  --ln-fg: #1f2933;
+  --ln-muted: #5f6b7a;
+  --ln-accent: #1f5fa8;
+  --ln-accent-fg: #ffffff;
+  --ln-border: #d5dbe3;
+  --ln-hover: #eef3f9;
+  --ln-error: #a3261b;
+  --ln-radius: 8px;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ln-fg);
+}
+@media (prefers-color-scheme: dark) {
+  .ln-widget, .ln-panel, .ln-timeline {
+    --ln-bg: #161b22; --ln-fg: #e6edf3; --ln-muted: #9aa7b4; --ln-accent: #6ea8fe;
+    --ln-accent-fg: #0d1117; --ln-border: #30363d; --ln-hover: #1f2630; --ln-error: #ff8b7e;
+  }
+}
+.ln-label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.ln-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ln-form input[type="search"] {
+  flex: 1 1 14rem; min-width: 0; padding: .55rem .7rem; font: inherit; color: inherit;
+  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius);
+}
+.ln-go, .ln-secondary {
+  padding: .55rem 1rem; font: inherit; font-weight: 600; border-radius: var(--ln-radius); cursor: pointer;
+  border: 1px solid var(--ln-accent); text-decoration: none; display: inline-block;
+}
+.ln-go { background: var(--ln-accent); color: var(--ln-accent-fg); }
+.ln-secondary { background: transparent; color: var(--ln-accent); }
+.ln-go:disabled { opacity: .6; cursor: progress; }
+.ln-status { color: var(--ln-muted); margin: .6rem 0 .3rem; min-height: 1.45em; }
+.ln-error { color: var(--ln-error); font-weight: 600; margin: .3rem 0; }
+.ln-results, .ln-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.ln-result, .ln-chapter {
+  width: 100%; display: flex; gap: .75rem; align-items: flex-start; text-align: left; font: inherit; color: inherit;
+  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius); padding: .55rem .7rem; cursor: pointer;
+}
+.ln-result:hover, .ln-chapter:hover { background: var(--ln-hover); }
+.ln-current { border-color: var(--ln-accent); box-shadow: inset 3px 0 0 var(--ln-accent); }
+.ln-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ln-accent); min-width: 3.6rem; }
+.ln-body { display: grid; gap: .15rem; }
+.ln-title { font-weight: 600; }
+.ln-excerpt { color: var(--ln-muted); font-size: .92em; }
+.ln-badge {
+  margin-left: .45rem; font-size: .72em; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
+  color: var(--ln-muted); border: 1px solid var(--ln-border); border-radius: 4px; padding: 0 .3rem; vertical-align: .1em;
+}
+.ln-chapter-nav { margin-top: 1rem; }
+.ln-chapter-head { font-weight: 700; margin: 0 0 .2rem; }
+.ln-note { color: var(--ln-muted); font-size: .85em; margin: 0 0 .5rem; }
+.ln-prompt { font-size: 1.05em; margin: .2rem 0 .8rem; }
+.ln-widget[aria-busy="true"] .ln-results { opacity: .55; }
+
+/* timeline with topic-boundary ticks, placed under the player */
+.ln-timeline { position: relative; height: 18px; margin: .4rem 0; background: var(--ln-hover); border-radius: 9px; }
+.ln-tick {
+  position: absolute; top: 0; width: 12px; height: 18px; margin-left: -6px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.ln-tick::after { content: ""; position: absolute; left: 5px; top: 2px; width: 2px; height: 14px; background: var(--ln-accent); border-radius: 1px; }
+
+:where(.ln-widget, .ln-panel, .ln-timeline) :where(button, a, input):focus-visible {
+  outline: 3px solid var(--ln-accent); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ln-result, .ln-chapter { transition: background-color .12s ease; }
+}

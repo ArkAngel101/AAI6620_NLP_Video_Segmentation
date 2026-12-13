@@ -1,0 +1,60 @@
+# Evaluation + baselines config (Abhishek). Every experiment script reads this file;
+# CLI flags override individual keys. Hyper-parameters are tuned on YTSeg *val* and the 20
+# *dev* queries only; test numbers are produced once and logged in outputs/results/test_ledger.jsonl.
+seed: 42
+n_boot: 10000          # bootstrap resamples (use 1000 for quick iterations)
+out_dir: outputs/results
+
+paths:
+  processed: data/processed
+  eda: outputs/eda/ytseg_eda.json         # fixed-window N etc. are read from here if present
+  lectures: data/eval/lectures.yaml
+  transcripts: data/eval/transcripts
+  queries_dev: data/eval/queries_dev.jsonl
+  queries_test: data/eval/queries_test.jsonl
+  tuned: outputs/results/tuned_segmenters.json
+
+# ---- segmentation (YTSeg) -----------------------------------------------------------------
+segmentation:
+  tolerance_sentences: 2     # for the secondary F1@+/-2 column; strict F1 is the primary metric
+  max_videos: null           # e.g. 300 for a quick run; null = whole split
+  methods:
+    fixed: {window: auto}    # auto = median train segment length from EDA
+    texttiling: {block_size: 6, smoothing: 1, cutoff: hc, min_len: auto}
+    embedding: {window: 3, smoothing: 1, cutoff: hc, min_len: auto,
+                model_name: sentence-transformers/all-MiniLM-L6-v2}
+    learned: {model_dir: outputs/boundary/best, threshold: 0.5, min_len: 10, local_window: 5}
+  # small grids searched on the VALIDATION split by `evaluate_segmentation.py --tune`
+  tune_metric: windowdiff    # lower is better
+  grid:
+    texttiling: {block_size: [4, 6, 10], cutoff: [hc, lc], use_count_prior: [false, true]}
+    embedding: {window: [2, 3, 5], cutoff: [hc, lc], use_count_prior: [false, true]}
+    learned: {threshold: [0.3, 0.4, 0.5, 0.6, 0.7]}
+
+# ---- retrieval (MIT OCW queries) ----------------------------------------------------------
+retrieval:
+  tolerance_sec: 15
+  top_k: 10                  # MRR cut-off
+  titles: none               # none | tfidf | t5 -- keep fixed across an ablation
+  segmenters: [fixed_time, texttiling, embedding, learned]
+  fixed_time_seconds: auto   # auto = median YTSeg train chapter duration (EDA), else 180
+  retrievers: [keyword, bm25, dense, dense_rerank, hybrid]
+  baseline: keyword          # paired tests: every system vs this one
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  recall_k: 20
+  rrf_k: 60
+
+# ---- titles (YTSeg[Titles]) ---------------------------------------------------------------
+titles:
+  max_examples: 2000         # BERTScore on all ~13k test titles is slow on CPU
+  t5_model_dir: outputs/title/best
+  bertscore_model: roberta-large
+  manual_sample: 30
+
+# ---- ASR noise ----------------------------------------------------------------------------
+asr_noise:
+  variants: [wt, wl]         # YTSeg's own Whisper-tiny / Whisper-large transcripts
+  max_videos: 300            # paired subset of the test split (all if null)
+  segmenters: [fixed, texttiling, embedding, learned]
+  retriever: bm25            # bm25 keeps the proxy CPU-only; dense also works

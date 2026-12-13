@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env: {HF_HUB_OFFLINE: "1", TRANSFORMERS_OFFLINE: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: install (CPU torch keeps the job small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,eval]" mypy types-PyYAML
+      - run: ruff check src scripts tests
+      - run: pytest -q                     # includes tiny-model integration tests
+      - run: make smoke-models             # every script end to end, offline
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: node --check plugin/lecture-navigator.js && node --test plugin/tests/*.test.mjs

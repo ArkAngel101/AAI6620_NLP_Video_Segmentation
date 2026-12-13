@@ -1,7 +1,13 @@
-"""OWNER: Abhishek -- evaluation framework.
+"""Evaluation framework (OWNER: Abhishek).
 
-TODO: Boundary F1 / Pk / WindowDiff, ROUGE-L / BERTScore, Recall@{1,3,5} / MRR with the
-+/-15 s tolerance rule, 95% bootstrap CIs, ablation tables, Cohen's kappa.
-Evaluate any retriever through the `Retriever` protocol in retrieval/base.py, and any
-segmenter through segmentation.predict (BoundaryPredictor + pick_boundaries).
+* ``segmentation`` -- boundary P/R/F1 (strict and +/-tolerance), Pk, WindowDiff, per-doc scores
+* ``retrieval``    -- +/-15 s hit rule, Hit@{1,3,5}, MRR, latency, paired system comparisons
+* ``titles``       -- ROUGE-L, BERTScore, blinded manual rating sheets
+* ``agreement``    -- query-range inter-annotator agreement (binned Cohen's kappa, IoU, rule)
+* ``stats``        -- bootstrap CIs, paired bootstrap tests, Holm correction, Cohen's kappa
+* ``tables``       -- Markdown / CSV / LaTeX tables with CIs and best-in-column bolding
+
+Any retriever is evaluated through the ``Retriever`` protocol (retrieval/base.py); any segmenter
+through the ``Segmenter`` protocol (segmentation/baselines/base.py), including Bijay's model via
+``LearnedSegmenter``.
 """

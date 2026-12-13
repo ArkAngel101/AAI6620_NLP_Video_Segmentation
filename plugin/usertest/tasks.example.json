@@ -1,0 +1,4 @@
+[
+  {"task_id": "T1", "lecture_id": "demo", "prompt": "Find where the lecturer explains how the learning rate affects the weight update.", "answer_start": 0, "answer_end": 60},
+  {"task_id": "T2", "lecture_id": "demo", "prompt": "Find the part about the chain rule for gradients.", "answer_start": 60, "answer_end": 120}
+]

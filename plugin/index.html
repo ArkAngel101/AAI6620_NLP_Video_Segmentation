@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture Navigator — demo study page</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lecture-navigator.css">
+  <style>
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: Canvas; color: CanvasText; }
+    header, main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem; }
+    header { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    h1 { font-size: 1.3rem; margin: 0; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); gap: 1.5rem; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    .player { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+    .player video, .player iframe { width: 100%; height: 100%; display: block; border: 0; }
+    .meta { color: GrayText; font-size: .9em; }
+    .panel { border: 1px solid #d5dbe3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    select { font: inherit; padding: .3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lecture Navigator</h1>
+    <label>Lecture <select id="lecture"></select></label>
+    <span class="meta" id="mode-note"></span>
+  </header>
+  <main class="layout">
+    <section aria-label="Lecture video">
+      <div class="player" id="player"></div>
+      <div id="timeline" aria-label="Topic boundaries"></div>
+      <p class="meta" id="credit"></p>
+    </section>
+    <aside>
+      <div class="panel ln-panel" id="usertest" hidden></div>
+      <div id="navigator"></div>
+    </aside>
+  </main>
+
+<script type="module">
+  import { mountNavigator, Html5Player, YouTubePlayer, UserTestSession, youTubeId } from "./lecture-navigator.js";
+
+  // ?config=demo-config.json&lecture=ID&mode=navigator|baseline&participant=P01&tasks=usertest/tasks.json
+  const qs = new URLSearchParams(location.search);
+  const cfg = await (await fetch(qs.get("config") || "demo-config.json")).json();
+  const mode = qs.get("mode") || "navigator";
+  const select = document.getElementById("lecture");
+  for (const l of cfg.lectures) select.append(new Option(l.title || l.lecture_id, l.lecture_id));
+  select.value = qs.get("lecture") || cfg.lectures[0].lecture_id;
+  select.addEventListener("change", () => { qs.set("lecture", select.value); location.search = qs; });
+  const lec = cfg.lectures.find((l) => l.lecture_id === select.value);
+
+  // player
+  const host = document.getElementById("player");
+  let player;
+  const ytId = lec.video?.type === "youtube" ? (lec.video.id || youTubeId(lec.video.url)) : null;
+  if (ytId) {
+    const slot = document.createElement("div");
+    host.append(slot);
+    player = new YouTubePlayer(slot, ytId);
+  } else {
+    const v = Object.assign(document.createElement("video"), { controls: true, preload: "metadata", src: lec.video?.src || "" });
+    if (lec.video?.captions) v.append(Object.assign(document.createElement("track"), { kind: "captions", srclang: "en", label: "English", src: lec.video.captions, default: true }));
+    host.append(v);
+    player = new Html5Player(v);
+  }
+  document.getElementById("credit").textContent = lec.credit || "";
+
+  // user test (optional)
+  let session = null;
+  const participant = qs.get("participant");
+  if (participant && qs.get("tasks")) {
+    const all = await (await fetch(qs.get("tasks"))).json();
+    const tasks = all.filter((t) => t.lecture_id === lec.lecture_id);
+    const box = document.getElementById("usertest");
+    box.hidden = false;
+    session = new UserTestSession({ participant, condition: mode, tasks, player, root: box });
+    session.start();
+  }
+
+  const transcript = mode === "baseline" && lec.transcript_url ? await (await fetch(lec.transcript_url)).json() : null;
+  document.getElementById("mode-note").textContent = mode === "baseline" ? "Control condition: find in transcript" : `Semantic search (${cfg.method || "server default"})`;
+  mountNavigator(document.getElementById("navigator"), {
+    apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
+    timeline: mode === "navigator" ? document.getElementById("timeline") : null,
+    mode, transcript, autoSeek: mode === "navigator",
+    onEvent: (type, detail) => session?.event(type, detail),
+  });
+</script>
+</body>
+</html>

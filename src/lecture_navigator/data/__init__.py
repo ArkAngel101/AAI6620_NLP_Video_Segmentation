@@ -1,8 +1,9 @@
-"""OWNER: Abhishek -- YTSeg preprocessing, windowing, boundary labels, EDA.
+"""Data layer (OWNER: Abhishek).
 
-TODO (see docs/interfaces.md for the exact output formats Bijay's training code expects):
-  - download YTSeg (HF), publish train/val/test splits to data/processed/
-  - ytseg_{train,val,test}.jsonl          {"video_id", "sentences": [...], "labels": [0/1, ...]}
-  - ytseg_titles_{train,val,test}.jsonl   {"text", "title"}
-  - data/eval/: 8 MIT OCW lectures, transcripts (schemas.Transcript JSON), 60 queries
+* ``ytseg``    -- YTSeg download/normalisation, boundary labels, windowing, title pairs
+* ``eda``      -- descriptive statistics + derived hyper-parameters (train split only)
+* ``eval_set`` -- MIT OCW evaluation set: lecture manifest, licence audit, queries,
+                  dev/test split, peer-annotation agreement (Cohen's kappa)
+
+On-disk formats are specified in docs/interfaces.md.
 """

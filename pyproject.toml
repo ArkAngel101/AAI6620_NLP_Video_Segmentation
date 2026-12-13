@@ -14,7 +14,9 @@ dependencies = [
     "accelerate>=0.30",
     "sentence-transformers>=3.0",
     "rank-bm25>=0.2.2",
+    "nltk>=3.8",            # Porter stemmer for the lexical baselines (no corpus download needed)
     "numpy",
+    "scipy",
     "scikit-learn",
     "pyyaml",
     "fastapi>=0.110",
@@ -23,16 +25,35 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-asr = ["faster-whisper", "nltk"]
-eval = ["rouge-score", "bert-score", "segeval", "nltk"]
+asr = ["faster-whisper>=1.0", "jiwer>=3.0"]
+eval = ["rouge-score", "bert-score", "segeval", "matplotlib", "tqdm"]
 tracking = ["wandb", "tensorboard"]
-dev = ["pytest", "httpx", "ruff"]
+dev = ["pytest", "httpx", "ruff", "segeval", "jiwer", "rouge-score"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "models: runs real torch/transformers code on tiny offline models (deselect with -m 'not models')",
+    "e2e: browser end-to-end test of API + plugin (needs playwright, Chrome/Chromium, ffmpeg)",
+]
+addopts = "-m 'not e2e'"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::SyntaxWarning"]
 
 [tool.ruff]
-line-length = 100
+line-length = 130
+extend-exclude = ["smoke"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E731", "B905", "B008"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "lecture_navigator.testing"  # builds tiny HF models; library stubs are incomplete there
+ignore_errors = true

@@ -1,0 +1,14 @@
+{
+  "apiBase": "http://127.0.0.1:8000",
+  "method": "bm25",
+  "topK": 5,
+  "lectures": [
+    {
+      "lecture_id": "demo",
+      "title": "Demo lecture (replace with your OCW lectures)",
+      "video": { "type": "html5", "src": "", "captions": "" },
+      "transcript_url": "../data/eval/transcripts/demo.json",
+      "credit": "Replace with the OCW credit line, e.g. 'MIT OpenCourseWare, CC BY-NC-SA 4.0'"
+    }
+  ]
+}

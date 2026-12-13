@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from lecture_navigator.pipeline import LectureNavigator
-from lecture_navigator.schemas import Segment, SearchRequest, SearchResponse, Transcript
+from lecture_navigator.schemas import SearchRequest, SearchResponse, Segment, Transcript
 
 state: dict[str, LectureNavigator] = {}
 

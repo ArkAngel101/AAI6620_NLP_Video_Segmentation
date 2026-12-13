@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from lecture_navigator.retrieval.base import Retriever
-from lecture_navigator.schemas import Segment, SearchResponse, Sentence, Transcript
+from lecture_navigator.schemas import SearchResponse, Segment, Sentence, Transcript
 from lecture_navigator.segmentation.predict import (
     BoundaryPredictor,
     pick_boundaries,
@@ -34,7 +34,7 @@ class LectureNavigator:
         self._retrievers: dict[tuple[str, str], Retriever] = {}
 
     @classmethod
-    def from_config(cls, path: str = "configs/pipeline.yaml") -> "LectureNavigator":
+    def from_config(cls, path: str = "configs/pipeline.yaml") -> LectureNavigator:
         return cls(load_config(path))
 
     # ---- lazily-loaded models -------------------------------------------------------------
@@ -85,7 +85,10 @@ class LectureNavigator:
     def add_segments(self, lecture_id: str, segments: list[Segment]) -> None:
         """Register segments directly (used for fixed-window ablation or pre-computed output)."""
         self.segments[lecture_id] = segments
-        self._retrievers = {k: v for k, v in self._retrievers.items() if k[1] != lecture_id}
+        # drop this lecture's retrievers AND the all-lectures ("*") ones, which now miss it
+        self._retrievers = {
+            k: v for k, v in self._retrievers.items() if k[1] not in (lecture_id, "*")
+        }
 
     # ---- online ---------------------------------------------------------------------------
     def _build_retriever(self, method: str) -> Retriever:

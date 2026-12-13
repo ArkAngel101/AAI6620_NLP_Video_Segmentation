@@ -1,0 +1,357 @@
+/**
+ * Lecture Navigator plugin (OWNER: Abhishek) -- dependency-free ES module.
+ *
+ *   import { mountNavigator, Html5Player, YouTubePlayer } from "./lecture-navigator.js";
+ *   const player = new Html5Player(document.querySelector("video"));
+ *   mountNavigator(document.querySelector("#ln"), { apiBase, lectureId, player });
+ *
+ * Talks to the FastAPI backend (docs/interfaces.md):
+ *   POST /search                  {query, lecture_id, top_k, method} -> ranked segments
+ *   GET  /lectures/{id}/segments  -> chapter list + boundary ticks on the timeline
+ * and seeks the player to results[0].segment.start (proposal §3, Stage 5).
+ *
+ * Also exports the user-test pieces: TranscriptFindBaseline (the "Ctrl+F in the transcript"
+ * control condition) and UserTestSession (task timing, success under the ±15 s rule, export).
+ */
+
+// ------------------------------------------------------------------------------------------
+// utilities
+// ------------------------------------------------------------------------------------------
+export function fmtTime(sec) {
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const mm = h ? String(m).padStart(2, "0") : String(m);
+  return (h ? `${h}:` : "") + `${mm}:${String(s).padStart(2, "0")}`;
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c != null) node.append(c);
+  return node;
+}
+
+function excerpt(text, n = 140) {
+  const t = (text || "").replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t;
+}
+
+// ------------------------------------------------------------------------------------------
+// player adapters: { seek(t), currentTime(), duration(), onReady(cb) }
+// ------------------------------------------------------------------------------------------
+export class Html5Player {
+  constructor(video) { this.video = video; }
+  seek(t) {
+    const go = () => { this.video.currentTime = t; this.video.play?.().catch(() => {}); };
+    // seeking before metadata is loaded is silently ignored by some browsers
+    if (this.video.readyState >= 1) go(); else this.video.addEventListener("loadedmetadata", go, { once: true });
+  }
+  currentTime() { return this.video.currentTime || 0; }
+  duration() { return Number.isFinite(this.video.duration) ? this.video.duration : 0; }
+  onReady(cb) { this.video.readyState >= 1 ? cb() : this.video.addEventListener("loadedmetadata", cb, { once: true }); }
+}
+
+let ytApiPromise = null;
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  ytApiPromise ??= new Promise((resolve, reject) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev?.(); resolve(window.YT); };
+    const s = el("script", { src: "https://www.youtube.com/iframe_api", async: true });
+    s.onerror = () => reject(new Error("could not load the YouTube player API"));
+    document.head.append(s);
+  });
+  return ytApiPromise;
+}
+
+/** MIT OCW lectures are hosted on YouTube; this adapter wraps the IFrame Player API. */
+export class YouTubePlayer {
+  constructor(container, videoId) {
+    this._ready = loadYouTubeApi().then((YT) => new Promise((resolve) => {
+      this.player = new YT.Player(container, {
+        videoId, width: "100%", height: "100%",
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        events: { onReady: () => resolve(this) },
+      });
+    }));
+  }
+  seek(t) { this._ready.then(() => { this.player.seekTo(t, true); this.player.playVideo(); }); }
+  currentTime() { return this.player?.getCurrentTime?.() || 0; }
+  duration() { return this.player?.getDuration?.() || 0; }
+  onReady(cb) { this._ready.then(cb); }
+}
+
+export function youTubeId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+// ------------------------------------------------------------------------------------------
+// API client
+// ------------------------------------------------------------------------------------------
+export class NavigatorApi {
+  constructor(base, { timeoutMs = 8000 } = {}) {
+    this.base = base.replace(/\/$/, "");
+    this.timeoutMs = timeoutMs;
+    this._inflight = null;
+  }
+  async _json(path, init = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(new DOMException("timeout", "TimeoutError")), this.timeoutMs);
+    init.signal?.addEventListener("abort", () => ctrl.abort(init.signal.reason), { once: true });
+    try {
+      const res = await fetch(this.base + path, { ...init, signal: ctrl.signal });
+      if (!res.ok) {
+        let detail = res.statusText;
+        try { detail = (await res.json()).detail ?? detail; } catch { /* non-JSON error body */ }
+        throw new Error(`${res.status}: ${typeof detail === "string" ? detail : JSON.stringify(detail)}`);
+      }
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  segments(lectureId) {
+    return this._json(`/lectures/${encodeURIComponent(lectureId)}/segments`);
+  }
+  /** Only the latest search wins: a new query aborts the previous request. */
+  search(query, { lectureId, topK = 5, method } = {}) {
+    this._inflight?.abort();
+    const ctrl = (this._inflight = new AbortController());
+    return this._json("/search", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ query, lecture_id: lectureId ?? null, top_k: topK, method: method || null }),
+      signal: ctrl.signal,
+    });
+  }
+}
+
+// ------------------------------------------------------------------------------------------
+// control condition: literal find-in-transcript (what students do today)
+// ------------------------------------------------------------------------------------------
+export class TranscriptFindBaseline {
+  constructor(transcript) { this.sentences = transcript?.sentences || []; }
+  /** Case-insensitive literal substring match, results in transcript order (find-next). */
+  search(query, topK = 50) {
+    const q = query.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!q) return [];
+    const out = [];
+    for (const s of this.sentences) {
+      if (s.text.toLowerCase().replace(/\s+/g, " ").includes(q)) {
+        out.push({ rank: out.length + 1, score: 1, segment: { start: s.start, end: s.end, title: "", text: s.text } });
+        if (out.length >= topK) break;
+      }
+    }
+    return out;
+  }
+}
+
+// ------------------------------------------------------------------------------------------
+// the widget
+// ------------------------------------------------------------------------------------------
+/**
+ * @param {HTMLElement} root   container for the widget
+ * @param {object} opts
+ *   apiBase, lectureId, player   required (player: Html5Player | YouTubePlayer)
+ *   method      retrieval method sent to the API (default: server default)
+ *   topK        results to show (default 5)
+ *   autoSeek    jump to the top result immediately (default true)
+ *   timeline    element to draw boundary ticks into (optional)
+ *   mode        "navigator" (default) | "baseline" (transcript find; needs opts.transcript)
+ *   transcript  schemas.Transcript JSON, for baseline mode
+ *   onEvent     callback(type, detail) for logging (user test)
+ */
+export function mountNavigator(root, opts) {
+  const o = { topK: 5, autoSeek: true, mode: "navigator", onEvent: () => {}, ...opts };
+  const api = o.mode === "navigator" ? new NavigatorApi(o.apiBase) : null;
+  const finder = o.mode === "baseline" ? new TranscriptFindBaseline(o.transcript) : null;
+  const uid = Math.random().toString(36).slice(2, 8);
+
+  const input = el("input", {
+    id: `ln-q-${uid}`, type: "search", name: "q", autocomplete: "off", required: true,
+    placeholder: o.mode === "baseline" ? "Find in transcript…" : "Ask about a topic, e.g. how are weights updated?",
+  });
+  const button = el("button", { type: "submit", class: "ln-go", text: o.mode === "baseline" ? "Find" : "Search" });
+  const status = el("p", { class: "ln-status", role: "status", "aria-live": "polite" });
+  const error = el("p", { class: "ln-error", role: "alert", hidden: true });
+  const list = el("ol", { class: "ln-results", "aria-label": "Search results" });
+  const form = el("form", { class: "ln-form", role: "search", "aria-label": "Search this lecture" },
+    el("label", { for: input.id, class: "ln-label", text: o.mode === "baseline" ? "Find in transcript" : "Search this lecture" }),
+    el("div", { class: "ln-row" }, input, button));
+  const chapters = el("ol", { class: "ln-chapters" });
+  const chapterNav = el("nav", { class: "ln-chapter-nav", "aria-label": "Lecture chapters", hidden: true },
+    el("p", { class: "ln-chapter-head", text: "Chapters" }),
+    el("p", { class: "ln-note", text: "Chapter boundaries and titles are auto-generated and may be wrong." }),
+    chapters);
+  root.classList.add("ln-widget");
+  root.replaceChildren(form, status, error, list, chapterNav);
+
+  const seek = (seg, how, rank) => {
+    o.player.seek(seg.start);
+    o.onEvent("seek", { to: seg.start, how, rank, segment_id: seg.segment_id });
+  };
+
+  function renderResults(results, query) {
+    list.replaceChildren();
+    results.forEach((r, i) => {
+      const s = r.segment;
+      const label = s.title ? `${s.title}` : excerpt(s.text, 60);
+      list.append(el("li", {},
+        el("button", {
+          type: "button", class: "ln-result" + (i === 0 && o.autoSeek ? " ln-current" : ""),
+          "aria-label": `Jump to ${fmtTime(s.start)}: ${label}`,
+          onclick: (ev) => {
+            list.querySelectorAll(".ln-current").forEach((b) => b.classList.remove("ln-current"));
+            ev.currentTarget.classList.add("ln-current");
+            seek(s, "click", r.rank);
+          },
+        },
+          el("span", { class: "ln-time", text: fmtTime(s.start) }),
+          el("span", { class: "ln-body" },
+            s.title ? el("span", { class: "ln-title" }, s.title, el("span", { class: "ln-badge", title: "Title generated by a model", text: "auto" })) : null,
+            el("span", { class: "ln-excerpt", text: excerpt(s.text) })))));
+    });
+    status.textContent = results.length
+      ? `${results.length} result${results.length > 1 ? "s" : ""} for “${query}”` + (o.autoSeek ? `; jumped to ${fmtTime(results[0].segment.start)}.` : ".")
+      : `No matches for “${query}”.` + (o.mode === "baseline" ? " The transcript must contain the exact words." : " Try different words.");
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const query = input.value.trim();
+    if (!query) return;
+    error.hidden = true;
+    root.setAttribute("aria-busy", "true");
+    button.disabled = true;
+    const t0 = performance.now();
+    o.onEvent("query", { query, mode: o.mode });
+    try {
+      let results, serverMs = null, method = o.method;
+      if (finder) {
+        results = finder.search(query);
+      } else {
+        const resp = await api.search(query, { lectureId: o.lectureId, topK: o.topK, method: o.method });
+        results = resp.results;
+        serverMs = resp.latency_ms;
+        method = resp.method;
+      }
+      renderResults(results, query);
+      o.onEvent("results", { query, n: results.length, starts: results.map((r) => r.segment.start), client_ms: Math.round(performance.now() - t0), server_ms: serverMs, method });
+      if (results.length && o.autoSeek) seek(results[0].segment, "auto", 1);
+    } catch (e) {
+      if (e.name === "AbortError") return; // superseded by a newer query
+      error.textContent = e.name === "TimeoutError"
+        ? "The search server did not answer in time. Is it running?"
+        : `Search failed (${e.message}).`;
+      error.hidden = false;
+      o.onEvent("error", { query, message: String(e.message || e) });
+    } finally {
+      root.removeAttribute("aria-busy");
+      button.disabled = false;
+    }
+  });
+
+  // chapters + timeline ticks
+  async function loadChapters() {
+    if (!api) return;
+    try {
+      const segs = await api.segments(o.lectureId);
+      chapters.replaceChildren(...segs.map((s) => el("li", {},
+        el("button", { type: "button", class: "ln-chapter", onclick: () => seek(s, "chapter") },
+          el("span", { class: "ln-time", text: fmtTime(s.start) }),
+          el("span", { class: "ln-title", text: s.title || excerpt(s.text, 50) })))));
+      chapterNav.hidden = segs.length === 0;
+      if (o.timeline) drawTimeline(o.timeline, segs);
+    } catch (e) {
+      o.onEvent("error", { where: "segments", message: String(e.message || e) });
+    }
+  }
+
+  function drawTimeline(container, segs) {
+    // draw at once against the transcript length, then redraw with the media duration
+    const draw = () => {
+      const dur = o.player.duration() || segs.at(-1)?.end || 1;
+      container.classList.add("ln-timeline");
+      container.replaceChildren(...segs.slice(1).map((s) => el("button", {
+        type: "button", class: "ln-tick", style: `left:${Math.min(100, (100 * s.start) / dur)}%`,
+        "aria-label": `Topic boundary at ${fmtTime(s.start)}${s.title ? `: ${s.title}` : ""}`,
+        title: `${fmtTime(s.start)} ${s.title || ""}`.trim(),
+        onclick: () => seek(s, "tick"),
+      })));
+    };
+    draw();
+    o.player.onReady(draw);
+  }
+
+  loadChapters();
+  return { input, search: (q) => { input.value = q; form.requestSubmit(); } };
+}
+
+// ------------------------------------------------------------------------------------------
+// user test session
+// ------------------------------------------------------------------------------------------
+/**
+ * Runs a list of find-the-moment tasks. Each task: {task_id, lecture_id, prompt, answer_start,
+ * answer_end}. Success = player position within [answer_start - 15, answer_end + 15] when the
+ * participant presses "Found it" (same rule as the offline Hit@1 metric).
+ */
+export class UserTestSession {
+  constructor({ participant, condition, tasks, player, root, tolerance = 15, onDone }) {
+    Object.assign(this, { participant, condition, tasks, player, root, tolerance, onDone });
+    this.i = -1;
+    this.log = [];
+    this.results = [];
+    this.storageKey = `ln-usertest-${participant}-${condition}`;
+  }
+  event(type, detail = {}) {
+    this.log.push({ t: Date.now(), task: this.tasks[this.i]?.task_id ?? null, type, ...detail });
+    try { localStorage.setItem(this.storageKey, JSON.stringify(this.export())); } catch { /* storage may be unavailable */ }
+  }
+  start() { this.next(); }
+  next() {
+    this.i += 1;
+    if (this.i >= this.tasks.length) return this.finish();
+    const task = this.tasks[this.i];
+    const begin = el("button", { type: "button", class: "ln-go", text: "Start task" });
+    const found = el("button", { type: "button", class: "ln-go", text: "Found it", hidden: true });
+    const giveUp = el("button", { type: "button", class: "ln-secondary", text: "Give up", hidden: true });
+    this.root.replaceChildren(
+      el("p", { class: "ln-chapter-head", text: `Task ${this.i + 1} of ${this.tasks.length}` }),
+      el("p", { class: "ln-prompt", text: task.prompt }),
+      el("div", { class: "ln-row" }, begin, found, giveUp));
+    let t0 = 0;
+    begin.addEventListener("click", () => {
+      t0 = performance.now();
+      begin.hidden = true; found.hidden = false; giveUp.hidden = false;
+      this.event("task_start");
+      found.focus();
+    });
+    const end = (gaveUp) => {
+      const pos = this.player.currentTime();
+      const ok = !gaveUp && pos >= task.answer_start - this.tolerance && pos <= task.answer_end + this.tolerance;
+      const qs = this.log.filter((e) => e.task === task.task_id && e.type === "query").length;
+      const r = { task_id: task.task_id, lecture_id: task.lecture_id, success: ok, gave_up: gaveUp, seconds: (performance.now() - t0) / 1000, position: pos, queries: qs };
+      this.results.push(r);
+      this.event("task_end", r);
+      this.next();
+    };
+    found.addEventListener("click", () => end(false));
+    giveUp.addEventListener("click", () => end(true));
+  }
+  export() {
+    return { participant: this.participant, condition: this.condition, tolerance: this.tolerance, user_agent: navigator.userAgent, results: this.results, events: this.log };
+  }
+  finish() {
+    const blob = new Blob([JSON.stringify(this.export(), null, 2)], { type: "application/json" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: `usertest_${this.participant}_${this.condition}.json`, class: "ln-go", text: "Download session log" });
+    this.root.replaceChildren(el("p", { class: "ln-prompt", text: "All tasks done — thank you! Please hand the log file to the facilitator." }), a);
+    this.onDone?.(this.export());
+  }
+}
