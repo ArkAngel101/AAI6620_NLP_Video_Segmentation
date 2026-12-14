@@ -14,7 +14,7 @@ data/eval/*.wav
 data/eval/*.mp4
 data/eval/*.mp3
 outputs/*
-# frozen results (json/csv) + EDA figures are tracked; .md/.tex tables stay local
+# frozen results (json/csv/md) + EDA figures are tracked; .tex tables and per-segment dumps stay local
 !outputs/results/
 !outputs/eda/
 outputs/results/*
@@ -22,8 +22,10 @@ outputs/eda/*
 !outputs/results/*.json
 !outputs/results/*.jsonl
 !outputs/results/*.csv
+!outputs/results/*.md
 !outputs/eda/*.json
 !outputs/eda/*.csv
+!outputs/eda/*.md
 !outputs/eda/*.png
 wandb/
 runs/
@@ -36,4 +38,3 @@ runs/
 data/cache/
 data/eval/media/
 smoke/
-docs/report/results_tables.md
