@@ -53,7 +53,7 @@ python scripts/run.py --config configs/eval.yaml       # or: make run
 | 11 | `prepare`, `eda` | `data.splits` (incl. `test: [ref, wt, wl]`), `data.source` |
 | 11–12 | `eval_set`, `transcribe` | `eval_set.steps` (`init`, `check-licenses`, `import-queries`, `validate`, `split`, `peer-sheet`, `agreement`, `context`), `transcribe.whisper` — manual parts: docs/eval_set_guide.md |
 | 12–14 | `segmentation`, `titles`, `retrieval`, `asr_noise` | `segmentation.tune_split`/`splits`, `titles.splits`/`bertscore`, `retrieval.split` (dev, then test once), `asr_noise.tasks` |
-| 14 | `baseline_index`, `user_test` | `baseline_index`, `paths.user_logs`; serve: `python scripts/serve.py` + `make serve-plugin` |
+| 14 | `baseline_index`, `user_test` | `baseline_index`, `paths.user_logs`; serve: `make serve-plugin` (page + search API on one port) |
 | 15 | `error_analysis`, `collect` | `error_analysis.split` → `paths.report_tables` |
 
 When Bijay's checkpoints exist in `outputs/boundary/best` and `outputs/title/best`, the

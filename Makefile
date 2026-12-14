@@ -26,10 +26,12 @@ lint:
 run:  ## run a named profile from $(CFG): make run PROFILE=dev (dev|queries|peer|agreement|usertest|final_test|full)
 	$(PY) scripts/run.py --config $(CFG) $(if $(PROFILE),--profile $(PROFILE))
 
-serve-plugin:  ## static server with byte ranges for the plugin demo (plugin_server in $(CFG))
+serve-plugin:  ## the whole demo on one port (:8080): plugin page + search API at /api (plugin_server in $(CFG))
 	$(PY) scripts/serve_plugin.py --config $(CFG)
 
-demo:  ## API on the index built by the `baseline_index` stage (then: make serve-plugin; open :8080/plugin/)
+app: serve-plugin  ## same as serve-plugin
+
+demo:  ## search API alone on :8000 (not needed for the plugin: make serve-plugin includes it at /api)
 	$(PY) scripts/serve.py
 
 # ---------------- synthetic end-to-end smoke test ----------------

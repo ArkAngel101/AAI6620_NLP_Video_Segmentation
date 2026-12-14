@@ -1,5 +1,5 @@
 {
-  "apiBase": "http://127.0.0.1:8000",
+  "apiBase": "/api",
   "method": "bm25",
   "topK": 5,
   "lectures": [

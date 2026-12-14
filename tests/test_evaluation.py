@@ -344,3 +344,27 @@ def test_every_profile_in_eval_config_names_real_stages():
     for name, prof in cfg["profiles"].items():
         assert prof["run"] and set(prof["run"]) <= set(mod.STAGES), name
         assert all(k in cfg for k in prof if k != "run"), name  # overrides target existing sections
+
+
+def test_plugin_server_serves_byte_ranges_uncached_and_mounts_api_prefix(tmp_path):
+    import importlib.util
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("serve_plugin", root / "scripts" / "serve_plugin.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    (tmp_path / "plugin").mkdir()
+    (tmp_path / "plugin" / "index.html").write_text("<html>page</html>")
+    (tmp_path / "v.mp4").write_bytes(bytes(range(256)) * 4)
+
+    client = TestClient(mod.build_app(str(tmp_path), api=False))
+    r = client.get("/plugin/?config=x.json")  # directory -> index.html, query string ignored
+    assert r.status_code == 200 and "page" in r.text and r.headers["cache-control"] == "no-store"
+    r = client.get("/v.mp4", headers={"Range": "bytes=10-19"})  # video seeking needs 206 + Content-Range
+    assert r.status_code == 206 and r.content == bytes(range(10, 20)) and r.headers["content-range"] == "bytes 10-19/1024"
+
+    app = mod.build_app(str(tmp_path), api=True, api_prefix="/api")  # lifespan not entered: index is not loaded
+    assert [getattr(rt, "path", None) for rt in app.routes][-2:] == ["/api", ""]

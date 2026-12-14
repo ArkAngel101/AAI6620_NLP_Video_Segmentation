@@ -59,10 +59,10 @@ def site():
     smoke = ROOT / "smoke_e2e"
     shutil.rmtree(smoke, ignore_errors=True)
     run = lambda *a: subprocess.run([sys.executable, *a], cwd=ROOT, check=True, capture_output=True)  # noqa: E731
-    api_port, web_port = _free_port(), _free_port()
+    web_port = _free_port()
     base = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())
     base["smoke"].update(out=str(smoke), tiny_models=False)
-    base["plugin_server"].update(port=web_port, root=str(ROOT))
+    base["plugin_server"].update(port=web_port, root=str(ROOT), api=True, api_prefix="/api")
     (ROOT / "smoke_e2e.yaml").write_text(yaml.safe_dump(base))
     run("scripts/make_smoke_data.py", "--config", str(ROOT / "smoke_e2e.yaml"))
     cfg = yaml.safe_load((smoke / "eval_smoke.yaml").read_text())
@@ -78,21 +78,19 @@ def site():
     pipe["retrieval"]["default_method"] = "bm25"
     (smoke / "pipeline.yaml").write_text(yaml.safe_dump(pipe))
     (smoke / "plugin-config.json").write_text(json.dumps({
-        "apiBase": f"http://127.0.0.1:{api_port}", "method": "bm25",
+        "apiBase": "/api", "method": "bm25",
         "lectures": [{"lecture_id": "smoke-lec0", "title": "Smoke 0", "video": {"type": "html5", "src": "../smoke_e2e/lec0.mp4"},
                       "transcript_url": "../smoke_e2e/eval/transcripts/smoke-lec0.json"}]}))
     q = [json.loads(x) for x in (smoke / "eval" / "queries_all.jsonl").read_text().splitlines()][:2]
     (smoke / "tasks.json").write_text(json.dumps([{"task_id": f"T{i}", "lecture_id": x["lecture_id"], "prompt": x["query"],
                                                     "answer_start": x["answer_start"], "answer_end": x["answer_end"]} for i, x in enumerate(q)]))
     env = {**os.environ, "LN_CONFIG": str(smoke / "pipeline.yaml")}
-    procs = [
-        subprocess.Popen([sys.executable, "scripts/serve.py", "--port", str(api_port)], cwd=ROOT, env=env,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
-        subprocess.Popen([sys.executable, "scripts/serve_plugin.py", "--config", str(smoke / "index.yaml")], cwd=ROOT,
+    procs = [  # one server: page + API under /api
+        subprocess.Popen([sys.executable, "scripts/serve_plugin.py", "--config", str(smoke / "index.yaml")], cwd=ROOT, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
     ]
     try:
-        _wait(f"http://127.0.0.1:{api_port}/health")
+        _wait(f"http://127.0.0.1:{web_port}/api/health")
         _wait(f"http://127.0.0.1:{web_port}/plugin/index.html")
         yield {"web": f"http://127.0.0.1:{web_port}", "smoke": smoke, "query": q[0]}
     finally:

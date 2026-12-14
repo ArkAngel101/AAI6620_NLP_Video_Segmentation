@@ -9,10 +9,9 @@ boundaries are auto-generated (proposal Risk 4).
 
 ## Run the demo
 ```bash
-python scripts/run.py --config configs/eval.yaml   # with run: [baseline_index]; no trained models needed
-python scripts/serve.py                                               # :8000
-python scripts/serve_plugin.py --config configs/eval.yaml             # static server WITH byte ranges (video seeking)
-open http://localhost:8080/plugin/
+python scripts/run.py --config configs/eval.yaml --profile dev    # builds outputs/index.json (baseline_index)
+python scripts/serve_plugin.py --config configs/eval.yaml          # page + search API (at /api) on one port
+open "http://127.0.0.1:8080/plugin/?config=ocw-config.json"
 ```
 Edit `demo-config.json`: one entry per lecture with `video` either
 `{"type": "youtube", "url": "https://www.youtube.com/watch?v=..."}` (OCW lectures are on YouTube)
@@ -27,7 +26,7 @@ downloads), `dense`, `dense_rerank` or `hybrid`.
 <script type="module">
   import { mountNavigator, Html5Player } from "./lecture-navigator.js";
   mountNavigator(document.getElementById("nav"), {
-    apiBase: "http://127.0.0.1:8000", lectureId: "6.006-f20-lec05",
+    apiBase: "/api", lectureId: "6.006-f20-lec05",
     player: new Html5Player(document.getElementById("v")), timeline: document.getElementById("ticks"),
   });
 </script>

@@ -24,9 +24,8 @@ Lecture Navigator than with what they do today (find-in-transcript + scrubbing)?
 
 ## Running a session
 ```bash
-python scripts/run.py --config configs/eval.yaml   # with run: [baseline_index]; or Bijay's build_index.py
-python scripts/serve.py                                               # API on :8000
-python scripts/serve_plugin.py --config configs/eval.yaml             # static server WITH byte ranges (video seeking)
+python scripts/run.py --config configs/eval.yaml --profile dev    # builds the index; or Bijay's build_index.py
+python scripts/serve_plugin.py --config configs/eval.yaml          # page + search API (at /api) on one port, :8080
 # open, e.g.:
 http://localhost:8080/plugin/?lecture=A_ID&mode=navigator&participant=P01&tasks=usertest/tasks.json
 http://localhost:8080/plugin/?lecture=B_ID&mode=baseline&participant=P01&tasks=usertest/tasks.json

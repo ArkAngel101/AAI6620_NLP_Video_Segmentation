@@ -170,7 +170,9 @@ transcribe:
 # ---- demo index + user test ---------------------------------------------------------------
 baseline_index: {segmenter: texttiling, fixed_seconds: 180, titles: tfidf}
 user_test: {time_cap_sec: 180, n_boot: 5000, min_pairs_for_test: 5}
-plugin_server: {host: 127.0.0.1, port: 8080, root: .}
+# `make serve-plugin` = the whole demo on one port: the page (static files with byte ranges) and the
+# search API mounted at api_prefix (plugin/*.json use "apiBase": "/api"). api: false -> page only.
+plugin_server: {host: 127.0.0.1, port: 8080, root: ., page: "plugin/?config=ocw-config.json", api: true, api_prefix: /api}
 
 # ---- synthetic smoke test (scripts/make_smoke_data.py) ------------------------------------
 smoke: {out: smoke, tiny_models: auto, n_boot: 500, videos: {train: 60, val: 20, test: 20}, lectures: 3,
