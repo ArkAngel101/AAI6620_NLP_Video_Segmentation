@@ -407,7 +407,7 @@ export function mountNavigator(root, opts) {
   }
 
   loadChapters();
-  return { input, search: (q) => { input.value = q; form.requestSubmit(); } };
+  return { input, search: (q) => { input.value = q; form.requestSubmit(); }, chapters: () => segs };
 }
 
 // ------------------------------------------------------------------------------------------

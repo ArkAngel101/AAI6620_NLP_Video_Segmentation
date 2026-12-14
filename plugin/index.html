@@ -26,16 +26,41 @@
     .brand-mark { flex: none; inline-size: 2rem; block-size: 2rem; border-radius: 8px; display: grid; place-items: center; background: var(--ln-accent); color: var(--ln-accent-fg); }
     .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
     .brand p { margin: 0; font-size: .78rem; color: var(--ln-muted); }
-    .picker { display: flex; align-items: center; gap: .5rem; flex: 1 1 22rem; max-inline-size: 46rem; min-inline-size: 0; }
-    .picker label { font-size: .8125rem; font-weight: 600; color: var(--ln-muted); }
-    .picker select {
-      flex: 1 1 auto; min-inline-size: 0; font: inherit; color: inherit; padding: .5rem 2rem .5rem .75rem;
+    .picker { position: relative; display: flex; align-items: center; gap: .5rem; flex: 1 1 22rem; max-inline-size: 46rem; min-inline-size: 0; }
+    .picker-label { font-size: .8125rem; font-weight: 600; color: var(--ln-muted); }
+    .picker-button {
+      flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; gap: .75rem; text-align: start;
+      font: inherit; color: inherit; padding: .4rem .75rem; cursor: pointer;
       background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius); box-shadow: var(--ln-shadow);
-      appearance: none; text-overflow: ellipsis;
-      background-image: linear-gradient(45deg, transparent 50%, var(--ln-muted) 50%), linear-gradient(135deg, var(--ln-muted) 50%, transparent 50%);
-      background-position: calc(100% - 1rem) 55%, calc(100% - .7rem) 55%; background-size: .3rem .3rem; background-repeat: no-repeat;
     }
-    .picker select:focus-visible { outline: 3px solid var(--ln-accent); outline-offset: 2px; }
+    .picker-button:hover { border-color: color-mix(in srgb, var(--ln-accent) 45%, var(--ln-border)); }
+    .picker-button:focus-visible { outline: 3px solid var(--ln-accent); outline-offset: 2px; }
+    .picker-text { flex: 1 1 auto; min-inline-size: 0; display: grid; line-height: 1.25; }
+    .picker-text b, .picker-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .picker-text small { font-size: .75rem; color: var(--ln-muted); }
+    .chev { flex: none; inline-size: .55rem; block-size: .55rem; border-inline-end: 2px solid var(--ln-muted); border-block-end: 2px solid var(--ln-muted); transform: translateY(-25%) rotate(45deg); }
+    .picker-button[aria-expanded="true"] .chev { transform: translateY(25%) rotate(-135deg); }
+
+    .menu {
+      position: absolute; z-index: 20; inset-block-start: calc(100% + .4rem); inset-inline-end: 0;
+      inline-size: max(100%, min(34rem, 92vw)); max-block-size: min(70vh, 34rem); overflow-y: auto; overscroll-behavior: contain;
+      padding: .35rem; background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: calc(var(--ln-radius) + 2px);
+      box-shadow: 0 12px 32px rgb(15 23 42 / .16), 0 2px 6px rgb(15 23 42 / .08); outline: none;
+    }
+    .menu[hidden] { display: none; }
+    .menu-group + .menu-group { margin-block-start: .25rem; padding-block-start: .25rem; border-block-start: 1px solid var(--ln-border); }
+    .menu-head { padding: .5rem .65rem .3rem; display: grid; gap: .05rem; }
+    .menu-head b { font-size: .8125rem; }
+    .menu-head small { font-size: .75rem; color: var(--ln-faint); }
+    .menu-option { display: flex; align-items: center; gap: .75rem; padding: .5rem .65rem; border-radius: var(--ln-radius); cursor: pointer; }
+    .menu-option .num { flex: none; min-inline-size: 5.5rem; font-size: .78rem; font-weight: 600; color: var(--ln-faint); font-variant-numeric: tabular-nums; }
+    .menu-option .topic { flex: 1 1 auto; min-inline-size: 0; }
+    .menu-option .check { flex: none; inline-size: .9rem; color: var(--ln-accent); visibility: hidden; }
+    .menu-option[aria-selected="true"] { color: var(--ln-accent); font-weight: 600; }
+    .menu-option[aria-selected="true"] .check { visibility: visible; }
+    .menu-option.active { background: var(--ln-hover); }
+    .menu-option[aria-selected="true"].active { background: var(--ln-accent-soft); }
+    @media (max-width: 56rem) { .menu { inset-inline: 0; inline-size: auto; } }
     .pill { font-size: .78rem; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; background: var(--ln-accent-soft); color: var(--ln-accent); white-space: nowrap; }
     .pill:empty { display: none; }
 
@@ -44,11 +69,12 @@
       gap: var(--gap); padding: var(--gap); min-block-size: 0;
     }
     .stage { display: flex; flex-direction: column; gap: .75rem; min-block-size: 0; min-inline-size: 0; }
-    .lecture-head { display: grid; gap: .15rem; }
+    .lecture-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem; }
     .lecture-head:empty { display: none; }
     .lecture-head h2 { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.25; }
     .lecture-meta { margin: 0; font-size: .875rem; color: var(--ln-muted); }
     .lecture-meta strong { font-weight: 600; color: var(--ln-fg); }
+    .lecture-meta span + span { white-space: nowrap; display: inline-block; }  /* inline-block: each part can wrap to a new line as a whole */
     .lecture-meta span + span::before { content: "·"; margin-inline: .45rem; color: var(--ln-faint); }
     .player {
       flex: 1 1 auto; min-block-size: 12rem; display: grid; place-items: center;
@@ -56,12 +82,32 @@
     }
     .player > * { grid-area: 1 / 1; }
     .player video, .player iframe { inline-size: 100%; block-size: 100%; display: block; border: 0; object-fit: contain; }
+    /* always-visible player controls */
+    .controls { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; padding: .3rem .4rem;
+      background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: calc(var(--ln-radius) + 2px); box-shadow: var(--ln-shadow); }
+    .controls[hidden] { display: none; }
+    .ctl { display: inline-grid; place-items: center; min-inline-size: 2.25rem; block-size: 2.25rem; padding: 0 .4rem; gap: .2rem;
+      font: inherit; font-size: .8rem; font-weight: 700; color: var(--ln-fg); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+    .ctl:hover { background: var(--ln-hover); }
+    .ctl:focus-visible { outline: 3px solid var(--ln-accent); outline-offset: 1px; }
+    .ctl:disabled { opacity: .35; cursor: default; background: transparent; }
+    .ctl svg { inline-size: 1.15rem; block-size: 1.15rem; fill: currentColor; }
+    .ctl.play { min-inline-size: 2.6rem; block-size: 2.6rem; border-radius: 50%; background: var(--ln-accent); color: var(--ln-accent-fg); }
+    .ctl.play:hover { background: color-mix(in srgb, var(--ln-accent) 85%, black); }
+    .ctl.skip { grid-auto-flow: column; }
+    .clock { margin-inline: .5rem; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--ln-muted); white-space: nowrap; }
+    .clock b { color: var(--ln-fg); font-weight: 600; }
+    .ctl-spacer { flex: 1 1 auto; }
+    .volume { inline-size: clamp(4rem, 8vw, 6.5rem); accent-color: var(--ln-accent); }
+    .sep { inline-size: 1px; block-size: 1.4rem; background: var(--ln-border); margin-inline: .2rem; }
+    @media (max-width: 30rem) { .volume, .sep { display: none; } }
     .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-block-size: 1.5em; }
     .ln-now-label { font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ln-accent); }
     .ln-now-title { font-weight: 600; }
     .ln-now-time { font-size: .85rem; color: var(--ln-muted); font-variant-numeric: tabular-nums; }
     .credit { margin: 0; font-size: .78rem; color: var(--ln-faint); overflow-wrap: anywhere; }
-    .credit a { color: inherit; }
+    .credit a { color: var(--ln-accent); text-underline-offset: 2px; }
+    .credit a:focus-visible { outline: 3px solid var(--ln-accent); outline-offset: 2px; border-radius: 3px; }
 
     .sidebar {
       display: flex; flex-direction: column; gap: .75rem; min-block-size: 0;
@@ -89,8 +135,11 @@
       <div><h1>Lecture Navigator</h1><p>Jump to any moment by asking a question</p></div>
     </div>
     <div class="picker">
-      <label for="lecture">Lecture</label>
-      <select id="lecture"></select>
+      <span class="picker-label" id="lecture-label">Lecture</span>
+      <button type="button" class="picker-button" id="lecture" aria-haspopup="listbox" aria-expanded="false" aria-controls="lecture-menu" aria-labelledby="lecture-label lecture">
+        <span class="picker-text"><b id="lecture-current"></b><small id="lecture-course"></small></span><span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="menu" id="lecture-menu" role="listbox" tabindex="-1" aria-labelledby="lecture-label" hidden></div>
     </div>
     <span class="pill" id="mode-note"></span>
   </header>
@@ -98,6 +147,7 @@
     <section class="stage" aria-label="Lecture video">
       <div class="lecture-head" id="lecture-head"></div>
       <div class="player" id="player"></div>
+      <div class="controls" id="controls" role="toolbar" aria-label="Video controls" hidden></div>
       <div id="timeline" aria-label="Chapters on the timeline"></div>
       <div class="now" id="now-playing" aria-live="polite"></div>
       <p class="credit" id="credit"></p>
@@ -127,29 +177,87 @@
   const cfg = await getJson(qs.get("config") || "demo-config.json", "the page config");
   if (!cfg.lectures?.length) fail("The page config lists no lectures.");
   const mode = qs.get("mode") || "navigator";
-  const select = document.getElementById("lecture");
-  // picker: lectures grouped by course + term, each shown as "Lecture 16 · Dijkstra's Algorithm"
-  const label = (l) => [l.number, l.title].filter(Boolean).join(" · ") || l.lecture_id;
   // "6.006 Introduction to Algorithms" -> code "6.006", name "Introduction to Algorithms"
   const courseCode = (l) => (l.course || "").split(" ")[0];
   const courseName = (l) => (l.course || "").split(" ").slice(1).join(" ") || l.course;
   const courseTerm = (l) => `${courseName(l)}${l.term ? ` (${l.term})` : ""}`;   // "Introduction to Algorithms (Fall 2011)"
-  const groups = new Map();
-  for (const l of cfg.lectures) {
-    const g = l.course ? `${courseTerm(l)} · ${courseCode(l)}` : "";
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(l);
-  }
-  for (const [g, ls] of groups) {
-    const parent = g ? Object.assign(document.createElement("optgroup"), { label: g }) : select;
-    for (const l of ls) parent.append(new Option(label(l), l.lecture_id));
-    if (g) select.append(parent);
-  }
   const wanted = qs.get("lecture");
   const lec = cfg.lectures.find((l) => l.lecture_id === wanted) || cfg.lectures[0];
   if (wanted && lec.lecture_id !== wanted) console.warn(`unknown lecture ${wanted}; showing ${lec.lecture_id}`);
-  select.value = lec.lecture_id;
-  select.addEventListener("change", () => { qs.set("lecture", select.value); location.search = qs; });
+
+  // lecture picker: a button + a listbox grouped by course (WAI-ARIA listbox pattern)
+  {
+    const make = (tag, attrs = {}, ...kids) => { const n = Object.assign(document.createElement(tag), attrs); n.append(...kids.filter((k) => k != null)); return n; };
+    const trigger = document.getElementById("lecture"), menu = document.getElementById("lecture-menu");
+    document.getElementById("lecture-current").textContent = [lec.number, lec.title].filter(Boolean).join(" · ") || lec.lecture_id;
+    document.getElementById("lecture-course").textContent = lec.course ? `${courseTerm(lec)}${lec.lecturer ? ` by ${lec.lecturer}` : ""}` : "";
+    const groups = new Map();
+    for (const l of cfg.lectures) {
+      const key = l.course ? `${l.course}|${l.term || ""}` : "";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(l);
+    }
+    const options = [];
+    let gi = 0;
+    for (const [key, ls] of groups) {
+      const first = ls[0], headId = `lecture-group-${gi++}`;
+      const head = key ? make("div", { id: headId, className: "menu-head" },
+        make("b", { textContent: courseTerm(first) }),
+        make("small", { textContent: [first.lecturer, courseCode(first) && `MIT ${courseCode(first)}`].filter(Boolean).join(" · ") })) : null;
+      head?.setAttribute("role", "presentation");
+      const group = make("div", { className: "menu-group" }, head);
+      group.setAttribute("role", "group");
+      if (head) group.setAttribute("aria-labelledby", headId);
+      for (const l of ls) {
+        const o = make("div", { id: `lecture-opt-${options.length}`, className: "menu-option" },
+          make("span", { className: "num", textContent: l.number || "" }),
+          make("span", { className: "topic", textContent: l.title || l.lecture_id }),
+          make("span", { className: "check", textContent: "✓" }));
+        o.setAttribute("role", "option");
+        o.setAttribute("aria-selected", String(l === lec));
+        o.dataset.id = l.lecture_id;
+        o.addEventListener("click", () => choose(l.lecture_id));
+        o.addEventListener("pointermove", () => setActive(options.indexOf(o)));
+        options.push(o);
+        group.append(o);
+      }
+      menu.append(group);
+    }
+    let active = -1;
+    const setActive = (i) => {
+      options[active]?.classList.remove("active");
+      active = Math.max(0, Math.min(options.length - 1, i));
+      options[active].classList.add("active");
+      menu.setAttribute("aria-activedescendant", options[active].id);
+      options[active].scrollIntoView({ block: "nearest" });
+    };
+    const open = () => {
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      setActive(options.findIndex((o) => o.dataset.id === lec.lecture_id));
+      menu.focus();
+    };
+    const close = (refocus = true) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (refocus) trigger.focus();
+    };
+    const choose = (id) => {
+      close();
+      if (id !== lec.lecture_id) { qs.set("lecture", id); location.search = qs; }
+    };
+    trigger.addEventListener("click", () => (menu.hidden ? open() : close()));
+    trigger.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+    menu.addEventListener("keydown", (e) => {
+      const move = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: options.length - 1, PageDown: active + 5, PageUp: active - 5 }[e.key];
+      if (move !== undefined) { e.preventDefault(); setActive(move); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(options[active].dataset.id); }
+      else if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") close(false);
+    });
+    document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".picker")) close(false); });
+  }
 
   // player
   const host = document.getElementById("player");
@@ -165,7 +273,10 @@
     host.append(v);
     player = new Html5Player(v);
   }
-  document.getElementById("credit").textContent = lec.credit || "";
+  // credit text, with any URL in it (the original OCW lecture page) made a link that opens in a new tab
+  document.getElementById("credit").append(...(lec.credit || "").split(/(https?:\/\/\S+)/).map((part, i) =>
+    i % 2 ? Object.assign(document.createElement("a"), { href: part, textContent: part, target: "_blank", rel: "noopener noreferrer" })
+          : document.createTextNode(part)));
   const head = document.getElementById("lecture-head");
   if (lec.course) {
     const h = Object.assign(document.createElement("h2"), { textContent: lec.title });
@@ -188,21 +299,113 @@
     box.hidden = false;
     // gate = search widget + boundary timeline: inert until "Start task", so nobody searches before the clock starts
     session = new UserTestSession({ participant, condition: mode, tasks, player, root: box,
-                                    gate: [document.getElementById("navigator"), document.getElementById("timeline")] });
+                                    gate: [document.getElementById("navigator"), document.getElementById("timeline"), document.getElementById("controls")] });
   }
 
   if (mode === "baseline" && !lec.transcript_url) fail(`Baseline mode needs transcript_url for lecture ${lec.lecture_id} in the config.`);
   const transcript = mode === "baseline" ? await getJson(lec.transcript_url, "the transcript") : null;
   document.getElementById("mode-note").textContent = mode === "baseline" ? "Control: find in transcript" : `Search: ${cfg.method || "server default"}`;
   document.title = `${lec.title || lec.lecture_id}${lec.course ? ` · ${lec.course.split(" ")[0]}` : ""} · Lecture Navigator`;
-  mountNavigator(document.getElementById("navigator"), {
+  const nav = mountNavigator(document.getElementById("navigator"), {
     apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
     timeline: mode === "navigator" ? document.getElementById("timeline") : null,
     nowPlaying: mode === "navigator" ? document.getElementById("now-playing") : null,
     mode, transcript, autoSeek: mode === "navigator",
     onEvent: (type, detail) => session?.event(type, detail),
   });
+  if (player instanceof Html5Player) mountControls(player.video, document.getElementById("controls"), () => nav.chapters?.() || []);
   session?.start(); // after mounting, so the session can lock the widget
+
+  // ---- player controls: always visible under the video, plus YouTube-style keyboard shortcuts ----
+  function mountControls(video, bar, chapters) {
+    video.controls = false;                       // the bar replaces the hover-only native controls
+    const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const I = {
+      play: "M8 5v14l11-7z", pause: "M6 5h4v14H6zm8 0h4v14h-4z",
+      back: "M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z", fwd: "M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z",
+      prev: "M6 6h2v12H6zm3.5 6 8.5 6V6z", next: "M16 6h2v12h-2zM6 18l8.5-6L6 6z",
+      vol: "M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z",
+      mute: "M3 9v6h4l5 5V4L7 9H3zm16.6 3 2.4 2.4-1.4 1.4-2.4-2.4-2.4 2.4-1.4-1.4 2.4-2.4-2.4-2.4 1.4-1.4 2.4 2.4 2.4-2.4 1.4 1.4z",
+      full: "M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z",
+    };
+    const btn = (cls, label, icon, onclick, text = "") => {
+      const b = Object.assign(document.createElement("button"), { type: "button", className: `ctl ${cls}`, title: label });
+      b.setAttribute("aria-label", label);
+      b.innerHTML = svg(icon) + (text ? `<span>${text}</span>` : "");
+      b.addEventListener("click", onclick);
+      return b;
+    };
+    const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
+                         return (h ? `${h}:${String(m).padStart(2, "0")}` : m) + `:${String(s).padStart(2, "0")}`; };
+    const jump = (d) => { video.currentTime = Math.min(Math.max(0, video.currentTime + d), video.duration || Infinity); };
+    const toggle = () => (video.paused ? video.play().catch(() => {}) : video.pause());
+    const chapterAt = (t) => { const cs = chapters(); let i = cs.length - 1; while (i > 0 && cs[i].start > t + 0.25) i--; return i; };
+    const goChapter = (dir) => {
+      const cs = chapters(); if (!cs.length) return;
+      const i = chapterAt(video.currentTime);
+      // "previous" restarts the current chapter unless we are in its first 3 seconds
+      const target = dir < 0 && video.currentTime - cs[i].start > 3 ? i : i + dir;
+      if (cs[target]) { video.currentTime = cs[target].start; video.play().catch(() => {}); }
+    };
+    const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
+    const prev = btn("", "Previous chapter (Shift+←)", I.prev, () => goChapter(-1));
+    const back = btn("skip", "Back 10 seconds (J or ←)", I.back, () => jump(-10), "10");
+    const play = btn("play", "Play (K or Space)", I.play, toggle);
+    const fwd = btn("skip", "Forward 10 seconds (L or →)", I.fwd, () => jump(10), "10");
+    const next = btn("", "Next chapter (Shift+→)", I.next, () => goChapter(1));
+    const clock = Object.assign(document.createElement("span"), { className: "clock" });
+    clock.setAttribute("aria-live", "off");
+    const speed = Object.assign(document.createElement("button"), { type: "button", className: "ctl", title: "Playback speed (< and >)", textContent: "1×" });
+    speed.setAttribute("aria-label", "Playback speed 1×");
+    const setSpeed = (r) => { video.playbackRate = r; speed.textContent = `${r}×`; speed.setAttribute("aria-label", `Playback speed ${r}×`); };
+    speed.addEventListener("click", () => setSpeed(speeds[(speeds.indexOf(video.playbackRate) + 1) % speeds.length] ?? 1));
+    const mute = btn("", "Mute (M)", I.vol, () => { video.muted = !video.muted; });
+    const volume = Object.assign(document.createElement("input"), { type: "range", className: "volume", min: 0, max: 1, step: 0.05, value: video.volume });
+    volume.setAttribute("aria-label", "Volume");
+    volume.addEventListener("input", () => { video.volume = Number(volume.value); video.muted = video.volume === 0; });
+    const full = btn("", "Full screen (F)", I.full, () => (document.fullscreenElement ? document.exitFullscreen() : video.parentElement.requestFullscreen?.()));
+    const sep = () => Object.assign(document.createElement("span"), { className: "sep" });
+    const spacer = Object.assign(document.createElement("span"), { className: "ctl-spacer" });
+    bar.append(prev, back, play, fwd, next, clock, spacer, speed, sep(), mute, volume, sep(), full);
+    bar.hidden = false;
+
+    const sync = () => {
+      const paused = video.paused;
+      play.innerHTML = svg(paused ? I.play : I.pause);
+      play.title = paused ? "Play (K or Space)" : "Pause (K or Space)";
+      play.setAttribute("aria-label", paused ? "Play" : "Pause");
+      clock.innerHTML = `<b>${fmt(video.currentTime)}</b> / ${fmt(video.duration)}`;
+      mute.innerHTML = svg(video.muted || video.volume === 0 ? I.mute : I.vol);
+      mute.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+      volume.value = video.muted ? 0 : video.volume;
+      const has = chapters().length > 0;
+      prev.disabled = next.disabled = !has;
+    };
+    for (const ev of ["play", "pause", "timeupdate", "loadedmetadata", "volumechange", "durationchange"]) video.addEventListener(ev, sync);
+    video.addEventListener("click", toggle);
+    // native controls only in full screen, where the bar is not visible
+    document.addEventListener("fullscreenchange", () => { video.controls = !!document.fullscreenElement; });
+    sync();
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable], [role=listbox], #usertest")) return;
+      if (bar.closest("[inert]") || bar.inert) return;
+      const onButton = e.target.closest?.("button, a");
+      const k = e.key;
+      const actions = {
+        k: toggle, K: toggle, " ": onButton ? null : toggle, j: () => jump(-10), l: () => jump(10),
+        ArrowLeft: () => (e.shiftKey ? goChapter(-1) : jump(-5)), ArrowRight: () => (e.shiftKey ? goChapter(1) : jump(5)),
+        m: () => { video.muted = !video.muted; }, f: () => full.click(),
+        ">": () => setSpeed(speeds[Math.min(speeds.length - 2, speeds.indexOf(video.playbackRate) + 1)] ?? 1),
+        "<": () => setSpeed(video.playbackRate > 1 ? speeds[speeds.indexOf(video.playbackRate) - 1] : 0.75),
+      };
+      const act = actions[k];
+      if (!act) return;
+      e.preventDefault();
+      act();
+    });
+  }
 </script>
 </body>
 </html>
