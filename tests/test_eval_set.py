@@ -56,6 +56,17 @@ def test_import_csv_and_validate(tmp_path, lecture):
     assert stats[0]["lexical_overlap"] > 0
 
 
+def test_validate_rejects_unknown_query_type(lecture):
+    base = {"lecture_id": "L1", "query": "how are eigenvectors of a matrix found", "answer_start": 120, "answer_end": 175}
+    rows = [{**base, "query_id": "q1", "query_type": "paraphrase"},
+            {**base, "query_id": "q2", "query_type": "Paraphrase "},
+            {**base, "query_id": "q3", "query_type": ""}]
+    errors, _, stats = validate_queries(rows, {"L1": lecture})
+    assert [e for e in errors if "query_type" in e] == [e for e in errors if e.startswith("q2:")]
+    assert len([e for e in errors if "query_type" in e]) == 1
+    assert [s["query_type"] for s in stats] == ["paraphrase", "Paraphrase", ""]
+
+
 def test_split_is_stratified_and_guarded(tmp_path):
     dev, test = split_queries(queries(60), 20)
     assert len(dev) == 20 and len(test) == 40

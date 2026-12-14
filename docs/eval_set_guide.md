@@ -42,7 +42,7 @@ file (.pdf, .txt, .srt or .vtt) under `data/eval/references/` and set its `refer
 python scripts/run.py --config configs/eval.yaml
 ```
 
-## 3. Write ~60 queries (7–8 per lecture)
+## 3. Write the queries (the frozen set: 172, ~21 per lecture)
 Write them **while watching**, in the sheet `data/eval/queries.csv` (`init` creates it):
 `query_id, lecture_id, query, answer_start, answer_end, query_type, author, notes` — times as `m:ss`.
 
@@ -60,7 +60,7 @@ Rules that keep the evaluation honest:
 
 ```bash
 # run: [eval_set]; eval_set.steps: [import-queries, validate, split]   (sheet: paths.query_sheet)
-python scripts/run.py --config configs/eval.yaml   # fix every ERROR; read every warning; 20 dev / 40 test, refuses to re-split
+python scripts/run.py --config configs/eval.yaml   # fix every ERROR; read every warning; eval_set.n_dev: 50 -> 50 dev / 122 test, refuses to re-split
 ```
 
 ## 4. Peer check (15 queries, Cohen's κ)

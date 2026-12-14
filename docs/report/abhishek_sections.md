@@ -18,11 +18,11 @@ N = median train segment length = [N] sentences; minimum segment length) were de
 
 **MIT OCW evaluation set.** [8] lectures ([CS/stats split], [n] lecturers, [h] hours), all
 CC BY-NC-SA 4.0 (licence audit: `data/eval/license_audit.csv`). Transcribed with
-faster-whisper `[model]` with word timestamps. [60] queries written by [authors] while watching,
+faster-whisper `[model]` with word timestamps. [172] queries [authored/drafted by …, checked against the video by …],
 typed as lexical / paraphrase / conceptual ([counts]); mean lexical overlap with the answer span =
-[x]. Split 20 dev / 40 test, stratified by lecture, frozen before any system was run.
+[x]. Split 50 dev / 122 test, stratified by lecture, frozen before any system was run.
 Agreement on 15 double-annotated queries: Cohen's κ = [κ] on 5-s bins ([band]), mean temporal IoU
-= [x], ±15 s rule agreement = [x]. *Limitation: 40 test queries → wide CIs (±~0.15 on Hit@1).*
+= [x], ±15 s rule agreement = [x]. *Limitation: 122 test queries → CIs of about ±0.09 on Hit@1, so small differences are not significant.*
 
 ## Evaluation protocol
 

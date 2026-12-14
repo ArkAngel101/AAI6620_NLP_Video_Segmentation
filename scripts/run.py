@@ -168,6 +168,8 @@ def eval_set(cfg) -> int:
             print(*(f"ERROR   {x}" for x in errors), *(f"warning {x}" for x in warnings), sep="\n")
             write_csv(root / "query_stats.csv", stats)
             ov = [s["lexical_overlap"] for s in stats if "lexical_overlap" in s]
+            types = Counter(s["query_type"] or "(blank)" for s in stats)
+            print("query types:", ", ".join(f"{k} {v}" for k, v in sorted(types.items())))
             if ov:
                 print(f"lexical overlap with answer span: mean {sum(ov) / len(ov):.2f}; >=0.8 for {sum(o >= 0.8 for o in ov)}/{len(ov)} queries")
             print(f"{len(errors)} errors, {len(warnings)} warnings -> {root / 'query_stats.csv'}")
@@ -535,7 +537,7 @@ def _asr_ytseg(cfg, n, processed, out, seed, match_videos, run_degradation) -> i
 # ============================================================================================
 def error_analysis(cfg) -> int:
     """Every top-1 retrieval miss with a first-pass category (``manual_category`` is filled in by
-    hand), plus the near-miss share of missed segmentation boundaries on YTSeg.
+    hand and kept on rerun while the query's top-1 is unchanged), plus the near-miss share of missed segmentation boundaries on YTSeg.
 
       no_segment_can_hit  no segment start falls in the tolerance window -> segmentation's fault
       near_miss           top-1 within ``near_miss_sec`` of the answer but outside the tolerance
@@ -563,7 +565,9 @@ def error_analysis(cfg) -> int:
     rows = [r for r in read_csv(out / f"retrieval_{split}_per_query.csv") if r["system"] == system]
     queries = {q.query_id: q for q in load_queries(cfg["paths"][f"queries_{split}"])}
     transcripts = load_transcripts(cfg["paths"]["transcripts"])
-    errors = []
+    csv_path = out / f"error_analysis_{split}.csv"
+    previous = {x["query_id"]: x for x in read_csv(csv_path)} if csv_path.exists() else {}
+    errors, dropped = [], []
     for r in rows:
         if float(r["hit@1"]) == 1.0:
             continue
@@ -583,18 +587,33 @@ def error_analysis(cfg) -> int:
             cat = "lexical_gap"
         else:
             cat = "ranking"
+        top1_str = fmt_time(top1) if top1 is not None else "none"
+        prev = previous.get(q.query_id, {})
+        manual = prev.get("manual_category", "") if prev.get("top1") == top1_str else ""
+        if prev.get("manual_category") and not manual:
+            dropped.append(q.query_id)
         errors.append({
             "query_id": q.query_id, "lecture_id": q.lecture_id, "query": q.query,
             "answer": f"{fmt_time(q.answer_start)}–{fmt_time(q.answer_end)}",
-            "top1": fmt_time(top1) if top1 is not None else "none", "first_hit_rank": r["first_hit_rank"] or "none",
-            "auto_category": cat, "manual_category": "", "lexical_overlap": round(lex, 2), "asr_suspects": "; ".join(sus),
+            "top1": top1_str, "first_hit_rank": r["first_hit_rank"] or "none",
+            "auto_category": cat, "manual_category": manual, "lexical_overlap": round(lex, 2), "asr_suspects": "; ".join(sus),
             "answer_excerpt": answer[:e["excerpt_chars"]],
             "top1_excerpt": text_in_range(t, top1, top1 + e["top1_excerpt_sec"])[:e["excerpt_chars"]] if top1 is not None else "",
         })
-    write_csv(out / f"error_analysis_{split}.csv", errors)
+    gone = [k for k, x in previous.items() if x.get("manual_category") and k not in {r["query_id"] for r in errors}]
+    if dropped or gone:
+        log.warning("manual_category not carried over (top-1 changed or no longer a miss): %s", ", ".join(dropped + gone))
+    write_csv(csv_path, errors)
     counts = Counter(x["auto_category"] for x in errors)
-    lines = [f"# Error analysis — {system} ({split})", "", f"{len(errors)} top-1 misses out of {len(rows)} queries.", "",
-             "| category | count |", "|---|---|", *(f"| {k} | {v} |" for k, v in counts.most_common()), "", "## Examples", ""]
+    manual = Counter(x["manual_category"] for x in errors if x["manual_category"])
+    lines = [f"# Error analysis — {system} ({split})", "", f"{len(errors)} top-1 misses out of {len(rows)} queries"
+             + (f"; {sum(manual.values())} labelled by hand." if manual else "."), "",
+             "| category | auto | manual |" if manual else "| category | count |", "|---|---|---|" if manual else "|---|---|",
+             *(f"| {k} | {counts.get(k, 0)} | {manual.get(k, 0)} |" if manual else f"| {k} | {counts[k]} |"
+               for k in sorted(set(counts) | set(manual), key=lambda k: -counts.get(k, 0))), "", "## Examples", ""]
+    if manual:
+        agree = sum(x["manual_category"] == x["auto_category"] for x in errors if x["manual_category"])
+        lines[4:4] = [f"Auto category agrees with the manual label on {agree}/{sum(manual.values())}.", ""]
     for category in counts:
         for ex in [x for x in errors if x["auto_category"] == category][: e["examples_per_category"]]:
             lines += [f"**{category}** — `{ex['query_id']}` “{ex['query']}” (answer {ex['answer']}, top-1 {ex['top1']})", "",
@@ -686,8 +705,9 @@ def user_test(cfg) -> int:
             summary[f"comparison_{metric}"] = cmp
     write_json(out.with_suffix(".json"), summary)
     print(write_table(out, rows, ["n", "success", "median_time_s", "queries/task", "SUS"],
-                      caption=f"User test: find-the-moment tasks (success = within ±{cfg['retrieval']['tolerance_sec']} s; time = all tasks, "
-                              f"failures counted as {cap:g} s; CIs bootstrapped over participants)"))
+                      caption=f"User test: find-the-moment tasks (success = within ±{cfg['retrieval']['tolerance_sec']} s; "
+                              f"median_time_s = median over all tasks pooled, failures counted as {cap:g} s; success and SUS CIs "
+                              f"bootstrapped over participants; the Wilcoxon test pairs per-participant success rates and median times)"))
     print(summary.get("comparison_time", ""), summary.get("comparison_success", ""), sep="\n")
     return 0
 

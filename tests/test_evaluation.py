@@ -266,3 +266,40 @@ def test_titles_stage_stops_before_test_when_bertscore_missing(tmp_path, run_sta
            "titles": {"bertscore": True, "rating_sheet": False, "rating_files": [], "splits": ["test"]}}
     assert run_stages(cfg) == 1
     assert not (out / "test_ledger.jsonl").exists()
+
+
+def test_error_analysis_rerun_keeps_manual_labels(tmp_path, run_stages, lecture):
+    from lecture_navigator.utils.io import read_csv, write_csv, write_json, write_jsonl
+
+    out, tdir = tmp_path / "results", tmp_path / "transcripts"
+    write_json(tdir / "L1.json", lecture.model_dump())
+    write_jsonl(tmp_path / "dev.jsonl", [
+        {"query_id": "q1", "lecture_id": "L1", "query": "how is the gradient step computed", "answer_start": 0, "answer_end": 20},
+        {"query_id": "q2", "lecture_id": "L1", "query": "what does bayes rule say", "answer_start": 180, "answer_end": 200}])
+    write_json(out / "retrieval_dev.json", {"systems": {"sys": {"segmenter": "none", "metrics": {"mrr": {"estimate": 0.5}}}}})
+
+    def per_query(q1_top1, q2_hit):
+        write_csv(out / "retrieval_dev_per_query.csv", [
+            {"system": "sys", "query_id": "q1", "hit@1": 0.0, "top1_start": q1_top1, "first_hit_rank": 3},
+            {"system": "sys", "query_id": "q2", "hit@1": q2_hit, "top1_start": 100.0, "first_hit_rank": 2}])
+
+    cfg = {"run": ["error_analysis"], "out_dir": str(out),
+           "paths": {"queries_dev": str(tmp_path / "dev.jsonl"), "transcripts": str(tdir)},
+           "error_analysis": {"split": "dev", "system": None}}
+    csv_path = out / "error_analysis_dev.csv"
+
+    per_query(150.0, 0.0)
+    assert run_stages(cfg) == 0
+    rows = read_csv(csv_path)
+    assert [r["manual_category"] for r in rows] == ["", ""]
+    for r in rows:
+        r["manual_category"] = "ranking"
+    write_csv(csv_path, rows)
+
+    assert run_stages(cfg) == 0  # same top-1s: both labels survive and are counted
+    assert [r["manual_category"] for r in read_csv(csv_path)] == ["ranking", "ranking"]
+    assert "2 labelled by hand" in (out / "error_analysis_dev.md").read_text()
+
+    per_query(120.0, 0.0)  # q1's top-1 moved: its label no longer describes the miss
+    assert run_stages(cfg) == 0
+    assert {r["query_id"]: r["manual_category"] for r in read_csv(csv_path)} == {"q1": "", "q2": "ranking"}

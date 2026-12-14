@@ -5,8 +5,8 @@ Files (all under ``data/eval/``):
 
     lectures.yaml               manifest: one entry per lecture (see LECTURE_FIELDS)
     transcripts/<id>.json       schemas.Transcript (written by the `transcribe` stage of scripts/run.py)
-    queries_all.jsonl           all ~60 queries (authored by the team)
-    queries_{dev,test}.jsonl    20 / 40 split (written ONCE by ``split``; never re-split)
+    queries_all.jsonl           all queries (172 in the frozen set)
+    queries_{dev,test}.jsonl    the split, 50 dev / 122 test (written ONCE by ``split``; never re-split)
     peer/peer_sheet.csv         15 queries for the second annotator, answers hidden
     peer/peer_answers.csv       the same sheet, filled in by the classmate
 
@@ -185,6 +185,9 @@ def lexical_overlap(query: str, answer_text: str) -> float:
     return len(q & set(tokenize(answer_text))) / len(q)
 
 
+QUERY_TYPES = ("lexical", "paraphrase", "conceptual")
+
+
 def validate_queries(rows: list[dict], transcripts: dict[str, Transcript] | None = None, lectures: list[Lecture] | None = None) -> tuple[list[str], list[str], list[dict]]:
     """Returns (errors, warnings, per-query stats). Errors must be fixed before evaluation."""
     errors, warnings, stats = [], [], []
@@ -204,6 +207,9 @@ def validate_queries(rows: list[dict], transcripts: dict[str, Transcript] | None
             continue
         if known_lectures and q.lecture_id not in known_lectures:
             errors.append(f"{qid}: unknown lecture_id {q.lecture_id!r}")
+        qtype = (r.get("query_type") or "").strip()
+        if qtype and qtype not in QUERY_TYPES:
+            errors.append(f"{qid}: query_type {qtype!r} must be one of {', '.join(QUERY_TYPES)}")
         if not (0 <= q.answer_start < q.answer_end):
             errors.append(f"{qid}: need 0 <= answer_start < answer_end (got {q.answer_start}, {q.answer_end})")
         span = q.answer_end - q.answer_start
@@ -215,7 +221,7 @@ def validate_queries(rows: list[dict], transcripts: dict[str, Transcript] | None
             warnings.append(f"{qid}: very short query {q.query!r} -- students type questions, not single keywords")
         if texts[" ".join(content_words(q.query))] > 1:
             warnings.append(f"{qid}: near-duplicate of another query")
-        st = {"query_id": qid, "lecture_id": q.lecture_id, "span_s": round(span, 1), "n_words": len(q.query.split())}
+        st = {"query_id": qid, "lecture_id": q.lecture_id, "span_s": round(span, 1), "n_words": len(q.query.split()), "query_type": qtype}
         t = (transcripts or {}).get(q.lecture_id)
         if t:
             dur = duration_of(t)

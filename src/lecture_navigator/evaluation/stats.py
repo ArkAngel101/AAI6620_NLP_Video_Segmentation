@@ -1,6 +1,6 @@
 """Statistics for small evaluation sets: bootstrap CIs, paired bootstrap tests, Cohen's kappa.
 
-With 40 test queries a 95% CI on Recall@1 is roughly +/-0.15, so *differences* between systems
+With 122 test queries a 95% CI on Hit@1 is roughly +/-0.09, so *differences* between systems
 must be tested on paired per-query scores (``paired_bootstrap``), not by eyeballing whether two
 marginal CIs overlap. Every function is seeded and deterministic.
 """

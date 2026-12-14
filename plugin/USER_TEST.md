@@ -18,7 +18,7 @@ Lecture Navigator than with what they do today (find-in-transcript + scrubbing)?
 
 - **Tasks:** 4 per lecture, written as a student need ("Find where the lecturer explains why
   the learning rate can't be too large"), with an answer range, in `usertest/tasks.json`.
-  Do **not** reuse the 40 test-query wordings; dev queries are fine as a starting point.
+  Do **not** reuse the 122 test-query wordings; dev queries are fine as a starting point.
 - **Success** = player position within the answer range ±15 s when the participant presses
   *Found it* (same rule as Hit@1). Time limit 3 min per task, then *Give up*.
 
