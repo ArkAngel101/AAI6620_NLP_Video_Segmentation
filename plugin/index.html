@@ -2,38 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lecture Navigator — demo study page</title>
-  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Lecture Navigator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234338ca'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="lecture-navigator.css">
   <style>
-    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: Canvas; color: CanvasText; }
-    header, main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem; }
-    header { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
-    h1 { font-size: 1.3rem; margin: 0; }
-    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); gap: 1.5rem; }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
-    .player { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
-    .player video, .player iframe { width: 100%; height: 100%; display: block; border: 0; }
-    .meta { color: GrayText; font-size: .9em; }
-    .panel { border: 1px solid #d5dbe3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    select { font: inherit; padding: .3rem; }
+    /* App shell: header + workspace fill the viewport; only the sidebar list scrolls. Fluid, no fixed sizes. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; block-size: 100%; }
+    body {
+      display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+      block-size: 100vh; block-size: 100dvh; overflow: hidden;
+      font: 0.9375rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--ln-surface); color: var(--ln-fg);
+      --gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+    .topbar {
+      display: flex; align-items: center; gap: .75rem var(--gap); flex-wrap: wrap;
+      padding: .75rem var(--gap); background: var(--ln-bg); border-block-end: 1px solid var(--ln-border);
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; margin-inline-end: auto; min-inline-size: 0; }
+    .brand-mark { flex: none; inline-size: 2rem; block-size: 2rem; border-radius: 8px; display: grid; place-items: center; background: var(--ln-accent); color: var(--ln-accent-fg); }
+    .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+    .brand p { margin: 0; font-size: .78rem; color: var(--ln-muted); }
+    .picker { display: flex; align-items: center; gap: .5rem; flex: 1 1 22rem; max-inline-size: 46rem; min-inline-size: 0; }
+    .picker label { font-size: .8125rem; font-weight: 600; color: var(--ln-muted); }
+    .picker select {
+      flex: 1 1 auto; min-inline-size: 0; font: inherit; color: inherit; padding: .5rem 2rem .5rem .75rem;
+      background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius); box-shadow: var(--ln-shadow);
+      appearance: none; text-overflow: ellipsis;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ln-muted) 50%), linear-gradient(135deg, var(--ln-muted) 50%, transparent 50%);
+      background-position: calc(100% - 1rem) 55%, calc(100% - .7rem) 55%; background-size: .3rem .3rem; background-repeat: no-repeat;
+    }
+    .picker select:focus-visible { outline: 3px solid var(--ln-accent); outline-offset: 2px; }
+    .pill { font-size: .78rem; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; background: var(--ln-accent-soft); color: var(--ln-accent); white-space: nowrap; }
+    .pill:empty { display: none; }
+
+    .workspace {
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 30rem);
+      gap: var(--gap); padding: var(--gap); min-block-size: 0;
+    }
+    .stage { display: flex; flex-direction: column; gap: .75rem; min-block-size: 0; min-inline-size: 0; }
+    .player {
+      flex: 1 1 auto; min-block-size: 12rem; display: grid; place-items: center;
+      background: #000; border-radius: calc(var(--ln-radius) + 2px); overflow: hidden; box-shadow: var(--ln-shadow);
+    }
+    .player > * { grid-area: 1 / 1; }
+    .player video, .player iframe { inline-size: 100%; block-size: 100%; display: block; border: 0; object-fit: contain; }
+    .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-block-size: 1.5em; }
+    .ln-now-label { font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ln-accent); }
+    .ln-now-title { font-weight: 600; }
+    .ln-now-time { font-size: .85rem; color: var(--ln-muted); font-variant-numeric: tabular-nums; }
+    .credit { margin: 0; font-size: .78rem; color: var(--ln-faint); overflow-wrap: anywhere; }
+    .credit a { color: inherit; }
+
+    .sidebar {
+      display: flex; flex-direction: column; gap: .75rem; min-block-size: 0;
+      background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: calc(var(--ln-radius) + 2px);
+      padding: 1rem 1rem 0; box-shadow: var(--ln-shadow);
+    }
+    #navigator { flex: 1 1 auto; min-block-size: 0; }
+    .ln-panel { border: 1px solid var(--ln-border); border-radius: var(--ln-radius); padding: .875rem; background: var(--ln-surface); }
+
+    /* narrow screens: stack, let the page scroll, keep the video 16:9 */
+    @media (max-width: 56rem) {
+      body { block-size: auto; min-block-size: 100dvh; overflow: auto; }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .player { flex: none; aspect-ratio: 16 / 9; min-block-size: 0; }
+      .sidebar { min-block-size: 28rem; max-block-size: 85dvh; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Lecture Navigator</h1>
-    <label>Lecture <select id="lecture"></select></label>
-    <span class="meta" id="mode-note"></span>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+      </span>
+      <div><h1>Lecture Navigator</h1><p>Jump to any moment by asking a question</p></div>
+    </div>
+    <div class="picker">
+      <label for="lecture">Lecture</label>
+      <select id="lecture"></select>
+    </div>
+    <span class="pill" id="mode-note"></span>
   </header>
-  <main class="layout">
-    <section aria-label="Lecture video">
+  <main class="workspace">
+    <section class="stage" aria-label="Lecture video">
       <div class="player" id="player"></div>
-      <div id="timeline" aria-label="Topic boundaries"></div>
-      <p class="meta" id="credit"></p>
+      <div id="timeline" aria-label="Chapters on the timeline"></div>
+      <div class="now" id="now-playing" aria-live="polite"></div>
+      <p class="credit" id="credit"></p>
     </section>
-    <aside>
-      <div class="panel ln-panel" id="usertest" hidden></div>
+    <aside class="sidebar" aria-label="Search and chapters">
+      <div class="ln-panel" id="usertest" hidden></div>
       <div id="navigator"></div>
     </aside>
   </main>
@@ -96,10 +159,12 @@
 
   if (mode === "baseline" && !lec.transcript_url) fail(`Baseline mode needs transcript_url for lecture ${lec.lecture_id} in the config.`);
   const transcript = mode === "baseline" ? await getJson(lec.transcript_url, "the transcript") : null;
-  document.getElementById("mode-note").textContent = mode === "baseline" ? "Control condition: find in transcript" : `Semantic search (${cfg.method || "server default"})`;
+  document.getElementById("mode-note").textContent = mode === "baseline" ? "Control: find in transcript" : `Search: ${cfg.method || "server default"}`;
+  document.title = `${lec.title || lec.lecture_id} · Lecture Navigator`;
   mountNavigator(document.getElementById("navigator"), {
     apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
     timeline: mode === "navigator" ? document.getElementById("timeline") : null,
+    nowPlaying: mode === "navigator" ? document.getElementById("now-playing") : null,
     mode, transcript, autoSeek: mode === "navigator",
     onEvent: (type, detail) => session?.event(type, detail),
   });

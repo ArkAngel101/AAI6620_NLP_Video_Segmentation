@@ -1,71 +1,121 @@
-/* Lecture Navigator widget. Scoped under .ln-widget; override the custom properties to theme. */
-.ln-widget, .ln-panel, .ln-timeline {
+/* Lecture Navigator widget. Scoped under .ln-*; override the custom properties to theme.
+   Sizes are fluid (rem + clamp); nothing assumes a screen size. */
+:root, .ln-widget, .ln-panel, .ln-timeline {
   --ln-bg: #ffffff;
-  --ln-fg: #1f2933;
-  --ln-muted: #5f6b7a;
-  --ln-accent: #1f5fa8;
+  --ln-surface: #f6f7f9;
+  --ln-fg: #0f172a;
+  --ln-muted: #5b6475;
+  --ln-faint: #8a93a3;
+  --ln-accent: #4338ca;
+  --ln-accent-soft: #eef0ff;
   --ln-accent-fg: #ffffff;
-  --ln-border: #d5dbe3;
-  --ln-hover: #eef3f9;
-  --ln-error: #a3261b;
-  --ln-radius: 8px;
-  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--ln-fg);
+  --ln-border: #e3e6ec;
+  --ln-hover: #f1f3f7;
+  --ln-mark: #fff1b8;
+  --ln-error: #b42318;
+  --ln-radius: 10px;
+  --ln-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 1px 3px rgb(15 23 42 / .05);
 }
 @media (prefers-color-scheme: dark) {
-  .ln-widget, .ln-panel, .ln-timeline {
-    --ln-bg: #161b22; --ln-fg: #e6edf3; --ln-muted: #9aa7b4; --ln-accent: #6ea8fe;
-    --ln-accent-fg: #0d1117; --ln-border: #30363d; --ln-hover: #1f2630; --ln-error: #ff8b7e;
+  :root, .ln-widget, .ln-panel, .ln-timeline {
+    --ln-bg: #0f1218; --ln-surface: #161a22; --ln-fg: #e7eaf0; --ln-muted: #a3abb9; --ln-faint: #7a8394;
+    --ln-accent: #a5b4fc; --ln-accent-soft: #1e2140; --ln-accent-fg: #0f1218; --ln-border: #262c38;
+    --ln-hover: #1b202a; --ln-mark: #5b4a12; --ln-error: #ff8b7e;
+    --ln-shadow: none;
   }
 }
-.ln-label { display: block; font-weight: 600; margin-bottom: .35rem; }
-.ln-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+:where(.ln-widget, .ln-panel) [hidden], .ln-panel[hidden] { display: none !important; }
+.ln-widget, .ln-panel, .ln-timeline { font: 0.9375rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ln-fg); }
+
+/* ---- widget: search on top, everything else scrolls under it ---- */
+.ln-widget { display: flex; flex-direction: column; min-block-size: 0; block-size: 100%; }
+.ln-form { padding-block-end: .75rem; border-block-end: 1px solid var(--ln-border); }
+.ln-label { display: block; font-weight: 600; font-size: .8125rem; letter-spacing: .02em; text-transform: uppercase; color: var(--ln-muted); margin-block-end: .5rem; }
+.ln-searchbox {
+  display: flex; align-items: center; gap: .25rem; padding: .25rem;
+  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: calc(var(--ln-radius) + 2px); box-shadow: var(--ln-shadow);
+}
+.ln-searchbox:focus-within { border-color: var(--ln-accent); box-shadow: 0 0 0 3px var(--ln-accent-soft); }
 .ln-form input[type="search"] {
-  flex: 1 1 14rem; min-width: 0; padding: .55rem .7rem; font: inherit; color: inherit;
-  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius);
+  flex: 1 1 auto; min-inline-size: 0; padding: .55rem .65rem; font: inherit; color: inherit;
+  background: transparent; border: 0; outline: 0;
+}
+.ln-hint { margin: .45rem 0 0; font-size: .78rem; color: var(--ln-faint); }
+kbd {
+  font: 600 .75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: .15rem .35rem;
+  border: 1px solid var(--ln-border); border-block-end-width: 2px; border-radius: 4px; background: var(--ln-surface);
 }
 .ln-go, .ln-secondary {
-  padding: .55rem 1rem; font: inherit; font-weight: 600; border-radius: var(--ln-radius); cursor: pointer;
-  border: 1px solid var(--ln-accent); text-decoration: none; display: inline-block;
+  padding: .5rem 1rem; font: inherit; font-weight: 600; border-radius: var(--ln-radius); cursor: pointer;
+  border: 1px solid var(--ln-accent); text-decoration: none; display: inline-block; white-space: nowrap;
 }
 .ln-go { background: var(--ln-accent); color: var(--ln-accent-fg); }
 .ln-secondary { background: transparent; color: var(--ln-accent); }
 .ln-go:disabled { opacity: .6; cursor: progress; }
-.ln-status { color: var(--ln-muted); margin: .6rem 0 .3rem; min-height: 1.45em; }
-.ln-error { color: var(--ln-error); font-weight: 600; margin: .3rem 0; }
-.ln-results, .ln-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+
+.ln-scroll { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: .25rem 1rem; scrollbar-gutter: stable; }
+.ln-status { color: var(--ln-muted); font-size: .85rem; margin: .75rem 0 .25rem; min-block-size: 1.3em; }
+.ln-status:empty { margin-block: .5rem 0; }
+.ln-error { color: var(--ln-error); font-weight: 600; margin: .5rem 0; }
+.ln-section-head {
+  display: flex; align-items: center; gap: .5rem; margin: 1rem 0 .5rem;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ln-muted);
+}
+.ln-count { font-weight: 600; color: var(--ln-faint); }
+.ln-note { color: var(--ln-faint); font-size: .8rem; margin: -.25rem 0 .6rem; }
+
+.ln-results, .ln-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: .375rem; }
 .ln-result, .ln-chapter {
-  width: 100%; display: flex; gap: .75rem; align-items: flex-start; text-align: left; font: inherit; color: inherit;
-  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius); padding: .55rem .7rem; cursor: pointer;
+  inline-size: 100%; display: flex; gap: .75rem; align-items: flex-start; text-align: start; font: inherit; color: inherit;
+  background: var(--ln-bg); border: 1px solid var(--ln-border); border-radius: var(--ln-radius); padding: .625rem .75rem; cursor: pointer;
 }
 .ln-result:hover, .ln-chapter:hover { background: var(--ln-hover); }
+.ln-result { box-shadow: var(--ln-shadow); }
 .ln-current { border-color: var(--ln-accent); box-shadow: inset 3px 0 0 var(--ln-accent); }
-.ln-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ln-accent); min-width: 3.6rem; }
-.ln-body { display: grid; gap: .15rem; }
-.ln-title { font-weight: 600; }
-.ln-excerpt { color: var(--ln-muted); font-size: .92em; }
-.ln-badge {
-  margin-left: .45rem; font-size: .72em; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
-  color: var(--ln-muted); border: 1px solid var(--ln-border); border-radius: 4px; padding: 0 .3rem; vertical-align: .1em;
+.ln-rank {
+  flex: none; display: grid; place-items: center; inline-size: 1.6rem; block-size: 1.6rem; border-radius: 50%;
+  font-size: .8rem; font-weight: 700; background: var(--ln-accent-soft); color: var(--ln-accent);
 }
-.ln-chapter-nav { margin-top: 1rem; }
-.ln-chapter-head { font-weight: 700; margin: 0 0 .2rem; }
-.ln-note { color: var(--ln-muted); font-size: .85em; margin: 0 0 .5rem; }
+.ln-body { display: grid; gap: .2rem; min-inline-size: 0; }
+.ln-result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+.ln-time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ln-accent); }
+.ln-title { font-weight: 600; overflow-wrap: anywhere; }
+.ln-excerpt { color: var(--ln-muted); font-size: .875rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ln-excerpt mark { background: var(--ln-mark); color: inherit; border-radius: 3px; padding: 0 .1em; }
+.ln-badge {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--ln-muted); border: 1px solid var(--ln-border); border-radius: 999px; padding: 0 .45rem;
+}
+
+/* chapters: compact rows, the one being played is highlighted */
+.ln-chapters { gap: .125rem; }
+.ln-chapter { border-color: transparent; padding: .5rem .625rem; align-items: center; }
+.ln-chapter[aria-current="true"] { background: var(--ln-accent-soft); border-color: transparent; box-shadow: inset 3px 0 0 var(--ln-accent); }
+.ln-num { flex: none; inline-size: 1.75rem; font-variant-numeric: tabular-nums; font-size: .8rem; font-weight: 600; color: var(--ln-faint); }
+.ln-chapter[aria-current="true"] .ln-num, .ln-chapter[aria-current="true"] .ln-title { color: var(--ln-accent); }
+.ln-meta { font-size: .78rem; color: var(--ln-faint); font-variant-numeric: tabular-nums; }
 .ln-prompt { font-size: 1.05em; margin: .2rem 0 .8rem; }
+.ln-chapter-head { font-weight: 700; margin: 0 0 .2rem; }
+.ln-row { display: flex; gap: .5rem; flex-wrap: wrap; }
 .ln-widget[aria-busy="true"] .ln-results { opacity: .55; }
 
-/* timeline with topic-boundary ticks, placed under the player */
-.ln-timeline { position: relative; height: 18px; margin: .4rem 0; background: var(--ln-hover); border-radius: 9px; }
+/* chapter bar under the player: one block per chapter, proportional to its length */
+.ln-timeline { position: relative; block-size: .75rem; border-radius: 999px; background: var(--ln-surface); overflow: hidden; }
 .ln-tick {
-  position: absolute; top: 0; width: 12px; height: 18px; margin-left: -6px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  position: absolute; inset-block: 0; padding: 0; border: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--ln-accent) 22%, transparent); border-inline-end: 2px solid var(--ln-bg);
 }
-.ln-tick::after { content: ""; position: absolute; left: 5px; top: 2px; width: 2px; height: 14px; background: var(--ln-accent); border-radius: 1px; }
+.ln-tick.ln-alt { background: color-mix(in srgb, var(--ln-accent) 32%, transparent); }
+.ln-tick:hover { background: color-mix(in srgb, var(--ln-accent) 55%, transparent); }
+.ln-tick[aria-current="true"] { background: var(--ln-accent); }
+.ln-playhead { position: absolute; inset-block: 0; inline-size: 2px; margin-inline-start: -1px; background: var(--ln-fg); pointer-events: none; }
 
 :where(.ln-widget, .ln-panel, .ln-timeline) :where(button, a, input):focus-visible {
   outline: 3px solid var(--ln-accent); outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ln-result, .ln-chapter { transition: background-color .12s ease; }
+  .ln-result, .ln-chapter, .ln-tick, .ln-searchbox { transition: background-color .12s ease, border-color .12s ease, box-shadow .12s ease; }
+  .ln-scroll { scroll-behavior: smooth; }
 }
 
 /* user test: widgets locked between tasks (inert) are visibly disabled */
