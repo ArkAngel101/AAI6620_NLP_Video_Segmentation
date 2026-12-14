@@ -303,3 +303,44 @@ def test_error_analysis_rerun_keeps_manual_labels(tmp_path, run_stages, lecture)
     per_query(120.0, 0.0)  # q1's top-1 moved: its label no longer describes the miss
     assert run_stages(cfg) == 0
     assert {r["query_id"]: r["manual_category"] for r in read_csv(csv_path)} == {"q1": "", "q2": "ranking"}
+
+
+def test_profile_sets_stages_and_merges_overrides(tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("run_script_profiles", root / "scripts" / "run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    seen = []
+    monkeypatch.setattr(mod, "STAGES", {"a": lambda cfg: seen.append(("a", cfg["retrieval"])) or 0,
+                                        "b": lambda cfg: seen.append(("b", "profiles" in cfg)) or 0})
+    cfg = {"run": [], "log_level": "INFO", "retrieval": {"split": "dev", "top_k": 10},
+           "profiles": {"p": {"run": ["a", "b"], "retrieval": {"split": "test"}}}}
+    (tmp_path / "c.yaml").write_text(yaml.safe_dump(cfg))
+
+    assert mod.main(["--config", str(tmp_path / "c.yaml")]) == 0 and seen == []  # no profile: config's run: []
+    assert mod.main(["--config", str(tmp_path / "c.yaml"), "--profile", "p"]) == 0
+    assert seen == [("a", {"split": "test", "top_k": 10}), ("b", False)]  # merged into the section, not replacing it
+    with pytest.raises(SystemExit, match="unknown profile"):
+        mod.main(["--config", str(tmp_path / "c.yaml"), "--profile", "nope"])
+
+
+def test_every_profile_in_eval_config_names_real_stages():
+    import importlib.util
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("run_script_profiles2", root / "scripts" / "run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    cfg = yaml.safe_load((root / "configs" / "eval.yaml").read_text())
+    assert cfg["run"] == [] and cfg["profiles"]
+    for name, prof in cfg["profiles"].items():
+        assert prof["run"] and set(prof["run"]) <= set(mod.STAGES), name
+        assert all(k in cfg for k in prof if k != "run"), name  # overrides target existing sections

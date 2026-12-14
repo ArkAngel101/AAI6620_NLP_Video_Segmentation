@@ -23,8 +23,8 @@ lint:
 	ruff check src scripts tests
 
 # ---------------- Abhishek: every experiment, driven by $(CFG) only ----------------
-run:  ## run the stages listed under `run:` in $(CFG) (edit the config, not the command)
-	$(PY) scripts/run.py --config $(CFG)
+run:  ## run a named profile from $(CFG): make run PROFILE=dev (dev|queries|peer|agreement|usertest|final_test|full)
+	$(PY) scripts/run.py --config $(CFG) $(if $(PROFILE),--profile $(PROFILE))
 
 serve-plugin:  ## static server with byte ranges for the plugin demo (plugin_server in $(CFG))
 	$(PY) scripts/serve_plugin.py --config $(CFG)

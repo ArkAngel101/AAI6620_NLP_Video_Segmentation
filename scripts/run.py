@@ -1,9 +1,10 @@
 #!/usr/bin/env python
-"""Abhishek's experiment runner. Every setting lives in the config; this file takes no other flags.
+"""Abhishek's experiment runner. Every setting lives in the config; the only other flag picks one of
+the config's named ``profiles``.
 
-    python scripts/run.py --config configs/eval.yaml
+    python scripts/run.py --config configs/eval.yaml --profile dev
 
-Runs the stages listed in the config's ``run:`` key, in order, and stops at the first one that
+Runs the stages listed in the config's ``run:`` key (or the profile's), in order, and stops at the first one that
 fails. Stages: prepare, eda, eval_set, transcribe, segmentation, titles, retrieval, asr_noise,
 error_analysis, baseline_index, user_test, collect (see configs/eval.yaml for each one's keys).
 """
@@ -610,7 +611,7 @@ def error_analysis(cfg) -> int:
              + (f"; {sum(manual.values())} labelled by hand." if manual else "."), "",
              "| category | auto | manual |" if manual else "| category | count |", "|---|---|---|" if manual else "|---|---|",
              *(f"| {k} | {counts.get(k, 0)} | {manual.get(k, 0)} |" if manual else f"| {k} | {counts[k]} |"
-               for k in sorted(set(counts) | set(manual), key=lambda k: -counts.get(k, 0))), "", "## Examples", ""]
+               for k in sorted(set(counts) | set(manual), key=lambda k: (-counts.get(k, 0), k))), "", "## Examples", ""]
     if manual:
         agree = sum(x["manual_category"] == x["auto_category"] for x in errors if x["manual_category"])
         lines[4:4] = [f"Auto category agrees with the manual label on {agree}/{sum(manual.values())}.", ""]
@@ -754,13 +755,23 @@ STAGES = {f.__name__: f for f in (prepare, eda, eval_set, transcribe, segmentati
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/eval.yaml")
-    cfg = load_config(ap.parse_args(argv).config)
+    ap.add_argument("--profile", help="a name under `profiles:` in the config (sets `run:` and any overrides)")
+    args = ap.parse_args(argv)
+    cfg = load_config(args.config)
+    profiles = cfg.pop("profiles", None) or {}
+    if args.profile:
+        if args.profile not in profiles:
+            raise SystemExit(f"unknown profile {args.profile!r}; choose from {list(profiles)}")
+        for k, v in profiles[args.profile].items():  # section-level merge, as a user would edit the config
+            cfg[k] = {**cfg[k], **v} if isinstance(v, dict) and isinstance(cfg.get(k), dict) else v
     logging.basicConfig(level=cfg["log_level"], format="%(levelname)s %(name)s: %(message)s")
     unknown = [s for s in cfg["run"] if s not in STAGES]
     if unknown:
         raise SystemExit(f"unknown stage(s) {unknown}; choose from {list(STAGES)}")
     if not cfg["run"]:
-        print(f"nothing to run: list stages under `run:` in the config, from {list(STAGES)}")
+        print(f"nothing to run: pass --profile {{{'|'.join(profiles)}}} or list stages under `run:` in the config, from {list(STAGES)}")
+    if args.profile:
+        log.info("profile %s: %s", args.profile, " -> ".join(cfg["run"]))
     for stage in cfg["run"]:
         log.info("=== stage %s", stage)
         if rc := STAGES[stage](cfg):

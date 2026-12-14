@@ -6,6 +6,31 @@
 # Hyper-parameters are tuned on YTSeg *val* and the *dev* queries only; every evaluation on a
 # test split is logged in <out_dir>/test_ledger.jsonl.
 run: []                       # stages to run, in order: prepare eda eval_set transcribe segmentation titles retrieval asr_noise error_analysis baseline_index user_test collect
+
+# Named runs, picked on the command line instead of editing `run:`:
+#     python scripts/run.py --config configs/eval.yaml --profile dev
+# A profile sets `run:` and may override keys of any section (merged into that section).
+# segmentation and titles always score the YTSeg test split, and retrieval does when
+# retrieval.split is test: each such run is appended to the test ledger and reported.
+profiles:
+  dev:                         # everyday: dev retrieval, error analysis, demo index, report tables
+    run: [eda, retrieval, error_analysis, baseline_index, collect]
+  queries:                     # after editing data/eval/queries.csv: re-import and validate
+    run: [eval_set]
+    eval_set: {steps: [import-queries, validate]}
+  peer:                        # write the 15-query sheet for the second annotator
+    run: [eval_set]
+    eval_set: {steps: [peer-sheet]}
+  agreement:                   # after peer_answers.csv is filled in: Cohen's kappa, then tables
+    run: [eval_set, collect]
+    eval_set: {steps: [agreement]}
+  usertest:                    # after the plugin user-test logs are in data/usertest/
+    run: [user_test, collect]
+  final_test:                  # ONCE at the end: retrieval on the 122 test queries (logged)
+    run: [retrieval, collect]
+    retrieval: {split: test}
+  full:                        # everything from raw data (slow; segmentation + titles are logged)
+    run: [prepare, eda, eval_set, transcribe, segmentation, titles, retrieval, asr_noise, error_analysis, baseline_index, collect]
 seed: 42
 n_boot: 10000              # bootstrap resamples for reported CIs
 out_dir: outputs/results
