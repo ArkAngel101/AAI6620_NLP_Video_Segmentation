@@ -44,6 +44,12 @@
       gap: var(--gap); padding: var(--gap); min-block-size: 0;
     }
     .stage { display: flex; flex-direction: column; gap: .75rem; min-block-size: 0; min-inline-size: 0; }
+    .lecture-head { display: grid; gap: .15rem; }
+    .lecture-head:empty { display: none; }
+    .lecture-head h2 { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.25; }
+    .lecture-meta { margin: 0; font-size: .875rem; color: var(--ln-muted); }
+    .lecture-meta strong { font-weight: 600; color: var(--ln-fg); }
+    .lecture-meta span + span::before { content: "·"; margin-inline: .45rem; color: var(--ln-faint); }
     .player {
       flex: 1 1 auto; min-block-size: 12rem; display: grid; place-items: center;
       background: #000; border-radius: calc(var(--ln-radius) + 2px); overflow: hidden; box-shadow: var(--ln-shadow);
@@ -90,6 +96,7 @@
   </header>
   <main class="workspace">
     <section class="stage" aria-label="Lecture video">
+      <div class="lecture-head" id="lecture-head"></div>
       <div class="player" id="player"></div>
       <div id="timeline" aria-label="Chapters on the timeline"></div>
       <div class="now" id="now-playing" aria-live="polite"></div>
@@ -121,7 +128,23 @@
   if (!cfg.lectures?.length) fail("The page config lists no lectures.");
   const mode = qs.get("mode") || "navigator";
   const select = document.getElementById("lecture");
-  for (const l of cfg.lectures) select.append(new Option(l.title || l.lecture_id, l.lecture_id));
+  // picker: lectures grouped by course + term, each shown as "Lecture 16 · Dijkstra's Algorithm"
+  const label = (l) => [l.number, l.title].filter(Boolean).join(" · ") || l.lecture_id;
+  // "6.006 Introduction to Algorithms" -> code "6.006", name "Introduction to Algorithms"
+  const courseCode = (l) => (l.course || "").split(" ")[0];
+  const courseName = (l) => (l.course || "").split(" ").slice(1).join(" ") || l.course;
+  const courseTerm = (l) => `${courseName(l)}${l.term ? ` (${l.term})` : ""}`;   // "Introduction to Algorithms (Fall 2011)"
+  const groups = new Map();
+  for (const l of cfg.lectures) {
+    const g = l.course ? `${courseTerm(l)} · ${courseCode(l)}` : "";
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(l);
+  }
+  for (const [g, ls] of groups) {
+    const parent = g ? Object.assign(document.createElement("optgroup"), { label: g }) : select;
+    for (const l of ls) parent.append(new Option(label(l), l.lecture_id));
+    if (g) select.append(parent);
+  }
   const wanted = qs.get("lecture");
   const lec = cfg.lectures.find((l) => l.lecture_id === wanted) || cfg.lectures[0];
   if (wanted && lec.lecture_id !== wanted) console.warn(`unknown lecture ${wanted}; showing ${lec.lecture_id}`);
@@ -143,6 +166,17 @@
     player = new Html5Player(v);
   }
   document.getElementById("credit").textContent = lec.credit || "";
+  const head = document.getElementById("lecture-head");
+  if (lec.course) {
+    const h = Object.assign(document.createElement("h2"), { textContent: lec.title });
+    // "Introduction to Algorithms (Fall 2011) by Prof. Srini Devadas · MIT 6.006 · Lecture 16"
+    const meta = Object.assign(document.createElement("p"), { className: "lecture-meta" });
+    const byline = Object.assign(document.createElement("span"), { textContent: courseTerm(lec) });
+    if (lec.lecturer) byline.append(" by ", Object.assign(document.createElement("strong"), { textContent: lec.lecturer }));
+    meta.append(byline);
+    for (const part of [`MIT ${courseCode(lec)}`, lec.number].filter(Boolean)) meta.append(Object.assign(document.createElement("span"), { textContent: part }));
+    head.append(h, meta);
+  }
 
   // user test (optional)
   let session = null;
@@ -160,7 +194,7 @@
   if (mode === "baseline" && !lec.transcript_url) fail(`Baseline mode needs transcript_url for lecture ${lec.lecture_id} in the config.`);
   const transcript = mode === "baseline" ? await getJson(lec.transcript_url, "the transcript") : null;
   document.getElementById("mode-note").textContent = mode === "baseline" ? "Control: find in transcript" : `Search: ${cfg.method || "server default"}`;
-  document.title = `${lec.title || lec.lecture_id} · Lecture Navigator`;
+  document.title = `${lec.title || lec.lecture_id}${lec.course ? ` · ${lec.course.split(" ")[0]}` : ""} · Lecture Navigator`;
   mountNavigator(document.getElementById("navigator"), {
     apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
     timeline: mode === "navigator" ? document.getElementById("timeline") : null,

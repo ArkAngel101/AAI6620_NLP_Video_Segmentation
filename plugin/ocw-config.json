@@ -5,7 +5,11 @@
   "lectures": [
     {
       "lecture_id": "6.006-f11-lec16",
-      "title": "6.006 Introduction to Algorithms (Fall 2011) — Lecture 16: Dijkstra",
+      "title": "Dijkstra's Algorithm",
+      "number": "Lecture 16",
+      "course": "6.006 Introduction to Algorithms",
+      "term": "Fall 2011",
+      "lecturer": "Prof. Srini Devadas",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/6.006-f11-lec16.mp4",
@@ -16,7 +20,11 @@
     },
     {
       "lecture_id": "6.006-s20-lec21",
-      "title": "6.006 Introduction to Algorithms (Spring 2020) — Lecture 21: Algorithms—Next Steps",
+      "title": "Algorithms: Next Steps",
+      "number": "Lecture 21",
+      "course": "6.006 Introduction to Algorithms",
+      "term": "Spring 2020",
+      "lecturer": "Prof. Erik Demaine, Dr. Jason Ku, Prof. Justin Solomon",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/6.006-s20-lec21.mp4",
@@ -27,7 +35,11 @@
     },
     {
       "lecture_id": "6.034-f10-lec16",
-      "title": "6.034 Artificial Intelligence (Fall 2010) — Lecture 16: Learning: Support Vector Machines",
+      "title": "Support Vector Machines",
+      "number": "Lecture 16",
+      "course": "6.034 Artificial Intelligence",
+      "term": "Fall 2010",
+      "lecturer": "Prof. Patrick H. Winston",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/6.034-f10-lec16.mp4",
@@ -38,7 +50,11 @@
     },
     {
       "lecture_id": "6.0002-f16-lec11",
-      "title": "6.0002 Introduction to Computational Thinking and Data Science (Fall 2016) — Lecture 11: Introduction to Machine Learning",
+      "title": "Introduction to Machine Learning",
+      "number": "Lecture 11",
+      "course": "6.0002 Computational Thinking and Data Science",
+      "term": "Fall 2016",
+      "lecturer": "Prof. Eric Grimson",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/6.0002-f16-lec11.mp4",
@@ -49,7 +65,11 @@
     },
     {
       "lecture_id": "18.650-f16-lec03",
-      "title": "18.650 Statistics for Applications (Fall 2016) — Lecture 3: Parametric Inference",
+      "title": "Parametric Inference",
+      "number": "Lecture 3",
+      "course": "18.650 Statistics for Applications",
+      "term": "Fall 2016",
+      "lecturer": "Prof. Philippe Rigollet",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/18.650-f16-lec03.mp4",
@@ -60,7 +80,11 @@
     },
     {
       "lecture_id": "18.065-s18-lec06",
-      "title": "18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning (Spring 2018) — Lecture 6: Singular Value Decomposition (SVD)",
+      "title": "Singular Value Decomposition (SVD)",
+      "number": "Lecture 6",
+      "course": "18.065 Matrix Methods in Data Analysis and Machine Learning",
+      "term": "Spring 2018",
+      "lecturer": "Prof. Gilbert Strang",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/18.065-s18-lec06.mp4",
@@ -71,7 +95,11 @@
     },
     {
       "lecture_id": "18.650-f16-lec04",
-      "title": "18.650 Statistics for Applications (Fall 2016) — Lecture 4: Parametric Inference (cont.) and Maximum Likelihood Estimation",
+      "title": "Maximum Likelihood Estimation",
+      "number": "Lecture 4",
+      "course": "18.650 Statistics for Applications",
+      "term": "Fall 2016",
+      "lecturer": "Prof. Philippe Rigollet",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/18.650-f16-lec04.mp4",
@@ -82,7 +110,11 @@
     },
     {
       "lecture_id": "18.s096-iap23-lec01p2",
-      "title": "18.S096 Matrix Calculus for Machine Learning and Beyond (IAP 2023) — Lecture 1 Part 2: Derivatives as Linear Operators",
+      "title": "Derivatives as Linear Operators",
+      "number": "Lecture 1, Part 2",
+      "course": "18.S096 Matrix Calculus for Machine Learning",
+      "term": "IAP 2023",
+      "lecturer": "Prof. Alan Edelman, Prof. Steven G. Johnson",
       "video": {
         "type": "html5",
         "src": "../data/eval/media/18.s096-iap23-lec01p2.mp4",
