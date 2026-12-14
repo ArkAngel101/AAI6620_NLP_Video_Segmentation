@@ -13,7 +13,18 @@ data/processed/
 data/eval/*.wav
 data/eval/*.mp4
 data/eval/*.mp3
-outputs/
+outputs/*
+# frozen results (json/csv) + EDA figures are tracked; .md/.tex tables stay local
+!outputs/results/
+!outputs/eda/
+outputs/results/*
+outputs/eda/*
+!outputs/results/*.json
+!outputs/results/*.jsonl
+!outputs/results/*.csv
+!outputs/eda/*.json
+!outputs/eda/*.csv
+!outputs/eda/*.png
 wandb/
 runs/
 *.pt

@@ -9,6 +9,7 @@ baseline so that numbers are comparable across papers.
 
 from __future__ import annotations
 
+import logging
 import random
 from collections.abc import Sequence
 
@@ -16,6 +17,8 @@ import numpy as np
 
 from lecture_navigator.evaluation.stats import CI, bootstrap_ci, cohens_kappa
 from lecture_navigator.utils.text import tokenize
+
+log = logging.getLogger(__name__)
 
 
 def _lcs(a: list[str], b: list[str]) -> int:
@@ -54,14 +57,24 @@ def rouge_l(preds: Sequence[str], refs: Sequence[str]) -> list[float]:
 def bertscore(
     preds: Sequence[str], refs: Sequence[str], model_type: str = "roberta-large", batch_size: int = 64, device: str | None = None
 ) -> list[float]:
-    """Per-example BERTScore F1 (baseline-rescaled). ``pip install -e .[eval]``."""
+    """Per-example BERTScore F1 (baseline-rescaled). ``pip install -e .[eval]``.
+
+    An empty prediction or reference scores 0.0 (no title, no credit; ~ the rescaling baseline):
+    bert_score cannot encode empty strings under transformers 5, and their score is meaningless."""
     from bert_score import score
 
-    _, _, f = score(
-        list(preds), list(refs), lang="en", model_type=model_type,
-        rescale_with_baseline=True, batch_size=batch_size, device=device, verbose=False,
-    )
-    return [float(x) for x in f]
+    keep = [i for i, (p, r) in enumerate(zip(preds, refs)) if p.strip() and r.strip()]
+    if len(keep) < len(preds):
+        log.warning("BERTScore: %d empty prediction/reference pair(s) scored 0.0", len(preds) - len(keep))
+    out = [0.0] * len(preds)
+    if keep:
+        _, _, f = score(
+            [preds[i] for i in keep], [refs[i] for i in keep], lang="en", model_type=model_type,
+            rescale_with_baseline=True, batch_size=batch_size, device=device, verbose=False,
+        )
+        for i, x in zip(keep, f):
+            out[i] = float(x)
+    return out
 
 
 def evaluate_titles(
@@ -112,10 +125,12 @@ def make_rating_sheet(
 
 
 def score_rating_sheets(sheets: Sequence[Sequence[dict]], key: Sequence[dict], n_boot: int = 2000, seed: int = 0) -> dict:
-    """Mean rating per system (+CI) across raters; Cohen's kappa if two raters (also the
-    linear-weighted variant is approximated by reporting exact-agreement rate)."""
+    """Mean rating per system (+CI); Cohen's kappa if two raters (plus exact-agreement rate).
+
+    Ratings of the same candidate by different raters are not independent, so each candidate's
+    ratings are first averaged across raters and the CI is bootstrapped over candidates (items).
+    """
     sys_of = {k["candidate_id"]: k["system"] for k in key}
-    per_system: dict[str, list[float]] = {}
     by_rater = []
     for sheet in sheets:
         ratings = {}
@@ -124,8 +139,14 @@ def score_rating_sheets(sheets: Sequence[Sequence[dict]], key: Sequence[dict], n
             if v not in {"1", "2", "3"}:
                 continue
             ratings[row["candidate_id"]] = int(v)
-            per_system.setdefault(sys_of[row["candidate_id"]], []).append(int(v))
         by_rater.append(ratings)
+    per_candidate: dict[str, list[int]] = {}
+    for ratings in by_rater:
+        for cid, v in ratings.items():
+            per_candidate.setdefault(cid, []).append(v)
+    per_system: dict[str, list[float]] = {}
+    for cid, vs in per_candidate.items():
+        per_system.setdefault(sys_of[cid], []).append(float(np.mean(vs)))
     out: dict = {s: bootstrap_ci(v, n_boot=n_boot, seed=seed).to_dict() for s, v in per_system.items()}
     if len(by_rater) == 2:
         common = sorted(set(by_rater[0]) & set(by_rater[1]))

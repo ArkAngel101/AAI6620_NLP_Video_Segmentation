@@ -1,4 +1,4 @@
-// Unit tests for the DOM-free parts of the plugin.  Run:  node --test plugin/tests
+// Unit tests for the DOM-free parts of the plugin.  Run:  node --test plugin/tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fmtTime, youTubeId, TranscriptFindBaseline, NavigatorApi } from "../lecture-navigator.js";

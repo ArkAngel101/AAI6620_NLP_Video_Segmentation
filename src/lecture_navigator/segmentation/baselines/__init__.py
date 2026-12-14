@@ -1,5 +1,5 @@
 """Segmentation baselines (OWNER: Abhishek) + a uniform registry used by the evaluator, the
-segmentation->retrieval ablation, the ASR-noise experiment and ``build_baseline_index``.
+segmentation->retrieval ablation, the ASR-noise experiment and the ``baseline_index`` stage of scripts/run.py.
 
 All segmenters return sorted segment-start sentence indices beginning with 0, i.e. the same
 format as ``segmentation.predict.pick_boundaries``.
@@ -7,6 +7,7 @@ format as ``segmentation.predict.pick_boundaries``.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from lecture_navigator.segmentation.baselines.base import Segmenter, normalize_starts
@@ -16,10 +17,33 @@ from lecture_navigator.segmentation.baselines.texttiling import TextTilingSegmen
 
 _PREDICTORS: dict = {}
 _PROB_CACHE: dict = {}
+_TRAIN_DEFAULTS = {"left_context": 3, "right_context": 3, "max_length": 256}
+
+
+def _training_shape(boundary_config, left, right, max_length) -> tuple[int, int, int]:
+    """Explicit values win; otherwise the boundary training config; otherwise its defaults."""
+    train: dict = {}
+    if boundary_config:
+        from lecture_navigator.utils.config import PROJECT_ROOT, load_config
+
+        p = Path(boundary_config)
+        if (p if p.is_absolute() else PROJECT_ROOT / p).is_file():
+            train = load_config(p)
+    pick = {k: train.get(k, d) for k, d in _TRAIN_DEFAULTS.items()}
+    return (
+        int(left if left is not None else pick["left_context"]),
+        int(right if right is not None else pick["right_context"]),
+        int(max_length if max_length is not None else pick["max_length"]),
+    )
 
 
 class LearnedSegmenter:
-    """Adapter: Bijay's fine-tuned boundary classifier behind the Segmenter interface."""
+    """Adapter: Bijay's fine-tuned boundary classifier behind the Segmenter interface.
+
+    The gap-input shape (``left_context``, ``right_context``, ``max_length``) must match what
+    the checkpoint was trained with, so unless passed explicitly it is read from the training
+    config (``boundary_config``, default ``configs/boundary.yaml``) rather than hard-coded.
+    """
 
     def __init__(
         self,
@@ -27,12 +51,14 @@ class LearnedSegmenter:
         threshold: float = 0.5,
         min_len: int = 10,
         local_window: int = 5,
-        left_context: int = 3,
-        right_context: int = 3,
-        max_length: int = 256,
+        left_context: int | None = None,
+        right_context: int | None = None,
+        max_length: int | None = None,
+        boundary_config: str | None = "configs/boundary.yaml",
         predictor=None,
     ):
         if predictor is None:
+            left_context, right_context, max_length = _training_shape(boundary_config, left_context, right_context, max_length)
             key = (str(model_dir), left_context, right_context, max_length)
             if key not in _PREDICTORS:  # load the checkpoint once per process (tuning reuses it)
                 from lecture_navigator.segmentation.predict import BoundaryPredictor

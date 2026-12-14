@@ -2,13 +2,18 @@
 """Generate a tiny SYNTHETIC dataset so the whole pipeline can be smoke-tested in ~1 minute
 on a laptop with no downloads. Never report numbers from it.
 
-    python scripts/make_smoke_data.py            # -> smoke/ (raw YTSeg-like files, OCW-like eval set)
-    make smoke                                   # runs every experiment on it
+    python scripts/make_smoke_data.py --config configs/eval.yaml   # settings: the config's `smoke` section
+    make smoke                                                      # then runs every stage on it
+
+Writes <out>/eval_smoke.yaml (every stage, CPU, no downloads) and, when tiny models are built,
+<out>/eval_full.yaml + boundary/title/pipeline configs that exercise every model path.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
+import importlib.util
 import json
 import random
 from pathlib import Path
@@ -16,19 +21,19 @@ from pathlib import Path
 import yaml
 
 from lecture_navigator.testing import TOPICS, make_raw_video, topic_sentence
+from lecture_navigator.utils.config import load_config
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default="smoke", help="output directory (default: smoke/)")
-    ap.add_argument("--tiny-models", action="store_true",
-                    help="also build tiny offline models + configs so the learned/T5/dense paths run (needs torch)")
-    args = ap.parse_args(argv)
-    root = Path(args.out)
+    ap.add_argument("--config", default="configs/eval.yaml")
+    base = load_config(ap.parse_args(argv).config)
+    sm = base["smoke"]
+    root = Path(sm["out"])
     rng = random.Random(0)
     raw = root / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    for split, n in (("train", 60), ("val", 20), ("test", 20)):
+    for split, n in sm["videos"].items():
         vids = []
         for i in range(n):
             k = rng.randint(3, 6)
@@ -38,7 +43,7 @@ def main(argv=None) -> int:
     ev = root / "eval"
     (ev / "transcripts").mkdir(parents=True, exist_ok=True)
     lectures, queries = [], []
-    for li in range(3):
+    for li in range(sm["lectures"]):
         topics = rng.sample(list(TOPICS), 5)
         sents, t, spans = [], 0.0, []
         for topic in topics:
@@ -61,21 +66,31 @@ def main(argv=None) -> int:
     with open(ev / "queries_all.jsonl", "w") as f:
         f.writelines(json.dumps(q) + "\n" for q in queries)
 
-    cfg = yaml.safe_load(Path("configs/eval.yaml").read_text())
-    cfg["n_boot"] = 500
-    cfg["out_dir"] = f"{root}/results"
+    cfg = copy.deepcopy(base)
+    cfg.update(n_boot=sm["n_boot"], out_dir=f"{root}/results",
+               run=["prepare", "eda", "eval_set", "segmentation", "titles", "retrieval", "asr_noise", "error_analysis", "collect"])
     cfg["paths"].update({
-        "processed": f"{root}/processed", "eda": f"{root}/eda/ytseg_eda.json", "lectures": f"{root}/eval/lectures.yaml",
-        "transcripts": f"{root}/eval/transcripts", "queries_dev": f"{root}/eval/queries_dev.jsonl",
-        "queries_test": f"{root}/eval/queries_test.jsonl", "tuned": f"{root}/results/tuned_segmenters.json",
+        "processed": f"{root}/processed", "eda": f"{root}/eda/ytseg_eda.json", "tuned": f"{root}/results/tuned_segmenters.json",
+        "eval_dir": str(ev), "lectures": f"{ev}/lectures.yaml", "transcripts": f"{ev}/transcripts", "media": f"{ev}/media",
+        "asr_cache": f"{root}/cache/asr", "query_sheet": f"{ev}/queries.csv", "queries_all": f"{ev}/queries_all.jsonl",
+        "queries_dev": f"{ev}/queries_dev.jsonl", "queries_test": f"{ev}/queries_test.jsonl",
+        "peer_sheet": f"{ev}/peer/peer_sheet.csv", "peer_answers": f"{ev}/peer/peer_answers.csv",
+        "user_logs": f"{root}/usertest/*.json", "sus": f"{root}/usertest/sus.csv",
+        "index": f"{root}/index.json", "report_tables": f"{root}/results_tables.md",
     })
-    cfg["retrieval"]["retrievers"] = ["keyword", "bm25"]          # no model downloads
-    cfg["retrieval"]["segmenters"] = ["fixed_time", "texttiling"]
-    cfg["asr_noise"]["segmenters"] = ["fixed", "texttiling"]
-    cfg["asr_noise"]["variants"] = ["wt"]
+    cfg["data"].update(source=str(raw), splits={"train": ["ref"], "val": ["ref"], "test": ["ref", "wt"]}, max_videos=None)
+    cfg["eval_set"].update(steps=["check-licenses", "validate", "split"], n_dev=5)
+    cfg["segmentation"].update(tune_split="val", splits={"val": None, "test": None})
     cfg["segmentation"]["methods"] = {k: v for k, v in cfg["segmentation"]["methods"].items() if k in ("fixed", "texttiling")}
+    cfg["titles"].update(splits=["val"], bertscore=False, rating_sheet=False, rating_files=[])
+    cfg["retrieval"].update(split="dev", retrievers=["keyword", "bm25"], segmenters=["fixed_time", "texttiling"])  # no model downloads
+    cfg["asr_noise"].update(tasks=["ytseg"], segmenters=["fixed", "texttiling"], variants=["wt"], n_boot=300)
+    cfg["error_analysis"].update(split="dev", system=None)
     (root / "eval_smoke.yaml").write_text("# generated by scripts/make_smoke_data.py\n" + yaml.safe_dump(cfg, sort_keys=False))
-    if args.tiny_models:
+    tiny = sm["tiny_models"]
+    if tiny == "auto":
+        tiny = importlib.util.find_spec("torch") is not None
+    if tiny:
         write_tiny_model_configs(root, cfg)
     print(f"synthetic data -> {root}/  (config: {root}/eval_smoke.yaml)")
     return 0
@@ -83,27 +98,27 @@ def main(argv=None) -> int:
 
 def write_tiny_model_configs(root: Path, base_cfg: dict) -> None:
     """Tiny random models + configs: train_boundary / train_title / all evaluation methods / API."""
-    import copy
-
     from lecture_navigator.testing import build_tiny_models
 
     m = build_tiny_models(root / "models")
+    tpl = base_cfg["smoke"]["templates"]  # Bijay's configs, copied and pointed at the tiny models
     out = root / "outputs"
-    b = yaml.safe_load(Path("configs/boundary.yaml").read_text())
+    b = yaml.safe_load(Path(tpl["boundary"]).read_text())
     b.update(model_name=m["bert"], train_file=f"{root}/processed/ytseg_train.jsonl", val_file=f"{root}/processed/ytseg_val.jsonl",
              output_dir=str(out / "boundary"), epochs=1, batch_size=16, max_length=64)
     (root / "boundary.yaml").write_text(yaml.safe_dump(b))
-    t = yaml.safe_load(Path("configs/title.yaml").read_text())
+    t = yaml.safe_load(Path(tpl["title"]).read_text())
     t.update(model_name=m["t5"], train_file=f"{root}/processed/ytseg_titles_train.jsonl", val_file=f"{root}/processed/ytseg_titles_val.jsonl",
              output_dir=str(out / "title"), epochs=1, batch_size=8, max_input_len=64)
     (root / "title.yaml").write_text(yaml.safe_dump(t))
 
     c = copy.deepcopy(base_cfg)
+    c["run"] = ["segmentation", "titles", "retrieval", "asr_noise", "collect"]
     c["segmentation"]["methods"] = {
         "fixed": {"window": "auto"},
         "texttiling": {"block_size": 6, "smoothing": 1, "cutoff": "hc", "min_len": "auto"},
         "embedding": {"window": 3, "smoothing": 1, "cutoff": "hc", "min_len": "auto", "model_name": m["sbert"]},
-        "learned": {"model_dir": str(out / "boundary" / "best"), "threshold": 0.5, "min_len": 10, "local_window": 5, "max_length": 64},
+        "learned": {"model_dir": str(out / "boundary" / "best"), "threshold": 0.5, "min_len": 10, "local_window": 5, "boundary_config": str(root / "boundary.yaml")},
     }
     c["segmentation"]["grid"] = {"texttiling": {"block_size": [4, 6]}, "embedding": {"window": [2, 3]}, "learned": {"threshold": [0.3, 0.5]}}
     c["retrieval"].update(segmenters=["fixed_time", "texttiling", "embedding", "learned"],
@@ -113,7 +128,7 @@ def write_tiny_model_configs(root: Path, base_cfg: dict) -> None:
     c["asr_noise"].update(segmenters=["fixed", "texttiling", "embedding", "learned"], retriever="dense")
     (root / "eval_full.yaml").write_text(yaml.safe_dump(c, sort_keys=False))
 
-    p = yaml.safe_load(Path("configs/pipeline.yaml").read_text())
+    p = yaml.safe_load(Path(tpl["pipeline"]).read_text())
     p["index_path"] = str(out / "index.json")
     p["segmentation"].update(model_dir=str(out / "boundary" / "best"), max_length=64)
     p["titling"]["model_dir"] = str(out / "title" / "best")

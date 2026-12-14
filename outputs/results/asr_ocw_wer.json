@@ -1,0 +1,110 @@
+{
+  "lectures": [
+    {
+      "lecture_id": "6.006-f11-lec16",
+      "lecturer": "Prof. Srini Devadas",
+      "speaker_accent": "unknown",
+      "wer": 0.06976405476259831,
+      "ref_words": 6866,
+      "hyp_words": 6887,
+      "errors": 479,
+      "substitutions": 148,
+      "deletions": 155,
+      "insertions": 176
+    },
+    {
+      "lecture_id": "6.006-s20-lec21",
+      "lecturer": "Prof. Erik Demaine, Dr. Jason Ku, Prof. Justin Solomon",
+      "speaker_accent": "unknown",
+      "wer": 0.0801775147928994,
+      "ref_words": 10140,
+      "hyp_words": 10261,
+      "errors": 813,
+      "substitutions": 324,
+      "deletions": 184,
+      "insertions": 305
+    },
+    {
+      "lecture_id": "6.034-f10-lec16",
+      "lecturer": "Prof. Patrick H. Winston",
+      "speaker_accent": "unknown",
+      "wer": 0.07067342505430847,
+      "ref_words": 6905,
+      "hyp_words": 6943,
+      "errors": 488,
+      "substitutions": 192,
+      "deletions": 129,
+      "insertions": 167
+    },
+    {
+      "lecture_id": "6.0002-f16-lec11",
+      "lecturer": "Prof. Eric Grimson",
+      "speaker_accent": "unknown",
+      "wer": 0.03555150410209663,
+      "ref_words": 9873,
+      "hyp_words": 9848,
+      "errors": 351,
+      "substitutions": 134,
+      "deletions": 121,
+      "insertions": 96
+    },
+    {
+      "lecture_id": "18.650-f16-lec03",
+      "lecturer": "Prof. Philippe Rigollet",
+      "speaker_accent": "unknown",
+      "wer": 0.08912496958884113,
+      "ref_words": 12331,
+      "hyp_words": 12471,
+      "errors": 1099,
+      "substitutions": 527,
+      "deletions": 216,
+      "insertions": 356
+    },
+    {
+      "lecture_id": "18.065-s18-lec06",
+      "lecturer": "Prof. Gilbert Strang",
+      "speaker_accent": "unknown",
+      "wer": 0.06956521739130435,
+      "ref_words": 6095,
+      "hyp_words": 6101,
+      "errors": 424,
+      "substitutions": 146,
+      "deletions": 136,
+      "insertions": 142
+    },
+    {
+      "lecture_id": "18.650-f16-lec04",
+      "lecturer": "Prof. Philippe Rigollet",
+      "speaker_accent": "unknown",
+      "wer": 0.06659133101945273,
+      "ref_words": 12389,
+      "hyp_words": 12357,
+      "errors": 825,
+      "substitutions": 257,
+      "deletions": 300,
+      "insertions": 268
+    },
+    {
+      "lecture_id": "18.s096-iap23-lec01p2",
+      "lecturer": "Prof. Alan Edelman, Prof. Steven G. Johnson",
+      "speaker_accent": "unknown",
+      "wer": 0.15766550522648085,
+      "ref_words": 5740,
+      "hyp_words": 6001,
+      "errors": 905,
+      "substitutions": 232,
+      "deletions": 206,
+      "insertions": 467
+    }
+  ],
+  "corpus_wer": 0.07654359601359133,
+  "by_accent": {
+    "unknown": {
+      "n_lectures": 8,
+      "mean_wer": 0.07988919024224772,
+      "min": 0.03555150410209663,
+      "max": 0.15766550522648085
+    }
+  },
+  "note": "n = lectures per group; descriptive only, no significance claims"
+}

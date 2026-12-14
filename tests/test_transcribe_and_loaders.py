@@ -56,20 +56,15 @@ def test_transcriber_sentences_and_cache(tmp_path, fake_whisper):
     assert CALLS["n"] == 2  # different model -> not reused
 
 
-def test_transcribe_cli_manifest_and_licence_gate(tmp_path, fake_whisper, monkeypatch):
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("transcribe_cli", "scripts/transcribe.py")
-    cli = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(cli)
+def test_transcribe_stage_manifest_and_licence_gate(tmp_path, fake_whisper, run_stages):
     audio = tmp_path / "a.mp4"
     audio.write_bytes(b"x")
     good = {"lecture_id": "ok", "audio_path": str(audio), "video_url": "https://y", "license": "CC BY-NC-SA 4.0",
             "license_evidence_url": "https://ocw", "license_checked_by": "AT", "license_checked_on": "2026-11-01"}
     bad = dict(good, lecture_id="bad", license="All rights reserved")
     (tmp_path / "lectures.yaml").write_text(yaml.safe_dump({"lectures": [good, bad]}))
-    rc = cli.main(["--manifest", str(tmp_path / "lectures.yaml"), "--out", str(tmp_path / "tr"),
-                   "--cache-dir", str(tmp_path / "c"), "--model", "tiny"])
+    rc = run_stages({"run": ["transcribe"], "transcribe": {"whisper": {"model": "tiny"}},
+                     "paths": {"lectures": str(tmp_path / "lectures.yaml"), "transcripts": str(tmp_path / "tr"), "asr_cache": str(tmp_path / "c")}})
     assert rc == 0
     assert (tmp_path / "tr" / "ok.json").exists() and not (tmp_path / "tr" / "bad.json").exists()
     t = json.loads((tmp_path / "tr" / "ok.json").read_text())
@@ -86,3 +81,14 @@ def test_hf_parquet_layout(tmp_path):
     assert len(list(iter_raw_records(tmp_path, "test"))) == 4
     rep = prepare_split(tmp_path, "test", tmp_path / "out")
     assert rep["variants"]["ref"]["videos_kept"] == 4
+
+
+def test_transcribe_stage_single_file_mode(tmp_path, fake_whisper, run_stages):
+    audio = tmp_path / "talk.mp3"
+    audio.write_bytes(b"x")
+    rc = run_stages({"run": ["transcribe"],
+                     "transcribe": {"whisper": {"model": "tiny"}, "audio": {"path": str(audio), "lecture_id": "demo", "video_url": "https://v"}},
+                     "paths": {"lectures": str(tmp_path / "missing.yaml"), "transcripts": str(tmp_path / "tr"), "asr_cache": str(tmp_path / "c")}})
+    assert rc == 0  # no manifest needed
+    t = json.loads((tmp_path / "tr" / "demo.json").read_text())
+    assert t["lecture_id"] == "demo" and t["video_url"] == "https://v" and len(t["sentences"]) == 3

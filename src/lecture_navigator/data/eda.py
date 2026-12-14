@@ -157,7 +157,7 @@ def run_eda(processed_dir: str | Path, out_dir: str | Path, splits=("train", "va
     processed_dir, out_dir = Path(processed_dir), Path(out_dir)
     videos = {sp: load_videos(processed_dir / f"ytseg_{sp}.jsonl") for sp in splits if (processed_dir / f"ytseg_{sp}.jsonl").exists()}
     if not videos:
-        raise FileNotFoundError(f"no ytseg_*.jsonl in {processed_dir}; run scripts/prepare_ytseg.py first")
+        raise FileNotFoundError(f"no ytseg_*.jsonl in {processed_dir}; run the `prepare` stage of scripts/run.py first")
     stats = {sp: describe(v) for sp, v in videos.items()}
     rec = recommendations(stats["train"]) if "train" in stats else None
     result: dict = {"splits": stats, "recommendations": rec}

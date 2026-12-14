@@ -1,0 +1,3 @@
+system,rougeL,rougeL_low,rougeL_high,bertscore_f1,bertscore_f1_low,bertscore_f1_high,words,words_low,words_high
+tfidf,0.16086617962256405,0.15243070766885577,0.16935962151354556,0.1172685867566397,0.10955454097783514,0.12498836075170748,4.175,4.131,4.219
+(creator titles),,,,,,,3.931,,

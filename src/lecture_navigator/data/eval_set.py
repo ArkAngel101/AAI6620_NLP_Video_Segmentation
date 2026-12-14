@@ -4,7 +4,7 @@ validation, the dev/test split and peer-annotation agreement.
 Files (all under ``data/eval/``):
 
     lectures.yaml               manifest: one entry per lecture (see LECTURE_FIELDS)
-    transcripts/<id>.json       schemas.Transcript (written by scripts/transcribe.py)
+    transcripts/<id>.json       schemas.Transcript (written by the `transcribe` stage of scripts/run.py)
     queries_all.jsonl           all ~60 queries (authored by the team)
     queries_{dev,test}.jsonl    20 / 40 split (written ONCE by ``split``; never re-split)
     peer/peer_sheet.csv         15 queries for the second annotator, answers hidden
@@ -48,7 +48,7 @@ LECTURE_FIELDS = {
     "license_checked_by": "who checked",
     "license_checked_on": "YYYY-MM-DD",
     "speaker_accent": "OPTIONAL, only if publicly self-described; otherwise 'unknown'",
-    "reference_transcript": "OPTIONAL path to OCW's own transcript (.txt/.srt/.vtt) for WER",
+    "reference_transcript": "OPTIONAL path to OCW's own transcript (.txt/.srt/.vtt/.pdf) for WER",
 }
 
 
@@ -91,8 +91,11 @@ def load_manifest(path: str | Path = "data/eval/lectures.yaml") -> list[Lecture]
 
 
 def _canon_license(s: str) -> str:
-    s = re.sub(r"\s+", " ", s.upper().replace("CREATIVE COMMONS", "CC").replace("ATTRIBUTION", "BY")).strip()
-    return re.sub(r"\s*\d(\.\d)?\s*$", "", s)  # drop version
+    s = s.upper().replace("CREATIVE COMMONS", "CC").replace("ATTRIBUTION", "BY")
+    # drop qualifiers that don't change the terms ("4.0 International", "3.0 Unported", "License")
+    s = re.sub(r"\b(INTERNATIONAL|UNPORTED|UNIVERSAL|GENERIC|PUBLIC|LICEN[CS]E)\b", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"[\s-]+\d+(\.\d+)?$", "", s)  # drop the version ("4.0"), but keep "CC0"
 
 
 def check_licenses(lectures: list[Lecture]) -> tuple[list[dict], bool]:
@@ -132,7 +135,7 @@ def check_licenses(lectures: list[Lecture]) -> tuple[list[dict], bool]:
 # --------------------------------------------------------------------------------------------
 def load_transcripts(directory: str | Path = "data/eval/transcripts") -> dict[str, Transcript]:
     out = {}
-    for p in sorted(Path(directory).glob("*.json")):
+    for p in sorted(Path(directory).glob("[!_]*.json")):  # skips _transcription_log.json
         t = Transcript(**read_json(p))
         out[t.lecture_id] = t
     return out

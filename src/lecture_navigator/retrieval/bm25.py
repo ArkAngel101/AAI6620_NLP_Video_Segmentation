@@ -23,7 +23,9 @@ class BM25Retriever:
 
     ``rank_bm25.BM25Okapi`` floors negative IDF at ``epsilon * mean_idf``. On a single lecture
     (10-40 segments) many content words occur in > half the segments, so that floor matters;
-    we keep the library default for comparability with published BM25 numbers.
+    we keep the library default for comparability with published BM25 numbers. A matching term
+    can therefore score exactly 0 (IDF is 0 for a term in exactly half the segments) or even less,
+    so "does the segment match the query" is decided on shared terms, never on the score's sign.
     """
 
     name = "bm25"
@@ -32,6 +34,7 @@ class BM25Retriever:
         self.k1, self.b, self.use_title, self.stem = k1, b, use_title, stem
         self.segments: list[Segment] = []
         self._bm25 = None
+        self._terms: list[set[str]] = []
 
     def _tok(self, text: str) -> list[str]:
         return tokenize(text, remove_stopwords=True, do_stem=self.stem)
@@ -44,6 +47,7 @@ class BM25Retriever:
 
         self.segments = list(segments)
         docs = [self._tok(self._doc(s)) for s in self.segments]
+        self._terms = [set(d) for d in docs]
         # BM25Okapi divides by the corpus size and average length; guard empty corpora/docs
         self._bm25 = BM25Okapi([d or ["∅"] for d in docs], k1=self.k1, b=self.b) if docs else None
 
@@ -59,8 +63,12 @@ class BM25Retriever:
         if not self.segments:
             return []
         scores = self.score(query)
-        # stable sort -> ties resolved by position in the lecture (earliest first)
-        order = np.argsort(-scores, kind="stable")[:top_k]
+        q = set(self._tok(query))
+        # stable sort -> ties resolved by position in the lecture (earliest first). Segments
+        # sharing no query term are NOT returned: otherwise a low-overlap query would be padded
+        # with segments in lecture order, crediting BM25 (and RRF fusions that consume it) with
+        # hits it did not earn.
+        order = [i for i in np.argsort(-scores, kind="stable") if q & self._terms[i]][:top_k]
         return to_results(self.segments, scores, order)
 
 

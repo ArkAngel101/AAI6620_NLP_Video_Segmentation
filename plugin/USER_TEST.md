@@ -24,9 +24,9 @@ Lecture Navigator than with what they do today (find-in-transcript + scrubbing)?
 
 ## Running a session
 ```bash
-python scripts/build_baseline_index.py data/eval/transcripts/*.json   # or Bijay's build_index.py
+python scripts/run.py --config configs/eval.yaml   # with run: [baseline_index]; or Bijay's build_index.py
 python scripts/serve.py                                               # API on :8000
-python scripts/serve_plugin.py                                        # static server WITH byte ranges (video seeking)
+python scripts/serve_plugin.py --config configs/eval.yaml             # static server WITH byte ranges (video seeking)
 # open, e.g.:
 http://localhost:8080/plugin/?lecture=A_ID&mode=navigator&participant=P01&tasks=usertest/tasks.json
 http://localhost:8080/plugin/?lecture=B_ID&mode=baseline&participant=P01&tasks=usertest/tasks.json
@@ -45,7 +45,7 @@ conditions, the participant fills in the 10-item SUS for each condition (`sus.cs
 
 ## Analysis
 ```bash
-python scripts/analyze_user_test.py data/usertest/*.json --sus data/usertest/sus.csv
+python scripts/run.py --config configs/eval.yaml   # with run: [user_test]; logs/SUS: paths.user_logs, paths.sus
 ```
 With fewer than ~10 participants, report success rates and times **descriptively** with CIs;
 the Wilcoxon test is printed only for ≥ 5 paired participants and should be framed as indicative.

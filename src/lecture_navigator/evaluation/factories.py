@@ -45,10 +45,11 @@ def resolve_segmenter_params(name: str, cfg: dict, use_tuned: bool = True, overr
     if use_tuned and name in tuned_params(cfg):
         params.update(tuned_params(cfg)[name]["params"])
     params.update(overrides or {})
+    fb = cfg["segmentation"].get("auto_fallback", {"window": 20, "min_len": 5})  # only if the EDA file is missing
     if params.get("window") == "auto":
-        params["window"] = int(rec.get("fixed_window_sentences", 20))
+        params["window"] = int(rec.get("fixed_window_sentences", fb["window"]))
     if params.get("min_len") == "auto":
-        params["min_len"] = int(rec.get("min_segment_sentences", 5))
+        params["min_len"] = int(rec.get("min_segment_sentences", fb["min_len"]))
     if params.pop("use_count_prior", False):
         params["mean_segment_len"] = rec.get("mean_segment_len_sentences")
     return params
@@ -68,14 +69,20 @@ def segment_transcript(seg, t: Transcript) -> list[Segment]:
     return sentences_to_segments(t.lecture_id, t.sentences, starts)
 
 
+def tfidf_titler(cfg: dict):
+    """TF-IDF title baseline with its IDF table fit on YTSeg TRAIN segments (never test)."""
+    from lecture_navigator.titling.tfidf import TfidfTitleGenerator
+
+    return TfidfTitleGenerator.from_train(Path(cfg["paths"]["processed"]) / "ytseg_titles_train.jsonl", seed=cfg["seed"],
+                                          max_docs=cfg.get("titles", {}).get("tfidf_max_docs", 20000))
+
+
 def add_titles(segments_by_lecture: dict[str, list[Segment]], mode: str, cfg: dict) -> None:
     if mode in (None, "", "none"):
         return
     gen: Titler
     if mode == "tfidf":
-        from lecture_navigator.titling.tfidf import TfidfTitleGenerator
-
-        gen = TfidfTitleGenerator()
+        gen = tfidf_titler(cfg)
     elif mode == "t5":
         from lecture_navigator.titling.generate import TitleGenerator
 

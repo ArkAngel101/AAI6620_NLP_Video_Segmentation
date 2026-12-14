@@ -88,7 +88,8 @@ def test_bm25_ranks_topical_segment_first(lecture):
     r.index(segs)
     res = r.search("how are eigenvectors of a matrix computed", top_k=4)
     assert res[0].segment.sent_start == 24
-    assert [x.rank for x in res] == [1, 2, 3, 4]
+    # 1-based consecutive ranks; segments sharing no query term are not returned (no padding)
+    assert [x.rank for x in res] == list(range(1, len(res) + 1))
     assert BM25Retriever().search("anything") == []  # empty index is not an error
 
 
@@ -114,3 +115,72 @@ def test_tfidf_titles(lecture):
     assert len(titles) == 4 and all(titles)
     assert any(w in titles[2].lower() for w in ["eigen", "matrix", "diagonal", "basis", "linear"])
     assert TfidfTitleGenerator().generate([]) == []
+
+
+@pytest.mark.parametrize("smoothing", [1, 2, 3])
+@pytest.mark.parametrize("n", [1, 2, 3, 4, 5, 6])
+def test_texttiling_short_documents_do_not_crash(n, smoothing):
+    # regression: np.convolve(mode="same") returned more values than gaps for short documents
+    starts = TextTilingSegmenter(smoothing=smoothing).segment([f"word{i} alpha beta gamma" for i in range(n)])
+    assert starts[0] == 0 and starts == sorted(set(starts)) and all(0 <= s < max(n, 1) for s in starts)
+
+
+def test_smooth_keeps_length():
+    from lecture_navigator.segmentation.baselines.base import smooth
+
+    for n in range(1, 8):
+        assert smooth(np.arange(n, dtype=float), 3).shape == (n,)
+
+
+def test_select_boundaries_one_segment_means_no_boundary():
+    scores = np.array([0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0], dtype=float)
+    assert select_boundaries(scores, 12, n_segments=1) == [0]
+    assert select_boundaries(scores, 12, n_segments=2) == [0, 10]
+
+
+def test_learned_adapter_reads_context_from_training_config(tmp_path):
+    import lecture_navigator.segmentation.baselines as B
+
+    cfg = tmp_path / "boundary.yaml"
+    cfg.write_text("left_context: 5\nright_context: 2\nmax_length: 128\n")
+    assert B._training_shape(str(cfg), None, None, None) == (5, 2, 128)
+    assert B._training_shape(str(cfg), 1, None, 64) == (1, 2, 64)          # explicit wins
+    assert B._training_shape(str(tmp_path / "missing.yaml"), None, None, None) == (3, 3, 256)
+
+
+def test_bm25_returns_matching_segments_even_with_zero_score():
+    # a term in exactly half the segments has IDF 0 -> score 0, but the segment still matches
+    from lecture_navigator.schemas import Segment
+
+    def seg(i, t):
+        return Segment(segment_id=str(i), lecture_id="L", start=10.0 * i, end=10.0 * i + 9, sent_start=i, sent_end=i + 1, text=t)
+
+    r = BM25Retriever()
+    r.index([seg(0, "alpha one"), seg(1, "alpha two"), seg(2, "beta three"), seg(3, "gamma four")])
+    assert [x.segment.segment_id for x in r.search("alpha", 4)] == ["0", "1"]
+    assert r.search("zebra", 4) == []
+
+
+def test_sentence_encoder_loads_model_once_and_caches_documents(monkeypatch):
+    import sys
+    import types
+
+    from lecture_navigator.segmentation.baselines import embedding as emb
+
+    calls = {"load": 0, "encode": 0}
+
+    class FakeST:
+        def __init__(self, name, device=None):
+            calls["load"] += 1
+
+        def encode(self, texts, **kw):
+            calls["encode"] += 1
+            return np.ones((len(texts), 4), dtype=np.float32)
+
+    monkeypatch.setitem(sys.modules, "sentence_transformers", types.SimpleNamespace(SentenceTransformer=FakeST))
+    monkeypatch.setattr(emb, "_MODELS", {})
+    monkeypatch.setattr(emb, "_EMBEDDINGS", emb.OrderedDict())
+    a, b = emb.SentenceTransformerEncoder("fake"), emb.SentenceTransformerEncoder("fake", cache_docs=1)
+    for enc, texts in [(a, ["x", "y"]), (b, ["x", "y"]), (b, ["z"]), (a, ["x", "y"])]:
+        enc(texts)
+    assert calls == {"load": 1, "encode": 3}  # one load; ["x","y"] cached once, then evicted by ["z"] (cache_docs=1)

@@ -59,16 +59,24 @@ def site():
     smoke = ROOT / "smoke_e2e"
     shutil.rmtree(smoke, ignore_errors=True)
     run = lambda *a: subprocess.run([sys.executable, *a], cwd=ROOT, check=True, capture_output=True)  # noqa: E731
-    run("scripts/make_smoke_data.py", "--out", str(smoke))
-    run("scripts/build_baseline_index.py", *map(str, sorted((smoke / "eval" / "transcripts").glob("*.json"))),
-        "--config", str(smoke / "eval_smoke.yaml"), "--segmenter", "texttiling", "--out", str(smoke / "index.json"))
+    api_port, web_port = _free_port(), _free_port()
+    base = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text())
+    base["smoke"].update(out=str(smoke), tiny_models=False)
+    base["plugin_server"].update(port=web_port, root=str(ROOT))
+    (ROOT / "smoke_e2e.yaml").write_text(yaml.safe_dump(base))
+    run("scripts/make_smoke_data.py", "--config", str(ROOT / "smoke_e2e.yaml"))
+    cfg = yaml.safe_load((smoke / "eval_smoke.yaml").read_text())
+    cfg.update(run=["baseline_index"], plugin_server=base["plugin_server"])
+    cfg["baseline_index"]["segmenter"] = "texttiling"
+    (smoke / "index.yaml").write_text(yaml.safe_dump(cfg))
+    run("scripts/run.py", "--config", str(smoke / "index.yaml"))
+    (ROOT / "smoke_e2e.yaml").unlink()
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=160x90:d=700",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "45", str(smoke / "lec0.mp4")], check=True)
     pipe = yaml.safe_load((ROOT / "configs" / "pipeline.yaml").read_text())
     pipe["index_path"] = str(smoke / "index.json")
     pipe["retrieval"]["default_method"] = "bm25"
     (smoke / "pipeline.yaml").write_text(yaml.safe_dump(pipe))
-    api_port, web_port = _free_port(), _free_port()
     (smoke / "plugin-config.json").write_text(json.dumps({
         "apiBase": f"http://127.0.0.1:{api_port}", "method": "bm25",
         "lectures": [{"lecture_id": "smoke-lec0", "title": "Smoke 0", "video": {"type": "html5", "src": "../smoke_e2e/lec0.mp4"},
@@ -80,7 +88,7 @@ def site():
     procs = [
         subprocess.Popen([sys.executable, "scripts/serve.py", "--port", str(api_port)], cwd=ROOT, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
-        subprocess.Popen([sys.executable, "scripts/serve_plugin.py", "--port", str(web_port)], cwd=ROOT,
+        subprocess.Popen([sys.executable, "scripts/serve_plugin.py", "--config", str(smoke / "index.yaml")], cwd=ROOT,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL),
     ]
     try:

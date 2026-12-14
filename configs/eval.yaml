@@ -1,43 +1,96 @@
-# Evaluation + baselines config (Abhishek). Every experiment script reads this file;
-# CLI flags override individual keys. Hyper-parameters are tuned on YTSeg *val* and the 20
-# *dev* queries only; test numbers are produced once and logged in outputs/results/test_ledger.jsonl.
+# Abhishek's single config. Everything is run with ONE command and changed HERE only:
+#     python scripts/run.py --config configs/eval.yaml
+# `run` lists the stages to execute, in order:
+#   prepare | eda | eval_set | transcribe | segmentation | titles | retrieval | asr_noise |
+#   error_analysis | baseline_index | user_test | collect
+# Hyper-parameters are tuned on YTSeg *val* and the *dev* queries only; every evaluation on a
+# test split is logged in <out_dir>/test_ledger.jsonl.
+run: []                       # stages to run, in order: prepare eda eval_set transcribe segmentation titles retrieval asr_noise error_analysis baseline_index user_test collect
 seed: 42
-n_boot: 10000          # bootstrap resamples (use 1000 for quick iterations)
+n_boot: 10000              # bootstrap resamples for reported CIs
 out_dir: outputs/results
+log_level: INFO
 
 paths:
   processed: data/processed
-  eda: outputs/eda/ytseg_eda.json         # fixed-window N etc. are read from here if present
+  eda: outputs/eda/ytseg_eda.json        # EDA dir = its parent; fixed-window N etc. are read from here
+  tuned: outputs/results/tuned_segmenters.json
+  eval_dir: data/eval                     # license_audit.csv, queries_dev/test.jsonl are written here
   lectures: data/eval/lectures.yaml
   transcripts: data/eval/transcripts
+  media: data/eval/media
+  asr_cache: data/cache/asr
+  query_sheet: data/eval/queries.csv      # filled-in query sheet (eval_set step import-queries)
+  queries_all: data/eval/queries_all.jsonl
   queries_dev: data/eval/queries_dev.jsonl
   queries_test: data/eval/queries_test.jsonl
-  tuned: outputs/results/tuned_segmenters.json
+  peer_sheet: data/eval/peer/peer_sheet.csv
+  peer_answers: data/eval/peer/peer_answers.csv
+  user_logs: data/usertest/*.json         # glob of plugin user-test exports
+  sus: data/usertest/sus.csv              # optional SUS questionnaire
+  index: outputs/index.json               # API index written by baseline_index
+  report_tables: docs/report/results_tables.md
+
+# ---- prepare / eda (YTSeg) ----------------------------------------------------------------
+data:
+  source: hf                 # "hf" (Hugging Face Hub) or a local directory / file
+  splits:                    # split -> transcript variants to write (ref = reference captions)
+    train: [ref]
+    val: [ref]
+    test: [ref, wt, wl]      # wt / wl = YTSeg's Whisper-tiny / -large transcripts (ASR noise)
+  label_convention: auto     # auto | start | end
+  max_videos: null           # random subset per split (null = all)
+  window_size: null          # optional overlapping windows (sentences)
+  window_stride: null
+  titles: true               # also write ytseg_titles_<split>.jsonl
+  streaming: false           # stream from the Hub (low RAM)
+eda:
+  splits: [train, val, test]
+  plots: true
 
 # ---- segmentation (YTSeg) -----------------------------------------------------------------
 segmentation:
+  tune_split: val            # grid-search the methods on this split (null = no tuning; never test)
+  tune_n_boot: 200           # cheap CIs while tuning
+  splits: {val: 300, test: null}   # split -> number of videos to evaluate (null = all)
   tolerance_sentences: 2     # for the secondary F1@+/-2 column; strict F1 is the primary metric
-  max_videos: null           # e.g. 300 for a quick run; null = whole split
+  auto_fallback: {window: 20, min_len: 5}   # used for `auto` values only if the EDA file is missing
   methods:
     fixed: {window: auto}    # auto = median train segment length from EDA
     texttiling: {block_size: 6, smoothing: 1, cutoff: hc, min_len: auto}
     embedding: {window: 3, smoothing: 1, cutoff: hc, min_len: auto,
                 model_name: sentence-transformers/all-MiniLM-L6-v2}
-    learned: {model_dir: outputs/boundary/best, threshold: 0.5, min_len: 10, local_window: 5}
-  # small grids searched on the VALIDATION split by `evaluate_segmentation.py --tune`
+    learned: {model_dir: outputs/boundary/best, threshold: 0.5, min_len: 10, local_window: 5,
+              boundary_config: configs/boundary.yaml}   # context sizes / max_length read from here
   tune_metric: windowdiff    # lower is better
   grid:
     texttiling: {block_size: [4, 6, 10], cutoff: [hc, lc], use_count_prior: [false, true]}
     embedding: {window: [2, 3, 5], cutoff: [hc, lc], use_count_prior: [false, true]}
     learned: {threshold: [0.3, 0.4, 0.5, 0.6, 0.7]}
 
+# ---- titles (YTSeg[Titles]) ---------------------------------------------------------------
+titles:
+  splits: [test]             # val for iterating; test once at the end
+  max_examples: 2000         # BERTScore on all ~13k test titles is slow on CPU
+  bertscore: true
+  bertscore_model: roberta-large
+  t5_model_dir: outputs/title/best
+  tfidf_max_docs: 20000      # train segments used to fit the TF-IDF IDF table
+  example_rows: 200          # rows written to titles_<split>_examples.csv
+  rating_sheet: false        # true: write the blinded manual-rating sheet instead of metrics
+  manual_sample: 30
+  rating_files: []           # filled-in rater CSVs to score against titles_rating_key.csv
+
 # ---- retrieval (MIT OCW queries) ----------------------------------------------------------
 retrieval:
+  split: dev                 # dev while tuning; test once at the end
   tolerance_sec: 15
   top_k: 10                  # MRR cut-off
+  hit_ks: [1, 3, 5]          # Hit@k / Recall@k columns
   titles: none               # none | tfidf | t5 -- keep fixed across an ablation
   segmenters: [fixed_time, texttiling, embedding, learned]
-  fixed_time_seconds: auto   # auto = median YTSeg train chapter duration (EDA), else 180
+  fixed_time_seconds: auto   # auto = median YTSeg train chapter duration (EDA)
+  fixed_time_fallback_seconds: 180
   retrievers: [keyword, bm25, dense, dense_rerank, hybrid]
   baseline: keyword          # paired tests: every system vs this one
   embedding_model: sentence-transformers/all-MiniLM-L6-v2
@@ -45,16 +98,55 @@ retrieval:
   recall_k: 20
   rrf_k: 60
 
-# ---- titles (YTSeg[Titles]) ---------------------------------------------------------------
-titles:
-  max_examples: 2000         # BERTScore on all ~13k test titles is slow on CPU
-  t5_model_dir: outputs/title/best
-  bertscore_model: roberta-large
-  manual_sample: 30
-
 # ---- ASR noise ----------------------------------------------------------------------------
 asr_noise:
-  variants: [wt, wl]         # YTSeg's own Whisper-tiny / Whisper-large transcripts
-  max_videos: 300            # paired subset of the test split (all if null)
+  tasks: [ytseg]             # ytseg | retranscribe (GPU, adds a w<model> variant) | ocw
+  variants: [wt, wl]
+  max_videos: 300            # paired subset of the test split (null = all)
   segmenters: [fixed, texttiling, embedding, learned]
   retriever: bm25            # bm25 keeps the proxy CPU-only; dense also works
+  n_boot: 5000
+  retranscribe: {model: base, n: 100, work_dir: data/cache/ytseg_audio}
+
+# ---- error analysis (retrieval misses) ----------------------------------------------------
+error_analysis:
+  split: dev
+  system: null               # null = best-MRR system
+  near_miss_sec: 60
+  lexical_gap_below: 0.3
+  asr_suspect: {min_len: 6, cutoff: 0.75}
+  examples_per_category: 2
+  excerpt_chars: 300         # transcript excerpt length in the error CSV
+  top1_excerpt_sec: 30       # seconds of transcript shown from the top-1 result
+
+# ---- MIT OCW evaluation-set tooling (the judgment calls stay human) ------------------------
+eval_set:
+  steps: []               # init | check-licenses | import-queries | validate | split | peer-sheet | agreement | context
+  force: false               # init / split: overwrite existing files
+  n_dev: 50
+  split_seed: 2026
+  peer_n: 15
+  peer_seed: 7
+  kappa_bin_sec: 5
+  context_query: null        # query_id for the `context` step
+  context_margin_sec: 30
+
+# ---- Whisper transcription of the OCW lectures --------------------------------------------
+transcribe:
+  audio: null                # single-file mode instead of the manifest: {path: talk.mp3, lecture_id: demo, video_url: null}
+  only: [] # lecture_ids to (re)transcribe; [] = all
+  skip_license_check: false
+  user_agent: "lecture-navigator/0.1 (course project)"
+  download_timeout_sec: 60
+  whisper: {model: small, language: en, beam_size: 5, vad_filter: true, condition_on_previous_text: false,
+            initial_prompt: null, device: auto, compute_type: auto,
+            sentence_opts: {pause_split: 1.5, max_duration: 30.0, max_words: 60, min_words: 4}}
+
+# ---- demo index + user test ---------------------------------------------------------------
+baseline_index: {segmenter: texttiling, fixed_seconds: 180, titles: tfidf}
+user_test: {time_cap_sec: 180, n_boot: 5000, min_pairs_for_test: 5}
+plugin_server: {host: 127.0.0.1, port: 8080, root: .}
+
+# ---- synthetic smoke test (scripts/make_smoke_data.py) ------------------------------------
+smoke: {out: smoke, tiny_models: auto, n_boot: 500, videos: {train: 60, val: 20, test: 20}, lectures: 3,
+        templates: {boundary: configs/boundary.yaml, title: configs/title.yaml, pipeline: configs/pipeline.yaml}}

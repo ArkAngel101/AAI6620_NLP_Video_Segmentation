@@ -1,0 +1,4076 @@
+{
+  "lecture_id": "18.650-f16-lec04",
+  "sentences": [
+    {
+      "text": "The following content is provided under a Creative Commons license.",
+      "start": 0.0,
+      "end": 3.1
+    },
+    {
+      "text": "Your support will help MIT OpenCourseWare continue to offer high -quality educational resources for free.",
+      "start": 3.74,
+      "end": 9.34
+    },
+    {
+      "text": "To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.",
+      "start": 9.98,
+      "end": 19.08
+    },
+    {
+      "text": "124, if I were to repeat this a thousand times.",
+      "start": 20.9,
+      "end": 24.26
+    },
+    {
+      "text": "So every one of those thousand times, I collect 124 data points, and then I do it again and do it again and again, then, in average, the number I should get should be close to the true parameter that I'm looking for.",
+      "start": 24.4,
+      "end": 36.62
+    },
+    {
+      "text": "The fluctuations that are due to the fact that I get different samples every time should somewhat vanish.",
+      "start": 37.18,
+      "end": 41.7
+    },
+    {
+      "text": "And so what I want is to have a small bias, hopefully a zero bias.",
+      "start": 42.14,
+      "end": 46.12
+    },
+    {
+      "text": "If this thing is zero, then we say that the estimator is unbiased,",
+      "start": 46.28,
+      "end": 50.26
+    },
+    {
+      "text": "OK?",
+      "start": 64.37,
+      "end": 65.09
+    },
+    {
+      "text": "So this is definitely a property that we're going to be looking for in an estimator, trying to find them to be unbiased.",
+      "start": 66.21,
+      "end": 71.47
+    },
+    {
+      "text": "But we'll see that it's actually maybe not enough.",
+      "start": 71.47,
+      "end": 73.55
+    },
+    {
+      "text": "So unbiasedness should not be something you lose your sleep over.",
+      "start": 73.93,
+      "end": 77.35
+    },
+    {
+      "text": "Something that's slightly better is the risk.",
+      "start": 78.01,
+      "end": 80.05
+    },
+    {
+      "text": "So really the quadratic risk,",
+      "start": 81.07,
+      "end": 82.81
+    },
+    {
+      "text": "which is expectation of, so if I have an estimator theta hat, I'm going to look at the expectation of theta hat n minus theta squared.",
+      "start": 89.77,
+      "end": 99.35
+    },
+    {
+      "text": "And what we showed last time is that we can actually, by inserting in there, are adding and removing the expectation of theta hat.",
+      "start": 101.41,
+      "end": 108.21
+    },
+    {
+      "text": "We actually get something where this thing can be decomposed as the square of the bias",
+      "start": 108.65,
+      "end": 113.65
+    },
+    {
+      "text": "plus the variance, which is just the expectation of theta hat minus its expectation squared.",
+      "start": 117.28,
+      "end": 124.46
+    },
+    {
+      "text": "And that came from the fact that when I added and removed the expectation of theta hat in there, the cross terms canceled.",
+      "start": 126.38,
+      "end": 132.26
+    },
+    {
+      "text": "So that was the bias squared.",
+      "start": 133.92,
+      "end": 135.48
+    },
+    {
+      "text": "And this is the variance,",
+      "start": 138.35,
+      "end": 139.49
+    },
+    {
+      "text": "OK?",
+      "start": 143.38,
+      "end": 143.7
+    },
+    {
+      "text": "And so for example, if the quadratic risk goes to 0, then that means that theta hat converges to theta in the L2 sense.",
+      "start": 145.04,
+      "end": 153.54
+    },
+    {
+      "text": "And here we know that if we want this to go to 0, since this is the sum of two positive terms, we need to have both the bias that goes to 0 and the variance that goes to 0.",
+      "start": 155.2,
+      "end": 164.2
+    },
+    {
+      "text": "So we need to control both of those things.",
+      "start": 164.26,
+      "end": 165.68
+    },
+    {
+      "text": "And so there is usually an inherent trade it off between getting a small bias and getting a small variance.",
+      "start": 166.24,
+      "end": 172.92
+    },
+    {
+      "text": "If you reduce one too much, then the other one is going to increase or the opposite.",
+      "start": 173.46,
+      "end": 179.2
+    },
+    {
+      "text": "That happens a lot, but not so much actually in this class.",
+      "start": 179.42,
+      "end": 183.26
+    },
+    {
+      "text": "So let's just look at a couple of examples, right?",
+      "start": 183.42,
+      "end": 185.54
+    },
+    {
+      "text": "So I'm planning on, yeah, so",
+      "start": 187.2,
+      "end": 191.04
+    },
+    {
+      "text": "examples.",
+      "start": 195.16,
+      "end": 196.84
+    },
+    {
+      "text": "So if I do, for example, x1, xn that are iid, Bernoulli, and I'm going to write it theta so that we keep the same notation, then theta hat, what is the theta hat that we propose many times?",
+      "start": 198.44,
+      "end": 213.66
+    },
+    {
+      "text": "It's just x bar, right?",
+      "start": 213.84,
+      "end": 214.88
+    },
+    {
+      "text": "xn bar, the average of the xi's.",
+      "start": 215.06,
+      "end": 216.92
+    },
+    {
+      "text": "So what is the bias of this guy?",
+      "start": 218.06,
+      "end": 219.88
+    },
+    {
+      "text": "Well, to know the bias, I just have to remove theta from the expectation.",
+      "start": 220.74,
+      "end": 225.16
+    },
+    {
+      "text": "What is the expectation of xn of xn bar?",
+      "start": 225.16,
+      "end": 228.24
+    },
+    {
+      "text": "Well, by linearity of the expectation, it's just the average of the expectations.",
+      "start": 229.18,
+      "end": 233.26
+    },
+    {
+      "text": "But since all my xi's are burnally with the same theta, then each of this guy is actually equal to theta.",
+      "start": 237.71,
+      "end": 242.59
+    },
+    {
+      "text": "So this thing is actually theta, which means that this is unbiased, right?",
+      "start": 243.65,
+      "end": 247.39
+    },
+    {
+      "text": "OK?",
+      "start": 252.81,
+      "end": 253.01
+    },
+    {
+      "text": "Now, what is the variance of this guy?",
+      "start": 254.29,
+      "end": 256.23
+    },
+    {
+      "text": "OK, so if you forgot the properties of the variance for some of independent random variables.",
+      "start": 262.06,
+      "end": 269.3
+    },
+    {
+      "text": "Now it's time to wake up.",
+      "start": 269.4,
+      "end": 270.42
+    },
+    {
+      "text": "So we have the variance of something that looks like 1 over n sum from i equal 1 to n of xi, right?",
+      "start": 270.62,
+      "end": 279.58
+    },
+    {
+      "text": "So it's of the form, variance of a constant times a random variable.",
+      "start": 281.2,
+      "end": 285.72
+    },
+    {
+      "text": "So the first thing I'm going to do is pull out the constant.",
+      "start": 286.02,
+      "end": 288.48
+    },
+    {
+      "text": "But we know that the variance lives on the square scale.",
+      "start": 289.0,
+      "end": 291.58
+    },
+    {
+      "text": "So when I pull out a constant outside of the variance, it comes out with a square, right?",
+      "start": 291.96,
+      "end": 296.28
+    },
+    {
+      "text": "The variance of a times x is a squared times the variance of x. So this is equal to 1 over n squared times the variance of the sum.",
+      "start": 296.28,
+      "end": 305.94
+    },
+    {
+      "text": "So now we want to always do what we want to do.",
+      "start": 310.35,
+      "end": 313.43
+    },
+    {
+      "text": "So we have the variance of the sum.",
+      "start": 313.61,
+      "end": 315.37
+    },
+    {
+      "text": "We would like somehow to see that this is the sum of the variances.",
+      "start": 315.97,
+      "end": 318.87
+    },
+    {
+      "text": "And in general, we are not allowed to say that, but we are because my xi's are actually independent.",
+      "start": 319.53,
+      "end": 325.33
+    },
+    {
+      "text": "So this is actually equal to 1 over n squared squared sum from i equal 1 to n of the variance of each of the xi.",
+      "start": 326.33,
+      "end": 335.99
+    },
+    {
+      "text": "And that's by independence.",
+      "start": 336.55,
+      "end": 337.47
+    },
+    {
+      "text": "So this is basic probability.",
+      "start": 339.69,
+      "end": 341.35
+    },
+    {
+      "text": "And now, what is the variance of xi?",
+      "start": 342.59,
+      "end": 344.37
+    },
+    {
+      "text": "Where, again, they're all the same distribution.",
+      "start": 344.57,
+      "end": 346.15
+    },
+    {
+      "text": "So the variance of xi is the same as the variance of x1.",
+      "start": 346.43,
+      "end": 348.73
+    },
+    {
+      "text": "And so each of those guys as variance what?",
+      "start": 349.29,
+      "end": 351.47
+    },
+    {
+      "text": "What is the variance of a Bernoulli?",
+      "start": 351.61,
+      "end": 352.65
+    },
+    {
+      "text": "We've said it once.",
+      "start": 352.97,
+      "end": 353.87
+    },
+    {
+      "text": "It's theta times 1 minus theta.",
+      "start": 354.15,
+      "end": 355.73
+    },
+    {
+      "text": "OK?",
+      "start": 355.73,
+      "end": 356.11
+    },
+    {
+      "text": "And so now I'm going to have a sum of n times a constant.",
+      "start": 359.61,
+      "end": 363.23
+    },
+    {
+      "text": "So I get n times the constant divided by n square.",
+      "start": 363.39,
+      "end": 365.51
+    },
+    {
+      "text": "So one of the n is going to cancel.",
+      "start": 365.67,
+      "end": 367.05
+    },
+    {
+      "text": "And so the whole thing here is actually equal to theta 1 minus theta divided by n.",
+      "start": 367.65,
+      "end": 375.07
+    },
+    {
+      "text": "So if I'm interested in the quadratic risk,",
+      "start": 378.23,
+      "end": 380.85
+    },
+    {
+      "text": "and again, I should just say risk because this is the only risk we're going to be actually looking at, yeah, this parenthesis should really stop here.",
+      "start": 387.34,
+      "end": 394.16
+    },
+    {
+      "text": "I really wanted to put quadratic in parenthesis.",
+      "start": 394.16,
+      "end": 400.16
+    },
+    {
+      "text": "So the risk of this guy is what well is the expectation of x bar n minus theta squared.",
+      "start": 401.04,
+      "end": 408.56
+    },
+    {
+      "text": "And we know it's the square of the variance.",
+      "start": 410.64,
+      "end": 413.0
+    },
+    {
+      "text": "So it's the square of the bias, which we know is 0.",
+      "start": 414.84,
+      "end": 417.24
+    },
+    {
+      "text": "So it's 0 squared plus the variance, which is theta 1 plus theta 1 minus theta divided by n.",
+      "start": 417.42,
+      "end": 425.36
+    },
+    {
+      "text": "So it's just theta 1 minus theta divided by n.",
+      "start": 426.98,
+      "end": 432.46
+    },
+    {
+      "text": "So this is just summarizing the performance of an estimator, which is a random variable.",
+      "start": 434.33,
+      "end": 438.51
+    },
+    {
+      "text": "I mean, it's complicated.",
+      "start": 438.75,
+      "end": 439.35
+    },
+    {
+      "text": "If I really wanted to describe it, I would just tell you the entire distribution of this random variable.",
+      "start": 439.55,
+      "end": 446.13
+    },
+    {
+      "text": "But now what I'm doing is I'm saying, well, Well, let's just take this random variable, remove theta from it, and see how small the fluctuations around theta in squared, the squared fluctuations around theta are in expectation.",
+      "start": 447.35,
+      "end": 459.71
+    },
+    {
+      "text": "So that's what the quadratic risk is doing.",
+      "start": 460.79,
+      "end": 462.49
+    },
+    {
+      "text": "And in a way, this decomposition is the sum of the bias square and the variance is really telling you that it is really accounting for the bias, which is, well, even if I had an infinite amount of observation, is this thing doing the right thing?",
+      "start": 463.11,
+      "end": 473.67
+    },
+    {
+      "text": "And the other thing is actually the variance.",
+      "start": 474.11,
+      "end": 475.73
+    },
+    {
+      "text": "And so for a finite number of observations, what are the fluctuations?",
+      "start": 475.73,
+      "end": 478.09
+    },
+    {
+      "text": "And you can see that those things, bias and variance, are actually very different.",
+      "start": 479.69,
+      "end": 483.47
+    },
+    {
+      "text": "So I don't have any colors here, so you're going to have to really follow the order in which I draw those curves.",
+      "start": 483.61,
+      "end": 493.87
+    },
+    {
+      "text": "So let's find, I'm going to give you three candidate estimators.",
+      "start": 494.69,
+      "end": 498.11
+    },
+    {
+      "text": "So estimators for theta.",
+      "start": 509.44,
+      "end": 511.18
+    },
+    {
+      "text": "So the first one is definitely xn -bar.",
+      "start": 515.14,
+      "end": 517.26
+    },
+    {
+      "text": "That will be a good candidate estimator.",
+      "start": 518.0,
+      "end": 520.16
+    },
+    {
+      "text": "The second one is going to be 0.5, because after all, why should I bother if it's actually going to be right?",
+      "start": 520.68,
+      "end": 527.38
+    },
+    {
+      "text": "So for example, if I ask you to predict the score of some candidate in some election, then since you know it's going to be very close to 0.5, you might as well just throw out 0.5, and you're not going to be very far from reality, and it's actually going to cost you zero time and zero",
+      "start": 527.72,
+      "end": 542.58
+    },
+    {
+      "text": "dollars to come up with this.",
+      "start": 542.58,
+      "end": 543.74
+    },
+    {
+      "text": "So sometimes, maybe just a good old guess is actually doing the job for you.",
+      "start": 543.74,
+      "end": 547.82
+    },
+    {
+      "text": "Of course, for presidential elections or something like this, it's not very helpful if your prediction is telling you this, but if it was something different, that would be a good way to generate some close to one half.",
+      "start": 548.74,
+      "end": 560.14
+    },
+    {
+      "text": "For a coin, for example, right?",
+      "start": 560.94,
+      "end": 562.6
+    },
+    {
+      "text": "If I give you a coin, you never know.",
+      "start": 562.7,
+      "end": 564.44
+    },
+    {
+      "text": "Maybe it's slightly biased, but the good guess, just looking at it, inspecting it, maybe there's something crazy happening with the structure of it, you're gonna guess that it's 0.5 without trying to collect information.",
+      "start": 564.52,
+      "end": 573.46
+    },
+    {
+      "text": "And let's find another one which is, well, I have a lot of observations, but I'm recording this couple's kissing, but I have them on a budget.",
+      "start": 574.46,
+      "end": 583.58
+    },
+    {
+      "text": "I don't have time to travel all around the world and collect some people.",
+      "start": 583.78,
+      "end": 586.9
+    },
+    {
+      "text": "So really, I'm just going to look at the first couple and go home.",
+      "start": 587.34,
+      "end": 589.76
+    },
+    {
+      "text": "So my other estimator is just going to be x1.",
+      "start": 589.86,
+      "end": 591.86
+    },
+    {
+      "text": "I just take the first observation, 0, 1, and that's it.",
+      "start": 593.06,
+      "end": 596.12
+    },
+    {
+      "text": "So now I want to actually understand and what the behavior of those guys is.",
+      "start": 597.06,
+      "end": 601.18
+    },
+    {
+      "text": "So we know that for this guy, the bias is 0, and the variance is equal to theta 1 minus theta divided by n. What is the bias of this guy?",
+      "start": 602.22,
+      "end": 621.16
+    },
+    {
+      "text": "0.5, 0.5 minus theta, right?",
+      "start": 622.62,
+      "end": 632.1
+    },
+    {
+      "text": "So the bias 0.5 minus theta, what is the variance of this guy?",
+      "start": 635.02,
+      "end": 640.36
+    },
+    {
+      "text": "What is the variance of 0.5?",
+      "start": 644.61,
+      "end": 645.95
+    },
+    {
+      "text": "0, right?",
+      "start": 647.59,
+      "end": 648.23
+    },
+    {
+      "text": "Just a deterministic number, so there's no fluctuations for this guy.",
+      "start": 649.11,
+      "end": 652.07
+    },
+    {
+      "text": "What is the bias?",
+      "start": 653.05,
+      "end": 653.85
+    },
+    {
+      "text": "Well, x1 is actually, just for simplicity, I can think of it as being x1 bar, the average of itself.",
+      "start": 654.33,
+      "end": 660.25
+    },
+    {
+      "text": "So that wherever I saw an n for this guy, I can replace it by 1, and that will give me my formula.",
+      "start": 660.73,
+      "end": 665.01
+    },
+    {
+      "text": "So the bias is still going to be 0, and the variance is going to be equal to theta 1 minus theta.",
+      "start": 665.01,
+      "end": 670.03
+    },
+    {
+      "text": "OK?",
+      "start": 672.21,
+      "end": 672.45
+    },
+    {
+      "text": "So now I have those three estimators.",
+      "start": 673.11,
+      "end": 674.99
+    },
+    {
+      "text": "Well, if I compare x1 and xn bar, then clearly I have 0 bias in both cases.",
+      "start": 675.99,
+      "end": 682.27
+    },
+    {
+      "text": "That's good.",
+      "start": 682.47,
+      "end": 682.85
+    },
+    {
+      "text": "And I have the variance that's actually n times smaller in the when I use my n observations than when I don't.",
+      "start": 683.61,
+      "end": 688.91
+    },
+    {
+      "text": "So those two guys, on these two fronts, you can actually look at the two numbers and say, well, the first number is the same.",
+      "start": 689.41,
+      "end": 695.33
+    },
+    {
+      "text": "And the second number is better for the other guy.",
+      "start": 695.33,
+      "end": 697.05
+    },
+    {
+      "text": "So I will definitely go for this guy compared to this guy.",
+      "start": 697.17,
+      "end": 699.77
+    },
+    {
+      "text": "So this guy is gone.",
+      "start": 700.29,
+      "end": 701.19
+    },
+    {
+      "text": "But not this guy.",
+      "start": 702.41,
+      "end": 703.33
+    },
+    {
+      "text": "Well, if I look at the bias, the variance is 0.",
+      "start": 703.67,
+      "end": 706.95
+    },
+    {
+      "text": "It's always beating the variance of this guy.",
+      "start": 707.05,
+      "end": 708.79
+    },
+    {
+      "text": "And if I look at the bias, it's actually really not that bad.",
+      "start": 709.41,
+      "end": 711.97
+    },
+    {
+      "text": "That's 0.5 minus theta.",
+      "start": 712.15,
+      "end": 713.81
+    },
+    {
+      "text": "In particular, if theta is 0.5, then this guy is strictly better.",
+      "start": 713.95,
+      "end": 716.51
+    },
+    {
+      "text": "And so you can actually now look at what the quadratic risk looks like.",
+      "start": 717.79,
+      "end": 723.89
+    },
+    {
+      "text": "So here what I'm going to do is I'm going to take my true theta.",
+      "start": 725.21,
+      "end": 727.63
+    },
+    {
+      "text": "So it's going to range between 0 and 1.",
+      "start": 727.77,
+      "end": 729.31
+    },
+    {
+      "text": "And we know that those two things are functions of theta.",
+      "start": 729.63,
+      "end": 731.85
+    },
+    {
+      "text": "So I can only understand them if I plot them as functions of theta.",
+      "start": 731.95,
+      "end": 734.47
+    },
+    {
+      "text": "And so now I'm going to actually plot the y -axis is going to be the risk.",
+      "start": 736.57,
+      "end": 740.65
+    },
+    {
+      "text": "OK?",
+      "start": 742.61,
+      "end": 742.95
+    },
+    {
+      "text": "So what is the risk of the estimator 0.5?",
+      "start": 743.67,
+      "end": 746.31
+    },
+    {
+      "text": "This one is easy.",
+      "start": 746.51,
+      "end": 747.37
+    },
+    {
+      "text": "Well, it's 0 plus the square of 0.5 minus theta.",
+      "start": 747.37,
+      "end": 751.43
+    },
+    {
+      "text": "So we know that that theta is actually going to be 0.",
+      "start": 752.81,
+      "end": 757.27
+    },
+    {
+      "text": "And then it's going to be a square.",
+      "start": 757.65,
+      "end": 758.93
+    },
+    {
+      "text": "So it's 0 is going to be 0.25.",
+      "start": 759.71,
+      "end": 762.05
+    },
+    {
+      "text": "And at 1, it's going to be 0.25 as well.",
+      "start": 764.68,
+      "end": 768.92
+    },
+    {
+      "text": "So it looks like this.",
+      "start": 769.02,
+      "end": 769.74
+    },
+    {
+      "text": "Well, actually, let me put the 0.5 where it should be.",
+      "start": 769.88,
+      "end": 772.54
+    },
+    {
+      "text": "OK, so this here is the risk of 0.5.",
+      "start": 776.63,
+      "end": 782.15
+    },
+    {
+      "text": "I'll write it like this, OK?",
+      "start": 783.29,
+      "end": 784.79
+    },
+    {
+      "text": "So when theta is very close to 0.5, I'm very happy.",
+      "start": 786.23,
+      "end": 789.35
+    },
+    {
+      "text": "When theta gets lower farther, it's a little bit annoying.",
+      "start": 789.49,
+      "end": 792.21
+    },
+    {
+      "text": "And then here, I want to plot the risk of this guy.",
+      "start": 792.99,
+      "end": 795.37
+    },
+    {
+      "text": "So another thing with the risk of this guy is that it will depend on n. So I will just pick some n that I'm happy with just so that I can actually draw a line or a curve.",
+      "start": 796.71,
+      "end": 806.17
+    },
+    {
+      "text": "Otherwise, I'm going to have to plot one curve for value of n. So let's just say, for example, that n is equal to 10.",
+      "start": 806.17,
+      "end": 811.27
+    },
+    {
+      "text": "And so now I need to plot the function theta 1 minus theta divided by 10.",
+      "start": 811.83,
+      "end": 816.29
+    },
+    {
+      "text": "We know that theta 1 minus theta is a curve that goes like this.",
+      "start": 817.17,
+      "end": 820.63
+    },
+    {
+      "text": "It takes value at 1 half.",
+      "start": 820.77,
+      "end": 822.07
+    },
+    {
+      "text": "It takes value 1 quarter.",
+      "start": 822.25,
+      "end": 823.27
+    },
+    {
+      "text": "That's the maximum, and then it's 0 at the end.",
+      "start": 823.43,
+      "end": 825.17
+    },
+    {
+      "text": "So really, if n is equal to 1,",
+      "start": 826.03,
+      "end": 828.53
+    },
+    {
+      "text": "this is what the variance looks like, right?",
+      "start": 832.27,
+      "end": 833.77
+    },
+    {
+      "text": "The bias doesn't count in the risk.",
+      "start": 834.11,
+      "end": 835.75
+    },
+    {
+      "text": "Yeah, sure, can you move here?",
+      "start": 835.75,
+      "end": 841.78
+    },
+    {
+      "text": "All right, are you guys good?",
+      "start": 842.96,
+      "end": 844.74
+    },
+    {
+      "text": "All right, so now I have this picture, and I know I'm going up to 25, and there's a place where those curves cross.",
+      "start": 848.24,
+      "end": 854.52
+    },
+    {
+      "text": "So if you're sure, let's say you're talking about presidential election, you know that those things are going to be really close.",
+      "start": 855.1,
+      "end": 860.18
+    },
+    {
+      "text": "Maybe you're actually better by predicting 0.5 if you know it's not going to go too far.",
+      "start": 860.72,
+      "end": 865.0
+    },
+    {
+      "text": "But that's for one observation.",
+      "start": 865.62,
+      "end": 867.24
+    },
+    {
+      "text": "So that's the risk of x1.",
+      "start": 868.36,
+      "end": 871.22
+    },
+    {
+      "text": "But if I look at the risk of xn, all I'm doing is just crushing this curve down to 0.",
+      "start": 872.38,
+      "end": 878.04
+    },
+    {
+      "text": "So as n increases, it's going to look more and more like this.",
+      "start": 878.78,
+      "end": 881.74
+    },
+    {
+      "text": "It's the same curve divided by n.",
+      "start": 882.4,
+      "end": 884.06
+    },
+    {
+      "text": "And so now I can just start to understand that for different values of thetas, now I'm going to have to be very close to theta is equal to 1 half.",
+      "start": 887.91,
+      "end": 896.11
+    },
+    {
+      "text": "If I want to start saying that xn bar is worse, than the naive estimator is 0.5.",
+      "start": 896.13,
+      "end": 900.79
+    },
+    {
+      "text": "Yeah?",
+      "start": 903.25,
+      "end": 903.45
+    },
+    {
+      "text": "So either you can, well, when you have an unbiased estimator, it's simple.",
+      "start": 914.05,
+      "end": 918.87
+    },
+    {
+      "text": "It's just telling you it's the variance, right?",
+      "start": 919.09,
+      "end": 920.51
+    },
+    {
+      "text": "Because the theta that you have over there is really, right?",
+      "start": 920.59,
+      "end": 923.23
+    },
+    {
+      "text": "So in the definition of the risk, the theta that you have here, if you're unbiased, is really the expectation of theta hat, right?",
+      "start": 923.29,
+      "end": 930.35
+    },
+    {
+      "text": "So that's really just the variance.",
+      "start": 931.23,
+      "end": 932.55
+    },
+    {
+      "text": "So the risk is really telling you how much fluctuations I have around my expectation if I'm in bias, but actually here it's telling you how much fluctuations I have in average around theta.",
+      "start": 933.15,
+      "end": 943.63
+    },
+    {
+      "text": "So if you understand the notion of variance as being, what?",
+      "start": 944.23,
+      "end": 948.11
+    },
+    {
+      "text": "It's like variance on average.",
+      "start": 948.35,
+      "end": 949.19
+    },
+    {
+      "text": "No, it's just like variance.",
+      "start": 949.67,
+      "end": 951.29
+    },
+    {
+      "text": "So when you, I mean if you claim you understand what variance says, it's telling you what is the expected squared fluctuation around the expectation of my random variable, right?",
+      "start": 951.63,
+      "end": 961.53
+    },
+    {
+      "text": "It's just telling you in average how far I'm gonna be And you take the square because you want to cancel the signs.",
+      "start": 961.95,
+      "end": 966.09
+    },
+    {
+      "text": "Otherwise, you're going to get 0.",
+      "start": 966.15,
+      "end": 966.99
+    },
+    {
+      "text": "And here it's saying, well, I really don't care what the expectation of theta hat is.",
+      "start": 967.35,
+      "end": 970.77
+    },
+    {
+      "text": "What I want to get to is theta.",
+      "start": 970.83,
+      "end": 972.19
+    },
+    {
+      "text": "So I'm looking at the expectation of the squared fluctuations around theta itself.",
+      "start": 972.61,
+      "end": 976.19
+    },
+    {
+      "text": "If I'm unbiased, they coincide with the variance.",
+      "start": 976.81,
+      "end": 979.35
+    },
+    {
+      "text": "But if I'm biased, then I have to account for the fact that I'm really not computing the.",
+      "start": 979.47,
+      "end": 983.11
+    },
+    {
+      "text": "OK.",
+      "start": 984.47,
+      "end": 984.83
+    },
+    {
+      "text": "All right.",
+      "start": 987.61,
+      "end": 987.93
+    },
+    {
+      "text": "Are there any questions?",
+      "start": 988.75,
+      "end": 989.47
+    },
+    {
+      "text": "So here, what I really want to illustrate is that the risk itself is a function of theta in most of the times.",
+      "start": 989.67,
+      "end": 993.97
+    },
+    {
+      "text": "And so for different data, some of the matters are going to be better than others.",
+      "start": 994.05,
+      "end": 996.59
+    },
+    {
+      "text": "But there's also the entire range of estimators, those that are really biased.",
+      "start": 997.11,
+      "end": 1000.17
+    },
+    {
+      "text": "But the bias can completely vanish.",
+      "start": 1002.09,
+      "end": 1004.11
+    },
+    {
+      "text": "And so here you see you have no bias, but the variance can be large.",
+      "start": 1004.69,
+      "end": 1008.45
+    },
+    {
+      "text": "Or you have a bias, but the variance is 0.",
+      "start": 1008.87,
+      "end": 1012.31
+    },
+    {
+      "text": "You can actually have this trade off, and you can find things that are in the entire range in general.",
+      "start": 1012.73,
+      "end": 1018.07
+    },
+    {
+      "text": "OK, so those things are actually those trade -offs between bias and variance are usually much better illustrated if we're talking about multivariate parameters.",
+      "start": 1019.89,
+      "end": 1032.19
+    },
+    {
+      "text": "If I actually look at a parameter, which is the mean of some multivariate Gaussian, so an entire vector, then the bias is going to, I can make the bias bigger by making, for example, forcing all the coordinates of my estimator to be the same.",
+      "start": 1032.51,
+      "end": 1045.95
+    },
+    {
+      "text": "So here I'm going to get some bias, But the variance is actually getting much better because I get to average all the coordinates for this guy And so really the bias variance straight off is when you have us multiple parameters to estimate say a vector of parameters a Multivariate parameter is the bias increases when you're trying to",
+      "start": 1046.35,
+      "end": 1064.01
+    },
+    {
+      "text": "pull more information across the different components At the to actually have a lower variance Okay, so the more you average the lower the variance, right?",
+      "start": 1064.01,
+      "end": 1073.13
+    },
+    {
+      "text": "That's exactly what we've illustrated.",
+      "start": 1073.13,
+      "end": 1074.63
+    },
+    {
+      "text": "As n increases, the variance decreases, like 1 over n, or theta 1 minus theta over n. And so this is how it happens in general.",
+      "start": 1074.97,
+      "end": 1080.89
+    },
+    {
+      "text": "In this class, it's mostly one -dimensional parameter estimation, so it's going to be a little harder to illustrate that.",
+      "start": 1081.45,
+      "end": 1086.25
+    },
+    {
+      "text": "But if you do, for example, non -parametric estimation, that's all you do.",
+      "start": 1086.37,
+      "end": 1089.91
+    },
+    {
+      "text": "There's just bias variance straight -offs all the time.",
+      "start": 1090.45,
+      "end": 1093.01
+    },
+    {
+      "text": "And in between, when you have high -dimensional parametric estimation, that happens a lot as well.",
+      "start": 1094.13,
+      "end": 1098.31
+    },
+    {
+      "text": "OK.",
+      "start": 1100.18,
+      "end": 1100.36
+    },
+    {
+      "text": "So I'm just going to go quickly through those two remaining slides because we've actually seen them, but I just wanted you to have somewhere a formal definition of what a confidence interval is.",
+      "start": 1101.74,
+      "end": 1111.98
+    },
+    {
+      "text": "And so we fixed a statistical model for n observations, x1 to xn.",
+      "start": 1112.54,
+      "end": 1118.4
+    },
+    {
+      "text": "The parameter theta here is one -dimensional.",
+      "start": 1118.66,
+      "end": 1120.98
+    },
+    {
+      "text": "Theta is a subset of the real line, and that's why I talk about intervals, right?",
+      "start": 1121.9,
+      "end": 1126.82
+    },
+    {
+      "text": "An interval is a subset of the line.",
+      "start": 1126.96,
+      "end": 1128.42
+    },
+    {
+      "text": "If I had a subset of R2, for example, that would no longer be called an interval but a region, just because we could say a set, but a confidence set, but people like to say confidence region.",
+      "start": 1128.42,
+      "end": 1140.92
+    },
+    {
+      "text": "So an interval is just a one -dimensional confidence region, and it has to be an interval as well.",
+      "start": 1141.86,
+      "end": 1146.0
+    },
+    {
+      "text": "So a confidence interval of level 1 minus alpha.",
+      "start": 1147.1,
+      "end": 1151.26
+    },
+    {
+      "text": "So we refer to the quality of a confidence interval is actually called its level.",
+      "start": 1151.78,
+      "end": 1157.66
+    },
+    {
+      "text": "It takes value 1 minus alpha for some positive alpha.",
+      "start": 1158.08,
+      "end": 1160.8
+    },
+    {
+      "text": "And so the confidence level, the level of the confidence interval is between 0 and 1.",
+      "start": 1160.8,
+      "end": 1166.2
+    },
+    {
+      "text": "The closer to 1 it is, the better the confidence interval, the closer to 0 the worse it is.",
+      "start": 1166.62,
+      "end": 1170.76
+    },
+    {
+      "text": "Okay, and so for any random interval, so a confidence interval is a random interval.",
+      "start": 1171.66,
+      "end": 1177.62
+    },
+    {
+      "text": "The bounds of this interval depends on random data.",
+      "start": 1177.78,
+      "end": 1180.3
+    },
+    {
+      "text": "All right, just like we had x bar plus minus 1 over square root of n, for example, or 2 over square root of n. This X bar was the random thing that would make fluctuate those guys All right And so now I have an interval and now I have its boundaries But now the boundaries are not allowed",
+      "start": 1180.94,
+      "end": 1197.16
+    },
+    {
+      "text": "to depend on my unknown parameter Otherwise, it's not a confidence interval just like an estimator that depends on the unknown parameter is not an estimator All right, the confidence interval has to be something that I can compute once I collect data",
+      "start": 1197.16,
+      "end": 1208.34
+    },
+    {
+      "text": "And so what I want is that so there's this weird notation The fact that I write theta, that i contains theta, that's the probability that i contains theta.",
+      "start": 1209.88,
+      "end": 1219.84
+    },
+    {
+      "text": "You're used to seeing theta belongs to i, but here I really want to emphasize that the randomness is in i. And so the way you actually say it when you read this formula is the probability that i contains theta is at least 1 minus alpha.",
+      "start": 1219.98,
+      "end": 1235.16
+    },
+    {
+      "text": "Alright, so it better be close to 1,",
+      "start": 1236.52,
+      "end": 1239.36
+    },
+    {
+      "text": "right?",
+      "start": 1241.96,
+      "end": 1241.98
+    },
+    {
+      "text": "Because it's really telling you that whatever random variable I'm giving you, my error bars are actually covering the right theta.",
+      "start": 1241.98,
+      "end": 1247.38
+    },
+    {
+      "text": "And I want this to be true.",
+      "start": 1248.88,
+      "end": 1250.08
+    },
+    {
+      "text": "But I want this since I don't know what my confidence, my parameter theta is, I want this to hold true for all possible values of the parameters that nature may have come up with from it.",
+      "start": 1250.94,
+      "end": 1261.24
+    },
+    {
+      "text": "So I want this so there's theta that changes here, so the distribution of the interval is actually changing with theta, hopefully, and theta is changing with this guy.",
+      "start": 1262.44,
+      "end": 1270.64
+    },
+    {
+      "text": "So regardless of the value of theta that I'm getting, I want that the probability that it contains the theta is actually larger than 1 minus alpha.",
+      "start": 1270.64,
+      "end": 1278.96
+    },
+    {
+      "text": "OK, so I'll come back to it in a second.",
+      "start": 1280.22,
+      "end": 1281.76
+    },
+    {
+      "text": "I just want to say that here we can talk about asymptotic level.",
+      "start": 1281.9,
+      "end": 1284.94
+    },
+    {
+      "text": "And that's typically when you use central limit theorem to compute this guy.",
+      "start": 1285.1,
+      "end": 1289.14
+    },
+    {
+      "text": "Then you're not guaranteed that the value is at least 1 minus alpha for every n, but it's actually in the limit larger than 1 minus alpha.",
+      "start": 1289.64,
+      "end": 1298.6
+    },
+    {
+      "text": "So maybe for each fixed n, it's going to be not true, but as n goes to infinity, it's actually going to become true.",
+      "start": 1300.06,
+      "end": 1305.84
+    },
+    {
+      "text": "If you want this to hold for every n, you actually need to use things such as half -things inequality that we described at some point, that hold for every n. So as a rule of thumb, once you, if you use the central limit theorem, you're dealing with a confidence interval with a syntactic level 1 minus alpha, and",
+      "start": 1306.52,
+      "end": 1324.3
+    },
+    {
+      "text": "the reason is because you actually want to get the quintiles of the Gaussian distribution that comes from the central limit here.",
+      "start": 1324.3,
+      "end": 1332.28
+    },
+    {
+      "text": "And if you want to use Huffding, for example, you might actually get away with a confidence interval that's actually true, even non -synthetically, just the regular confidence interval.",
+      "start": 1333.04,
+      "end": 1342.04
+    },
+    {
+      "text": "So this is the formal definition.",
+      "start": 1344.34,
+      "end": 1346.1
+    },
+    {
+      "text": "It's a bit of a mouthful.",
+      "start": 1346.36,
+      "end": 1347.56
+    },
+    {
+      "text": "But the best way to understand them is to build them.",
+      "start": 1348.12,
+      "end": 1350.7
+    },
+    {
+      "text": "Now, at some point I said, and I I think it was part of the homework.",
+      "start": 1351.66,
+      "end": 1355.08
+    },
+    {
+      "text": "So here, I really say the probability that the true parameter belongs to the confidence interval is actually 1 minus alpha.",
+      "start": 1358.12,
+      "end": 1363.54
+    },
+    {
+      "text": "And so that's because here, this confidence interval is still a random variable.",
+      "start": 1364.66,
+      "end": 1368.0
+    },
+    {
+      "text": "Now, if I start plugging in numbers instead of the random variables x1 to xn, I start putting 1, 0, 0, 1, 0, 0, 0, 1, like I did for the case example.",
+      "start": 1368.2,
+      "end": 1376.78
+    },
+    {
+      "text": "Then in this case, the random interval is actually going to be 0.420.65.",
+      "start": 1377.32,
+      "end": 1382.36
+    },
+    {
+      "text": "5, and this guy, the probability that theta belongs to it is not 1 minus alpha.",
+      "start": 1382.36,
+      "end": 1386.84
+    },
+    {
+      "text": "Either 0 if it's not in there, or it's 1 if it's in there.",
+      "start": 1388.0,
+      "end": 1391.0
+    },
+    {
+      "text": "So here is the example that we had.",
+      "start": 1396.58,
+      "end": 1398.92
+    },
+    {
+      "text": "So just let's look back at our favorite example, which is the average of Bernoulli random variables.",
+      "start": 1399.3,
+      "end": 1405.96
+    },
+    {
+      "text": "So we studied that maybe that's the third time already.",
+      "start": 1406.16,
+      "end": 1409.68
+    },
+    {
+      "text": "So the sample average, xn bar, is a strongly consistent estimator of p. That was one of the properties that we wanted.",
+      "start": 1409.68,
+      "end": 1416.46
+    },
+    {
+      "text": "Strongly consistent means that as n goes to infinity, it converges almost surely to the true parameter.",
+      "start": 1417.34,
+      "end": 1422.7
+    },
+    {
+      "text": "That's the strong law of large number.",
+      "start": 1422.96,
+      "end": 1424.22
+    },
+    {
+      "text": "It is consistent also because it's strongly consistent.",
+      "start": 1424.64,
+      "end": 1426.88
+    },
+    {
+      "text": "So it also converges in probability, which makes it consistent.",
+      "start": 1427.08,
+      "end": 1430.66
+    },
+    {
+      "text": "It's unbiased.",
+      "start": 1431.96,
+      "end": 1432.96
+    },
+    {
+      "text": "We've seen that.",
+      "start": 1433.06,
+      "end": 1433.52
+    },
+    {
+      "text": "We've actually computed its quadratic risk.",
+      "start": 1433.92,
+      "end": 1436.58
+    },
+    {
+      "text": "And now what I have is that if I look at thanks to the central limit theorem, we actually did this.",
+      "start": 1437.58,
+      "end": 1442.64
+    },
+    {
+      "text": "We built a confidence interval at level 1 minus alpha, asymptotic level, sorry, asymptotic level 1 minus alpha.",
+      "start": 1442.76,
+      "end": 1451.36
+    },
+    {
+      "text": "And so here, this is how we did it.",
+      "start": 1451.96,
+      "end": 1454.06
+    },
+    {
+      "text": "Let me just go through it again.",
+      "start": 1455.28,
+      "end": 1456.8
+    },
+    {
+      "text": "So we know from the central limit theorem,",
+      "start": 1457.66,
+      "end": 1459.6
+    },
+    {
+      "text": "so the central limit theorem tells us that xn bar minus p divided by square root of p1 minus p, square root of n converges in distribution as n goes to infinity to some standard normal distribution.",
+      "start": 1468.05,
+      "end": 1485.21
+    },
+    {
+      "text": "So what it means is that if I look at the probability under the true p, that square root of n xn bar minus p divided by a square root of p1 minus p is",
+      "start": 1486.97,
+      "end": 1501.27
+    },
+    {
+      "text": "less than q alpha over 2, where this is the definition of the quintile.",
+      "start": 1503.22,
+      "end": 1507.32
+    },
+    {
+      "text": "Then this guy, and I'm actually going to use the same notation, limit as n goes to infinity.",
+      "start": 1507.72,
+      "end": 1515.14
+    },
+    {
+      "text": "This is the same thing.",
+      "start": 1515.4,
+      "end": 1516.34
+    },
+    {
+      "text": "So this is actually going to be equal to 1 minus alpha.",
+      "start": 1516.82,
+      "end": 1521.86
+    },
+    {
+      "text": "That's exactly what I did last time.",
+      "start": 1522.58,
+      "end": 1524.66
+    },
+    {
+      "text": "This is by definition of the quintile of a standard Gaussian and of a limit in distribution.",
+      "start": 1524.66,
+      "end": 1530.88
+    },
+    {
+      "text": "So the probability is computed on this guy.",
+      "start": 1532.46,
+      "end": 1534.82
+    },
+    {
+      "text": "As in the limit converges to the probability computed on this guy, and we know that this is just the probability that the absolute value of sum n01 is less than q alpha over 2.",
+      "start": 1535.56,
+      "end": 1544.64
+    },
+    {
+      "text": "OK?",
+      "start": 1545.9,
+      "end": 1546.06
+    },
+    {
+      "text": "And so in particular, if it's equal, then I can put some larger than or equal to, u, which guarantees my asymptotic confidence level.",
+      "start": 1547.46,
+      "end": 1556.84
+    },
+    {
+      "text": "And now you just solve for p. So this is equivalent to the limit as n goes to infinity of the probability that theta is between xn bar minus q alpha over 2 1 divided by time square root of p1 minus p divided by square root of n, xn bar plus",
+      "start": 1557.42,
+      "end": 1588.22
+    },
+    {
+      "text": "q alpha over 2 square root of p1 minus p divided by square root of n is larger than or equal to 1 minus alpha.",
+      "start": 1588.22,
+      "end": 1598.26
+    },
+    {
+      "text": "And so there you go.",
+      "start": 1598.82,
+      "end": 1599.76
+    },
+    {
+      "text": "I have my confidence interval,",
+      "start": 1599.84,
+      "end": 1601.12
+    },
+    {
+      "text": "except that's not, right?",
+      "start": 1603.37,
+      "end": 1604.53
+    },
+    {
+      "text": "We just said that the bounds of a confidence interval may not depend on the unknown parameter, and here they do.",
+      "start": 1605.35,
+      "end": 1611.01
+    },
+    {
+      "text": "And so we actually came up with two ways of getting rid of this.",
+      "start": 1612.31,
+      "end": 1615.15
+    },
+    {
+      "text": "Since we only need this thing, so this thing, as we said, is really equal, every time I'm going to make this guy smaller and this guy larger, I'm only going to increase the probability.",
+      "start": 1615.87,
+      "end": 1624.37
+    },
+    {
+      "text": "And so what we do is we actually just take the largest possible value for p1 minus p, which makes the interval as large as possible.",
+      "start": 1625.09,
+      "end": 1631.51
+    },
+    {
+      "text": "OK, and so now I have this.",
+      "start": 1632.37,
+      "end": 1634.09
+    },
+    {
+      "text": "I just do one of the two tricks.",
+      "start": 1635.27,
+      "end": 1636.95
+    },
+    {
+      "text": "I replace p1 minus p by their upper bound, which is one quarter.",
+      "start": 1637.05,
+      "end": 1642.49
+    },
+    {
+      "text": "OK, as we said, p1 minus p, the function looks like this.",
+      "start": 1644.43,
+      "end": 1647.75
+    },
+    {
+      "text": "So I just take the value here at 1 half.",
+      "start": 1648.39,
+      "end": 1650.87
+    },
+    {
+      "text": "Or I can use Slutsky and say that if I replace p by x xn bar, that it's the same as just replacing p by xn bar here.",
+      "start": 1651.39,
+      "end": 1660.87
+    },
+    {
+      "text": "And by Slutsky, we know that this is actually converging also to some standard Gaussian.",
+      "start": 1665.57,
+      "end": 1670.45
+    },
+    {
+      "text": "We've seen that when we saw Slutsky as an example.",
+      "start": 1679.28,
+      "end": 1681.62
+    },
+    {
+      "text": "And so those two things, actually, just because I'm taking the limit and I'm only caring about the asymptotic confidence level, I can actually just plug in consistent quantities in there, such as xn bar where I don't have a p, and that gives me another confidence interval.",
+      "start": 1683.96,
+      "end": 1696.9
+    },
+    {
+      "text": "All right, so this by now, hopefully, after doing it three times, you should really, really be comfortable with just creating this confidence interval, right?",
+      "start": 1699.0,
+      "end": 1709.74
+    },
+    {
+      "text": "We did it three times in class.",
+      "start": 1709.84,
+      "end": 1711.08
+    },
+    {
+      "text": "I think you probably did it another couple of times in your homework.",
+      "start": 1711.24,
+      "end": 1714.16
+    },
+    {
+      "text": "So just make sure you're comfortable with this.",
+      "start": 1714.66,
+      "end": 1716.26
+    },
+    {
+      "text": "All right, that's one of the basic things you would wanna know.",
+      "start": 1716.5,
+      "end": 1718.56
+    },
+    {
+      "text": "Are there any questions?",
+      "start": 1719.52,
+      "end": 1720.64
+    },
+    {
+      "text": "So we're, yes.",
+      "start": 1721.06,
+      "end": 1721.46
+    },
+    {
+      "text": "So that's not Slutsky, right?",
+      "start": 1732.58,
+      "end": 1733.96
+    },
+    {
+      "text": "OK?",
+      "start": 1733.96,
+      "end": 1734.0
+    },
+    {
+      "text": "So Slutsky tells you that if you, Slutsky is about combining two types of convergence, right?",
+      "start": 1741.38,
+      "end": 1746.38
+    },
+    {
+      "text": "So Slutsky tells you that if you actually have one xn that converges to x in distribution and yn that converges to y in probability, then you can actually multiply xn and yn and get that the limit in distribution is the product of x and y, where where x is now a constant, okay?",
+      "start": 1746.52,
+      "end": 1767.96
+    },
+    {
+      "text": "And here we have the constant which is one, okay?",
+      "start": 1768.34,
+      "end": 1771.78
+    },
+    {
+      "text": "So, but I did that already, right?",
+      "start": 1771.96,
+      "end": 1773.7
+    },
+    {
+      "text": "Using Slutsky to replace it for the, to replace pn, p by xn bar, we've done that last time.",
+      "start": 1774.94,
+      "end": 1781.46
+    },
+    {
+      "text": "Maybe a couple of times ago actually.",
+      "start": 1782.18,
+      "end": 1783.6
+    },
+    {
+      "text": "Yeah, that's correct.",
+      "start": 1784.08,
+      "end": 1789.67
+    },
+    {
+      "text": "So of course the answer, the short answer is no.",
+      "start": 1797.83,
+      "end": 1800.67
+    },
+    {
+      "text": "For, so here's how I would, you would go about thinking about which method that it better, right?",
+      "start": 1803.53,
+      "end": 1807.97
+    },
+    {
+      "text": "So there's always the more conservative method.",
+      "start": 1808.33,
+      "end": 1810.19
+    },
+    {
+      "text": "The first one, the only thing you're losing is the rate of convergence of the central limit theorem, right?",
+      "start": 1810.69,
+      "end": 1816.29
+    },
+    {
+      "text": "So it's the central limit, if n is large enough so that the central limit theorem approximation is very good, then that's all you're gonna be losing, right?",
+      "start": 1816.65,
+      "end": 1824.27
+    },
+    {
+      "text": "Of course, the price to pay is that your confidence interval is wider than it would be if you were to use slatsky for this particular problem, right, so typically wider.",
+      "start": 1824.65,
+      "end": 1831.79
+    },
+    {
+      "text": "Actually, it is always wider, all right?",
+      "start": 1832.47,
+      "end": 1834.45
+    },
+    {
+      "text": "And so because XN bar, one minus XN bar is always less than one quarter as well.",
+      "start": 1834.45,
+      "end": 1840.05
+    },
+    {
+      "text": "And so that's the first thing.",
+      "start": 1840.91,
+      "end": 1845.77
+    },
+    {
+      "text": "So Slutsky basically adds your relying on the central limit, your relying on the asymptotics again.",
+      "start": 1845.93,
+      "end": 1852.93
+    },
+    {
+      "text": "Now of course, you don't want to be conservative because you actually want to squeeze as much from your data as you can, right?",
+      "start": 1853.49,
+      "end": 1859.77
+    },
+    {
+      "text": "So it depends on how comfortable and how critical it is for you to put valid error bars, right?",
+      "start": 1859.91,
+      "end": 1866.25
+    },
+    {
+      "text": "If they're valid in the asymptotics, then maybe you're actually gonna go with Fletzky, so it actually gives you slightly narrow or confidence intervals, and so you feel like you're a little more, you have a more precise answer.",
+      "start": 1866.35,
+      "end": 1877.51
+    },
+    {
+      "text": "Now if you really need to be super conservative, then you're actually gonna go with P1 minus P. Actually, if you need to be even more conservative, you are gonna go with Huffding, so you don't even have to rely on the asymptotic level at all, but then your confidence interval becomes twice as wide and twice as wide and",
+      "start": 1877.89,
+      "end": 1895.05
+    },
+    {
+      "text": "it becomes wider and wider as you go, right?",
+      "start": 1895.05,
+      "end": 1896.81
+    },
+    {
+      "text": "So, depends on, I mean there's a lot of that in statistics which is gauging how critical it is for you to output valid error bounds or if they're really just here to be indicative of the precision of the estimator that you gave from a more qualitative perspective.",
+      "start": 1897.69,
+      "end": 1913.85
+    },
+    {
+      "text": "Yeah, so here there's basically a bunch of errors.",
+      "start": 1918.24,
+      "end": 1920.28
+    },
+    {
+      "text": "There's one that's so there's a theorem called various and that qualifies how far this probability is from 1 minus alpha, but the constants are terrible, so it's not very helpful, but it tells you as n grows how small this thing is grows, it becomes smaller.",
+      "start": 1920.98,
+      "end": 1937.9
+    },
+    {
+      "text": "And then for Slutsky, again, you're multiplying something that converges by something that fluctuates around 1, so you need to understand how this thing fluctuates.",
+      "start": 1938.28,
+      "end": 1945.76
+    },
+    {
+      "text": "It's now, there's something that shows up is basically, what is the slope of the function 1 over square root of x1 minus x around the value you're interested in?",
+      "start": 1945.76,
+      "end": 1956.94
+    },
+    {
+      "text": "And so if this function is super sharp, then small fluctuations of xn bar around its expectation are going to lead to really high fluctuations of the function itself, right?",
+      "start": 1957.52,
+      "end": 1966.74
+    },
+    {
+      "text": "So if you're looking at, if you have f of xn bar and f around, say, the true p, if f is really sharp like that, then if you move a little bit here, then you're going to move really a lot on the y -axis.",
+      "start": 1967.48,
+      "end": 1983.02
+    },
+    {
+      "text": "So that's what the function here, the function you're interested in is 1 over square root of x1 minus x, right?",
+      "start": 1983.34,
+      "end": 1989.44
+    },
+    {
+      "text": "So what does this function look like around the point where you think p is the true parameter?",
+      "start": 1989.54,
+      "end": 1992.9
+    },
+    {
+      "text": "It's derivative, really, is what matters.",
+      "start": 1996.73,
+      "end": 1998.51
+    },
+    {
+      "text": "OK?",
+      "start": 1999.69,
+      "end": 1999.91
+    },
+    {
+      "text": "Any other question?",
+      "start": 2001.37,
+      "end": 2002.27
+    },
+    {
+      "text": "OK, so it's important because now we're to the real, you know, let's do some hardcore computation type of things.",
+      "start": 2004.92,
+      "end": 2010.42
+    },
+    {
+      "text": "All right, so in this chapter, we're going to talk about maximum likelihood estimation.",
+      "start": 2011.1,
+      "end": 2020.28
+    },
+    {
+      "text": "Who has already seen maximum likelihood estimation,",
+      "start": 2023.97,
+      "end": 2026.53
+    },
+    {
+      "text": "OK?",
+      "start": 2029.16,
+      "end": 2029.44
+    },
+    {
+      "text": "And who knows what a convex function is,",
+      "start": 2029.96,
+      "end": 2033.02
+    },
+    {
+      "text": "OK?",
+      "start": 2035.22,
+      "end": 2035.5
+    },
+    {
+      "text": "So we'll do a little bit of a reminders on those things.",
+      "start": 2036.24,
+      "end": 2040.72
+    },
+    {
+      "text": "So those things are, when we do maximum likelihood estimation, and likelihood is a function, So we need to maximize a function.",
+      "start": 2040.86,
+      "end": 2047.1
+    },
+    {
+      "text": "That's basically what we need to do.",
+      "start": 2047.36,
+      "end": 2048.76
+    },
+    {
+      "text": "And if I give you a function, you need to know how to maximize this function.",
+      "start": 2049.26,
+      "end": 2052.2
+    },
+    {
+      "text": "Sometimes you have closed form solutions.",
+      "start": 2052.56,
+      "end": 2054.02
+    },
+    {
+      "text": "You can take the derivative and put set a equal to 0 and solve it.",
+      "start": 2054.2,
+      "end": 2057.2
+    },
+    {
+      "text": "But sometimes you actually need to resort to algorithms to do that.",
+      "start": 2057.9,
+      "end": 2061.44
+    },
+    {
+      "text": "And there's an entire industry doing that.",
+      "start": 2061.54,
+      "end": 2063.58
+    },
+    {
+      "text": "And we'll briefly touch upon it, but this is definitely not the focus of this class.",
+      "start": 2064.0,
+      "end": 2068.82
+    },
+    {
+      "text": "OK, so before diving directly into the definition of the likelihood and what is the definition of the maximum likelihood estimator, what I'm going to try to do is to give you an insight for what we're actually doing when we do maximum likelihood estimation.",
+      "start": 2070.12,
+      "end": 2086.88
+    },
+    {
+      "text": "So remember, we have a model on the sample space E and some candidate distributions p theta.",
+      "start": 2088.42,
+      "end": 2096.5
+    },
+    {
+      "text": "And really, your goal is to estimate a true theta star, the one that generated some data x1 to xn in an IID fashion.",
+      "start": 2097.54,
+      "end": 2105.2
+    },
+    {
+      "text": "But this theta star is really a proxy for us to know that we actually understand the distribution itself.",
+      "start": 2106.22,
+      "end": 2111.66
+    },
+    {
+      "text": "The goal of knowing theta star is so that you can actually know what p theta star is.",
+      "start": 2111.96,
+      "end": 2116.84
+    },
+    {
+      "text": "Otherwise it has, well, sometimes we said it has some meaning itself, but really you want to know what the distribution is.",
+      "start": 2117.64,
+      "end": 2122.9
+    },
+    {
+      "text": "And so your goal is to actually come up with a distribution, hopefully that comes from the family p theta that's close to p theta star.",
+      "start": 2123.42,
+      "end": 2131.64
+    },
+    {
+      "text": "So in a way, what does it mean to have two distributions that are close?",
+      "start": 2134.72,
+      "end": 2139.02
+    },
+    {
+      "text": "It means that when you compute probabilities on one distributions, you should have the same probability on the other distribution, pretty much.",
+      "start": 2139.16,
+      "end": 2145.94
+    },
+    {
+      "text": "So what we can do is say, well, now I have two candidate distributions.",
+      "start": 2146.62,
+      "end": 2150.54
+    },
+    {
+      "text": "So theta hat leads to a candidate distribution p theta hat.",
+      "start": 2158.98,
+      "end": 2163.42
+    },
+    {
+      "text": "And this is the true theta star that leads to the true distribution p theta star according to which my data was drawn.",
+      "start": 2163.98,
+      "end": 2170.46
+    },
+    {
+      "text": "That's my candidate.",
+      "start": 2171.62,
+      "end": 2172.72
+    },
+    {
+      "text": "As a statistician, I'm supposed to come up with a good candidate.",
+      "start": 2175.7,
+      "end": 2178.84
+    },
+    {
+      "text": "And this is the truth.",
+      "start": 2179.42,
+      "end": 2180.18
+    },
+    {
+      "text": "And what I want is that if you actually give me the distribution,",
+      "start": 2183.76,
+      "end": 2187.4
+    },
+    {
+      "text": "then I want when I'm computing probabilities for this guy, I know what the probabilities for the other guys are.",
+      "start": 2189.08,
+      "end": 2193.84
+    },
+    {
+      "text": "And so really what I want is that if I compute, say, probability under theta hat of some interval AB,",
+      "start": 2193.84,
+      "end": 2202.46
+    },
+    {
+      "text": "it should be pretty close to the probability under theta star of AB.",
+      "start": 2204.26,
+      "end": 2209.14
+    },
+    {
+      "text": "And more generally, if I want to take the union of two intervals, I want this to be true.",
+      "start": 2211.33,
+      "end": 2215.39
+    },
+    {
+      "text": "If I take just half lines, I want this to be true from 0 to infinity, for example, things like this.",
+      "start": 2215.43,
+      "end": 2220.27
+    },
+    {
+      "text": "I want this to be true for all of them at once.",
+      "start": 2220.71,
+      "end": 2222.45
+    },
+    {
+      "text": "And so what I do is that I write a for a probability event.",
+      "start": 2222.99,
+      "end": 2226.79
+    },
+    {
+      "text": "And I want that p hat of a is close to p star of a for any event a in the sample space.",
+      "start": 2227.27,
+      "end": 2233.41
+    },
+    {
+      "text": "Does that sound like a reasonable goal for a statistician?",
+      "start": 2235.11,
+      "end": 2237.87
+    },
+    {
+      "text": "OK, so in particular, if I want those to be close, I want the absolute value of their difference to be close to 0.",
+      "start": 2238.81,
+      "end": 2243.55
+    },
+    {
+      "text": "And this turns out to be, if I want this to hold for all possible a's, I have all possible events.",
+      "start": 2245.69,
+      "end": 2252.95
+    },
+    {
+      "text": "So I'm going to actually maximize over these events.",
+      "start": 2253.45,
+      "end": 2255.87
+    },
+    {
+      "text": "And I'm going to look at the worst possible event on which theta hat can depart from theta star.",
+      "start": 2255.95,
+      "end": 2260.85
+    },
+    {
+      "text": "And so rather than defining it specifically for theta hat and theta star, I'm just going to say, well, if you give me two probability measures, p theta and p theta prime, I want to know how close they are.",
+      "start": 2261.13,
+      "end": 2272.69
+    },
+    {
+      "text": "Well, if I want to measure how close they are by how they can defer when I measure the probability of some event.",
+      "start": 2273.03,
+      "end": 2280.77
+    },
+    {
+      "text": "I'm just looking at the absolute value of the difference of the probabilities and I'm just maximizing over the worst possible event that might actually make them defer.",
+      "start": 2281.31,
+      "end": 2290.13
+    },
+    {
+      "text": "Agreed?",
+      "start": 2291.05,
+      "end": 2291.61
+    },
+    {
+      "text": "That's a pretty strong notion.",
+      "start": 2292.57,
+      "end": 2294.11
+    },
+    {
+      "text": "So if the total variation between theta and theta prime is small, then it means that for all possible a's that you give me, then And p theta of a is going to be close to p theta prime of a.",
+      "start": 2294.47,
+      "end": 2306.09
+    },
+    {
+      "text": "So because, let's say, I just found a bound on the total variation distance, which is 0.01.",
+      "start": 2309.01,
+      "end": 2315.51
+    },
+    {
+      "text": "So that means that this is going to be larger than the max over a of p theta minus p theta prime of a,",
+      "start": 2322.08,
+      "end": 2333.18
+    },
+    {
+      "text": "which means that for any a,",
+      "start": 2340.47,
+      "end": 2342.33
+    },
+    {
+      "text": "Actually, let me write p theta hat and p theta star, like we said, theta hat and theta star.",
+      "start": 2344.21,
+      "end": 2349.83
+    },
+    {
+      "text": "And so if I have a boundary on the total variation, which is 0.01, that means that p theta hat,",
+      "start": 2350.67,
+      "end": 2356.71
+    },
+    {
+      "text": "every time I compute a probability on p theta hat, it's basically in the interval p theta star of A, the one that I really wanted to compute, plus or minus 0.01.",
+      "start": 2358.94,
+      "end": 2372.8
+    },
+    {
+      "text": "1.",
+      "start": 2372.8,
+      "end": 2372.94
+    },
+    {
+      "text": "This has nothing to do with confidence interval.",
+      "start": 2374.76,
+      "end": 2376.6
+    },
+    {
+      "text": "It's just telling me how far I am from the value I'm actually trying to compute.",
+      "start": 2376.76,
+      "end": 2379.52
+    },
+    {
+      "text": "And that's true for all a. And that's key.",
+      "start": 2380.92,
+      "end": 2384.68
+    },
+    {
+      "text": "That's where this max comes into play.",
+      "start": 2384.78,
+      "end": 2386.28
+    },
+    {
+      "text": "It just says, I want this bound to hold for all possible a's at once.",
+      "start": 2387.36,
+      "end": 2390.7
+    },
+    {
+      "text": "So this is actually a very well -known distance between probability measures.",
+      "start": 2394.72,
+      "end": 2399.16
+    },
+    {
+      "text": "It's the total variation distance.",
+      "start": 2399.34,
+      "end": 2400.58
+    },
+    {
+      "text": "It's extremely central into probabilistic analysis.",
+      "start": 2400.58,
+      "end": 2403.64
+    },
+    {
+      "text": "And it essentially tells you that every time, if two probability distributions are closed, then it means that every time a computer probability under p theta, but I really actually have data from p theta prime, then the error is no larger than the total variation.",
+      "start": 2404.64,
+      "end": 2419.34
+    },
+    {
+      "text": "OK.",
+      "start": 2421.7,
+      "end": 2421.92
+    },
+    {
+      "text": "So this is maybe not the most convenient way of defining a distance.",
+      "start": 2424.54,
+      "end": 2430.43
+    },
+    {
+      "text": "I mean, how are you going to, in reality, how are you going to compute this maximum of all possible events?",
+      "start": 2430.75,
+      "end": 2435.47
+    },
+    {
+      "text": "I mean, it's just crazy, right?",
+      "start": 2435.67,
+      "end": 2436.61
+    },
+    {
+      "text": "There's an infinite number of them.",
+      "start": 2436.69,
+      "end": 2437.87
+    },
+    {
+      "text": "It's much larger than the number of intervals, for example.",
+      "start": 2438.51,
+      "end": 2441.11
+    },
+    {
+      "text": "So it's a bit annoying.",
+      "start": 2441.29,
+      "end": 2442.03
+    },
+    {
+      "text": "And so there's actually a way to compress it by just looking at the basically function distance or vector distance between probability mass functions or probability density functions.",
+      "start": 2442.99,
+      "end": 2453.83
+    },
+    {
+      "text": "OK, so I'm going to start with the discrete version of the total variation.",
+      "start": 2455.17,
+      "end": 2458.95
+    },
+    {
+      "text": "So throughout this chapter, I will make the difference between discrete random variables and continuous random variables.",
+      "start": 2458.95,
+      "end": 2466.65
+    },
+    {
+      "text": "It really doesn't matter.",
+      "start": 2467.45,
+      "end": 2468.47
+    },
+    {
+      "text": "All it means is that when I talk about discrete, I will talk about probability mass functions.",
+      "start": 2468.81,
+      "end": 2472.41
+    },
+    {
+      "text": "And when I talk about continuous, I will talk about probability density functions.",
+      "start": 2472.69,
+      "end": 2475.79
+    },
+    {
+      "text": "When I talk about probability mass functions, I talk about sums.",
+      "start": 2476.47,
+      "end": 2480.81
+    },
+    {
+      "text": "And when I talk about probability density functions, I talk about integrals.",
+      "start": 2481.49,
+      "end": 2485.89
+    },
+    {
+      "text": "But they're all the same thing, really.",
+      "start": 2486.53,
+      "end": 2488.79
+    },
+    {
+      "text": "OK?",
+      "start": 2489.29,
+      "end": 2489.45
+    },
+    {
+      "text": "So let's start with the probability mass function, right?",
+      "start": 2489.99,
+      "end": 2492.45
+    },
+    {
+      "text": "Everybody remembers what the probability mass function of a discrete random variable is.",
+      "start": 2492.55,
+      "end": 2495.97
+    },
+    {
+      "text": "This is the function that tells me for each possible value that it can take, the probability that it takes this value.",
+      "start": 2497.63,
+      "end": 2504.73
+    },
+    {
+      "text": "All right, so the probability mass function,",
+      "start": 2505.45,
+      "end": 2507.75
+    },
+    {
+      "text": "PMF is just the function for all x in the sample space This tells me the probability that my random variable is equal to this little value.",
+      "start": 2509.93,
+      "end": 2522.75
+    },
+    {
+      "text": "And I will denote it by p sub theta of x. So what I want is, of course, that the sum of the probabilities is 1.",
+      "start": 2523.49,
+      "end": 2532.11
+    },
+    {
+      "text": "And I want them to be non -negative.",
+      "start": 2537.14,
+      "end": 2538.96
+    },
+    {
+      "text": "Actually, typically, we will assume that they're positive.",
+      "start": 2540.28,
+      "end": 2542.6
+    },
+    {
+      "text": "Otherwise, we can just remove this x from the sample space.",
+      "start": 2542.98,
+      "end": 2545.94
+    },
+    {
+      "text": "And so then I have the tool variation distance.",
+      "start": 2546.9,
+      "end": 2550.56
+    },
+    {
+      "text": "I mean, it's supposed to be the maximum overall sets of subsets of E, such that the probability of theta minus of A minus probability of theta prime of A, it's complicated.",
+      "start": 2551.04,
+      "end": 2563.7
+    },
+    {
+      "text": "But really, there's this beautiful formula that tells me that if I look at the total variation between p theta and p theta prime, it's actually equal to just 1 half of the sum for all x in E of the absolute difference between",
+      "start": 2563.92,
+      "end": 2578.22
+    },
+    {
+      "text": "p theta x and p theta prime of x. OK?",
+      "start": 2582.34,
+      "end": 2587.74
+    },
+    {
+      "text": "So that's something you can compute.",
+      "start": 2591.99,
+      "end": 2593.51
+    },
+    {
+      "text": "If I give you two probability mass functions, you can compute this immediately.",
+      "start": 2593.61,
+      "end": 2597.45
+    },
+    {
+      "text": "But if I give you just the densities and the original distribution, the original definition where you have to max over all possible events, it's not clear you're going to be able to do that very quickly.",
+      "start": 2599.25,
+      "end": 2609.93
+    },
+    {
+      "text": "all right so this is really the the one you can work with but the other one is really telling you what it's doing for you it's controlling the difference of probabilities you can compute on any event but here is just telling you well if you do it for each simple event it's act little acts it's actually simple",
+      "start": 2610.53,
+      "end": 2626.99
+    },
+    {
+      "text": "now if we have continuous random variables right so by the way I didn't mention but discrete means a Bernoulli binomial but not only those that have finite support, like Bernoulli's support of size 2, binomial NP as support of size n. And there's n possible values it can take, but also Poisson.",
+      "start": 2626.99,
+      "end": 2647.93
+    },
+    {
+      "text": "Poisson distribution can take an infinite number of values, all the positive integers, non -negative integers.",
+      "start": 2648.35,
+      "end": 2654.27
+    },
+    {
+      "text": "And so now we have also the continuous ones, such as Gaussian, exponential, and what characterizes those guys is that they have a probability density.",
+      "start": 2655.73,
+      "end": 2662.29
+    },
+    {
+      "text": "So the density, remember, the way I use my density is when I want to compute the probability of belonging to some event a, the probability that x fall into some subset of the real line a, is simply the integral of the density on this set.",
+      "start": 2663.85,
+      "end": 2679.39
+    },
+    {
+      "text": "That's the famous area under the curve thing.",
+      "start": 2680.01,
+      "end": 2682.21
+    },
+    {
+      "text": "So since for each possible value, the probability that x, so I hope you remember that stuff, That's just probably something that you must remember from probability.",
+      "start": 2684.11,
+      "end": 2698.99
+    },
+    {
+      "text": "But essentially, we know that the probability that x is equal to little x is 0 for a continuous random variable for all possible x's.",
+      "start": 2699.19,
+      "end": 2705.87
+    },
+    {
+      "text": "There's just none of them that actually gets weight.",
+      "start": 2706.49,
+      "end": 2708.47
+    },
+    {
+      "text": "So what we have to do is to describe the fact that it's in some little region.",
+      "start": 2708.87,
+      "end": 2712.21
+    },
+    {
+      "text": "So the probability that it's in some interval, say AB, b,",
+      "start": 2712.93,
+      "end": 2715.97
+    },
+    {
+      "text": "this is the integral between a and b of f theta of x dx.",
+      "start": 2718.22,
+      "end": 2724.1
+    },
+    {
+      "text": "So I have this density such as the Gaussian one and the probability that I belong to the interval a, b is just the area under the curve between a and b.",
+      "start": 2725.24,
+      "end": 2733.34
+    },
+    {
+      "text": "If you don't remember that, please take immediate remedy.",
+      "start": 2736.48,
+      "end": 2742.2
+    },
+    {
+      "text": "So this function f, just like p, is non -negative.",
+      "start": 2744.14,
+      "end": 2748.22
+    },
+    {
+      "text": "And rather than summing to one, it integrates to one when I integrate it over the entire sample space E. And now the tool variation, well, it takes basically the same form.",
+      "start": 2748.98,
+      "end": 2757.86
+    },
+    {
+      "text": "I said that you essentially replace sums by integrals when you're dealing with densities.",
+      "start": 2758.0,
+      "end": 2763.14
+    },
+    {
+      "text": "And here it's just saying, rather than having half of the sum of the absolute values, you have half of the integral of the absolute value of the difference.",
+      "start": 2763.32,
+      "end": 2770.22
+    },
+    {
+      "text": "Again, if I give you two densities, and if you're not too bad at calculus, this, which you will often be because there's lots of them you can actually not compute.",
+      "start": 2771.46,
+      "end": 2780.96
+    },
+    {
+      "text": "But if I give you, for example, two Gaussian densities, exponential minus x square, blah, blah, blah, and I say, just compute the total variation distance, you could actually write it as an integral.",
+      "start": 2781.42,
+      "end": 2790.5
+    },
+    {
+      "text": "Now, whether you can actually reduce this integral to some particular number is another story, but you could technically do it, right?",
+      "start": 2790.96,
+      "end": 2797.76
+    },
+    {
+      "text": "And so now, so you have actually a handle on this thing, you could technically ask Mathematica, whereas asking Mathematica to take the max overall possible events is going to be difficult.",
+      "start": 2798.66,
+      "end": 2807.18
+    },
+    {
+      "text": "So the total variation has some properties.",
+      "start": 2809.58,
+      "end": 2813.42
+    },
+    {
+      "text": "Just so let's keep on the board the definition that involves, say, the densities.",
+      "start": 2815.1,
+      "end": 2824.02
+    },
+    {
+      "text": "So think Gaussian in your mind.",
+      "start": 2825.24,
+      "end": 2826.82
+    },
+    {
+      "text": "And you have two Gaussians, one with mean theta and one with mean theta prime.",
+      "start": 2826.9,
+      "end": 2830.7
+    },
+    {
+      "text": "I'm looking at a total variation between those two guys.",
+      "start": 2830.7,
+      "end": 2832.8
+    },
+    {
+      "text": "So if I look at Tv between p theta and p theta prime, this is equal to 1 half of the integral between f theta, f theta prime.",
+      "start": 2834.94,
+      "end": 2849.94
+    },
+    {
+      "text": "And when I don't write it, so I don't write x dx, but it's there, and then I integrate over e. So what is this thing doing for me?",
+      "start": 2851.06,
+      "end": 2859.84
+    },
+    {
+      "text": "It's just saying, well, if I have, so think of two Gaussians.",
+      "start": 2859.84,
+      "end": 2862.26
+    },
+    {
+      "text": "For example, I have one that's here and one that's here.",
+      "start": 2862.32,
+      "end": 2864.8
+    },
+    {
+      "text": "So this is, let's say, f theta, f theta prime.",
+      "start": 2867.3,
+      "end": 2870.34
+    },
+    {
+      "text": "This guy is doing what?",
+      "start": 2871.52,
+      "end": 2872.54
+    },
+    {
+      "text": "It's computing the absolute value of the difference between f theta and f theta prime.",
+      "start": 2872.7,
+      "end": 2877.4
+    },
+    {
+      "text": "So you can check for yourself that graphically, this I can represent as an area not under the curve, but",
+      "start": 2877.8,
+      "end": 2886.28
+    },
+    {
+      "text": "between the curves.",
+      "start": 2888.0,
+      "end": 2888.98
+    },
+    {
+      "text": "So this is this guy.",
+      "start": 2890.08,
+      "end": 2891.16
+    },
+    {
+      "text": "This guy is really the integral of the absolute value.",
+      "start": 2897.01,
+      "end": 2899.47
+    },
+    {
+      "text": "So this thing here, this area, this is two times the total variation.",
+      "start": 2899.95,
+      "end": 2903.83
+    },
+    {
+      "text": "The scaling, one half really doesn't matter.",
+      "start": 2907.86,
+      "end": 2909.7
+    },
+    {
+      "text": "It's just if I want to have an actual correspondence between the maximum and the other guy, I have to do this.",
+      "start": 2909.92,
+      "end": 2916.28
+    },
+    {
+      "text": "OK?",
+      "start": 2917.94,
+      "end": 2918.12
+    },
+    {
+      "text": "So this is what it looks like.",
+      "start": 2919.54,
+      "end": 2921.12
+    },
+    {
+      "text": "So we have this definition.",
+      "start": 2921.18,
+      "end": 2922.18
+    },
+    {
+      "text": "And so we have a couple of properties that come into this.",
+      "start": 2924.84,
+      "end": 2927.8
+    },
+    {
+      "text": "The first one is that it's symmetric.",
+      "start": 2927.8,
+      "end": 2929.6
+    },
+    {
+      "text": "TV of p theta and p theta prime is the same as the TV between p theta prime and p theta.",
+      "start": 2929.82,
+      "end": 2934.8
+    },
+    {
+      "text": "Well, that's pretty obvious from this definition, right?",
+      "start": 2935.66,
+      "end": 2938.54
+    },
+    {
+      "text": "I just flip those two.",
+      "start": 2939.58,
+      "end": 2940.6
+    },
+    {
+      "text": "I get the same number.",
+      "start": 2940.8,
+      "end": 2941.58
+    },
+    {
+      "text": "It's actually also true if I take the maximum.",
+      "start": 2942.02,
+      "end": 2943.96
+    },
+    {
+      "text": "Those things are completely symmetric in theta and theta prime.",
+      "start": 2945.14,
+      "end": 2947.76
+    },
+    {
+      "text": "You can just flip them.",
+      "start": 2948.68,
+      "end": 2949.5
+    },
+    {
+      "text": "It's non -negative.",
+      "start": 2950.48,
+      "end": 2951.32
+    },
+    {
+      "text": "Is that clear to everyone that this thing is non -negative?",
+      "start": 2951.72,
+      "end": 2953.86
+    },
+    {
+      "text": "I integrate an absolute value.",
+      "start": 2955.36,
+      "end": 2958.58
+    },
+    {
+      "text": "So this thing is going to give me some non -negative number.",
+      "start": 2959.72,
+      "end": 2962.36
+    },
+    {
+      "text": "And so if I integrate this non -negative number, it's going to be a non -negative number.",
+      "start": 2962.6,
+      "end": 2965.32
+    },
+    {
+      "text": "The fact also that it's an area tells me that it's going to be non -negative.",
+      "start": 2966.44,
+      "end": 2970.1
+    },
+    {
+      "text": "The nice thing is that if TV is equal to 0, then the two distribution, the two probabilities are the same.",
+      "start": 2972.26,
+      "end": 2981.48
+    },
+    {
+      "text": "That means that for every a, p theta of a is equal to p theta prime of a. Now there's two ways to see that.",
+      "start": 2982.02,
+      "end": 2990.14
+    },
+    {
+      "text": "The first one is to say that if this integral is equal to 0, that means that for almost all x, f theta is equal to f theta prime.",
+      "start": 2990.64,
+      "end": 2998.08
+    },
+    {
+      "text": "The only way I can integrate a non -negative function and get 0 is that it fits 0 pretty much everywhere.",
+      "start": 2998.2,
+      "end": 3003.0
+    },
+    {
+      "text": "And so what it means is that the two densities have to be the same pretty much everywhere, which which means that the distributions are the same.",
+      "start": 3005.0,
+      "end": 3011.26
+    },
+    {
+      "text": "But this is not really the way you want to do this because you have to understand what pretty much everywhere means, which I should really say almost everywhere.",
+      "start": 3011.6,
+      "end": 3018.44
+    },
+    {
+      "text": "That's the formal way of saying it.",
+      "start": 3018.68,
+      "end": 3019.92
+    },
+    {
+      "text": "But let's go to this definition, which is gone.",
+      "start": 3020.38,
+      "end": 3025.32
+    },
+    {
+      "text": "OK.",
+      "start": 3025.76,
+      "end": 3025.82
+    },
+    {
+      "text": "Yeah, that's the one here.",
+      "start": 3026.46,
+      "end": 3027.3
+    },
+    {
+      "text": "The max of those two guys, if this maximum is equal to 0, I have a maximum of non -negative numbers.",
+      "start": 3028.56,
+      "end": 3037.28
+    },
+    {
+      "text": "They're absolute values, right?",
+      "start": 3037.42,
+      "end": 3038.5
+    },
+    {
+      "text": "Their maximum is equal to 0.",
+      "start": 3038.5,
+      "end": 3040.58
+    },
+    {
+      "text": "Well, they better be all equal to 0, because if 1 is not equal to 0, then the maximum is not equal to 0.",
+      "start": 3041.62,
+      "end": 3046.36
+    },
+    {
+      "text": "So those two guys, for the maximum to be equal to 0, then each of the individual absolute values have to be equal to 0, which means that the probability here is equal to this probability here for every event a.",
+      "start": 3047.4,
+      "end": 3059.8
+    },
+    {
+      "text": "So those two things, this is nice.",
+      "start": 3063.34,
+      "end": 3065.64
+    },
+    {
+      "text": "That's called definiteness.",
+      "start": 3065.88,
+      "end": 3067.64
+    },
+    {
+      "text": "The tau variation equal to 0 implies that p theta is equal to p theta prime.",
+      "start": 3067.64,
+      "end": 3071.98
+    },
+    {
+      "text": "So that's really some notion of distance, right?",
+      "start": 3072.1,
+      "end": 3073.98
+    },
+    {
+      "text": "That's what we want.",
+      "start": 3074.26,
+      "end": 3074.94
+    },
+    {
+      "text": "If this thing's being small, implied that p theta could be all over the place compared to p theta prime, that would not help very much.",
+      "start": 3075.84,
+      "end": 3082.12
+    },
+    {
+      "text": "Now, there's also the triangle inequality that follows immediately from the triangle inequality inside this guy, right?",
+      "start": 3084.08,
+      "end": 3092.42
+    },
+    {
+      "text": "If I squeeze in some f theta prime prime in there, I'm going to use the triangle inequality and get the triangle inequality for the whole thing.",
+      "start": 3092.66,
+      "end": 3098.98
+    },
+    {
+      "text": "OK?",
+      "start": 3100.56,
+      "end": 3100.78
+    },
+    {
+      "text": "Yeah.",
+      "start": 3101.64,
+      "end": 3101.94
+    },
+    {
+      "text": "I'll do it for you now.",
+      "start": 3109.93,
+      "end": 3110.81
+    },
+    {
+      "text": "OK?",
+      "start": 3111.33,
+      "end": 3111.51
+    },
+    {
+      "text": "So let's just prove that those two things are actually giving me the same definition.",
+      "start": 3114.09,
+      "end": 3118.09
+    },
+    {
+      "text": "All right?",
+      "start": 3121.04,
+      "end": 3121.22
+    },
+    {
+      "text": "So what I'm going to do is I'm actually going to start with the second one.",
+      "start": 3121.3,
+      "end": 3123.88
+    },
+    {
+      "text": "And I'm going to start with the density version.",
+      "start": 3124.48,
+      "end": 3126.82
+    },
+    {
+      "text": "But as an exercise, you can do it for the PMF version if you prefer.",
+      "start": 3126.94,
+      "end": 3130.78
+    },
+    {
+      "text": "So I'm going to start with the fact that f,",
+      "start": 3131.48,
+      "end": 3133.8
+    },
+    {
+      "text": "OK?",
+      "start": 3139.85,
+      "end": 3140.11
+    },
+    {
+      "text": "So I'm going to write f of g, so I don't have to write f and g. So think of this as being f sub theta.",
+      "start": 3140.11,
+      "end": 3146.37
+    },
+    {
+      "text": "And think of this guy as being f sub theta prime.",
+      "start": 3146.63,
+      "end": 3148.95
+    },
+    {
+      "text": "I just don't want to have to write indices all the time.",
+      "start": 3149.13,
+      "end": 3151.15
+    },
+    {
+      "text": "So I'm going to start with this thing, the integral of f of x minus g of x dx.",
+      "start": 3152.01,
+      "end": 3157.51
+    },
+    {
+      "text": "The first thing I'm going to do is this is an absolute value.",
+      "start": 3158.75,
+      "end": 3161.17
+    },
+    {
+      "text": "So either the number in the absolute value is positive and I actually kept it like that, or it's negative and I flipped it sine.",
+      "start": 3161.83,
+      "end": 3168.11
+    },
+    {
+      "text": "OK, so let's just split between those two cases.",
+      "start": 3168.11,
+      "end": 3170.69
+    },
+    {
+      "text": "So this thing is equal to 1 half.",
+      "start": 3171.37,
+      "end": 3173.09
+    },
+    {
+      "text": "The integral of, so let me actually write the set A star as being the set of x's such that f of x",
+      "start": 3173.63,
+      "end": 3184.09
+    },
+    {
+      "text": "is larger than g of x.",
+      "start": 3185.79,
+      "end": 3187.43
+    },
+    {
+      "text": "So that's the set on which the difference is going to be positive or the difference is going to be negative.",
+      "start": 3189.09,
+      "end": 3193.51
+    },
+    {
+      "text": "Right?",
+      "start": 3193.51,
+      "end": 3193.77
+    },
+    {
+      "text": "So this, again, is equivalent to f of x minus g of x is positive.",
+      "start": 3194.25,
+      "end": 3200.87
+    },
+    {
+      "text": "All right?",
+      "start": 3201.43,
+      "end": 3201.65
+    },
+    {
+      "text": "OK, everybody agrees.",
+      "start": 3203.25,
+      "end": 3204.27
+    },
+    {
+      "text": "So this is the set I'm interested in.",
+      "start": 3204.47,
+      "end": 3206.15
+    },
+    {
+      "text": "So now I'm going to split my integral into two parts, in A star.",
+      "start": 3208.8,
+      "end": 3213.88
+    },
+    {
+      "text": "So on A star, f is larger than g. So the absolute value is just the difference itself.",
+      "start": 3214.36,
+      "end": 3220.24
+    },
+    {
+      "text": "So here I put parenthesis rather than absolute value.",
+      "start": 3225.09,
+      "end": 3227.81
+    },
+    {
+      "text": "And then I have plus 1 half of the integral on the complement.",
+      "start": 3227.81,
+      "end": 3233.67
+    },
+    {
+      "text": "What are you guys used to to write the complement?",
+      "start": 3234.13,
+      "end": 3235.91
+    },
+    {
+      "text": "To the c or the bar?",
+      "start": 3236.91,
+      "end": 3238.43
+    },
+    {
+      "text": "To the c?",
+      "start": 3240.61,
+      "end": 3241.05
+    },
+    {
+      "text": "OK, and so here on the complement, then f is less than g. So this is actually really g of x minus f of x dx.",
+      "start": 3244.87,
+      "end": 3255.01
+    },
+    {
+      "text": "OK, everybody's with me here?",
+      "start": 3257.42,
+      "end": 3258.6
+    },
+    {
+      "text": "So I just said, I mean, those are just just rewriting what the definition of the absolute value is.",
+      "start": 3259.54,
+      "end": 3264.5
+    },
+    {
+      "text": "OK, so now there's nice things that I know about f and g. And the two nice things is that the integral of f is equal to 1, and the integral of g is equal to 1.",
+      "start": 3273.24,
+      "end": 3282.72
+    },
+    {
+      "text": "This implies that the integral of f minus g is equal to what?",
+      "start": 3285.87,
+      "end": 3291.61
+    },
+    {
+      "text": "Zero.",
+      "start": 3293.41,
+      "end": 3293.75
+    },
+    {
+      "text": "And so now that means that if I I want to just go from the integral here on a complement to the integral on a, or on a star complement to the integral on a star.",
+      "start": 3295.89,
+      "end": 3308.07
+    },
+    {
+      "text": "I just have to flip the sign.",
+      "start": 3308.67,
+      "end": 3310.15
+    },
+    {
+      "text": "So that implies that an integral on a star complement of g of x minus f of x dx, this is simply equal to the integral on a star of f of x minus g of x dx,",
+      "start": 3311.49,
+      "end": 3329.42
+    },
+    {
+      "text": "OK?",
+      "start": 3333.99,
+      "end": 3334.21
+    },
+    {
+      "text": "All right, so now this guy becomes this guy over there.",
+      "start": 3340.8,
+      "end": 3344.2
+    },
+    {
+      "text": "So I have 1 half of this plus 1 half of the same guy.",
+      "start": 3345.84,
+      "end": 3349.26
+    },
+    {
+      "text": "So that means that 1 half of the integral between f minus g absolute value, so that was my original definition.",
+      "start": 3349.86,
+      "end": 3358.7
+    },
+    {
+      "text": "This thing is actually equal to the integral on a star",
+      "start": 3359.68,
+      "end": 3362.58
+    },
+    {
+      "text": "of f of x minus g of x dx, OK?",
+      "start": 3364.22,
+      "end": 3372.14
+    },
+    {
+      "text": "And this is simply equal to p of a star.",
+      "start": 3373.78,
+      "end": 3379.8
+    },
+    {
+      "text": "So say pf of a star minus pg of a star,",
+      "start": 3381.12,
+      "end": 3385.42
+    },
+    {
+      "text": "OK?",
+      "start": 3389.44,
+      "end": 3389.68
+    },
+    {
+      "text": "Which one is larger than the other one?",
+      "start": 3394.05,
+      "end": 3395.61
+    },
+    {
+      "text": "It is.",
+      "start": 3403.5,
+      "end": 3403.86
+    },
+    {
+      "text": "just look at this board what the",
+      "start": 3403.86,
+      "end": 3408.36
+    },
+    {
+      "text": "first one has to be larger because this thing is actually equal to a non -negative number okay",
+      "start": 3409.92,
+      "end": 3413.98
+    },
+    {
+      "text": "so now I have this absolute value of two things and so I'm closer to the actual definition but I still need to show you that this thing is the maximum value right so this is is definitely, at most,",
+      "start": 3417.38,
+      "end": 3431.83
+    },
+    {
+      "text": "the maximum over A of pf of A minus pg of A. That's certainly true,",
+      "start": 3433.61,
+      "end": 3442.45
+    },
+    {
+      "text": "right?",
+      "start": 3444.11,
+      "end": 3444.29
+    },
+    {
+      "text": "We agree with this?",
+      "start": 3444.97,
+      "end": 3445.69
+    },
+    {
+      "text": "Because this is just for one specific A, and I'm bounding it by the maximum over all possible A's.",
+      "start": 3447.52,
+      "end": 3453.32
+    },
+    {
+      "text": "So that's clearly true.",
+      "start": 3454.34,
+      "end": 3455.76
+    },
+    {
+      "text": "So now I have to go the other way around.",
+      "start": 3456.84,
+      "end": 3458.56
+    },
+    {
+      "text": "I have to show you that the max is actually this guy, a star.",
+      "start": 3458.56,
+      "end": 3462.9
+    },
+    {
+      "text": "So why would that be true?",
+      "start": 3464.0,
+      "end": 3465.44
+    },
+    {
+      "text": "Well, let's just inspect this thing over there.",
+      "start": 3465.54,
+      "end": 3467.88
+    },
+    {
+      "text": "So we want to show that if I take any other a in this integral, then this guy, a star, it's actually going to decrease its value.",
+      "start": 3468.86,
+      "end": 3474.96
+    },
+    {
+      "text": "So we have this function.",
+      "start": 3476.32,
+      "end": 3477.48
+    },
+    {
+      "text": "I'm going to call this function delta.",
+      "start": 3477.68,
+      "end": 3478.92
+    },
+    {
+      "text": "And what we have is, so let's say this function looks like this.",
+      "start": 3482.08,
+      "end": 3484.82
+    },
+    {
+      "text": "Now it's the difference between two densities.",
+      "start": 3484.92,
+      "end": 3486.54
+    },
+    {
+      "text": "It doesn't have to integrate.",
+      "start": 3486.78,
+      "end": 3488.64
+    },
+    {
+      "text": "It doesn't have to be non -negative, but it certainly has to integrate to 0.",
+      "start": 3488.64,
+      "end": 3492.28
+    },
+    {
+      "text": "And so now I take this thing.",
+      "start": 3495.19,
+      "end": 3497.17
+    },
+    {
+      "text": "And the A star, what is the set A star here?",
+      "start": 3498.45,
+      "end": 3501.19
+    },
+    {
+      "text": "The set A star is the set over which the function delta is non -negative, right?",
+      "start": 3502.13,
+      "end": 3507.31
+    },
+    {
+      "text": "So that's just the definition.",
+      "start": 3516.41,
+      "end": 3517.25
+    },
+    {
+      "text": "A star was the set over which f minus g was positive, and f minus g was just called delta.",
+      "start": 3517.51,
+      "end": 3523.25
+    },
+    {
+      "text": "So what it means is that what I'm really integrating is delta on this set.",
+      "start": 3524.11,
+      "end": 3529.89
+    },
+    {
+      "text": "So it's this area under the curve, just on the positive things.",
+      "start": 3530.69,
+      "end": 3534.57
+    },
+    {
+      "text": "Agreed?",
+      "start": 3535.13,
+      "end": 3535.43
+    },
+    {
+      "text": "So now let's just make some tiny variations around this guy.",
+      "start": 3537.64,
+      "end": 3542.34
+    },
+    {
+      "text": "If I take A to be larger than A star,",
+      "start": 3543.2,
+      "end": 3546.28
+    },
+    {
+      "text": "right?",
+      "start": 3547.96,
+      "end": 3548.1
+    },
+    {
+      "text": "So let me add, for example, this part here.",
+      "start": 3548.18,
+      "end": 3550.2
+    },
+    {
+      "text": "That means that when I compute my integral, I'm removing this area under the curve, right?",
+      "start": 3552.69,
+      "end": 3557.93
+    },
+    {
+      "text": "It's negative.",
+      "start": 3558.05,
+      "end": 3558.43
+    },
+    {
+      "text": "The integral here is negative.",
+      "start": 3558.43,
+      "end": 3559.67
+    },
+    {
+      "text": "So if I start adding something to a, the value goes lower.",
+      "start": 3560.27,
+      "end": 3564.01
+    },
+    {
+      "text": "If I start removing something from a, like, say, this guy, I'm actually removing this value from the integral.",
+      "start": 3565.01,
+      "end": 3571.25
+    },
+    {
+      "text": "So there's no way I'm actually stuck.",
+      "start": 3572.31,
+      "end": 3574.13
+    },
+    {
+      "text": "This a star is the one that actually maximizes the integral of this function.",
+      "start": 3574.37,
+      "end": 3578.61
+    },
+    {
+      "text": "All right, so we use the fact fact that for any function,",
+      "start": 3579.57,
+      "end": 3585.74
+    },
+    {
+      "text": "say, delta, the integral over A of delta is",
+      "start": 3589.35,
+      "end": 3596.89
+    },
+    {
+      "text": "less than the integral over the set of x's such that delta of x is non -negative of delta of x dx.",
+      "start": 3599.29,
+      "end": 3607.61
+    },
+    {
+      "text": "And that's an obvious fact, just by picture, say.",
+      "start": 3609.78,
+      "end": 3613.1
+    },
+    {
+      "text": "And that's true for all A.",
+      "start": 3614.22,
+      "end": 3619.16
+    },
+    {
+      "text": "It's actually equal.",
+      "start": 3634.92,
+      "end": 3636.1
+    },
+    {
+      "text": "We know that the integral of f minus g, the integral of delta is 0, so there's actually exactly the same area above and below.",
+      "start": 3636.1,
+      "end": 3645.34
+    },
+    {
+      "text": "But yeah, you're right, you could go to the extreme cases, you're right.",
+      "start": 3647.91,
+      "end": 3651.93
+    },
+    {
+      "text": "No, it's actually still be true, even if this was a constant, that would still be true.",
+      "start": 3657.49,
+      "end": 3662.33
+    },
+    {
+      "text": "Here I never use the fact that the integral is equal to 0,",
+      "start": 3662.43,
+      "end": 3664.79
+    },
+    {
+      "text": "okay?",
+      "start": 3669.07,
+      "end": 3669.29
+    },
+    {
+      "text": "I could shift this function by 1 so that the integral of delta is equal to 1 and it would still be true that it's maximized when I take a to be the set where it's positive.",
+      "start": 3671.44,
+      "end": 3681.9
+    },
+    {
+      "text": "Just need to make sure that there's some place where it is but that's about it.",
+      "start": 3685.18,
+      "end": 3689.68
+    },
+    {
+      "text": "Okay, of course we used this before when we made this thing but just the last argument this last fact does not require that.",
+      "start": 3690.12,
+      "end": 3699.46
+    },
+    {
+      "text": "Okay, all right so now we have this notion of okay",
+      "start": 3701.04,
+      "end": 3707.17
+    },
+    {
+      "text": "so we have this notion of distance between probably measures right I mean these things are exactly what's if I were to be in a formal math class and I said here are the axioms that a distance should satisfy those are exactly these things if it's not satisfying this thing it's called pseudo distance or quasi distance or just",
+      "start": 3712.84,
+      "end": 3733.15
+    },
+    {
+      "text": "metric or nothing at all honestly okay so it's a distance it's symmetric non -negative have equal to 0 if and only if the two arguments are equal, and it satisfies the triangle inequality, all right?",
+      "start": 3733.15,
+      "end": 3744.93
+    },
+    {
+      "text": "And so that means that we have this actual total variation distance between probability distributions.",
+      "start": 3745.65,
+      "end": 3750.41
+    },
+    {
+      "text": "And here is now a statistical strategy to implement our goal.",
+      "start": 3751.03,
+      "end": 3756.35
+    },
+    {
+      "text": "Remember, our goal was to spit out a theta hat which was closed such that p theta hat was close to p theta star.",
+      "start": 3756.49,
+      "end": 3764.53
+    },
+    {
+      "text": "So hopefully, we're trying to minimize the total variation distance between p theta hat and p theta star.",
+      "start": 3765.91,
+      "end": 3770.87
+    },
+    {
+      "text": "Now, we cannot do that because just by this slide, if we wanted to do that directly, we would just take, well, let's take theta hat equals theta star, and that will give me the value zero, and that's the minimum possible value it can take.",
+      "start": 3771.53,
+      "end": 3782.47
+    },
+    {
+      "text": "The problem is that we don't know what the total variation is to something that we don't know.",
+      "start": 3783.31,
+      "end": 3787.11
+    },
+    {
+      "text": "We know how to compute total variations if I give you the two arguments.",
+      "start": 3787.43,
+      "end": 3790.11
+    },
+    {
+      "text": "But here, one of the arguments is not known.",
+      "start": 3790.59,
+      "end": 3792.29
+    },
+    {
+      "text": "p theta star is not known to us.",
+      "start": 3792.45,
+      "end": 3794.23
+    },
+    {
+      "text": "So we need to estimate it.",
+      "start": 3794.23,
+      "end": 3795.45
+    },
+    {
+      "text": "And so here's the strategy.",
+      "start": 3796.15,
+      "end": 3797.41
+    },
+    {
+      "text": "Just build an estimator of the total variation distance between p theta and p theta star for all candidate theta, all possible theta and capital theta.",
+      "start": 3798.75,
+      "end": 3807.85
+    },
+    {
+      "text": "Now, if this is a good estimate, then when I minimize it, I should get something that's close to p theta star.",
+      "start": 3808.79,
+      "end": 3815.45
+    },
+    {
+      "text": "So here's the strategy.",
+      "start": 3816.99,
+      "end": 3818.05
+    },
+    {
+      "text": "This is my function that maps theta to the tool variation between ptheta and ptheta star.",
+      "start": 3818.19,
+      "end": 3823.61
+    },
+    {
+      "text": "I know it's minimized at theta star, right?",
+      "start": 3824.19,
+      "end": 3826.81
+    },
+    {
+      "text": "That's definitely pthetv of ptheta, and the value here, the y -axis, should say 0.",
+      "start": 3826.99,
+      "end": 3831.73
+    },
+    {
+      "text": "And so I don't know this guy, so I'm going to estimate it by some estimator that comes from my data.",
+      "start": 3833.27,
+      "end": 3837.51
+    },
+    {
+      "text": "Hopefully, the more data I have, the better this estimator is, and I'm going to try to minimize this estimator now.",
+      "start": 3837.67,
+      "end": 3843.05
+    },
+    {
+      "text": "And if the two things are closed, then the minima should be closed, right?",
+      "start": 3843.43,
+      "end": 3847.35
+    },
+    {
+      "text": "That's a pretty good estimation strategy.",
+      "start": 3847.45,
+      "end": 3848.91
+    },
+    {
+      "text": "The problem is that it's very unclear how you would build this estimator of the total variation.",
+      "start": 3848.91,
+      "end": 3856.27
+    },
+    {
+      "text": "Right, so building estimators, as I said, typically consist in replacing expectations by averages, but there's no simple way of expressing the total variation distance as the expectations with respect to theta star of anything.",
+      "start": 3858.13,
+      "end": 3872.43
+    },
+    {
+      "text": "So what we're gonna do is we're gonna move from total variation distance to another notion of distance that sort of has the same properties and the same feeling and the same motivations as the total variation distance.",
+      "start": 3873.59,
+      "end": 3886.75
+    },
+    {
+      "text": "But for this guy, we will be able to build an estimate for it because it's actually going to be of the form expectation of something.",
+      "start": 3887.05,
+      "end": 3893.87
+    },
+    {
+      "text": "And we're going to be able to replace the expectation by an average and then minimize this average.",
+      "start": 3894.23,
+      "end": 3898.23
+    },
+    {
+      "text": "So this surrogates for total variation distance is actually called the Kolbeck -Liebler divergence.",
+      "start": 3900.13,
+      "end": 3906.73
+    },
+    {
+      "text": "And why we call it divergence is because it's actually not a distance.",
+      "start": 3907.43,
+      "end": 3911.09
+    },
+    {
+      "text": "It's not going to be symmetric to start with.",
+      "start": 3911.61,
+      "end": 3913.31
+    },
+    {
+      "text": "OK, so this Kolbeck -Liebler, or even KL divergence, I will just refer to it as KL,",
+      "start": 3914.39,
+      "end": 3918.71
+    },
+    {
+      "text": "is actually just more convenient.",
+      "start": 3920.35,
+      "end": 3922.57
+    },
+    {
+      "text": "But it has some roots coming from information theory, which I will not delve into.",
+      "start": 3922.85,
+      "end": 3929.11
+    },
+    {
+      "text": "But if any of you is actually a course 6 students, And I'm sure you've seen that in some course on that has any content on information theory.",
+      "start": 3929.15,
+      "end": 3938.11
+    },
+    {
+      "text": "So the KL divergence between two probability measures, p theta and p theta prime.",
+      "start": 3939.19,
+      "end": 3943.19
+    },
+    {
+      "text": "And here, as I said, it's not going to be the symmetric.",
+      "start": 3943.75,
+      "end": 3947.63
+    },
+    {
+      "text": "So it's very important for you to specify which order you say.",
+      "start": 3947.81,
+      "end": 3950.59
+    },
+    {
+      "text": "It's between p theta and p theta prime.",
+      "start": 3950.67,
+      "end": 3952.17
+    },
+    {
+      "text": "And it's different from saying between p theta prime and p theta.",
+      "start": 3952.25,
+      "end": 3955.19
+    },
+    {
+      "text": "And so we denote it by KL.",
+      "start": 3956.37,
+      "end": 3957.95
+    },
+    {
+      "text": "Well, and it's, so remember, before we had either the sum or the integral of 1 half of the distance, absolute value of the distance between the PMFs and 1 half of the absolute values of the distances between the, the, the, the, uh, prevalent density functions.",
+      "start": 3957.95,
+      "end": 3976.61
+    },
+    {
+      "text": "And now we replace this absolute value of the distance divided by two by this weird function, right?",
+      "start": 3977.63,
+      "end": 3984.31
+    },
+    {
+      "text": "This function is p theta log p theta divided by p theta prime.",
+      "start": 3984.31,
+      "end": 3989.25
+    },
+    {
+      "text": "That's the function.",
+      "start": 3990.27,
+      "end": 3990.97
+    },
+    {
+      "text": "That's a weird function.",
+      "start": 3991.45,
+      "end": 3992.63
+    },
+    {
+      "text": "OK, so this was what we had.",
+      "start": 3994.85,
+      "end": 3998.25
+    },
+    {
+      "text": "That's the td.",
+      "start": 4000.88,
+      "end": 4001.68
+    },
+    {
+      "text": "And the kl, if I use the same notation, f and g is integral of f of x log of f of x over g of x dx.",
+      "start": 4004.57,
+      "end": 4017.17
+    },
+    {
+      "text": "OK, it's a bit different.",
+      "start": 4020.08,
+      "end": 4021.64
+    },
+    {
+      "text": "And I go from discrete to continuous using an interval.",
+      "start": 4024.28,
+      "end": 4027.82
+    },
+    {
+      "text": "Everybody can read this.",
+      "start": 4028.96,
+      "end": 4030.06
+    },
+    {
+      "text": "Everybody's fine with this.",
+      "start": 4030.16,
+      "end": 4031.1
+    },
+    {
+      "text": "Is there any uncertainty about the actual definition here?",
+      "start": 4031.16,
+      "end": 4035.42
+    },
+    {
+      "text": "So here I go straight to the definition, which is just plug in the functions into some integral and compute.",
+      "start": 4035.64,
+      "end": 4041.12
+    },
+    {
+      "text": "So I don't bother with maxima or anything.",
+      "start": 4041.98,
+      "end": 4043.96
+    },
+    {
+      "text": "There is something like that, but it's certainly not as natural as the tool variation.",
+      "start": 4044.72,
+      "end": 4048.92
+    },
+    {
+      "text": "Yeah, it's just because it's hard to build anything from tool variation because I don't know it, right?",
+      "start": 4058.92,
+      "end": 4063.34
+    },
+    {
+      "text": "So it's very difficult, but if you can actually, and even computing it between two Gaussians, just try it for yourself.",
+      "start": 4063.5,
+      "end": 4068.92
+    },
+    {
+      "text": "And please stop doing it after most six minutes because you won't be able to do it.",
+      "start": 4069.72,
+      "end": 4074.16
+    },
+    {
+      "text": "And so it's just very hard to manipulate.",
+      "start": 4074.5,
+      "end": 4076.48
+    },
+    {
+      "text": "Like this integral of absolute values of differences between probability density functions, at least for the probability density functions we're used to manipulate is actually a nightmare.",
+      "start": 4076.74,
+      "end": 4084.08
+    },
+    {
+      "text": "layer.",
+      "start": 4084.08,
+      "end": 4084.24
+    },
+    {
+      "text": "And so people prefer KL because for the Gaussian, this is going to be theta minus theta prime squared.",
+      "start": 4084.64,
+      "end": 4090.08
+    },
+    {
+      "text": "And then we're going to be happy.",
+      "start": 4090.38,
+      "end": 4091.58
+    },
+    {
+      "text": "Okay, and so those things are much easier to manipulate.",
+      "start": 4092.22,
+      "end": 4094.96
+    },
+    {
+      "text": "But it's really, the total variation is telling you how far, in the worst case, the two probabilities can be.",
+      "start": 4095.5,
+      "end": 4101.28
+    },
+    {
+      "text": "This is really the intrinsic notion of closeness between probabilities.",
+      "start": 4101.36,
+      "end": 4104.9
+    },
+    {
+      "text": "So that's really the one, if we could, that's the one we would go after.",
+      "start": 4105.36,
+      "end": 4108.3
+    },
+    {
+      "text": "Sometimes people will compute them numerically so that They can say, oh, here's the tool variation distance I have between those two things, and then you actually know that that means they're close.",
+      "start": 4110.34,
+      "end": 4119.22
+    },
+    {
+      "text": "Because the absolute value, if I tell you the tool variation is 0.01 like we did here, it has a very specific meaning.",
+      "start": 4119.5,
+      "end": 4125.66
+    },
+    {
+      "text": "If I tell you the KL divergence is 0.01, it's not clear what it means.",
+      "start": 4126.1,
+      "end": 4130.86
+    },
+    {
+      "text": "All right?",
+      "start": 4132.94,
+      "end": 4133.22
+    },
+    {
+      "text": "OK.",
+      "start": 4134.86,
+      "end": 4135.28
+    },
+    {
+      "text": "So what are the properties?",
+      "start": 4135.68,
+      "end": 4137.1
+    },
+    {
+      "text": "The KL divergence between p theta and p theta prime is different from the KL divergence between p theta prime and p theta in general.",
+      "start": 4138.02,
+      "end": 4144.72
+    },
+    {
+      "text": "Of course in general because if theta is equal to theta prime then this certainly is true.",
+      "start": 4145.48,
+      "end": 4149.78
+    },
+    {
+      "text": "Okay so there's cases when it's not true.",
+      "start": 4150.6,
+      "end": 4152.72
+    },
+    {
+      "text": "Okay the KL divergence is non -negative.",
+      "start": 4153.64,
+      "end": 4156.4
+    },
+    {
+      "text": "Who knows the Jensen's inequality here?",
+      "start": 4156.94,
+      "end": 4159.02
+    },
+    {
+      "text": "That should be a subset of the people who raised their hand when they asked, when asked what a convex function is.",
+      "start": 4159.64,
+      "end": 4163.86
+    },
+    {
+      "text": "Alright so you know what Jensen's inequality is?",
+      "start": 4164.96,
+      "end": 4167.74
+    },
+    {
+      "text": "This is Jensen's, The proof is just one step, Jensen's inequality, which we will not go into details.",
+      "start": 4167.86,
+      "end": 4173.1
+    },
+    {
+      "text": "But that's basically an inequality involving expectation of a convex function of a random variable compared to the convex function of the expectation of a random variable.",
+      "start": 4173.66,
+      "end": 4181.68
+    },
+    {
+      "text": "All right?",
+      "start": 4183.14,
+      "end": 4183.26
+    },
+    {
+      "text": "You can, if you know Jensen, have fun and prove it.",
+      "start": 4185.0,
+      "end": 4187.24
+    },
+    {
+      "text": "What's really nice is that if the kl is equal to 0, then the two distributions are the same.",
+      "start": 4188.3,
+      "end": 4193.46
+    },
+    {
+      "text": "And that's something we're looking for.",
+      "start": 4194.8,
+      "end": 4196.52
+    },
+    {
+      "text": "everything else we're happy to throw out and actually if you pay attention we're actually really throwing out everything else so they're not symmetric it does not try to satisfy the triangle inequality in general but it's non -negative and it's zero if and only if the two distributions are the same and that's all we care about and that's",
+      "start": 4196.52,
+      "end": 4215.38
+    },
+    {
+      "text": "what we call a divergence rather than a distance because and divergence is will be enough for our purposes okay and actually this asymmetry the fact that it's not flipping right the first The first time I saw it, I was just annoyed.",
+      "start": 4215.38,
+      "end": 4227.22
+    },
+    {
+      "text": "I was like, can we just take the average of the KL between p theta and p theta prime, and p theta prime and p theta, you would think maybe you could do this.",
+      "start": 4227.4,
+      "end": 4235.64
+    },
+    {
+      "text": "You just symmetrize it by just taking the average of the two possible values it can take.",
+      "start": 4236.1,
+      "end": 4240.68
+    },
+    {
+      "text": "The problem is that this will still not satisfy the triangle inequality.",
+      "start": 4241.36,
+      "end": 4245.14
+    },
+    {
+      "text": "And there's no way, basically, to turn it into something that is a distance.",
+      "start": 4245.48,
+      "end": 4249.12
+    },
+    {
+      "text": "But the divergence is doing a pretty good thing for us.",
+      "start": 4249.74,
+      "end": 4252.26
+    },
+    {
+      "text": "And this is what will allow us to estimate it and basically overcome what we could not do with the tool variation.",
+      "start": 4252.32,
+      "end": 4260.86
+    },
+    {
+      "text": "So the first thing that you want to notice is that the tool variation distance, the KL divergence, sorry, is actually an expectation of something.",
+      "start": 4263.72,
+      "end": 4271.26
+    },
+    {
+      "text": "Look at what it is here.",
+      "start": 4272.18,
+      "end": 4273.46
+    },
+    {
+      "text": "It's the integral of some function against a density.",
+      "start": 4275.04,
+      "end": 4279.98
+    },
+    {
+      "text": "That's exactly the definition of an expectation, right?",
+      "start": 4279.98,
+      "end": 4283.46
+    },
+    {
+      "text": "So this is the expectation of this particular function",
+      "start": 4285.12,
+      "end": 4287.9
+    },
+    {
+      "text": "with respect to this density F. So in particular, if I call this density F, if I say I want the true distribution to be the first argument, this is an expectation with respect to the true distribution from which my data is actually drawn of the log of this ratio.",
+      "start": 4289.48,
+      "end": 4304.28
+    },
+    {
+      "text": "So ha -ha, I'm a statistician.",
+      "start": 4305.4,
+      "end": 4307.6
+    },
+    {
+      "text": "Now I have an expectation.",
+      "start": 4307.66,
+      "end": 4308.54
+    },
+    {
+      "text": "I can replace it by an average because I have data from this distribution and I could actually replace the expectation by an average and try to minimize here.",
+      "start": 4308.96,
+      "end": 4315.88
+    },
+    {
+      "text": "The problem is that actually the star here should be in front of the theta, not of the P, right?",
+      "start": 4316.36,
+      "end": 4320.96
+    },
+    {
+      "text": "That's P theta star, not P star theta.",
+      "start": 4321.12,
+      "end": 4323.44
+    },
+    {
+      "text": "But here I still cannot compute it because I have this P theta, this P theta star that shows up, I don't know what it is.",
+      "start": 4324.3,
+      "end": 4329.3
+    },
+    {
+      "text": "And that's now where the log plays a role.",
+      "start": 4329.94,
+      "end": 4332.0
+    },
+    {
+      "text": "If you actually pay attention, I said you can use Jensen to prove all this stuff.",
+      "start": 4333.34,
+      "end": 4336.74
+    },
+    {
+      "text": "You could actually replace the log by any concave function.",
+      "start": 4336.92,
+      "end": 4339.52
+    },
+    {
+      "text": "That would be a f divergence that's called an f divergence.",
+      "start": 4340.72,
+      "end": 4343.4
+    },
+    {
+      "text": "But the log itself is a very, very specific property which allows us to say that the log of the ratio is the ratio of the logs.",
+      "start": 4343.98,
+      "end": 4351.02
+    },
+    {
+      "text": "Now, this thing here does not depend on theta.",
+      "start": 4353.24,
+      "end": 4357.3
+    },
+    {
+      "text": "If I think of this KL divergence as a function of theta, then the first part is actually a constant.",
+      "start": 4358.44,
+      "end": 4364.94
+    },
+    {
+      "text": "If I change theta, this thing is never going to change.",
+      "start": 4365.34,
+      "end": 4367.34
+    },
+    {
+      "text": "It depends only on theta star.",
+      "start": 4367.34,
+      "end": 4368.6
+    },
+    {
+      "text": "So if I look at this function, kL,",
+      "start": 4369.92,
+      "end": 4371.74
+    },
+    {
+      "text": "so if I look at the function theta maps to kL p theta star p theta, it's of the form expectation with respect to theta star log of p theta star of x.",
+      "start": 4383.04,
+      "end": 4399.2
+    },
+    {
+      "text": "And then I have minus expectation with respect theta star of log of p theta of x.",
+      "start": 4403.23,
+      "end": 4411.21
+    },
+    {
+      "text": "Now, as I said, this thing here, this second expectation, is a function of theta.",
+      "start": 4413.05,
+      "end": 4419.79
+    },
+    {
+      "text": "When theta changes, this thing is going to change.",
+      "start": 4419.95,
+      "end": 4421.65
+    },
+    {
+      "text": "And that's a good thing.",
+      "start": 4422.35,
+      "end": 4423.13
+    },
+    {
+      "text": "We want something that reflects how closed theta and theta star are.",
+      "start": 4423.27,
+      "end": 4426.07
+    },
+    {
+      "text": "But this thing is not going to change.",
+      "start": 4426.61,
+      "end": 4427.89
+    },
+    {
+      "text": "This is a fixed value.",
+      "start": 4427.99,
+      "end": 4428.97
+    },
+    {
+      "text": "It's actually the negative entropy of p theta star.",
+      "start": 4429.41,
+      "end": 4432.53
+    },
+    {
+      "text": "And if you've heard of KL, you've probably hard of entropy.",
+      "start": 4433.21,
+      "end": 4435.43
+    },
+    {
+      "text": "And that's what the, it's basically minus the entropy.",
+      "start": 4435.57,
+      "end": 4437.51
+    },
+    {
+      "text": "And that's a quantity that just depends on theta star, but it's just a number, right?",
+      "start": 4438.45,
+      "end": 4443.39
+    },
+    {
+      "text": "I could compute this number if I told you this is n theta star 1, you could compute this.",
+      "start": 4443.47,
+      "end": 4447.85
+    },
+    {
+      "text": "So now I'm going to try to minimize the estimate of this function.",
+      "start": 4449.07,
+      "end": 4452.79
+    },
+    {
+      "text": "And minimizing a function or a function plus a constant is the same thing, right?",
+      "start": 4454.11,
+      "end": 4458.71
+    },
+    {
+      "text": "I'm just shifting the function here or here, but it's the same minimizer.",
+      "start": 4458.81,
+      "end": 4462.19
+    },
+    {
+      "text": "OK, so the function that maps kL to theta to kL of p theta star p theta is of the form constant minus this expectation of a log of p theta.",
+      "start": 4463.45,
+      "end": 4473.31
+    },
+    {
+      "text": "Everybody agrees?",
+      "start": 4475.46,
+      "end": 4476.28
+    },
+    {
+      "text": "Are there any questions about this?",
+      "start": 4477.66,
+      "end": 4479.24
+    },
+    {
+      "text": "Are there any remarks, including I have no idea what's happening right now?",
+      "start": 4480.16,
+      "end": 4483.78
+    },
+    {
+      "text": "OK, are you good?",
+      "start": 4485.91,
+      "end": 4486.37
+    },
+    {
+      "text": "Yeah?",
+      "start": 4487.07,
+      "end": 4487.19
+    },
+    {
+      "text": "So this is not a method just yet, right?",
+      "start": 4493.16,
+      "end": 4495.5
+    },
+    {
+      "text": "I'm just describing to you what the kL divergence between two distributions is.",
+      "start": 4495.56,
+      "end": 4498.66
+    },
+    {
+      "text": "And if you really wanted to compute it, you would need to know what p theta star is and what p theta star is.",
+      "start": 4498.66,
+      "end": 4502.7
+    },
+    {
+      "text": "And so here I'm just saying at some point we still, so here you see, so now let's move on to one step.",
+      "start": 4503.78,
+      "end": 4508.88
+    },
+    {
+      "text": "I don't know expectation of theta star.",
+      "start": 4509.22,
+      "end": 4511.46
+    },
+    {
+      "text": "But I have data that comes from distribution p theta star.",
+      "start": 4512.3,
+      "end": 4515.42
+    },
+    {
+      "text": "So the expectation by the law of large number should be close to the average.",
+      "start": 4515.88,
+      "end": 4518.86
+    },
+    {
+      "text": "And so what I'm doing is I'm replacing any, I can actually, this is a very standard estimation method.",
+      "start": 4519.7,
+      "end": 4527.12
+    },
+    {
+      "text": "You write something as an expectation with respect to the data generating process of some function and then you replace this by the average of this function.",
+      "start": 4527.38,
+      "end": 4536.66
+    },
+    {
+      "text": "And the lower third number tells me that those two quantities should actually be close.",
+      "start": 4537.6,
+      "end": 4540.7
+    },
+    {
+      "text": "Now it doesn't mean that's gonna be the end of the day, right?",
+      "start": 4541.84,
+      "end": 4543.88
+    },
+    {
+      "text": "When we did the xn bar, that was the end of the day.",
+      "start": 4544.04,
+      "end": 4546.66
+    },
+    {
+      "text": "We had an expectation, we replaced it by an average and then we were gone.",
+      "start": 4546.8,
+      "end": 4550.58
+    },
+    {
+      "text": "But here we still have to do something because this is not telling me what data is.",
+      "start": 4551.02,
+      "end": 4555.16
+    },
+    {
+      "text": "Now I still have to minimize this average.",
+      "start": 4555.16,
+      "end": 4556.84
+    },
+    {
+      "text": "OK, so this is now my candidate estimator for KL, KL hat.",
+      "start": 4557.62,
+      "end": 4563.38
+    },
+    {
+      "text": "And that's the one where I said, well, it's going to be of the former constant.",
+      "start": 4564.3,
+      "end": 4567.26
+    },
+    {
+      "text": "And this constant, I don't know.",
+      "start": 4567.86,
+      "end": 4569.0
+    },
+    {
+      "text": "You're right.",
+      "start": 4569.18,
+      "end": 4569.48
+    },
+    {
+      "text": "I have no idea what this constant is.",
+      "start": 4569.6,
+      "end": 4570.98
+    },
+    {
+      "text": "It depends on p theta star.",
+      "start": 4571.8,
+      "end": 4573.04
+    },
+    {
+      "text": "But then I have minus something that I can completely compute.",
+      "start": 4573.58,
+      "end": 4576.18
+    },
+    {
+      "text": "If you give me data and theta, I can compute this entire thing.",
+      "start": 4576.3,
+      "end": 4579.16
+    },
+    {
+      "text": "And now what I claim is that the minimizer of f or f of x or f of x plus 4 are the same thing, right?",
+      "start": 4580.1,
+      "end": 4588.68
+    },
+    {
+      "text": "Or, say, 4 plus f of x. I'm just shifting the plot of my function up and down, but the minimizer stays exactly where it is.",
+      "start": 4588.92,
+      "end": 4596.3
+    },
+    {
+      "text": "If I have a function,",
+      "start": 4597.28,
+      "end": 4600.38
+    },
+    {
+      "text": "so now I have a function of theta.",
+      "start": 4603.61,
+      "end": 4604.95
+    },
+    {
+      "text": "This is kl hat of p theta star p theta.",
+      "start": 4611.27,
+      "end": 4614.93
+    },
+    {
+      "text": "And it's of the form.",
+      "start": 4615.87,
+      "end": 4616.87
+    },
+    {
+      "text": "It's a function like this.",
+      "start": 4617.01,
+      "end": 4618.01
+    },
+    {
+      "text": "I don't know where this function is.",
+      "start": 4618.83,
+      "end": 4620.25
+    },
+    {
+      "text": "It might very well be this function or this function.",
+      "start": 4620.25,
+      "end": 4623.73
+    },
+    {
+      "text": "Every time it's a translation on the y -axis of all these guys, and the value that I translated by depends on theta star.",
+      "start": 4626.6,
+      "end": 4634.56
+    },
+    {
+      "text": "I don't know what it is.",
+      "start": 4634.66,
+      "end": 4635.5
+    },
+    {
+      "text": "But what I claim is that the minimizer is always this guy, regardless of what the value is.",
+      "start": 4635.82,
+      "end": 4640.94
+    },
+    {
+      "text": "OK?",
+      "start": 4642.46,
+      "end": 4642.68
+    },
+    {
+      "text": "So when I say constant, it's a constant with respect to theta.",
+      "start": 4645.19,
+      "end": 4648.33
+    },
+    {
+      "text": "It's an unknown constant, but it's with respect to theta.",
+      "start": 4648.53,
+      "end": 4650.73
+    },
+    {
+      "text": "So without loss of generality, I can assume that this constant is 0 for my purposes, or 25 if you prefer.",
+      "start": 4650.93,
+      "end": 4657.95
+    },
+    {
+      "text": "All right, so we'll just keep going on this property next time, and we'll see how from here we can move on to the likelihood it's actually going to come out of this formula.",
+      "start": 4660.61,
+      "end": 4671.47
+    },
+    {
+      "text": "Thanks.",
+      "start": 4672.01,
+      "end": 4672.25
+    },
+    {
+      "text": "Thanks.",
+      "start": 4672.25,
+      "end": 4672.39
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=rLlZpnT02ZU"
+}

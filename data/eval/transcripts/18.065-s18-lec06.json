@@ -1,0 +1,2981 @@
+{
+  "lecture_id": "18.065-s18-lec06",
+  "sentences": [
+    {
+      "text": "The following content is provided under a Creative Commons license.",
+      "start": 1.17,
+      "end": 4.55
+    },
+    {
+      "text": "Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.",
+      "start": 5.21,
+      "end": 10.81
+    },
+    {
+      "text": "To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.",
+      "start": 11.45,
+      "end": 20.55
+    },
+    {
+      "text": "So this is a big day, mathematically speaking, because we come to this key idea, which is a little But like eigenvalues, well, a lot like eigenvalues, but different because the matrix A now is usually rectangular.",
+      "start": 23.39,
+      "end": 43.31
+    },
+    {
+      "text": "So for a rectangular matrix, the whole idea of eigenvalues is shot because if I multiply A times a vector x in n dimensions, out will come something in m dimensions and it's not going to equal lambda x. So ax equal m to x is not even possible if a is rectangular.",
+      "start": 44.33,
+      "end": 67.17
+    },
+    {
+      "text": "And even if a is square, what are the problems?",
+      "start": 68.49,
+      "end": 72.37
+    },
+    {
+      "text": "Just thinking for a minute about eigenvalues.",
+      "start": 72.55,
+      "end": 74.79
+    },
+    {
+      "text": "The case I wrote up here is the great case where I have a symmetric matrix, and then it's got a full set of eigenvalues and eigenvectors.",
+      "start": 76.07,
+      "end": 87.79
+    },
+    {
+      "text": "And they're orthogonal, all good.",
+      "start": 88.59,
+      "end": 90.75
+    },
+    {
+      "text": "But for a general square matrix, either the eigenvectors are complex, eigenvalues are complex, or the eigenvectors are not orthogonal.",
+      "start": 90.75,
+      "end": 103.59
+    },
+    {
+      "text": "So we can't stay with eigenvalues forever, that's what I'm saying.",
+      "start": 104.23,
+      "end": 111.65
+    },
+    {
+      "text": "And this is the right thing to do.",
+      "start": 111.93,
+      "end": 113.49
+    },
+    {
+      "text": "So what are these pieces?",
+      "start": 114.71,
+      "end": 116.91
+    },
+    {
+      "text": "So these are the left",
+      "start": 116.91,
+      "end": 120.37
+    },
+    {
+      "text": "and these are the right singular vectors.",
+      "start": 122.45,
+      "end": 126.81
+    },
+    {
+      "text": "So the new word is singular.",
+      "start": 127.75,
+      "end": 130.07
+    },
+    {
+      "text": "And in between go the, not the eigenvalues, but the singular values.",
+      "start": 136.28,
+      "end": 142.62
+    },
+    {
+      "text": "So we've got the whole point now.",
+      "start": 143.44,
+      "end": 145.46
+    },
+    {
+      "text": "You've got to pick up on this.",
+      "start": 145.88,
+      "end": 146.98
+    },
+    {
+      "text": "There are two sets of singular vectors, not one.",
+      "start": 147.56,
+      "end": 151.02
+    },
+    {
+      "text": "For eigenvectors, we just had one set, the Q's.",
+      "start": 151.94,
+      "end": 156.76
+    },
+    {
+      "text": "Now we have, for a rectangular matrix, we've got one set of left eigenvectors in m dimensions.",
+      "start": 158.42,
+      "end": 167.12
+    },
+    {
+      "text": "And we've got another set of right eigenvectors in n dimensions.",
+      "start": 167.64,
+      "end": 172.14
+    },
+    {
+      "text": "And numbers in between are not eigenvalues, but singular values.",
+      "start": 172.94,
+      "end": 179.44
+    },
+    {
+      "text": "So these guys are,",
+      "start": 179.44,
+      "end": 180.64
+    },
+    {
+      "text": "let me write what that looks like.",
+      "start": 183.3,
+      "end": 184.98
+    },
+    {
+      "text": "This is, again, a diagonal matrix, sigma 2 to sigma r, let's say.",
+      "start": 185.1,
+      "end": 191.56
+    },
+    {
+      "text": "So it's, again, a diagonal matrix in the middle.",
+      "start": 192.96,
+      "end": 195.88
+    },
+    {
+      "text": "But the numbers on the diagonal are all positive, or 0.",
+      "start": 199.94,
+      "end": 205.74
+    },
+    {
+      "text": "And they're called singular values.",
+      "start": 206.48,
+      "end": 208.9
+    },
+    {
+      "text": "So it's just a different world.",
+      "start": 209.0,
+      "end": 210.36
+    },
+    {
+      "text": "OK.",
+      "start": 210.36,
+      "end": 211.02
+    },
+    {
+      "text": "So really the first step I have to do, the math step, is to show that any matrix can be factored into u times sigma times v transpose.",
+      "start": 211.68,
+      "end": 225.4
+    },
+    {
+      "text": "So that's the parallel to the spectral theorem that any symmetric matrix could be factored that way.",
+      "start": 227.04,
+      "end": 234.8
+    },
+    {
+      "text": "So you're good for that part.",
+      "start": 235.46,
+      "end": 236.86
+    },
+    {
+      "text": "We just have to do it to see what are u and sigma and v?",
+      "start": 236.86,
+      "end": 243.12
+    },
+    {
+      "text": "What are those vectors and those singular values?",
+      "start": 243.88,
+      "end": 246.92
+    },
+    {
+      "text": "OK, let's go.",
+      "start": 247.2,
+      "end": 248.66
+    },
+    {
+      "text": "So the key is that A transpose A is a great matrix.",
+      "start": 249.78,
+      "end": 256.78
+    },
+    {
+      "text": "So that's the key to the mass is A transpose A. So what are the properties of A transpose A?",
+      "start": 256.96,
+      "end": 266.34
+    },
+    {
+      "text": "This A is rectangular again.",
+      "start": 266.34,
+      "end": 268.26
+    },
+    {
+      "text": "So maybe m by n,",
+      "start": 269.1,
+      "end": 271.14
+    },
+    {
+      "text": "A transpose.",
+      "start": 273.3,
+      "end": 274.08
+    },
+    {
+      "text": "So this was m by n. And this was n by m. So we get a result that's n by n.",
+      "start": 274.66,
+      "end": 282.32
+    },
+    {
+      "text": "And what else can you tell me about A transpose A?",
+      "start": 284.3,
+      "end": 287.18
+    },
+    {
+      "text": "It's symmetric.",
+      "start": 288.06,
+      "end": 288.74
+    },
+    {
+      "text": "It's symmetric.",
+      "start": 288.86,
+      "end": 289.4
+    },
+    {
+      "text": "That's a big deal.",
+      "start": 289.74,
+      "end": 290.54
+    },
+    {
+      "text": "And it's square.",
+      "start": 291.54,
+      "end": 292.66
+    },
+    {
+      "text": "And well, yeah, you can tell me more now, Because we talked about something, a topic that's a little more than symmetric last time.",
+      "start": 293.56,
+      "end": 303.2
+    },
+    {
+      "text": "The matrix A transpose A will be positive definite.",
+      "start": 304.26,
+      "end": 308.8
+    },
+    {
+      "text": "Its eigenvalues are greater or equal to 0.",
+      "start": 309.08,
+      "end": 312.6
+    },
+    {
+      "text": "And that will mean that we can take their square roots.",
+      "start": 313.92,
+      "end": 317.56
+    },
+    {
+      "text": "And that's what we will do.",
+      "start": 318.08,
+      "end": 319.28
+    },
+    {
+      "text": "So A transpose A will have a factorization.",
+      "start": 319.7,
+      "end": 322.5
+    },
+    {
+      "text": "It's symmetric.",
+      "start": 323.0,
+      "end": 323.72
+    },
+    {
+      "text": "It'll have a, like a q lambda q transpose, but I'm going to call it v lambda, no, yeah, lambda, I'll still call it lambda, v transpose.",
+      "start": 324.64,
+      "end": 335.22
+    },
+    {
+      "text": "So these v's, what do we know about the eigenvectors?",
+      "start": 336.44,
+      "end": 339.12
+    },
+    {
+      "text": "So these v's are eigenvectors of this guy, square, symmetric, positive definite matrix.",
+      "start": 339.28,
+      "end": 345.86
+    },
+    {
+      "text": "So we're in good shape.",
+      "start": 346.08,
+      "end": 346.98
+    },
+    {
+      "text": "And what do we know about the eigenvalues of A transpose A?",
+      "start": 347.64,
+      "end": 352.2
+    },
+    {
+      "text": "they are all positive.",
+      "start": 352.2,
+      "end": 354.5
+    },
+    {
+      "text": "So the eigenvalues are well or equal to 0.",
+      "start": 355.48,
+      "end": 358.28
+    },
+    {
+      "text": "And these guys are orthogonal.",
+      "start": 359.1,
+      "end": 360.34
+    },
+    {
+      "text": "And these guys are greater or equal to n. OK.",
+      "start": 362.94,
+      "end": 365.8
+    },
+    {
+      "text": "So that's good.",
+      "start": 366.84,
+      "end": 368.0
+    },
+    {
+      "text": "That's one of our, we'll depend a lot on that.",
+      "start": 369.7,
+      "end": 374.16
+    },
+    {
+      "text": "But also, you've got to recognize that A A transpose is a different guy, A A transpose.",
+      "start": 374.3,
+      "end": 382.04
+    },
+    {
+      "text": "transpose.",
+      "start": 382.04,
+      "end": 382.22
+    },
+    {
+      "text": "So what's the shape of A transpose?",
+      "start": 384.66,
+      "end": 387.22
+    },
+    {
+      "text": "How big is that?",
+      "start": 388.14,
+      "end": 389.1
+    },
+    {
+      "text": "Now I've got, what do I have?",
+      "start": 390.14,
+      "end": 393.02
+    },
+    {
+      "text": "m by n times n by m. So this will be what size?",
+      "start": 393.24,
+      "end": 396.44
+    },
+    {
+      "text": "m by m, different shape.",
+      "start": 397.3,
+      "end": 398.96
+    },
+    {
+      "text": "But with the same eigenvalues.",
+      "start": 401.34,
+      "end": 402.92
+    },
+    {
+      "text": "The same eigenvalues.",
+      "start": 403.98,
+      "end": 405.36
+    },
+    {
+      "text": "So it's going to have some other eigenvectors.",
+      "start": 405.52,
+      "end": 407.28
+    },
+    {
+      "text": "Of course, I'm going to call them u, because I'm going to go in over there.",
+      "start": 407.64,
+      "end": 410.66
+    },
+    {
+      "text": "They'll be the same.",
+      "start": 411.26,
+      "end": 412.16
+    },
+    {
+      "text": "Well, the same, yeah, I have to say, when I say the same,",
+      "start": 412.16,
+      "end": 420.26
+    },
+    {
+      "text": "I can't quite literally mean the very same, because this has got n eigenvalues, and this has got m eigenvalues.",
+      "start": 422.38,
+      "end": 431.37
+    },
+    {
+      "text": "But the missing guys, the ones that are in one of them and not in the other, depending on the sizes, are zeros.",
+      "start": 432.19,
+      "end": 440.03
+    },
+    {
+      "text": "So really, the heart of the thing, the non -zero eigenvalues are the same.",
+      "start": 440.03,
+      "end": 446.21
+    },
+    {
+      "text": "Okay, now, well, actually, I've pretty much revealed what the SVD is going to use.",
+      "start": 446.91,
+      "end": 457.79
+    },
+    {
+      "text": "It's going to use the u's from here and the v's from here.",
+      "start": 458.19,
+      "end": 463.23
+    },
+    {
+      "text": "But that's the story, you've got to see that story.",
+      "start": 463.37,
+      "end": 466.43
+    },
+    {
+      "text": "OK, so fresh start on the singular value decomposition.",
+      "start": 466.43,
+      "end": 471.51
+    },
+    {
+      "text": "What are we looking for?",
+      "start": 472.31,
+      "end": 473.31
+    },
+    {
+      "text": "Well, as a factorization, so we're looking for,",
+      "start": 473.93,
+      "end": 477.89
+    },
+    {
+      "text": "we want a, we want vectors v, so that when I multiply by v, so if it was an eigenvector, it would be a v equal lambda v. But now for a, it's rectangular.",
+      "start": 483.49,
+      "end": 499.65
+    },
+    {
+      "text": "singular.",
+      "start": 499.65,
+      "end": 499.89
+    },
+    {
+      "text": "It's not, it hasn't got eigenfactors.",
+      "start": 500.09,
+      "end": 501.83
+    },
+    {
+      "text": "So A v is sigma, the new singular value times u. That's the first guy, and the second guy, and the rth guy.",
+      "start": 502.43,
+      "end": 517.79
+    },
+    {
+      "text": "I'll stop at r, the rank.",
+      "start": 518.27,
+      "end": 521.23
+    },
+    {
+      "text": "is that what I want?",
+      "start": 525.61,
+      "end": 526.79
+    },
+    {
+      "text": "Let me just see.",
+      "start": 531.26,
+      "end": 532.48
+    },
+    {
+      "text": "A v is sigma u. Yeah, that's good.",
+      "start": 533.72,
+      "end": 536.82
+    },
+    {
+      "text": "OK.",
+      "start": 537.64,
+      "end": 537.96
+    },
+    {
+      "text": "So this is what takes the place of A x equal lambda x. A times one set of singular vectors gives me a number times the other set of singular vectors.",
+      "start": 538.48,
+      "end": 549.04
+    },
+    {
+      "text": "And why did I stop at r, the rank?",
+      "start": 549.38,
+      "end": 552.3
+    },
+    {
+      "text": "think, because after that, the sigmas are 0.",
+      "start": 552.3,
+      "end": 555.18
+    },
+    {
+      "text": "So after that, I could have some more guys, but they'll be in the null space 0 on down to vn.",
+      "start": 555.38,
+      "end": 568.32
+    },
+    {
+      "text": "So these are the important ones.",
+      "start": 568.84,
+      "end": 570.6
+    },
+    {
+      "text": "So that's what I'm looking for.",
+      "start": 572.1,
+      "end": 573.62
+    },
+    {
+      "text": "Let me say it now in words.",
+      "start": 575.36,
+      "end": 577.34
+    },
+    {
+      "text": "I'm looking for a bunch of orthogonal vectors v, so that when I multiply them by a, I get a bunch of orthogonal vectors u. That is not so clearly possible, but it is possible, it does happen.",
+      "start": 578.24,
+      "end": 596.68
+    },
+    {
+      "text": "I'm looking for one set of orthogonal vectors v in the input space, you could say, so that that the AVs in the output space are also orthogonal.",
+      "start": 597.24,
+      "end": 607.18
+    },
+    {
+      "text": "In our picture of the fundamental, the big picture of linear algebra,",
+      "start": 608.68,
+      "end": 616.14
+    },
+    {
+      "text": "we have Vs in this space and then stuff in the null space.",
+      "start": 618.48,
+      "end": 625.98
+    },
+    {
+      "text": "And we have views over here in the column space space and some stuff in the null space over there.",
+      "start": 627.06,
+      "end": 637.46
+    },
+    {
+      "text": "And the idea is that I have orthogonal v's here.",
+      "start": 637.92,
+      "end": 641.42
+    },
+    {
+      "text": "And when I multiply by a, so multiply by a, then I get orthogonal u's over here.",
+      "start": 642.45,
+      "end": 651.54
+    },
+    {
+      "text": "Orthogonal to orthogonal.",
+      "start": 652.9,
+      "end": 654.18
+    },
+    {
+      "text": "That's what makes the v's and the u's special.",
+      "start": 654.66,
+      "end": 659.28
+    },
+    {
+      "text": "OK, that's the property.",
+      "start": 660.94,
+      "end": 663.16
+    },
+    {
+      "text": "And then when we write down, well, let me write down what that would mean.",
+      "start": 663.16,
+      "end": 666.34
+    },
+    {
+      "text": "So I've just drawn a picture to go with those equations.",
+      "start": 667.26,
+      "end": 672.58
+    },
+    {
+      "text": "That picture just goes with these equations.",
+      "start": 673.86,
+      "end": 675.94
+    },
+    {
+      "text": "And let me just write down what it means.",
+      "start": 676.42,
+      "end": 678.22
+    },
+    {
+      "text": "It means in matrix.",
+      "start": 678.94,
+      "end": 680.76
+    },
+    {
+      "text": "So I've written it here in vectors one at a time.",
+      "start": 681.48,
+      "end": 687.96
+    },
+    {
+      "text": "But of course, I'm going to put those vectors enters into the columns of a matrix.",
+      "start": 688.56,
+      "end": 692.8
+    },
+    {
+      "text": "So a times v1 up to, let's say, vr",
+      "start": 693.24,
+      "end": 698.54
+    },
+    {
+      "text": "will equal sigma times u's.",
+      "start": 700.11,
+      "end": 707.23
+    },
+    {
+      "text": "So this is what I'm after, is u1 up to ur multiplied by sigma 1 along to sigma r. What",
+      "start": 707.71,
+      "end": 718.85
+    },
+    {
+      "text": "I'm doing now is just to say I'm converting these individual singular vectors, each v going into a u, to putting them all together into a matrix.",
+      "start": 721.57,
+      "end": 735.99
+    },
+    {
+      "text": "And of course, what I've written here is A v equals u sigma.",
+      "start": 736.27,
+      "end": 740.87
+    },
+    {
+      "text": "A v equals u sigma.",
+      "start": 741.65,
+      "end": 745.21
+    },
+    {
+      "text": "That's what that amounts to.",
+      "start": 748.03,
+      "end": 750.03
+    },
+    {
+      "text": "And well, then I'm going to put a v transpose on this side, and I'm going to get to a equals u sigma v transpose.",
+      "start": 750.03,
+      "end": 763.68
+    },
+    {
+      "text": "Multiplying both sides there by v transpose.",
+      "start": 764.42,
+      "end": 766.72
+    },
+    {
+      "text": "I'm kind of writing the same thing in different forms.",
+      "start": 768.2,
+      "end": 771.54
+    },
+    {
+      "text": "Matrix form, vector at a time form,",
+      "start": 771.8,
+      "end": 775.24
+    },
+    {
+      "text": "and now we have to find them.",
+      "start": 777.45,
+      "end": 780.88
+    },
+    {
+      "text": "Now, I've used up boards saying what we're after, but now we've got to get there.",
+      "start": 780.88,
+      "end": 787.24
+    },
+    {
+      "text": "So what are the v's and what are the u's?",
+      "start": 788.1,
+      "end": 790.58
+    },
+    {
+      "text": "Well, the cool idea is to think of A transpose A. So you're with me what we're for.",
+      "start": 795.39,
+      "end": 802.33
+    },
+    {
+      "text": "And now think about A transpose A. So if this is what I'm hoping for, what will A transpose A turn out to be.",
+      "start": 803.35,
+      "end": 813.55
+    },
+    {
+      "text": "So big moment that's going to reveal what the V's are.",
+      "start": 816.71,
+      "end": 820.93
+    },
+    {
+      "text": "So if I form A transpose A,",
+      "start": 821.71,
+      "end": 823.87
+    },
+    {
+      "text": "so A transpose, so I've got to transpose this guy.",
+      "start": 826.01,
+      "end": 828.99
+    },
+    {
+      "text": "So A transpose is V sigma transpose U transpose, right?",
+      "start": 830.01,
+      "end": 835.35
+    },
+    {
+      "text": "And then comes A, which is this, U sigma V transpose.",
+      "start": 837.23,
+      "end": 843.77
+    },
+    {
+      "text": "So why did I do that?",
+      "start": 843.77,
+      "end": 845.65
+    },
+    {
+      "text": "Why is it that A transpose A is the cool thing to look at to make the problem simpler?",
+      "start": 847.88,
+      "end": 854.14
+    },
+    {
+      "text": "Well, what becomes simpler in that line just written?",
+      "start": 854.52,
+      "end": 859.0
+    },
+    {
+      "text": "U transpose U is the identity, because I'm looking for orthogonal, in fact, orthonormal U's.",
+      "start": 859.88,
+      "end": 869.12
+    },
+    {
+      "text": "So that's the identity.",
+      "start": 869.66,
+      "end": 871.04
+    },
+    {
+      "text": "So this is v sigma transpose sigma v transpose.",
+      "start": 871.04,
+      "end": 877.76
+    },
+    {
+      "text": "And I'll put parentheses around that, because that's a diagonal matrix.",
+      "start": 879.06,
+      "end": 883.08
+    },
+    {
+      "text": "OK, what does that tell me?",
+      "start": 884.82,
+      "end": 889.58
+    },
+    {
+      "text": "What does that tell all of us?",
+      "start": 890.06,
+      "end": 891.24
+    },
+    {
+      "text": "A transpose A has this form.",
+      "start": 893.43,
+      "end": 895.57
+    },
+    {
+      "text": "Now we've seen that form before.",
+      "start": 895.73,
+      "end": 897.27
+    },
+    {
+      "text": "We know that this is a symmetric matrix, symmetric and even positive definite.",
+      "start": 897.43,
+      "end": 902.49
+    },
+    {
+      "text": "So what are the V's?",
+      "start": 902.49,
+      "end": 904.35
+    },
+    {
+      "text": "The V's are the eigenvectors of A transpose A. This is the Q lambda Q transpose for that symmetric matrix.",
+      "start": 906.05,
+      "end": 919.77
+    },
+    {
+      "text": "So we know the V's are the eigenvectors of A transpose A. And",
+      "start": 920.53,
+      "end": 929.91
+    },
+    {
+      "text": "I guess we're also going to get the singular values.",
+      "start": 931.83,
+      "end": 935.69
+    },
+    {
+      "text": "So the sigma transpose sigma, which will be the sigma squareds, are the eigenvalues of",
+      "start": 935.95,
+      "end": 943.81
+    },
+    {
+      "text": "A transpose A. Good.",
+      "start": 947.42,
+      "end": 951.6
+    },
+    {
+      "text": "Sort of by looking for the correct thing, u sigma v transpose, and then just using the u transpose u equal identity, we got it back to something we perfectly recognize.",
+      "start": 954.91,
+      "end": 966.19
+    },
+    {
+      "text": "Nice.",
+      "start": 966.19,
+      "end": 966.35
+    },
+    {
+      "text": "A transpose A has that form.",
+      "start": 967.65,
+      "end": 969.29
+    },
+    {
+      "text": "So now we know what the V's are.",
+      "start": 969.41,
+      "end": 971.01
+    },
+    {
+      "text": "And if I do it the other way,",
+      "start": 971.35,
+      "end": 972.71
+    },
+    {
+      "text": "which what's the other way?",
+      "start": 975.09,
+      "end": 976.29
+    },
+    {
+      "text": "Instead of A transpose A, the other way is to A transpose.",
+      "start": 977.67,
+      "end": 981.47
+    },
+    {
+      "text": "Look at A transpose.",
+      "start": 981.59,
+      "end": 982.79
+    },
+    {
+      "text": "And if I write all that down, A is the U sigma V transpose.",
+      "start": 983.61,
+      "end": 989.75
+    },
+    {
+      "text": "And the A transpose is the V sigma transpose U transpose.",
+      "start": 990.19,
+      "end": 994.41
+    },
+    {
+      "text": "transpose.",
+      "start": 994.41,
+      "end": 994.67
+    },
+    {
+      "text": "And again, this stuff goes away and leaves me with u sigma sigma sigma transpose, u transpose.",
+      "start": 995.05,
+      "end": 1005.21
+    },
+    {
+      "text": "So I know what the u's are, too.",
+      "start": 1005.51,
+      "end": 1007.15
+    },
+    {
+      "text": "They're the eigenvectors of",
+      "start": 1007.75,
+      "end": 1009.83
+    },
+    {
+      "text": "AA transpose.",
+      "start": 1011.91,
+      "end": 1013.65
+    },
+    {
+      "text": "Isn't that a beautiful symmetry?",
+      "start": 1020.26,
+      "end": 1022.98
+    },
+    {
+      "text": "You just A transpose A and AA transpose are two different guys now, so they have each has its own eigenvectors.",
+      "start": 1023.72,
+      "end": 1031.0
+    },
+    {
+      "text": "And we use both.",
+      "start": 1031.0,
+      "end": 1032.02
+    },
+    {
+      "text": "It's just right.",
+      "start": 1032.8,
+      "end": 1033.94
+    },
+    {
+      "text": "And I just have to take the final step, and we've established the SVD.",
+      "start": 1035.54,
+      "end": 1042.26
+    },
+    {
+      "text": "So the final step is to remember what I'm going for here.",
+      "start": 1043.58,
+      "end": 1046.5
+    },
+    {
+      "text": "A times a v is supposed to be sigma times a u.",
+      "start": 1049.71,
+      "end": 1052.87
+    },
+    {
+      "text": "See, what I have to deal with now is I haven't quite finished.",
+      "start": 1055.87,
+      "end": 1060.99
+    },
+    {
+      "text": "It's just perfect as far as it goes, but it hasn't gone to the end yet.",
+      "start": 1061.77,
+      "end": 1065.63
+    },
+    {
+      "text": "Because we could have double eigenvalues and triple eigenvalues and all those horrible possibilities.",
+      "start": 1066.13,
+      "end": 1074.39
+    },
+    {
+      "text": "And if I have triple eigenvalues or double eigenvalues, then what's the deal with eigenvectors if I have double eigenvalues?",
+      "start": 1076.37,
+      "end": 1085.55
+    },
+    {
+      "text": "Suppose a matrix has a symmetric matrix, has a double eigenvalue.",
+      "start": 1086.05,
+      "end": 1092.15
+    },
+    {
+      "text": "Let me just take an example.",
+      "start": 1092.15,
+      "end": 1094.43
+    },
+    {
+      "text": "So symmetric matrix like, say, 1, 1, 5, make it.",
+      "start": 1094.71,
+      "end": 1100.31
+    },
+    {
+      "text": "Why not?",
+      "start": 1100.91,
+      "end": 1101.29
+    },
+    {
+      "text": "What's the deal with eigenvectors for that matrix 1, 1, 5?",
+      "start": 1103.29,
+      "end": 1108.01
+    },
+    {
+      "text": "So 5 has got an eigenvector.",
+      "start": 1109.37,
+      "end": 1111.49
+    },
+    {
+      "text": "You can see what it is, 0, 0, 1.",
+      "start": 1111.65,
+      "end": 1114.65
+    },
+    {
+      "text": "What about the eigenvectors that go with lambda equal 1 for that matrix?",
+      "start": 1115.49,
+      "end": 1120.21
+    },
+    {
+      "text": "What's up?",
+      "start": 1122.09,
+      "end": 1122.83
+    },
+    {
+      "text": "what would be eigenvectors for lambda equal 1?",
+      "start": 1123.45,
+      "end": 1126.89
+    },
+    {
+      "text": "Unfortunately, there's a whole plane of them.",
+      "start": 1128.39,
+      "end": 1130.79
+    },
+    {
+      "text": "Any vector of the form x, y, 0, any vector in the x, y plane would produce x, y, 0.",
+      "start": 1131.97,
+      "end": 1141.61
+    },
+    {
+      "text": "So I have a whole plane of eigenvectors, and I've got a pic 2 that are orthogonal, which I can do.",
+      "start": 1144.12,
+      "end": 1150.8
+    },
+    {
+      "text": "And then they have to be in the SVD, those two orthogonal guys have to go to two orthogonal guys.",
+      "start": 1150.8,
+      "end": 1157.62
+    },
+    {
+      "text": "In other words, there's a little bit of detail here.",
+      "start": 1158.08,
+      "end": 1162.76
+    },
+    {
+      "text": "A little getting into this exactly what is, well, actually,",
+      "start": 1163.62,
+      "end": 1170.26
+    },
+    {
+      "text": "let me tell you the steps.",
+      "start": 1174.02,
+      "end": 1177.04
+    },
+    {
+      "text": "OK, so I use this to conclude that the v's, the singular vector should be eigenvalues.",
+      "start": 1177.92,
+      "end": 1185.7
+    },
+    {
+      "text": "I concluded those guys from this step.",
+      "start": 1186.0,
+      "end": 1188.44
+    },
+    {
+      "text": "Now, I'm not going to use this step so much.",
+      "start": 1189.18,
+      "end": 1191.52
+    },
+    {
+      "text": "Of course, it's in the back of my mind, but I'm not using it.",
+      "start": 1192.04,
+      "end": 1195.7
+    },
+    {
+      "text": "I'm going to get the u's from here.",
+      "start": 1196.6,
+      "end": 1199.36
+    },
+    {
+      "text": "So u1 is Av1 over sigma 1.",
+      "start": 1200.76,
+      "end": 1208.18
+    },
+    {
+      "text": "v u r is a v r over sigma r. You see what I'm doing here?",
+      "start": 1209.1,
+      "end": 1218.72
+    },
+    {
+      "text": "I'm picking in a possible plane of things, the one I want, the u's I want.",
+      "start": 1219.68,
+      "end": 1229.36
+    },
+    {
+      "text": "So I've chosen the v's.",
+      "start": 1229.5,
+      "end": 1230.94
+    },
+    {
+      "text": "I've chosen the sigmas.",
+      "start": 1231.18,
+      "end": 1232.62
+    },
+    {
+      "text": "They are fixed for a transpose a. The eigenvectors are v's, the things, the eigenvalues are sigma squareds, OK?",
+      "start": 1233.72,
+      "end": 1244.0
+    },
+    {
+      "text": "And now then this is the u I want.",
+      "start": 1244.68,
+      "end": 1247.16
+    },
+    {
+      "text": "Are you with me?",
+      "start": 1248.94,
+      "end": 1249.94
+    },
+    {
+      "text": "So I had to give a, I want to get these u's correct.",
+      "start": 1250.96,
+      "end": 1256.16
+    },
+    {
+      "text": "And if I have a whole plane of possibilities, I've got to pick the right one.",
+      "start": 1256.66,
+      "end": 1260.06
+    },
+    {
+      "text": "OK, and now finally I have to show that it's the right one.",
+      "start": 1261.4,
+      "end": 1264.3
+    },
+    {
+      "text": "So what is left to show?",
+      "start": 1264.3,
+      "end": 1266.96
+    },
+    {
+      "text": "I should show that these u's are eigenvectors of AA transpose.",
+      "start": 1268.98,
+      "end": 1273.66
+    },
+    {
+      "text": "And I should show that they're orthogonal, right?",
+      "start": 1276.66,
+      "end": 1280.9
+    },
+    {
+      "text": "That's the key, right?",
+      "start": 1281.08,
+      "end": 1282.08
+    },
+    {
+      "text": "I would like to show that these are orthogonal.",
+      "start": 1282.72,
+      "end": 1285.58
+    },
+    {
+      "text": "And that's what goes in this picture.",
+      "start": 1287.2,
+      "end": 1288.9
+    },
+    {
+      "text": "The v's, I've got orthogonal guys Because they're the eigenvectors of a symmetric matrix.",
+      "start": 1290.36,
+      "end": 1295.62
+    },
+    {
+      "text": "Pick them orthogonal.",
+      "start": 1296.28,
+      "end": 1297.0
+    },
+    {
+      "text": "But now I'm multiplying by a, so I'm getting the u, which is a v over sigma, for the basis vectors.",
+      "start": 1297.86,
+      "end": 1305.64
+    },
+    {
+      "text": "And I have to show they're orthogonal.",
+      "start": 1306.16,
+      "end": 1307.9
+    },
+    {
+      "text": "So this is like the final moment.",
+      "start": 1308.32,
+      "end": 1310.84
+    },
+    {
+      "text": "Does everything come together right?",
+      "start": 1312.02,
+      "end": 1314.42
+    },
+    {
+      "text": "If I've picked the v's as the eigenvectors of A transpose suppose A, and then I take these for the U's, are they orthogonal?",
+      "start": 1317.77,
+      "end": 1328.17
+    },
+    {
+      "text": "So I would like to think that we can check that fact and that it will come out.",
+      "start": 1329.03,
+      "end": 1334.53
+    },
+    {
+      "text": "Could you just help me through this one?",
+      "start": 1335.31,
+      "end": 1337.11
+    },
+    {
+      "text": "I'll never ask for anything again, just get the SVD.",
+      "start": 1338.09,
+      "end": 1343.15
+    },
+    {
+      "text": "So I would like to show that A,",
+      "start": 1351.42,
+      "end": 1354.18
+    },
+    {
+      "text": "that U1, so let me put up of what I'm doing.",
+      "start": 1356.2,
+      "end": 1359.46
+    },
+    {
+      "text": "I'm trying to show that u1 transpose u2 is 0.",
+      "start": 1360.16,
+      "end": 1365.38
+    },
+    {
+      "text": "They're orthogonal.",
+      "start": 1367.58,
+      "end": 1368.08
+    },
+    {
+      "text": "So u1 is A v1 over sigma 1.",
+      "start": 1369.2,
+      "end": 1376.56
+    },
+    {
+      "text": "That's transpose.",
+      "start": 1377.66,
+      "end": 1378.68
+    },
+    {
+      "text": "That's u1.",
+      "start": 1378.98,
+      "end": 1379.72
+    },
+    {
+      "text": "And u2 is A v2 over sigma 2.",
+      "start": 1380.56,
+      "end": 1384.84
+    },
+    {
+      "text": "And I want to get 0.",
+      "start": 1385.6,
+      "end": 1387.06
+    },
+    {
+      "text": "The whole conversation is ending right here.",
+      "start": 1387.06,
+      "end": 1392.66
+    },
+    {
+      "text": "Why is that thing 0?",
+      "start": 1393.44,
+      "end": 1395.38
+    },
+    {
+      "text": "The V's are orthogonal.",
+      "start": 1397.16,
+      "end": 1398.42
+    },
+    {
+      "text": "We know the V's are orthogonal.",
+      "start": 1399.26,
+      "end": 1400.68
+    },
+    {
+      "text": "They're orthogonal eigenvectors of A transpose A. Let me repeat that.",
+      "start": 1401.78,
+      "end": 1406.16
+    },
+    {
+      "text": "The V's are orthogonal eigenvectors of A transpose A,",
+      "start": 1406.54,
+      "end": 1414.32
+    },
+    {
+      "text": "which I know we can find them.",
+      "start": 1416.21,
+      "end": 1419.61
+    },
+    {
+      "text": "Then I chose the u's to be this, and I want to get the answer 0.",
+      "start": 1420.07,
+      "end": 1424.21
+    },
+    {
+      "text": "Are you ready to do it?",
+      "start": 1424.77,
+      "end": 1425.85
+    },
+    {
+      "text": "We want to compute that and get 0.",
+      "start": 1427.01,
+      "end": 1432.99
+    },
+    {
+      "text": "So what do I get?",
+      "start": 1433.21,
+      "end": 1433.95
+    },
+    {
+      "text": "We just have to do it.",
+      "start": 1436.43,
+      "end": 1437.57
+    },
+    {
+      "text": "So I can see that the denominator is that.",
+      "start": 1437.71,
+      "end": 1441.11
+    },
+    {
+      "text": "So is it v1 transpose a transpose, right, times a v2?",
+      "start": 1441.11,
+      "end": 1449.23
+    },
+    {
+      "text": "And I'm hoping to get 0.",
+      "start": 1454.79,
+      "end": 1456.21
+    },
+    {
+      "text": "Do I get 0 here?",
+      "start": 1457.37,
+      "end": 1458.91
+    },
+    {
+      "text": "You hope so.",
+      "start": 1461.08,
+      "end": 1462.16
+    },
+    {
+      "text": "v1 is orthogonal to v2.",
+      "start": 1463.08,
+      "end": 1464.96
+    },
+    {
+      "text": "But I've got a transpose a stuck in the middle there.",
+      "start": 1465.04,
+      "end": 1468.2
+    },
+    {
+      "text": "So what happens here?",
+      "start": 1468.76,
+      "end": 1471.22
+    },
+    {
+      "text": "How do I look at that?",
+      "start": 1473.1,
+      "end": 1474.12
+    },
+    {
+      "text": "V2 is an eigenvector of A transpose A. Terrific.",
+      "start": 1476.62,
+      "end": 1485.08
+    },
+    {
+      "text": "So this is V1 transpose.",
+      "start": 1485.96,
+      "end": 1489.32
+    },
+    {
+      "text": "And this is the matrix times V2.",
+      "start": 1490.54,
+      "end": 1493.82
+    },
+    {
+      "text": "So that's sigma 2 transpose V2, isn't it?",
+      "start": 1494.1,
+      "end": 1498.64
+    },
+    {
+      "text": "It's the eigenvector with eigenvalue sigma 2 squared squared times v2, yeah, divided by sigma 1, sigma 2.",
+      "start": 1500.28,
+      "end": 1510.32
+    },
+    {
+      "text": "So the a's are out of there now.",
+      "start": 1515.98,
+      "end": 1517.88
+    },
+    {
+      "text": "So I've just got these numbers, sigma 2 squared.",
+      "start": 1520.16,
+      "end": 1525.1
+    },
+    {
+      "text": "So that would be sigma 2 over sigma 1.",
+      "start": 1525.16,
+      "end": 1528.5
+    },
+    {
+      "text": "I've accounted for these numbers here times v1 transpose v2.",
+      "start": 1528.5,
+      "end": 1534.42
+    },
+    {
+      "text": "And now what's up?",
+      "start": 1534.76,
+      "end": 1538.86
+    },
+    {
+      "text": "They're orthonormal.",
+      "start": 1540.36,
+      "end": 1541.68
+    },
+    {
+      "text": "We got it.",
+      "start": 1542.94,
+      "end": 1543.46
+    },
+    {
+      "text": "That's 0.",
+      "start": 1544.12,
+      "end": 1544.78
+    },
+    {
+      "text": "That is 0 there.",
+      "start": 1545.42,
+      "end": 1546.5
+    },
+    {
+      "text": "Yeah.",
+      "start": 1547.66,
+      "end": 1547.86
+    },
+    {
+      "text": "So not only are the v's orthogonal to each other, but because they're eigenvectors of A transpose A, when I do this, I discover that the A v's are orthogonal to each other over in the column space.",
+      "start": 1548.46,
+      "end": 1565.28
+    },
+    {
+      "text": "space.",
+      "start": 1565.28,
+      "end": 1565.46
+    },
+    {
+      "text": "So orthogonal v's in the row space, orthogonal a v's over in the column space.",
+      "start": 1566.28,
+      "end": 1572.0
+    },
+    {
+      "text": "That was discovered much long after eigenvectors.",
+      "start": 1572.48,
+      "end": 1578.22
+    },
+    {
+      "text": "And it's an interesting history.",
+      "start": 1578.88,
+      "end": 1581.28
+    },
+    {
+      "text": "And it just comes out right.",
+      "start": 1582.32,
+      "end": 1585.26
+    },
+    {
+      "text": "And then it was discovered but not much used for, oh, 100 years probably.",
+      "start": 1586.18,
+      "end": 1591.88
+    },
+    {
+      "text": "and then people saw that it was exactly the right thing and data matrices became important which are large rectangular matrices and we have not oh I better say a word just a word here about actually computing the v's and the sigmas and the u's so how would you actually find them you what",
+      "start": 1591.88,
+      "end": 1622.24
+    },
+    {
+      "text": "I most want to say is you would not go this A transpose A.",
+      "start": 1622.24,
+      "end": 1628.52
+    },
+    {
+      "text": "Why is it like a big mistake if you have a matrix A, say 5,000 by 10,000?",
+      "start": 1633.66,
+      "end": 1642.44
+    },
+    {
+      "text": "Why is it a mistake to actually use A transpose A in the computation?",
+      "start": 1643.72,
+      "end": 1649.54
+    },
+    {
+      "text": "We used it heavily in the proof.",
+      "start": 1649.82,
+      "end": 1652.3
+    },
+    {
+      "text": "And we could find another proof that wouldn't use it so much, but why would I not multiply these two together?",
+      "start": 1653.4,
+      "end": 1663.14
+    },
+    {
+      "text": "It's very big, very expensive.",
+      "start": 1665.08,
+      "end": 1667.44
+    },
+    {
+      "text": "It adds in a whole lot of round off.",
+      "start": 1668.46,
+      "end": 1674.44
+    },
+    {
+      "text": "You have a matrix that's now, its vulnerability to round off errors is squared.",
+      "start": 1675.3,
+      "end": 1681.64
+    },
+    {
+      "text": "That's called its condition number, gets squared.",
+      "start": 1682.4,
+      "end": 1684.98
+    },
+    {
+      "text": "And you just don't go there.",
+      "start": 1684.98,
+      "end": 1686.56
+    },
+    {
+      "text": "So the actual computational methods are quite different, and we'll talk about those.",
+      "start": 1687.46,
+      "end": 1693.8
+    },
+    {
+      "text": "But the A transpose A, because it's symmetric positive definite, made the proof so nice.",
+      "start": 1694.74,
+      "end": 1702.64
+    },
+    {
+      "text": "You've seen the nicest proof, I'd say, of the.",
+      "start": 1703.86,
+      "end": 1708.2
+    },
+    {
+      "text": "And now I should think about the geometry.",
+      "start": 1710.24,
+      "end": 1712.38
+    },
+    {
+      "text": "So what does A equal U sigma?",
+      "start": 1712.38,
+      "end": 1717.96
+    },
+    {
+      "text": "Maybe I take another board, but it will fill",
+      "start": 1718.08,
+      "end": 1722.54
+    },
+    {
+      "text": "it.",
+      "start": 1724.24,
+      "end": 1724.44
+    },
+    {
+      "text": "But it's a good U sigma B transpose.",
+      "start": 1725.26,
+      "end": 1728.72
+    },
+    {
+      "text": "So it's got three factors there.",
+      "start": 1731.79,
+      "end": 1733.64
+    },
+    {
+      "text": "And I would like to, and each factor is kind of a special matrix.",
+      "start": 1735.24,
+      "end": 1738.9
+    },
+    {
+      "text": "U and V are orthogonal matrix.",
+      "start": 1739.64,
+      "end": 1741.7
+    },
+    {
+      "text": "So I think of those as rotations.",
+      "start": 1741.7,
+      "end": 1743.46
+    },
+    {
+      "text": "Sigma is a diagonal matrix.",
+      "start": 1744.94,
+      "end": 1747.1
+    },
+    {
+      "text": "I think of it as stretching.",
+      "start": 1747.28,
+      "end": 1748.64
+    },
+    {
+      "text": "So now I'm just going to draw the picture.",
+      "start": 1749.18,
+      "end": 1750.7
+    },
+    {
+      "text": "So here's unit vectors",
+      "start": 1751.24,
+      "end": 1754.56
+    },
+    {
+      "text": "and the first thing.",
+      "start": 1756.09,
+      "end": 1758.61
+    },
+    {
+      "text": "So if I multiply by x, this is the first thing that happens.",
+      "start": 1758.89,
+      "end": 1763.87
+    },
+    {
+      "text": "So that rotates.",
+      "start": 1764.39,
+      "end": 1765.33
+    },
+    {
+      "text": "Here's x's.",
+      "start": 1766.95,
+      "end": 1767.99
+    },
+    {
+      "text": "Then v transpose x is that that's still a circle.",
+      "start": 1768.74,
+      "end": 1772.73
+    },
+    {
+      "text": "Length didn't change for those when I multiply by an orthogonal matrix.",
+      "start": 1774.25,
+      "end": 1778.99
+    },
+    {
+      "text": "But the vectors turned.",
+      "start": 1779.29,
+      "end": 1781.43
+    },
+    {
+      "text": "It's a rotation.",
+      "start": 1784.11,
+      "end": 1784.77
+    },
+    {
+      "text": "Could be a reflection, but let's keep it as a rotation.",
+      "start": 1786.11,
+      "end": 1788.73
+    },
+    {
+      "text": "Now, what does sigma do?",
+      "start": 1789.51,
+      "end": 1790.91
+    },
+    {
+      "text": "So I have this unit circle.",
+      "start": 1792.17,
+      "end": 1794.75
+    },
+    {
+      "text": "I'm in 2D.",
+      "start": 1795.31,
+      "end": 1796.17
+    },
+    {
+      "text": "So I'm drawing a picture of the vectors.",
+      "start": 1796.17,
+      "end": 1803.0
+    },
+    {
+      "text": "These are the unit vectors in 2D, x, y. They got turned by the orthogonal matrix.",
+      "start": 1803.38,
+      "end": 1811.54
+    },
+    {
+      "text": "What does sigma do to that picture?",
+      "start": 1812.52,
+      "end": 1815.72
+    },
+    {
+      "text": "It stretches, because sigma multiplies by sigma 1 in the first component, sigma 2 in the second.",
+      "start": 1817.04,
+      "end": 1823.58
+    },
+    {
+      "text": "So it stretches these guys.",
+      "start": 1824.06,
+      "end": 1825.46
+    },
+    {
+      "text": "And let's suppose this is number one and this is number two.",
+      "start": 1825.46,
+      "end": 1829.48
+    },
+    {
+      "text": "This is number one and this is number two.",
+      "start": 1829.96,
+      "end": 1831.66
+    },
+    {
+      "text": "So sigma one, our convention is, sigma one, we always take sigma one greater equal, sigma two greater equal, whatever greater equal, sigma rank.",
+      "start": 1832.26,
+      "end": 1843.16
+    },
+    {
+      "text": "And they're all positive.",
+      "start": 1843.58,
+      "end": 1845.92
+    },
+    {
+      "text": "And the rest are zero.",
+      "start": 1848.62,
+      "end": 1850.1
+    },
+    {
+      "text": "So sigma one will be bigger than sigma two.",
+      "start": 1851.42,
+      "end": 1853.78
+    },
+    {
+      "text": "So I'm expecting this ellipse, It'll change.",
+      "start": 1853.88,
+      "end": 1856.78
+    },
+    {
+      "text": "Circle goes to an ellipse when you stretch the,",
+      "start": 1856.9,
+      "end": 1860.44
+    },
+    {
+      "text": "I didn't get it quite perfect, but not bad.",
+      "start": 1862.76,
+      "end": 1866.28
+    },
+    {
+      "text": "So this would be sigma 2 v2, sigma 1 v1.",
+      "start": 1867.42,
+      "end": 1873.48
+    },
+    {
+      "text": "And this would be sigma 2 v2.",
+      "start": 1875.01,
+      "end": 1877.38
+    },
+    {
+      "text": "And we now have an ellipse.",
+      "start": 1877.72,
+      "end": 1879.18
+    },
+    {
+      "text": "So we started with x's in a circle.",
+      "start": 1882.08,
+      "end": 1884.26
+    },
+    {
+      "text": "We rotated.",
+      "start": 1885.1,
+      "end": 1885.94
+    },
+    {
+      "text": "We stretched.",
+      "start": 1886.46,
+      "end": 1886.98
+    },
+    {
+      "text": "And now the final step is take these guys and multiply them by u. So this was the sigma, the transpose x. And now I'm ready for the u part, which comes last, because it's at the left.",
+      "start": 1886.98,
+      "end": 1903.22
+    },
+    {
+      "text": "And what happens, what's the picture now?",
+      "start": 1904.0,
+      "end": 1906.14
+    },
+    {
+      "text": "What does u do to the ellipse?",
+      "start": 1909.93,
+      "end": 1911.73
+    },
+    {
+      "text": "It rotates it.",
+      "start": 1912.51,
+      "end": 1913.45
+    },
+    {
+      "text": "It's another orthogonal matrix.",
+      "start": 1914.27,
+      "end": 1916.25
+    },
+    {
+      "text": "It rotates it somewhere, maybe there.",
+      "start": 1916.25,
+      "end": 1919.23
+    },
+    {
+      "text": "And now we see the u's, u2 and u1.",
+      "start": 1922.91,
+      "end": 1931.54
+    },
+    {
+      "text": "Do, ah, maybe, maybe there, there, maybe I,",
+      "start": 1933.79,
+      "end": 1936.17
+    },
+    {
+      "text": "well let me think about that.",
+      "start": 1940.65,
+      "end": 1942.49
+    },
+    {
+      "text": "Basically that's not, that's right.",
+      "start": 1943.59,
+      "end": 1946.25
+    },
+    {
+      "text": "So, so this SVD is telling us something quite remarkable.",
+      "start": 1948.63,
+      "end": 1953.13
+    },
+    {
+      "text": "variable, that every linear transformation, every matrix multiplication, factors into a rotation times a stretch times a different rotation, but possibly different.",
+      "start": 1953.13,
+      "end": 1967.33
+    },
+    {
+      "text": "Actually, when would the u be the same as the v?",
+      "start": 1970.23,
+      "end": 1974.39
+    },
+    {
+      "text": "Here's a good question.",
+      "start": 1974.69,
+      "end": 1975.75
+    },
+    {
+      "text": "When is u the same as v?",
+      "start": 1976.41,
+      "end": 1978.25
+    },
+    {
+      "text": "When are the two singular vectors just the same?",
+      "start": 1978.47,
+      "end": 1981.51
+    },
+    {
+      "text": "Because a would have to be square.",
+      "start": 1982.89,
+      "end": 1984.97
+    },
+    {
+      "text": "And we want this to be the same as q lambda q transpose, if they're the same.",
+      "start": 1986.31,
+      "end": 1995.11
+    },
+    {
+      "text": "So the u's would be the same as the v's when the matrix is symmetric.",
+      "start": 1995.59,
+      "end": 2001.29
+    },
+    {
+      "text": "And actually, we need it to be positive definite.",
+      "start": 2002.05,
+      "end": 2005.81
+    },
+    {
+      "text": "Why's that?",
+      "start": 2006.19,
+      "end": 2006.61
+    },
+    {
+      "text": "Because our convention is these guys are greater to be equal to 0.",
+      "start": 2007.57,
+      "end": 2011.69
+    },
+    {
+      "text": "These guys, if it's going to be the same, then so for a positive definite symmetric matrix,",
+      "start": 2011.93,
+      "end": 2019.55
+    },
+    {
+      "text": "the S that we started with is the same as the U as the A on the next line.",
+      "start": 2023.73,
+      "end": 2029.15
+    },
+    {
+      "text": "Yeah, the Q is the U. The Q transposes the V transpose.",
+      "start": 2030.11,
+      "end": 2034.71
+    },
+    {
+      "text": "The lambda is the sigma.",
+      "start": 2035.29,
+      "end": 2036.51
+    },
+    {
+      "text": "So those are the good matrices, And they're the ones that you can't improve, basically.",
+      "start": 2037.65,
+      "end": 2042.19
+    },
+    {
+      "text": "They're so good, you can't make a positive definite symmetric matrix better than it is.",
+      "start": 2042.59,
+      "end": 2047.57
+    },
+    {
+      "text": "Well, maybe diagonalize it or something, but OK.",
+      "start": 2047.99,
+      "end": 2052.23
+    },
+    {
+      "text": "Now, I think of one question here that helps me, anyway, to keep this figure straight.",
+      "start": 2054.19,
+      "end": 2064.17
+    },
+    {
+      "text": "how I want to count the parameters in this factorization.",
+      "start": 2066.47,
+      "end": 2076.93
+    },
+    {
+      "text": "So I'm 2 by 2.",
+      "start": 2078.23,
+      "end": 2079.63
+    },
+    {
+      "text": "I'm 2 by 2.",
+      "start": 2080.89,
+      "end": 2081.65
+    },
+    {
+      "text": "So A has four numbers, A, B, C, D.",
+      "start": 2083.11,
+      "end": 2087.95
+    },
+    {
+      "text": "Then I guess I feel that four numbers should appear here on the right -hand side.",
+      "start": 2092.89,
+      "end": 2097.91
+    },
+    {
+      "text": "Somehow, the u and the sigma and the v transpose should use up a total of four numbers.",
+      "start": 2099.23,
+      "end": 2105.85
+    },
+    {
+      "text": "So we have a nice counting match between the left side that's got four numbers a, b, c, d, and the right side that's got four numbers buried in there somewhere.",
+      "start": 2105.87,
+      "end": 2116.39
+    },
+    {
+      "text": "So can we dig them out?",
+      "start": 2117.93,
+      "end": 2119.53
+    },
+    {
+      "text": "How many numbers in sigma?",
+      "start": 2121.35,
+      "end": 2123.05
+    },
+    {
+      "text": "That's pretty clear.",
+      "start": 2123.45,
+      "end": 2124.71
+    },
+    {
+      "text": "two, sigma one and sigma two, the two eigenvalues.",
+      "start": 2124.71,
+      "end": 2132.62
+    },
+    {
+      "text": "How many numbers in this rotation?",
+      "start": 2134.12,
+      "end": 2137.1
+    },
+    {
+      "text": "So if I had a different color chalk, I would put two for the number of things accounted for by sigma.",
+      "start": 2139.49,
+      "end": 2147.49
+    },
+    {
+      "text": "How many parameters does a two by two rotation require?",
+      "start": 2147.83,
+      "end": 2151.99
+    },
+    {
+      "text": "One, and what's a good word for that one?",
+      "start": 2153.19,
+      "end": 2156.43
+    },
+    {
+      "text": "or that one parameter, it's like I have a cos theta, sine theta, minus sine theta, cos theta.",
+      "start": 2159.21,
+      "end": 2166.87
+    },
+    {
+      "text": "There's a number theta.",
+      "start": 2167.01,
+      "end": 2168.13
+    },
+    {
+      "text": "It's the angle that rotates.",
+      "start": 2169.23,
+      "end": 2170.93
+    },
+    {
+      "text": "So that's one guy to tell the rotation angle.",
+      "start": 2172.07,
+      "end": 2176.25
+    },
+    {
+      "text": "Two guys to tell the stretchings.",
+      "start": 2177.15,
+      "end": 2179.65
+    },
+    {
+      "text": "And one more to tell the rotation from you, adding up to four.",
+      "start": 2179.93,
+      "end": 2187.91
+    },
+    {
+      "text": "So those match up with the four numbers ABCD that we start with.",
+      "start": 2188.35,
+      "end": 2194.75
+    },
+    {
+      "text": "Of course it's a complicated relation between those four numbers and rotations and stretches, but it's four equals four anyway.",
+      "start": 2195.03,
+      "end": 2205.05
+    },
+    {
+      "text": "And I guess if you did three by threes, oh three by threes, what would happen then?",
+      "start": 2208.71,
+      "end": 2215.37
+    },
+    {
+      "text": "So let me Do you want to care for 3 by 3s?",
+      "start": 2216.53,
+      "end": 2219.63
+    },
+    {
+      "text": "Just it's sort of satisfying to get 4 equal 4.",
+      "start": 2220.87,
+      "end": 2223.99
+    },
+    {
+      "text": "But now, what do we get 3 by 3?",
+      "start": 2224.57,
+      "end": 2227.59
+    },
+    {
+      "text": "We've got how many numbers here?",
+      "start": 2230.51,
+      "end": 2232.15
+    },
+    {
+      "text": "9.",
+      "start": 2233.01,
+      "end": 2233.45
+    },
+    {
+      "text": "So where are those 9 numbers?",
+      "start": 2236.8,
+      "end": 2238.94
+    },
+    {
+      "text": "How many here?",
+      "start": 2243.49,
+      "end": 2244.33
+    },
+    {
+      "text": "That's usually the easy.",
+      "start": 2244.49,
+      "end": 2245.57
+    },
+    {
+      "text": "3.",
+      "start": 2246.73,
+      "end": 2247.07
+    },
+    {
+      "text": "So what's your guess for how many in a rotation?",
+      "start": 2248.13,
+      "end": 2252.81
+    },
+    {
+      "text": "In a 3D rotation, you take a sphere and you rotate it.",
+      "start": 2252.81,
+      "end": 2257.13
+    },
+    {
+      "text": "How many numbers to tell you what you did?",
+      "start": 2258.35,
+      "end": 2263.53
+    },
+    {
+      "text": "Three, we hope three.",
+      "start": 2264.43,
+      "end": 2265.57
+    },
+    {
+      "text": "Yeah, it's going to be three, three, and three for the",
+      "start": 2265.93,
+      "end": 2269.65
+    },
+    {
+      "text": "three -dimensional world that we live in.",
+      "start": 2271.29,
+      "end": 2273.43
+    },
+    {
+      "text": "So people who do rotations for a living understand that a rotation in 3D, but how do you see this?",
+      "start": 2273.53,
+      "end": 2282.57
+    },
+    {
+      "text": "Roll pitch and yaw.",
+      "start": 2282.79,
+      "end": 2283.67
+    },
+    {
+      "text": "Sorry?",
+      "start": 2284.03,
+      "end": 2284.29
+    },
+    {
+      "text": "Roll pitch and yaw.",
+      "start": 2284.57,
+      "end": 2285.45
+    },
+    {
+      "text": "Roll pitch and yaw.",
+      "start": 2285.57,
+      "end": 2286.59
+    },
+    {
+      "text": "That sounds good.",
+      "start": 2286.77,
+      "end": 2287.41
+    },
+    {
+      "text": "I mean, it's three words and we've got it, right?",
+      "start": 2287.65,
+      "end": 2290.57
+    },
+    {
+      "text": "Okay, yeah, roll pitch and yaw.",
+      "start": 2291.01,
+      "end": 2292.89
+    },
+    {
+      "text": "Yeah, I guess a pilot, hopefully, knows about those three.",
+      "start": 2293.23,
+      "end": 2298.55
+    },
+    {
+      "text": "Yeah, yeah.",
+      "start": 2299.23,
+      "end": 2300.07
+    },
+    {
+      "text": "Yeah, which is roll when you're sort of like forward and back?",
+      "start": 2300.93,
+      "end": 2303.91
+    },
+    {
+      "text": "Does anybody, anybody roll pitch and yaw?",
+      "start": 2306.25,
+      "end": 2310.69
+    },
+    {
+      "text": "Pitch is the up and down one, okay.",
+      "start": 2312.93,
+      "end": 2317.61
+    },
+    {
+      "text": "Roll is like a barrel hole.",
+      "start": 2318.13,
+      "end": 2320.33
+    },
+    {
+      "text": "Yes, sorry.",
+      "start": 2320.73,
+      "end": 2321.43
+    },
+    {
+      "text": "And yaw is here.",
+      "start": 2321.43,
+      "end": 2322.43
+    },
+    {
+      "text": "Oh yaw you're in a, you stay in a plane and you, okay, beautiful.",
+      "start": 2322.63,
+      "end": 2327.77
+    },
+    {
+      "text": "Right, right.",
+      "start": 2328.21,
+      "end": 2328.99
+    },
+    {
+      "text": "And that leads us to R4, four dimensions, what's your guess on 4d?",
+      "start": 2329.77,
+      "end": 2335.87
+    },
+    {
+      "text": "Well, we could do the count again.",
+      "start": 2336.99,
+      "end": 2338.97
+    },
+    {
+      "text": "If it was 4 by 4, we'd have 16 numbers there.",
+      "start": 2339.09,
+      "end": 2342.17
+    },
+    {
+      "text": "And in the middle, we always have an easy time with that.",
+      "start": 2342.57,
+      "end": 2345.27
+    },
+    {
+      "text": "That would be 4.",
+      "start": 2345.89,
+      "end": 2347.57
+    },
+    {
+      "text": "So we've got 12 left to share out.",
+      "start": 2347.83,
+      "end": 2350.47
+    },
+    {
+      "text": "So 6, somehow, 6 angles in four dimensions.",
+      "start": 2350.71,
+      "end": 2355.71
+    },
+    {
+      "text": "Well, we'll leave it there.",
+      "start": 2357.39,
+      "end": 2358.71
+    },
+    {
+      "text": "Yeah, yeah, yeah.",
+      "start": 2359.21,
+      "end": 2360.17
+    },
+    {
+      "text": "OK.",
+      "start": 2360.17,
+      "end": 2361.05
+    },
+    {
+      "text": "OK.",
+      "start": 2362.01,
+      "end": 2362.43
+    },
+    {
+      "text": "So there's the SVD, but without an example.",
+      "start": 2363.11,
+      "end": 2365.65
+    },
+    {
+      "text": "Examples, I would have to compute A transpose A and find it.",
+      "start": 2367.03,
+      "end": 2371.79
+    },
+    {
+      "text": "So the text will do that.",
+      "start": 2372.17,
+      "end": 2374.33
+    },
+    {
+      "text": "Does it for a particular matrix?",
+      "start": 2374.65,
+      "end": 2376.61
+    },
+    {
+      "text": "Oh.",
+      "start": 2377.59,
+      "end": 2377.81
+    },
+    {
+      "text": "Yeah, the text does it for a matrix 3405 that came out pretty well.",
+      "start": 2379.81,
+      "end": 2386.01
+    },
+    {
+      "text": "Well, a few facts we could learn, though.",
+      "start": 2386.01,
+      "end": 2389.79
+    },
+    {
+      "text": "So if I multiply all the eigenvalues together, then for a matrix A, what do I get?",
+      "start": 2390.77,
+      "end": 2396.89
+    },
+    {
+      "text": "I get the determinant.",
+      "start": 2397.77,
+      "end": 2398.87
+    },
+    {
+      "text": "What if I multiply the singular values together?",
+      "start": 2399.73,
+      "end": 2403.11
+    },
+    {
+      "text": "Well, again, I get the determinant.",
+      "start": 2404.33,
+      "end": 2405.85
+    },
+    {
+      "text": "You can see it right away from the big formula.",
+      "start": 2406.21,
+      "end": 2408.91
+    },
+    {
+      "text": "Take determinants.",
+      "start": 2410.19,
+      "end": 2411.15
+    },
+    {
+      "text": "Take determinants.",
+      "start": 2413.73,
+      "end": 2414.77
+    },
+    {
+      "text": "Well, assuming the matrix A is square, So it's got a determinant.",
+      "start": 2414.91,
+      "end": 2418.31
+    },
+    {
+      "text": "And I take determinants, the determinant of this product.",
+      "start": 2418.99,
+      "end": 2421.81
+    },
+    {
+      "text": "I can take the separate determinants.",
+      "start": 2421.91,
+      "end": 2424.09
+    },
+    {
+      "text": "That has determinant equal to 1.",
+      "start": 2424.59,
+      "end": 2428.57
+    },
+    {
+      "text": "An orthogonal matrix, the determinant is 1.",
+      "start": 2429.75,
+      "end": 2438.27
+    },
+    {
+      "text": "And similarly here, so the product of the sigmas is also the determinant.",
+      "start": 2438.87,
+      "end": 2445.21
+    },
+    {
+      "text": "Yeah, yeah.",
+      "start": 2445.21,
+      "end": 2446.33
+    },
+    {
+      "text": "So the product of the sigmas is also the determinant.",
+      "start": 2446.63,
+      "end": 2449.09
+    },
+    {
+      "text": "The product of the sigmas here will be 15.",
+      "start": 2449.41,
+      "end": 2451.89
+    },
+    {
+      "text": "But you'll find that sigma 1 is smaller than lambda 1.",
+      "start": 2452.15,
+      "end": 2458.95
+    },
+    {
+      "text": "So here are the eigenvalues.",
+      "start": 2459.73,
+      "end": 2461.35
+    },
+    {
+      "text": "Lambda 1 less than or equal to lambda 2, say.",
+      "start": 2462.13,
+      "end": 2464.87
+    },
+    {
+      "text": "But the singular values are",
+      "start": 2465.97,
+      "end": 2468.71
+    },
+    {
+      "text": "outside them.",
+      "start": 2470.28,
+      "end": 2471.84
+    },
+    {
+      "text": "Yeah, but they still multiply, sigma 1 times sigma 2 will still be 15.",
+      "start": 2471.84,
+      "end": 2478.36
+    },
+    {
+      "text": "And that's the same as lambda 1 times lambda 2.",
+      "start": 2479.52,
+      "end": 2482.52
+    },
+    {
+      "text": "But overall, computing the examples of the SVD take more time because, well, yeah, you just compute A transpose A, and you've got the V's and you're on your way.",
+      "start": 2486.09,
+      "end": 2502.13
+    },
+    {
+      "text": "And you have to take the square roots of the eigenvalues.",
+      "start": 2502.13,
+      "end": 2505.89
+    },
+    {
+      "text": "So that's the SVD as a piece of pure math.",
+      "start": 2507.05,
+      "end": 2513.45
+    },
+    {
+      "text": "But of course, what we'll do next time, starting right away, is use SVD.",
+      "start": 2514.45,
+      "end": 2520.79
+    },
+    {
+      "text": "And let me tell you even today the most important pieces of the SVD.",
+      "start": 2520.99,
+      "end": 2531.69
+    },
+    {
+      "text": "So what do I mean by pieces of the SVD?",
+      "start": 2531.69,
+      "end": 2534.19
+    },
+    {
+      "text": "I've got one more blackboard still to write on.",
+      "start": 2534.29,
+      "end": 2536.71
+    },
+    {
+      "text": "So here we go.",
+      "start": 2536.95,
+      "end": 2538.09
+    },
+    {
+      "text": "So let me write out A is the u's times the sigma's sigma's 1 to r times the v's, v transpose, v1 transpose down to vr transpose.",
+      "start": 2540.84,
+      "end": 2559.32
+    },
+    {
+      "text": "So those are across.",
+      "start": 2559.54,
+      "end": 2560.82
+    },
+    {
+      "text": "Yeah, actually, what I've written here,",
+      "start": 2562.72,
+      "end": 2568.78
+    },
+    {
+      "text": "so you could say there's a large, a big economy.",
+      "start": 2572.55,
+      "end": 2576.05
+    },
+    {
+      "text": "There's a smaller size SVD that has the real stuff that really counts.",
+      "start": 2577.11,
+      "end": 2582.05
+    },
+    {
+      "text": "And then there's a larger SVD that has a whole lot of zeros.",
+      "start": 2582.47,
+      "end": 2585.89
+    },
+    {
+      "text": "So this would be the smaller one, m by r. R, this would be r by r. And these would all be positive.",
+      "start": 2586.67,
+      "end": 2596.91
+    },
+    {
+      "text": "And this would be r by n.",
+      "start": 2596.91,
+      "end": 2599.37
+    },
+    {
+      "text": "So that's only using the r non -zeros.",
+      "start": 2604.14,
+      "end": 2609.24
+    },
+    {
+      "text": "All these guys are greater than 0.",
+      "start": 2609.68,
+      "end": 2611.6
+    },
+    {
+      "text": "Then the other one, we could fill out to get a square orthogonal matrix,",
+      "start": 2613.14,
+      "end": 2621.92
+    },
+    {
+      "text": "the sigma's, and square v's, v1 transpose to vn transpose.",
+      "start": 2624.16,
+      "end": 2630.7
+    },
+    {
+      "text": "So what are the shapes now?",
+      "start": 2631.9,
+      "end": 2633.24
+    },
+    {
+      "text": "This shape is m by m. It's a proper orthogonal matrix.",
+      "start": 2633.92,
+      "end": 2638.7
+    },
+    {
+      "text": "This one also, n by n. So this guy has to be, this is the sigma now.",
+      "start": 2639.26,
+      "end": 2644.2
+    },
+    {
+      "text": "So it has to be what size?",
+      "start": 2644.7,
+      "end": 2646.02
+    },
+    {
+      "text": "m by n, that's the remaining space.",
+      "start": 2647.1,
+      "end": 2650.22
+    },
+    {
+      "text": "So it starts with the sigmas.",
+      "start": 2650.7,
+      "end": 2652.48
+    },
+    {
+      "text": "this, and then it's all 0s, accounting for null space stuff.",
+      "start": 2652.48,
+      "end": 2658.94
+    },
+    {
+      "text": "Yeah, so you should really see that these two are possible.",
+      "start": 2663.39,
+      "end": 2667.83
+    },
+    {
+      "text": "That all these 0s, when you multiply out,",
+      "start": 2669.13,
+      "end": 2671.95
+    },
+    {
+      "text": "just give nothing.",
+      "start": 2673.47,
+      "end": 2674.89
+    },
+    {
+      "text": "So that really the only thing that non -0 is in these bits.",
+      "start": 2675.31,
+      "end": 2679.95
+    },
+    {
+      "text": "But there's a complete one.",
+      "start": 2680.77,
+      "end": 2682.75
+    },
+    {
+      "text": "So what are these extra u's there in the null space of A transpose or A transpose A?",
+      "start": 2682.75,
+      "end": 2691.45
+    },
+    {
+      "text": "Yeah, so two sizes, the large size and the small size.",
+      "start": 2691.95,
+      "end": 2696.65
+    },
+    {
+      "text": "But then the things that count are all in there.",
+      "start": 2697.29,
+      "end": 2701.99
+    },
+    {
+      "text": "OK.",
+      "start": 2703.49,
+      "end": 2703.77
+    },
+    {
+      "text": "So I was going to do one more thing.",
+      "start": 2705.85,
+      "end": 2708.59
+    },
+    {
+      "text": "And let me see what it was.",
+      "start": 2708.59,
+      "end": 2712.91
+    },
+    {
+      "text": "So this is section 1.8 of the notes.",
+      "start": 2717.07,
+      "end": 2720.39
+    },
+    {
+      "text": "And you'll see examples there.",
+      "start": 2720.95,
+      "end": 2722.85
+    },
+    {
+      "text": "And you'll see a second approach to the finding the u's and b's in sigmas.",
+      "start": 2725.31,
+      "end": 2734.42
+    },
+    {
+      "text": "I can tell you what that is.",
+      "start": 2736.38,
+      "end": 2738.02
+    },
+    {
+      "text": "But maybe with just to do something nice at the end, let me tell you about another factorization of A that's famous in engineering and it's famous in",
+      "start": 2738.02,
+      "end": 2761.7
+    },
+    {
+      "text": "geometry.",
+      "start": 2763.36,
+      "end": 2767.1
+    },
+    {
+      "text": "So this is NEA is a u sigma v transpose.",
+      "start": 2768.74,
+      "end": 2772.38
+    },
+    {
+      "text": "We've got that.",
+      "start": 2772.72,
+      "end": 2773.38
+    },
+    {
+      "text": "Now, the other one that I'm thinking of, I'll tell you its name.",
+      "start": 2774.1,
+      "end": 2778.18
+    },
+    {
+      "text": "It's called the polar decomposition of a matrix.",
+      "start": 2778.32,
+      "end": 2783.08
+    },
+    {
+      "text": "And all I want you to see is that it's virtually here.",
+      "start": 2786.68,
+      "end": 2790.81
+    },
+    {
+      "text": "So a polar means what's polar?",
+      "start": 2791.41,
+      "end": 2794.31
+    },
+    {
+      "text": "And for a complex number, what's polar form of a complex number.",
+      "start": 2794.77,
+      "end": 2800.81
+    },
+    {
+      "text": "It's e to the i theta times r, yeah.",
+      "start": 2802.73,
+      "end": 2805.13
+    },
+    {
+      "text": "A real guy, so the real guy r will translate into a symmetric guy and the e to the i theta will translate into,",
+      "start": 2805.75,
+      "end": 2815.13
+    },
+    {
+      "text": "so what does e, what kind of a matrix reminds you of e to the theta.",
+      "start": 2817.54,
+      "end": 2822.52
+    },
+    {
+      "text": "Orthogon.",
+      "start": 2823.04,
+      "end": 2823.56
+    },
+    {
+      "text": "Orthogon.",
+      "start": 2823.74,
+      "end": 2824.52
+    },
+    {
+      "text": "Size one.",
+      "start": 2824.78,
+      "end": 2825.58
+    },
+    {
+      "text": "So orthogonal.",
+      "start": 2826.58,
+      "end": 2827.36
+    },
+    {
+      "text": "So that's a very, very kind of nice.",
+      "start": 2830.07,
+      "end": 2833.19
+    },
+    {
+      "text": "Every matrix factors into a symmetric matrix times an orthogonal matrix.",
+      "start": 2834.07,
+      "end": 2840.21
+    },
+    {
+      "text": "And I, of course, describe these as the most important classes of matrices.",
+      "start": 2840.77,
+      "end": 2847.31
+    },
+    {
+      "text": "And here we're saying every matrix is a s times a q. And I'm also saying that I can get that quickly out of the SVD.",
+      "start": 2847.47,
+      "end": 2858.09
+    },
+    {
+      "text": "So I just want to do it.",
+      "start": 2859.15,
+      "end": 2860.87
+    },
+    {
+      "text": "So I want to find an s and find a q out of this.",
+      "start": 2863.0,
+      "end": 2866.28
+    },
+    {
+      "text": "So to get an s, so let me just start it.",
+      "start": 2867.08,
+      "end": 2870.26
+    },
+    {
+      "text": "u, sigma, but now I'm looking for an s. So what shall I take, put in now?",
+      "start": 2870.56,
+      "end": 2878.26
+    },
+    {
+      "text": "I put it better put in, if I've got u sigma something and I want it to be symmetric, I should put in u",
+      "start": 2879.52,
+      "end": 2888.66
+    },
+    {
+      "text": "transpose.",
+      "start": 2890.8,
+      "end": 2891.24
+    },
+    {
+      "text": "But then if I put in u transpose, I've got to put in u. So now I've got u sigma, u transpose u is the identity, and I've got to get v transpose.",
+      "start": 2893.47,
+      "end": 2904.07
+    },
+    {
+      "text": "And have I got what the polar decomposition is asking for in this line?",
+      "start": 2906.33,
+      "end": 2914.07
+    },
+    {
+      "text": "So yeah, I think, what have I got here?",
+      "start": 2915.03,
+      "end": 2917.29
+    },
+    {
+      "text": "Where's the S in this?",
+      "start": 2918.19,
+      "end": 2921.23
+    },
+    {
+      "text": "So you see, I took the SVD and I just put the identity in there.",
+      "start": 2921.55,
+      "end": 2925.47
+    },
+    {
+      "text": "Just shifted things a little.",
+      "start": 2926.09,
+      "end": 2927.89
+    },
+    {
+      "text": "And now where is the S that I can read off?",
+      "start": 2928.11,
+      "end": 2930.77
+    },
+    {
+      "text": "First three.",
+      "start": 2934.34,
+      "end": 2935.84
+    },
+    {
+      "text": "That's an S. That's a symmetric matrix.",
+      "start": 2935.84,
+      "end": 2940.02
+    },
+    {
+      "text": "And where's the Q?",
+      "start": 2941.04,
+      "end": 2941.98
+    },
+    {
+      "text": "Well, I guess we can see where the Q has to be.",
+      "start": 2942.34,
+      "end": 2945.04
+    },
+    {
+      "text": "It's here.",
+      "start": 2945.64,
+      "end": 2946.38
+    },
+    {
+      "text": "Yeah.",
+      "start": 2949.04,
+      "end": 2949.18
+    },
+    {
+      "text": "Yeah, so just by sticking U transpose U and putting the parentheses right, I recover that decomposition of a matrix, which in mechanical engineering languages, language tells me that any strain can be, you know, which is like stretching of an elastic thing, has a symmetric",
+      "start": 2950.58,
+      "end": 2983.68
+    },
+    {
+      "text": "kind of a stretch and an internal twist.",
+      "start": 2983.68,
+      "end": 2987.12
+    },
+    {
+      "text": "So that's good.",
+      "start": 2990.11,
+      "end": 2990.93
+    },
+    {
+      "text": "Well, this was three, six, nine boards filled with matrices.",
+      "start": 2990.93,
+      "end": 2998.29
+    },
+    {
+      "text": "Well, it is 18065, so maybe that's all right.",
+      "start": 2999.63,
+      "end": 3004.33
+    },
+    {
+      "text": "But the idea is to use them on a matrix of data.",
+      "start": 3004.57,
+      "end": 3010.81
+    },
+    {
+      "text": "And I'll just tell you the key fact.",
+      "start": 3012.05,
+      "end": 3015.33
+    },
+    {
+      "text": "The key fact.",
+      "start": 3016.09,
+      "end": 3016.95
+    },
+    {
+      "text": "If I have a big matrix of data,",
+      "start": 3017.07,
+      "end": 3019.29
+    },
+    {
+      "text": "A, and if I want to pull out of that matrix the important part.",
+      "start": 3022.1,
+      "end": 3030.93
+    },
+    {
+      "text": "So that's what data science has to be doing.",
+      "start": 3032.19,
+      "end": 3035.35
+    },
+    {
+      "text": "Out of a big matrix some of those some part of it is noise, some part of it is signal.",
+      "start": 3036.15,
+      "end": 3042.87
+    },
+    {
+      "text": "I'm looking for the most important part of the signal here.",
+      "start": 3043.33,
+      "end": 3046.25
+    },
+    {
+      "text": "So I'm looking for the most important part of the matrix.",
+      "start": 3046.49,
+      "end": 3049.27
+    },
+    {
+      "text": "In a way the biggest numbers but but that and of course I'm I don't look at at individual numbers.",
+      "start": 3052.17,
+      "end": 3058.95
+    },
+    {
+      "text": "So what's the biggest part of the matrix?",
+      "start": 3060.57,
+      "end": 3062.97
+    },
+    {
+      "text": "What are the principal components now we're really getting in?",
+      "start": 3063.21,
+      "end": 3068.65
+    },
+    {
+      "text": "If this could be data and we want to do statistics or we want to see what has high variance, what has low variance, we'll do these connections with statistics.",
+      "start": 3069.09,
+      "end": 3082.75
+    },
+    {
+      "text": "But what's the important part of the matrix?",
+      "start": 3083.75,
+      "end": 3086.59
+    },
+    {
+      "text": "Well, let me look at the u sigma v transpose.",
+      "start": 3086.59,
+      "end": 3091.91
+    },
+    {
+      "text": "Here, yeah, let me look at it.",
+      "start": 3093.01,
+      "end": 3095.69
+    },
+    {
+      "text": "So what's the one most important part of that matrix?",
+      "start": 3097.15,
+      "end": 3101.75
+    },
+    {
+      "text": "The rank 1, it's a rank 1 piece.",
+      "start": 3103.19,
+      "end": 3106.17
+    },
+    {
+      "text": "So when I say a part, of course, it's going to be a matrix part.",
+      "start": 3106.37,
+      "end": 3110.29
+    },
+    {
+      "text": "So the simple matrix building block is like a rank one matrix, a something -something transpose.",
+      "start": 3110.57,
+      "end": 3116.85
+    },
+    {
+      "text": "And what should I pull out of that as being the most important rank one matrix that's in that product?",
+      "start": 3117.65,
+      "end": 3125.03
+    },
+    {
+      "text": "So I'll erase 1.8 while you think, what do I do to pick out the big deal, the thing that the data is telling me first?",
+      "start": 3126.05,
+      "end": 3137.53
+    },
+    {
+      "text": "Well, these are orthonormal.",
+      "start": 3139.01,
+      "end": 3143.18
+    },
+    {
+      "text": "No one is bigger than another one.",
+      "start": 3143.92,
+      "end": 3146.16
+    },
+    {
+      "text": "These are orthonormal.",
+      "start": 3146.44,
+      "end": 3147.7
+    },
+    {
+      "text": "No one is bigger than another one.",
+      "start": 3147.84,
+      "end": 3149.48
+    },
+    {
+      "text": "But here I look here, which is the most important number?",
+      "start": 3149.54,
+      "end": 3153.7
+    },
+    {
+      "text": "Sigma 1.",
+      "start": 3154.04,
+      "end": 3155.84
+    },
+    {
+      "text": "Sigma 1.",
+      "start": 3156.98,
+      "end": 3157.72
+    },
+    {
+      "text": "So the part I pick out is this biggest number times its row times its column.",
+      "start": 3157.92,
+      "end": 3164.32
+    },
+    {
+      "text": "So it's u1 sigma 1 v1 transpose those is the top principle part of the matrix A. It's the leading part of the matrix A. The biggest rank one part of the matrix is there.",
+      "start": 3164.86,
+      "end": 3183.54
+    },
+    {
+      "text": "So computing those three guys is the first step to understanding the data.",
+      "start": 3184.1,
+      "end": 3189.28
+    },
+    {
+      "text": "So that's what's coming next is, and I guess tomorrow since they moved to MIT, declared Tuesday to be Monday.",
+      "start": 3190.14,
+      "end": 3202.1
+    },
+    {
+      "text": "They didn't change Wednesday, so I'll see you tomorrow for the principal components.",
+      "start": 3203.56,
+      "end": 3211.7
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=rYz83XPxiZo"
+}

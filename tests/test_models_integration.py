@@ -84,7 +84,10 @@ def test_retriever_bank_real_models(tiny, lecture, method):
     segs = make_segments(lecture, [0, 12, 24, 36])
     r = bank.get(method, "L1", segs, lecture, tag="gold")
     res = r.search("eigenvalues of a matrix", top_k=3)
-    assert [x.rank for x in res] == [1, 2, 3]
+    if method == "bm25":  # lexical: only segments sharing a query term are returned
+        assert 1 <= len(res) <= 3 and [x.rank for x in res] == list(range(1, len(res) + 1))
+    else:
+        assert [x.rank for x in res] == [1, 2, 3]
     # one encoder instance shared across lectures (no per-lecture model reload)
     if method == "dense":
         r2 = bank.get("dense", "L2", segs, lecture, tag="gold")

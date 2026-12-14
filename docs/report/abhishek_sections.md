@@ -1,6 +1,6 @@
 # Report sections owned by Abhishek — skeleton
 
-Fill from `docs/report/results_tables.md` (`python scripts/collect_results.py`). Every number in
+Fill from `docs/report/results_tables.md` (the `collect` stage of `scripts/run.py`). Every number in
 the text must be traceable to a table produced by a script. `[…]` = to write after results exist.
 
 ---

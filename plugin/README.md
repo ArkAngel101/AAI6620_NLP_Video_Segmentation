@@ -9,9 +9,9 @@ boundaries are auto-generated (proposal Risk 4).
 
 ## Run the demo
 ```bash
-python scripts/build_baseline_index.py data/eval/transcripts/*.json   # no trained models needed
+python scripts/run.py --config configs/eval.yaml   # with run: [baseline_index]; no trained models needed
 python scripts/serve.py                                               # :8000
-python scripts/serve_plugin.py                                        # static server WITH byte ranges (video seeking)
+python scripts/serve_plugin.py --config configs/eval.yaml             # static server WITH byte ranges (video seeking)
 open http://localhost:8080/plugin/
 ```
 Edit `demo-config.json`: one entry per lecture with `video` either

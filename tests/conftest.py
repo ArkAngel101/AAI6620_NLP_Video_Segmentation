@@ -65,3 +65,34 @@ class BagOfTopicsEncoder:
 @pytest.fixture
 def encoder() -> BagOfTopicsEncoder:
     return BagOfTopicsEncoder()
+
+
+def _merge(base: dict, over: dict) -> dict:
+    """Section-level merge: keys inside a config section are replaced whole."""
+    for k, v in over.items():
+        base[k] = {**base[k], **v} if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return base
+
+
+@pytest.fixture
+def run_stages(tmp_path):
+    """``run_stages({...overrides})`` -> exit code of scripts/run.py on configs/eval.yaml with the
+    overrides merged into each section (the way a user would edit the config)."""
+    import copy
+    import importlib.util
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("run_script", root / "scripts" / "run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    base = yaml.safe_load((root / "configs" / "eval.yaml").read_text())
+
+    def run(overrides: dict) -> int:
+        p = tmp_path / "config.yaml"
+        p.write_text(yaml.safe_dump(_merge(copy.deepcopy(base), overrides)))
+        return mod.main(["--config", str(p)])
+
+    return run

@@ -1,0 +1,2561 @@
+{
+  "lecture_id": "6.006-f11-lec16",
+  "sentences": [
+    {
+      "text": "The following content is provided under a Creative Commons license.",
+      "start": 0.0,
+      "end": 3.12
+    },
+    {
+      "text": "Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.",
+      "start": 3.92,
+      "end": 9.72
+    },
+    {
+      "text": "To make a donation or view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.",
+      "start": 10.56,
+      "end": 19.82
+    },
+    {
+      "text": "Good morning, everyone.",
+      "start": 22.36,
+      "end": 23.0
+    },
+    {
+      "text": "Get started on lecture number two and four lecture sequence of shortest paths.",
+      "start": 24.48,
+      "end": 29.7
+    },
+    {
+      "text": "So last time we talked about a general structure for a shortest path algorithm.",
+      "start": 29.7,
+      "end": 35.54
+    },
+    {
+      "text": "Today we'll actually look at a concrete algorithm that's due to Dijkstra.",
+      "start": 36.76,
+      "end": 41.08
+    },
+    {
+      "text": "And before we get to that, I want to do a little bit of a review of the concepts that we covered in the lecture last week.",
+      "start": 43.04,
+      "end": 52.8
+    },
+    {
+      "text": "In particular, we talked about this notion of relaxation, which is a fundamental operation in all shortest path algorithms.",
+      "start": 53.98,
+      "end": 60.84
+    },
+    {
+      "text": "And I want to go over that again.",
+      "start": 61.46,
+      "end": 62.52
+    },
+    {
+      "text": "We look at a couple of special cases today with respect to algorithms for shortest paths.",
+      "start": 63.54,
+      "end": 69.22
+    },
+    {
+      "text": "We look at a directed acyclic graph when your graph has no cycles in it, regardless of whether you have negative of edges or not, there's a straightforward algorithm that we look at to find shortest paths in DAGs.",
+      "start": 70.04,
+      "end": 87.44
+    },
+    {
+      "text": "And then we'll focus in on the case where there are no negative edges and talk about Dijkstra's algorithm.",
+      "start": 88.52,
+      "end": 94.42
+    },
+    {
+      "text": "So start with the review.",
+      "start": 95.8,
+      "end": 97.0
+    },
+    {
+      "text": "Here's really a trivial example of a graph that we want to compute shortest paths on.",
+      "start": 102.02,
+      "end": 108.7
+    },
+    {
+      "text": "And the numbers that are inside these vertices are our priority values.",
+      "start": 110.26,
+      "end": 118.16
+    },
+    {
+      "text": "So we think of d of v as the length",
+      "start": 118.38,
+      "end": 122.96
+    },
+    {
+      "text": "of the current shortest path from the source s to v. And given the source s,",
+      "start": 126.23,
+      "end": 137.99
+    },
+    {
+      "text": "the length to the source is 0.",
+      "start": 141.05,
+      "end": 142.69
+    },
+    {
+      "text": "So d of s is 0.",
+      "start": 142.93,
+      "end": 143.99
+    },
+    {
+      "text": "It starts at 0 and ends at 0.",
+      "start": 144.09,
+      "end": 145.65
+    },
+    {
+      "text": "And the other ones are initialized to infinity.",
+      "start": 145.65,
+      "end": 148.73
+    },
+    {
+      "text": "And through this process that we call relaxation,",
+      "start": 149.91,
+      "end": 153.15
+    },
+    {
+      "text": "we continually reduce these d values that are the lengths of the current shortest paths down to what we call the delta values,",
+      "start": 154.89,
+      "end": 167.01
+    },
+    {
+      "text": "which is the length of a shortest path.",
+      "start": 169.06,
+      "end": 173.62
+    },
+    {
+      "text": "That may be unique, may not be unique, but you have to get the minimum value.",
+      "start": 173.62,
+      "end": 181.38
+    },
+    {
+      "text": "And when all of the vertices have convergent values of D that converge to delta, then your algorithm is done.",
+      "start": 182.24,
+      "end": 192.56
+    },
+    {
+      "text": "And one last thing that is important to reconstruct the path is the notion of a predecessor.",
+      "start": 194.04,
+      "end": 201.6
+    },
+    {
+      "text": "And pi v is",
+      "start": 201.6,
+      "end": 204.34
+    },
+    {
+      "text": "the predecessor of v in",
+      "start": 207.0,
+      "end": 210.74
+    },
+    {
+      "text": "the shortest path from s to v.",
+      "start": 214.9,
+      "end": 216.86
+    },
+    {
+      "text": "And you can follow this predecessor chain to reconstruct the shortest path once you've converged.",
+      "start": 219.95,
+      "end": 230.22
+    },
+    {
+      "text": "And all of the values are down to the delta s comma v. So in this trivial example, you start with d of s being 0, d of a, a and d of b being infinity,",
+      "start": 230.34,
+      "end": 242.36
+    },
+    {
+      "text": "let's put down a",
+      "start": 243.86,
+      "end": 245.18
+    },
+    {
+      "text": "few weights here.",
+      "start": 247.2,
+      "end": 248.76
+    },
+    {
+      "text": "And what you do is potentially relax the edges that go out of s. And this notion of relaxation that I'll write out formally in a minute, we looked at it last time, is a process of following this edge and updating the d of a value.",
+      "start": 250.44,
+      "end": 266.16
+    },
+    {
+      "text": "And this infinity becomes 1.",
+      "start": 266.52,
+      "end": 268.14
+    },
+    {
+      "text": "Because you say, well, if I start here with 0 and add 1 to it.",
+      "start": 268.86,
+      "end": 271.96
+    },
+    {
+      "text": "I get 1 here.",
+      "start": 272.06,
+      "end": 272.72
+    },
+    {
+      "text": "Similarly, this infinity becomes 3.",
+      "start": 273.4,
+      "end": 275.02
+    },
+    {
+      "text": "And at this point, you've relaxed the edges that go out of S to these other two nodes, A and B. You're not quite done yet.",
+      "start": 275.66,
+      "end": 284.22
+    },
+    {
+      "text": "At this point, you can imagine that you've found, at least in this example, you found the shortest path to the vertex A. But there's, in fact, a path of length 2 to vertex B. Right now, we think that the shortest path, the current shortest a spat to be after the first step of relaxing the edges from s",
+      "start": 285.64,
+      "end": 305.1
+    },
+    {
+      "text": "happens to be 3.",
+      "start": 305.1,
+      "end": 306.24
+    },
+    {
+      "text": "But if you go like so, then you end up with 2.",
+      "start": 306.52,
+      "end": 312.56
+    },
+    {
+      "text": "And at this point, you're done.",
+      "start": 313.14,
+      "end": 314.68
+    },
+    {
+      "text": "Now, we have to prove that any particular algorithm we put up is going to converge to the delta values.",
+      "start": 315.64,
+      "end": 322.2
+    },
+    {
+      "text": "And the algorithm will terminate.",
+      "start": 323.28,
+      "end": 325.32
+    },
+    {
+      "text": "And then we have to worry about the asymptotic complexity of the algorithm.",
+      "start": 325.42,
+      "end": 328.28
+    },
+    {
+      "text": "But that's the general overall flow.",
+      "start": 328.28,
+      "end": 330.52
+    },
+    {
+      "text": "And we look at, as I said, two algorithms today, both special cases, one for DAGs and one for non -negative edges.",
+      "start": 330.94,
+      "end": 337.72
+    },
+    {
+      "text": "And we'll go through and maybe not do a formal proof, but suddenly give you strong intuition as to why these algorithms work.",
+      "start": 338.3,
+      "end": 345.38
+    },
+    {
+      "text": "Any questions about this material?",
+      "start": 346.66,
+      "end": 350.16
+    },
+    {
+      "text": "OK.",
+      "start": 352.64,
+      "end": 352.86
+    },
+    {
+      "text": "So what I want to do is give you a sense for why this relaxation step is useful, but also importantly, safe or correct.",
+      "start": 355.02,
+      "end": 367.64
+    },
+    {
+      "text": "And recall that our basic relaxation operation, which we kind of did over here, as we updated the infinity value to 1 and the 3 value to 2, et cetera, looks like this, which says if d of v is greater than d of u plus w u v, then I'm going to update d of v to be d",
+      "start": 368.48,
+      "end": 397.38
+    },
+    {
+      "text": "of u plus w u v. You found a better way of reaching vertex v a shorter way.",
+      "start": 397.38,
+      "end": 404.76
+    },
+    {
+      "text": "And this way happens to be going through the vertex u. So you update not only the priority value, you, but also the predecessor relationship.",
+      "start": 408.17,
+      "end": 416.45
+    },
+    {
+      "text": "That's the relaxation step.",
+      "start": 417.65,
+      "end": 419.05
+    },
+    {
+      "text": "Now, I want to be able to show that relaxation is safe.",
+      "start": 419.59,
+      "end": 424.83
+    },
+    {
+      "text": "What do I mean by that?",
+      "start": 429.87,
+      "end": 430.97
+    },
+    {
+      "text": "Well, I want to make sure that I never relax an edge and somehow do something wrong, which gets me a value that's less than delta Sv.",
+      "start": 431.53,
+      "end": 442.21
+    },
+    {
+      "text": "I want to be able to converge from the top.",
+      "start": 443.11,
+      "end": 445.15
+    },
+    {
+      "text": "I want to be able to start with these infinity values because I don't have a path to this particular vertex and continually reduce the values of the priorities and then get down to delta, the correct values, and don't go, I don't want to go any further, all right, because if I get below then you know you're talking",
+      "start": 445.15,
+      "end": 463.17
+    },
+    {
+      "text": "about, potentially you may be able to get back up but that is not the kind of algorithm that we want, at least algorithms we look at right here, and it's dangerous.",
+      "start": 463.17,
+      "end": 473.01
+    },
+    {
+      "text": "So we want relaxation to be safe, and we can fairly easily prove a simple lemma using induction",
+      "start": 473.75,
+      "end": 483.19
+    },
+    {
+      "text": "that says that the",
+      "start": 484.74,
+      "end": 486.77
+    },
+    {
+      "text": "relaxation operation, and it doesn't matter what sequence you relax things.",
+      "start": 489.49,
+      "end": 495.27
+    },
+    {
+      "text": "This is a fairly powerful lemma that says that if you have an algorithm that that uses relaxation, and that's the only way of updating these d values, then it's safe.",
+      "start": 495.53,
+      "end": 506.83
+    },
+    {
+      "text": "You're not going to get a wrong shortest path value either at the end of the algorithm or any time during the running or the execution of this algorithm.",
+      "start": 507.65,
+      "end": 515.79
+    },
+    {
+      "text": "So the relaxation operation algorithm maintains the",
+      "start": 516.55,
+      "end": 521.61
+    },
+    {
+      "text": "invariant that d of v v is greater than or equal to delta Sv for",
+      "start": 524.17,
+      "end": 537.45
+    },
+    {
+      "text": "all vertices.",
+      "start": 539.18,
+      "end": 540.82
+    },
+    {
+      "text": "So that's a powerful lemma.",
+      "start": 542.46,
+      "end": 545.4
+    },
+    {
+      "text": "It's a fairly straightforward lemma to prove, but it's an important lemma.",
+      "start": 545.46,
+      "end": 548.42
+    },
+    {
+      "text": "It tells us that we can create the generic structure of the shortest path algorithm that I talked about last week.",
+      "start": 549.64,
+      "end": 555.86
+    },
+    {
+      "text": "It says, pick an edge, relax it, pick another edge, relax it, and hopefully everything will work out and you'll get your delta values.",
+      "start": 556.46,
+      "end": 564.58
+    },
+    {
+      "text": "And what this lemma says is that you'll never get something in the middle that is less than your shortest path value.",
+      "start": 565.3,
+      "end": 572.0
+    },
+    {
+      "text": "And if you keep running over for long enough time, depending on the particular heuristic that you use for selecting the edges, your algorithm will eventually terminate.",
+      "start": 572.34,
+      "end": 581.14
+    },
+    {
+      "text": "And hopefully, it'll run in a polynomial time.",
+      "start": 581.46,
+      "end": 584.12
+    },
+    {
+      "text": "So how do we prove this?",
+      "start": 587.24,
+      "end": 588.78
+    },
+    {
+      "text": "I'm going to do about half of it and try and get you to finish it.",
+      "start": 590.14,
+      "end": 594.96
+    },
+    {
+      "text": "So it's by induction on the number of steps in the sense that we are going to essentially assume that d",
+      "start": 595.78,
+      "end": 612.76
+    },
+    {
+      "text": "of u is greater than or equal to delta",
+      "start": 614.8,
+      "end": 618.86
+    },
+    {
+      "text": "su.",
+      "start": 621.74,
+      "end": 622.3
+    },
+    {
+      "text": "you, and we're going to do this relaxation operation.",
+      "start": 622.3,
+      "end": 628.52
+    },
+    {
+      "text": "So it's like a base case is that this is correct.",
+      "start": 628.92,
+      "end": 633.1
+    },
+    {
+      "text": "And now we want to show that that relaxation operation doesn't make d of v incorrect.",
+      "start": 636.63,
+      "end": 645.09
+    },
+    {
+      "text": "And so that's the inductive hypothesis.",
+      "start": 646.49,
+      "end": 652.0
+    },
+    {
+      "text": "Now, we can say by the triangle inequality",
+      "start": 652.98,
+      "end": 656.8
+    },
+    {
+      "text": "that I talked about late in last week's lecture, you have delta Sv less than or equal to delta S comma u plus delta u comma v. And what is that?",
+      "start": 660.39,
+      "end": 677.42
+    },
+    {
+      "text": "Well, that just says if I have",
+      "start": 677.64,
+      "end": 679.86
+    },
+    {
+      "text": "something like this, where I have s,",
+      "start": 684.76,
+      "end": 687.94
+    },
+    {
+      "text": "let's call this u and v. This is not an edge between s and v. It's a path.",
+      "start": 690.15,
+      "end": 698.79
+    },
+    {
+      "text": "It could be a single edge.",
+      "start": 698.91,
+      "end": 699.85
+    },
+    {
+      "text": "But we think of this as a path between s and v. This is a path between s and u. This is a path between u and v. And in particular,",
+      "start": 700.25,
+      "end": 711.81
+    },
+    {
+      "text": "if there's a way of getting from S to U and U to V that happens to be shorter than the best way of getting from S to V, well, that's a contradiction.",
+      "start": 713.73,
+      "end": 734.21
+    },
+    {
+      "text": "definition, because this is the shortest way of getting from s to v, and it has no constraints over the number of edges that it incorporates.",
+      "start": 734.21,
+      "end": 745.79
+    },
+    {
+      "text": "And so by definition, the shortest way of getting to s to v is either some direct way, maybe there's a single edge, or it may go through this vertex u. So that's the triangle inequality.",
+      "start": 746.77,
+      "end": 758.27
+    },
+    {
+      "text": "Notice that what I have here here is something where going from S to A to B is actually shorter than going from S to B. But these are single edges we're talking about.",
+      "start": 759.53,
+      "end": 774.79
+    },
+    {
+      "text": "These are weights we're talking about.",
+      "start": 774.95,
+      "end": 776.07
+    },
+    {
+      "text": "And there's no contradiction here.",
+      "start": 776.15,
+      "end": 777.33
+    },
+    {
+      "text": "Because all this says is that what I want to see here is delta S comma B is going to be 2.",
+      "start": 777.81,
+      "end": 786.19
+    },
+    {
+      "text": "Initially, I may be starting out with infinity and 3 for the D values, but the delta value, which is the shortest way of getting to B, happens to go through A. And so if you use that, then the triangle inequality makes sense.",
+      "start": 788.49,
+      "end": 800.59
+    },
+    {
+      "text": "So don't get confused when you see pictures like this, where the weights don't match or don't obey the triangle inequality.",
+      "start": 800.95,
+      "end": 809.19
+    },
+    {
+      "text": "The triangle inequality has to do with the shortest paths, not the single edge weights.",
+      "start": 809.95,
+      "end": 814.59
+    },
+    {
+      "text": "OK?",
+      "start": 814.59,
+      "end": 815.37
+    },
+    {
+      "text": "So OK, so that's half the proof here.",
+      "start": 817.25,
+      "end": 820.27
+    },
+    {
+      "text": "What I've done is assume that du is correct.",
+      "start": 821.91,
+      "end": 825.45
+    },
+    {
+      "text": "And I've used the triangle inequality, or I just written this down.",
+      "start": 826.61,
+      "end": 830.93
+    },
+    {
+      "text": "Now, someone do the last step or the second to last step of this proof.",
+      "start": 831.59,
+      "end": 839.17
+    },
+    {
+      "text": "Anybody?",
+      "start": 839.77,
+      "end": 839.99
+    },
+    {
+      "text": "What can I say now, given that what I have here, Look at these two values.",
+      "start": 842.95,
+      "end": 846.73
+    },
+    {
+      "text": "And what can I say about these values?",
+      "start": 848.43,
+      "end": 850.23
+    },
+    {
+      "text": "How can I prove what I want to prove, which is basically delta of s comma v should be less than or equal to d of v. That's what I want to show.",
+      "start": 852.17,
+      "end": 862.95
+    },
+    {
+      "text": "I've just written it the other way here.",
+      "start": 864.55,
+      "end": 865.79
+    },
+    {
+      "text": "How do I do that?",
+      "start": 866.67,
+      "end": 867.19
+    },
+    {
+      "text": "Anyone?",
+      "start": 871.05,
+      "end": 871.21
+    },
+    {
+      "text": "What can I substitute for?",
+      "start": 876.32,
+      "end": 879.08
+    },
+    {
+      "text": "Or remember, there's a less than operator,",
+      "start": 879.08,
+      "end": 883.08
+    },
+    {
+      "text": "which means that I could replace things over here.",
+      "start": 885.32,
+      "end": 888.2
+    },
+    {
+      "text": "d of u over",
+      "start": 889.66,
+      "end": 890.66
+    },
+    {
+      "text": "here.",
+      "start": 892.71,
+      "end": 892.73
+    },
+    {
+      "text": "Ah, excellent.",
+      "start": 892.99,
+      "end": 893.69
+    },
+    {
+      "text": "So the first thing is I could put d of u over here, right?",
+      "start": 894.01,
+      "end": 897.13
+    },
+    {
+      "text": "Sorry, less than or equal to d of u. And the reason I can do that is because d of u is greater than delta s comma u. So that's cool, right?",
+      "start": 898.53,
+      "end": 910.98
+    },
+    {
+      "text": "Sorry, delta.",
+      "start": 912.7,
+      "end": 913.4
+    },
+    {
+      "text": "Thank you.",
+      "start": 913.68,
+      "end": 913.92
+    },
+    {
+      "text": "Delta s comma u. Thank you.",
+      "start": 914.48,
+      "end": 916.12
+    },
+    {
+      "text": "And so that's what I got here.",
+      "start": 916.74,
+      "end": 918.14
+    },
+    {
+      "text": "What else?",
+      "start": 918.58,
+      "end": 918.84
+    },
+    {
+      "text": "Yeah?",
+      "start": 920.14,
+      "end": 920.3
+    },
+    {
+      "text": "I could replace delta uv with w uv.",
+      "start": 923.62,
+      "end": 926.06
+    },
+    {
+      "text": "Exactly right.",
+      "start": 926.16,
+      "end": 926.74
+    },
+    {
+      "text": "Exactly right.",
+      "start": 928.52,
+      "end": 929.32
+    },
+    {
+      "text": "Great.",
+      "start": 929.62,
+      "end": 929.84
+    },
+    {
+      "text": "That deserves a cushion.",
+      "start": 930.28,
+      "end": 931.12
+    },
+    {
+      "text": "I think you already have one.",
+      "start": 931.5,
+      "end": 932.32
+    },
+    {
+      "text": "Yeah.",
+      "start": 933.32,
+      "end": 933.36
+    },
+    {
+      "text": "Oh, man, I should have not.",
+      "start": 935.12,
+      "end": 936.56
+    },
+    {
+      "text": "So you get that because I messed up since we need to get.",
+      "start": 936.96,
+      "end": 939.64
+    },
+    {
+      "text": "Whoa.",
+      "start": 940.14,
+      "end": 940.28
+    },
+    {
+      "text": "OK, you get one.",
+      "start": 940.96,
+      "end": 942.38
+    },
+    {
+      "text": "You get one because I hit you on the head.",
+      "start": 942.38,
+      "end": 944.06
+    },
+    {
+      "text": "And this time, I'll be safe.",
+      "start": 944.82,
+      "end": 946.14
+    },
+    {
+      "text": "I'm running out of cushions here.",
+      "start": 946.28,
+      "end": 947.5
+    },
+    {
+      "text": "I got some in my office.",
+      "start": 948.02,
+      "end": 949.14
+    },
+    {
+      "text": "But all right, so that's it.",
+      "start": 949.98,
+      "end": 953.06
+    },
+    {
+      "text": "That's the proof, OK?",
+      "start": 953.4,
+      "end": 955.04
+    },
+    {
+      "text": "Fairly straightforward, you get to the point where once you apply the triangle inequality, you simply look at each of these terms terms, and by induction, the hypothesis, you could put du here.",
+      "start": 956.04,
+      "end": 975.52
+    },
+    {
+      "text": "And I just talked about the weights and so on and so forth.",
+      "start": 976.26,
+      "end": 979.3
+    },
+    {
+      "text": "And you know that w, u, v, which is a direct way, a single edge way of getting to a node, has to be greater than the shortest path.",
+      "start": 980.18,
+      "end": 993.06
+    },
+    {
+      "text": "Like here, this three value is a direct way of getting from s to b. And in this case, it's greater than the shortest path, which is of length 2.",
+      "start": 993.38,
+      "end": 1002.3
+    },
+    {
+      "text": "But it can never be smaller than the shortest path.",
+      "start": 1002.6,
+      "end": 1004.8
+    },
+    {
+      "text": "And so once we have that here, we can essentially say we know that delta sv is less than or equal to du plus dv, which implies, of course, this is simply, once we are done with the relaxation step, that equals dv.",
+      "start": 1005.82,
+      "end": 1020.7
+    },
+    {
+      "text": "This part here equals dv.",
+      "start": 1021.36,
+      "end": 1025.09
+    },
+    {
+      "text": "OK?",
+      "start": 1025.09,
+      "end": 1026.05
+    },
+    {
+      "text": "That's how that works.",
+      "start": 1027.19,
+      "end": 1028.15
+    },
+    {
+      "text": "So that's good news.",
+      "start": 1028.95,
+      "end": 1030.07
+    },
+    {
+      "text": "We have a relaxation algorithm that is safe.",
+      "start": 1030.95,
+      "end": 1034.55
+    },
+    {
+      "text": "We can now arbitrarily, and we'll do this for all of the algorithms we look at, really, in at least in 006 for shortest paths, which is apply some sequence of relaxations.",
+      "start": 1035.13,
+      "end": 1046.85
+    },
+    {
+      "text": "And depending on the special case of the problem, we're going to apply these things in different ways to get sort of the most efficient algorithm.",
+      "start": 1047.37,
+      "end": 1055.43
+    },
+    {
+      "text": "So we can now do algorithms.",
+      "start": 1056.73,
+      "end": 1058.33
+    },
+    {
+      "text": "Let's look at DAGs first.",
+      "start": 1060.84,
+      "end": 1063.6
+    },
+    {
+      "text": "So DAG stands for directed acyclic graphs.",
+      "start": 1073.57,
+      "end": 1077.47
+    },
+    {
+      "text": "So that means we can't have",
+      "start": 1078.71,
+      "end": 1081.07
+    },
+    {
+      "text": "negative cycles, or we can't have cycles, so we can't have negative cycles.",
+      "start": 1084.85,
+      "end": 1089.53
+    },
+    {
+      "text": "So that's why this is an interesting special case.",
+      "start": 1090.13,
+      "end": 1092.59
+    },
+    {
+      "text": "It makes things a little bit easier for us, because we don't have to worry about negative cycles.",
+      "start": 1093.23,
+      "end": 1097.03
+    },
+    {
+      "text": "We're actually going to look at DAGs that have negative edges in them.",
+      "start": 1098.09,
+      "end": 1101.91
+    },
+    {
+      "text": "So we're allowed to have negative edges in these DAGs, but we don't have negative cycles.",
+      "start": 1102.59,
+      "end": 1107.51
+    },
+    {
+      "text": "And as I said last time, it's not the negative edges that cause a problem.",
+      "start": 1107.65,
+      "end": 1110.77
+    },
+    {
+      "text": "If you only go through a negative edge once, you can just subtract that value and it's cool.",
+      "start": 1110.89,
+      "end": 1116.07
+    },
+    {
+      "text": "It's only when you get into a situation where you're going through a negative edge, negative cycle, and you can just sort of iterate through them to get to minus infinity that you have an indeterminate shortest path value.",
+      "start": 1116.65,
+      "end": 1127.99
+    },
+    {
+      "text": "So the way this is going to work, whenever you have a DAG, by the way, the first thing you want to try, and this is certainly true in your problem set, when there's a question, try to topologically sort it.",
+      "start": 1131.61,
+      "end": 1141.25
+    },
+    {
+      "text": "It's a fine hammer to use when you have a DAG.",
+      "start": 1142.25,
+      "end": 1145.15
+    },
+    {
+      "text": "And it's not an exception here.",
+      "start": 1145.49,
+      "end": 1149.69
+    },
+    {
+      "text": "here, to do shortest paths, we're going to topologically sort the bag.",
+      "start": 1149.69,
+      "end": 1155.27
+    },
+    {
+      "text": "And the path from",
+      "start": 1158.81,
+      "end": 1160.65
+    },
+    {
+      "text": "u to v implies that",
+      "start": 1162.19,
+      "end": 1168.53
+    },
+    {
+      "text": "u is before v",
+      "start": 1171.41,
+      "end": 1173.57
+    },
+    {
+      "text": "in the ordering.",
+      "start": 1176.39,
+      "end": 1177.29
+    },
+    {
+      "text": "And once you do that, you have this linear.",
+      "start": 1181.69,
+      "end": 1183.83
+    },
+    {
+      "text": "And I'll show you an example.",
+      "start": 1183.99,
+      "end": 1184.71
+    },
+    {
+      "text": "You have this linear ordering.",
+      "start": 1184.89,
+      "end": 1185.81
+    },
+    {
+      "text": "And we're just going to go through in order from left to right, relaxing these edges.",
+      "start": 1186.35,
+      "end": 1191.05
+    },
+    {
+      "text": "And we're going to get our shortest paths that's for all the vertices.",
+      "start": 1191.47,
+      "end": 1193.47
+    },
+    {
+      "text": "So the second and last step is one pass left to right",
+      "start": 1195.03,
+      "end": 1199.41
+    },
+    {
+      "text": "over the vertices in topologically sorted order.",
+      "start": 1202.31,
+      "end": 1207.17
+    },
+    {
+      "text": "And we're going to relax each edge that leaves the particular vertex we are trying to process right now.",
+      "start": 1216.58,
+      "end": 1223.12
+    },
+    {
+      "text": "And so topological sorting is order v plus e includes depth for search.",
+      "start": 1232.94,
+      "end": 1238.12
+    },
+    {
+      "text": "And this pass over the vertices, you're touching each vertex, and you're touching every edge a constant number of times, in this case, once.",
+      "start": 1238.5,
+      "end": 1245.24
+    },
+    {
+      "text": "So this is our first special case, shortest path algorithm, and that takes order of v plus e time.",
+      "start": 1245.9,
+      "end": 1254.9
+    },
+    {
+      "text": "Why does this work?",
+      "start": 1256.26,
+      "end": 1257.7
+    },
+    {
+      "text": "And there's just one little",
+      "start": 1258.54,
+      "end": 1260.34
+    },
+    {
+      "text": "interesting aspect to this, which is related to a DAG, And the relationship between the DAG and the particular starting vertex that we're going to be looking at.",
+      "start": 1263.38,
+      "end": 1276.28
+    },
+    {
+      "text": "So this is an example.",
+      "start": 1277.78,
+      "end": 1279.6
+    },
+    {
+      "text": "Suppose I have a DAG like this.",
+      "start": 1280.32,
+      "end": 1281.88
+    },
+    {
+      "text": "And I mark this vertex as S. And I want to find the shortest path from S to these other nodes that are A and B. Well, they don't exist.",
+      "start": 1283.24,
+      "end": 1294.84
+    },
+    {
+      "text": "So in this case, I'm going to have shortest path to a being infinity and shortest path to b being infinity.",
+      "start": 1295.82,
+      "end": 1302.88
+    },
+    {
+      "text": "And this is a trivial example.",
+      "start": 1303.34,
+      "end": 1305.3
+    },
+    {
+      "text": "So this algorithm is general.",
+      "start": 1306.02,
+      "end": 1307.18
+    },
+    {
+      "text": "It doesn't say anything about what the starting vertex is.",
+      "start": 1308.08,
+      "end": 1311.4
+    },
+    {
+      "text": "It should work for any choice of starting vertex.",
+      "start": 1311.98,
+      "end": 1314.42
+    },
+    {
+      "text": "The nice thing is that you can do the topological sort And then you can commit to what the starting vertex is.",
+      "start": 1315.2,
+      "end": 1324.9
+    },
+    {
+      "text": "And you can go off and you can say, from this starting vertex, I'm going to go and compute the shortest patch to the other vertices that I can actually reach.",
+      "start": 1325.28,
+      "end": 1334.42
+    },
+    {
+      "text": "So let's say that you had a DAG that looks like this.",
+      "start": 1335.96,
+      "end": 1338.32
+    },
+    {
+      "text": "Once you've topologically sorted it, you can always draw a DAG in linear form.",
+      "start": 1339.62,
+      "end": 1346.5
+    },
+    {
+      "text": "That's a nice thing.",
+      "start": 1346.96,
+      "end": 1347.76
+    },
+    {
+      "text": "And so I'm going to put the edge weights down in a minute.",
+      "start": 1347.76,
+      "end": 1359.74
+    },
+    {
+      "text": "So that's my dag.",
+      "start": 1368.34,
+      "end": 1369.44
+    },
+    {
+      "text": "Let's see, 5, 3, 2, 6, 7, 4, 2, minus 1, minus 2.",
+      "start": 1372.62,
+      "end": 1383.98
+    },
+    {
+      "text": "All right?",
+      "start": 1385.52,
+      "end": 1385.84
+    },
+    {
+      "text": "So that's my dag.",
+      "start": 1387.12,
+      "end": 1388.66
+    },
+    {
+      "text": "And I've drawn it in topologically sorted form.",
+      "start": 1389.1,
+      "end": 1391.9
+    },
+    {
+      "text": "And I go left to right.",
+      "start": 1392.48,
+      "end": 1393.64
+    },
+    {
+      "text": "Now, let's say that, at this point, I get to step two, and I want to find shortest paths.",
+      "start": 1393.64,
+      "end": 1400.44
+    },
+    {
+      "text": "Now I had to say, what is my source?",
+      "start": 1400.7,
+      "end": 1402.52
+    },
+    {
+      "text": "And if I just happen to have this as my source, well, there's nothing to do here.",
+      "start": 1404.14,
+      "end": 1409.98
+    },
+    {
+      "text": "There's no edges that go out of this.",
+      "start": 1410.86,
+      "end": 1412.68
+    },
+    {
+      "text": "And so that means that everything to the left of me is infinity.",
+      "start": 1413.16,
+      "end": 1416.96
+    },
+    {
+      "text": "infinity.",
+      "start": 1416.96,
+      "end": 1417.1
+    },
+    {
+      "text": "So the first thing that you do is you say, find the source that corresponds to the starting vertex.",
+      "start": 1418.32,
+      "end": 1425.96
+    },
+    {
+      "text": "And let's say this is the starting vertex in this case, which I'll mark in bold.",
+      "start": 1426.66,
+      "end": 1431.6
+    },
+    {
+      "text": "So that's my starting vertex.",
+      "start": 1433.68,
+      "end": 1434.8
+    },
+    {
+      "text": "So I'll take a non -trivial case.",
+      "start": 1435.0,
+      "end": 1436.1
+    },
+    {
+      "text": "Everything to the left is going to get marked with infinity.",
+      "start": 1437.02,
+      "end": 1440.8
+    },
+    {
+      "text": "And now I've got to do some work on relaxation.",
+      "start": 1442.26,
+      "end": 1445.9
+    },
+    {
+      "text": "And I'm not going to get the shortest path instantly for a particular vertex once I get to it, because there may be better ways of getting there.",
+      "start": 1446.72,
+      "end": 1455.9
+    },
+    {
+      "text": "And especially if I have negative edges, then that's certainly possible that a longer length path is going to be the shortest path.",
+      "start": 1456.1,
+      "end": 1463.46
+    },
+    {
+      "text": "But what I'll do is take s, and I'm going to relax edges that are emanate from s. And so, the step one, all of these are going to be infinity to start with.",
+      "start": 1464.06,
+      "end": 1473.7
+    },
+    {
+      "text": "So everything is infinity.",
+      "start": 1474.24,
+      "end": 1475.28
+    },
+    {
+      "text": "The ones to the left stay infinity.",
+      "start": 1475.84,
+      "end": 1477.22
+    },
+    {
+      "text": "The ones to the right are going to be reachable, and you're going to update those values.",
+      "start": 1477.7,
+      "end": 1485.76
+    },
+    {
+      "text": "And so, when you go like so, this becomes two, this becomes six, as I follow that.",
+      "start": 1486.74,
+      "end": 1493.62
+    },
+    {
+      "text": "that.",
+      "start": 1493.62,
+      "end": 1493.66
+    },
+    {
+      "text": "And I'm done with this vertex s. And this is what I have, 2 and 6.",
+      "start": 1494.16,
+      "end": 1500.7
+    },
+    {
+      "text": "So the next step is to get to this vertex.",
+      "start": 1501.22,
+      "end": 1504.22
+    },
+    {
+      "text": "Let's call that the vertex a. And I'm going to relax the edges going out of a. And when I go out of a, I get 2 plus 7 is 9, which is greater than 6, so there's no reason to update that.",
+      "start": 1504.36,
+      "end": 1518.2
+    },
+    {
+      "text": "2 plus 4 is less than infinity.",
+      "start": 1519.06,
+      "end": 1521.92
+    },
+    {
+      "text": "And so that's 6.",
+      "start": 1522.96,
+      "end": 1524.24
+    },
+    {
+      "text": "2 plus 2 gives me 4 here, and so on and so forth.",
+      "start": 1526.3,
+      "end": 1532.2
+    },
+    {
+      "text": "So now I'm done with vertex A. If this vertex is B, then I have a value of 6 for this.",
+      "start": 1532.62,
+      "end": 1538.86
+    },
+    {
+      "text": "And 6 minus 1 is less than 6, so this becomes 5.",
+      "start": 1538.96,
+      "end": 1543.68
+    },
+    {
+      "text": "And 5 minus 2, well, that's the next step after that.",
+      "start": 1545.0,
+      "end": 1547.82
+    },
+    {
+      "text": "But once I'm done relaxing this, oh, I haven't put, this is a 1.",
+      "start": 1547.94,
+      "end": 1551.32
+    },
+    {
+      "text": "And so 6 plus 1 is 7, but that's greater than 4.",
+      "start": 1552.32,
+      "end": 1556.62
+    },
+    {
+      "text": "So don't have to do anything there.",
+      "start": 1556.74,
+      "end": 1558.26
+    },
+    {
+      "text": "So the final values that I end up getting are 3 for this one.",
+      "start": 1558.78,
+      "end": 1565.08
+    },
+    {
+      "text": "So this is the final value.",
+      "start": 1565.38,
+      "end": 1566.72
+    },
+    {
+      "text": "5 is the final value here.",
+      "start": 1567.22,
+      "end": 1569.2
+    },
+    {
+      "text": "6 is the final value here.",
+      "start": 1569.8,
+      "end": 1571.2
+    },
+    {
+      "text": "2 is the final value here, and that one is 0.",
+      "start": 1571.2,
+      "end": 1574.7
+    },
+    {
+      "text": "And this stays infinity.",
+      "start": 1575.46,
+      "end": 1576.42
+    },
+    {
+      "text": "So fairly straightforward.",
+      "start": 1578.32,
+      "end": 1579.26
+    },
+    {
+      "text": "I do a topological sort, find the starting point, and then run all the way to the right.",
+      "start": 1580.38,
+      "end": 1585.78
+    },
+    {
+      "text": "Interestingly, this is actually a really simple example of dynamic programming, which we'll talk about in gory detail later in November.",
+      "start": 1586.84,
+      "end": 1595.26
+    },
+    {
+      "text": "here.",
+      "start": 1595.26,
+      "end": 1596.16
+    },
+    {
+      "text": "But what I have here is the simplest case, really, the simplest special case of a graph that has an order v e plus e shortest path algorithm.",
+      "start": 1596.16,
+      "end": 1608.94
+    },
+    {
+      "text": "And the reason for that is we don't have cycles.",
+      "start": 1609.32,
+      "end": 1611.18
+    },
+    {
+      "text": "All right?",
+      "start": 1612.0,
+      "end": 1612.3
+    },
+    {
+      "text": "Any questions about this?",
+      "start": 1612.94,
+      "end": 1613.84
+    },
+    {
+      "text": "People buy this?",
+      "start": 1614.88,
+      "end": 1615.68
+    },
+    {
+      "text": "It works?",
+      "start": 1617.12,
+      "end": 1617.8
+    },
+    {
+      "text": "OK.",
+      "start": 1618.34,
+      "end": 1618.58
+    },
+    {
+      "text": "So we've got one algorithm under our belt.",
+      "start": 1619.16,
+      "end": 1621.52
+    },
+    {
+      "text": "And we look at, really, a more interesting case, because most graphs are going to have cycles in them, but we will stay with the special case of no negative edges now.",
+      "start": 1622.06,
+      "end": 1633.2
+    },
+    {
+      "text": "So Dijkstra's algorithm doesn't work for negative edges.",
+      "start": 1633.8,
+      "end": 1637.76
+    },
+    {
+      "text": "So it's different.",
+      "start": 1638.6,
+      "end": 1639.24
+    },
+    {
+      "text": "This algorithm is not subsumed by Dijkstra.",
+      "start": 1640.24,
+      "end": 1642.56
+    },
+    {
+      "text": "That's important to understand.",
+      "start": 1642.94,
+      "end": 1644.02
+    },
+    {
+      "text": "So Dijkstra's algorithm works for graphs with cycles, but all of the edge weights have to be either zero or positive.",
+      "start": 1645.04,
+      "end": 1651.14
+    },
+    {
+      "text": "This algorithm works for DAGs that can have negative edges, but you can't have cycles.",
+      "start": 1652.54,
+      "end": 1656.54
+    },
+    {
+      "text": "So both of these algorithms have their place under the sun.",
+      "start": 1657.24,
+      "end": 1660.22
+    },
+    {
+      "text": "So let's take a look at Dijkstra's algorithm.",
+      "start": 1663.18,
+      "end": 1665.58
+    },
+    {
+      "text": "Actually, I guess I have a demo.",
+      "start": 1666.14,
+      "end": 1667.06
+    },
+    {
+      "text": "So the one demo we have in 6.006.",
+      "start": 1668.44,
+      "end": 1671.44
+    },
+    {
+      "text": "So it turns out Dijkstra is a very straightforward algorithm.",
+      "start": 1677.3,
+      "end": 1679.66
+    },
+    {
+      "text": "It's not trivial to prove its correctness, but from a standpoint of coding, from a standpoint of understanding depending the flow, it's a very straightforward algorithm.",
+      "start": 1680.42,
+      "end": 1690.86
+    },
+    {
+      "text": "One of the reasons why that's the case is because it's a greedy algorithm.",
+      "start": 1691.56,
+      "end": 1695.5
+    },
+    {
+      "text": "It does things incrementally, sort of maximizing the benefit as you will, and iteratively builds the shortest paths, and it goes vertex by vertex.",
+      "start": 1696.76,
+      "end": 1707.22
+    },
+    {
+      "text": "So here's a demo of Dijkstra, which the reason I want to show you this is because it'll give you some intuition as to why Dijkstra works.",
+      "start": 1708.24,
+      "end": 1716.12
+    },
+    {
+      "text": "notes.",
+      "start": 1716.12,
+      "end": 1716.26
+    },
+    {
+      "text": "Now, some points of note, I can't tilt this more than about this much because then these balls will fall off.",
+      "start": 1716.84,
+      "end": 1724.4
+    },
+    {
+      "text": "So, camera man, can you get this?",
+      "start": 1725.24,
+      "end": 1727.7
+    },
+    {
+      "text": "All right, for posterity.",
+      "start": 1728.62,
+      "end": 1730.34
+    },
+    {
+      "text": "So I got an undirected graph here, right?",
+      "start": 1731.58,
+      "end": 1735.28
+    },
+    {
+      "text": "And each of these things are nodes, the balls are the nodes of the vertices.",
+      "start": 1735.44,
+      "end": 1740.3
+    },
+    {
+      "text": "And I drawn the picture over there, and G stands for green and y stands for yellow, et cetera.",
+      "start": 1741.04,
+      "end": 1745.72
+    },
+    {
+      "text": "So this graph is essentially what I have out there.",
+      "start": 1746.28,
+      "end": 1748.26
+    },
+    {
+      "text": "And I've put strings connecting these balls associated with the lengths of the weights that you see up there.",
+      "start": 1749.44,
+      "end": 1761.48
+    },
+    {
+      "text": "So if I got this right, the string that's connecting the green ball to the yellow ball up on top is 19 centimeters and so on and so forth for these other ones.",
+      "start": 1761.92,
+      "end": 1773.48
+    },
+    {
+      "text": "All right?",
+      "start": 1774.0,
+      "end": 1774.4
+    },
+    {
+      "text": "So that's Dykstrup.",
+      "start": 1775.26,
+      "end": 1776.7
+    },
+    {
+      "text": "And what do you think I have to do to compute shortest paths mechanically speaking?",
+      "start": 1778.68,
+      "end": 1784.32
+    },
+    {
+      "text": "What do you think I have to do?",
+      "start": 1786.12,
+      "end": 1787.34
+    },
+    {
+      "text": "Yeah, someone?",
+      "start": 1790.18,
+      "end": 1791.04
+    },
+    {
+      "text": "Yeah, pick up the ball and lift it up.",
+      "start": 1794.16,
+      "end": 1796.36
+    },
+    {
+      "text": "That's right, good.",
+      "start": 1796.64,
+      "end": 1797.2
+    },
+    {
+      "text": "Worth a cushion.",
+      "start": 1797.98,
+      "end": 1798.72
+    },
+    {
+      "text": "All right, so let's hope this works.",
+      "start": 1799.86,
+      "end": 1801.76
+    },
+    {
+      "text": "I wrote the, so first make sure you buy those values that I have there, if the green ball is the starting vertex, then the shortest path to the purple vertex P is 7, and then that's the closest node to G, and then the next closest node is the blue one, which which is B, which is 12, 7",
+      "start": 1803.68,
+      "end": 1830.68
+    },
+    {
+      "text": "plus 5, and so on and so forth.",
+      "start": 1830.68,
+      "end": 1832.64
+    },
+    {
+      "text": "And so if this all works, and I haven't tried this out, because this is a one -use demo.",
+      "start": 1833.2,
+      "end": 1837.28
+    },
+    {
+      "text": "Once I put this up, the strings get so tangled up, it doesn't work anymore.",
+      "start": 1837.84,
+      "end": 1842.5
+    },
+    {
+      "text": "So that's why I had to do all of this and lug these over.",
+      "start": 1843.24,
+      "end": 1845.86
+    },
+    {
+      "text": "So this is not a computer reversible kind of thing.",
+      "start": 1846.14,
+      "end": 1849.26
+    },
+    {
+      "text": "So if you want to code Dijkstra up.",
+      "start": 1849.42,
+      "end": 1850.8
+    },
+    {
+      "text": "So if I just lift it up, and I do that, and if I tilt it in the right direction, yeah, I want to do that.",
+      "start": 1851.32,
+      "end": 1857.12
+    },
+    {
+      "text": "So you can see that there's a little bit of fudging going on here with respect to getting this right But you see green is up on top and what is the next one you see purple?",
+      "start": 1857.12,
+      "end": 1865.12
+    },
+    {
+      "text": "That's good.",
+      "start": 1865.46,
+      "end": 1865.72
+    },
+    {
+      "text": "What's the next one you see blue?",
+      "start": 1865.9,
+      "end": 1867.58
+    },
+    {
+      "text": "That's good.",
+      "start": 1867.84,
+      "end": 1868.1
+    },
+    {
+      "text": "What?",
+      "start": 1868.58,
+      "end": 1868.76
+    },
+    {
+      "text": "Why and then are and and the strings that are taught that have tension in them are the predecessor vertices Okay, that's the pie.",
+      "start": 1870.02,
+      "end": 1879.12
+    },
+    {
+      "text": "All right.",
+      "start": 1879.52,
+      "end": 1880.1
+    },
+    {
+      "text": "So here you go.",
+      "start": 1880.12,
+      "end": 1880.86
+    },
+    {
+      "text": "I computed the shortest paths mechanically.",
+      "start": 1880.94,
+      "end": 1883.78
+    },
+    {
+      "text": "And if I could have a way of measuring the tension on the strings, I have my pi, my predecessor relationship as well.",
+      "start": 1884.6,
+      "end": 1891.3
+    },
+    {
+      "text": "Now let's see if this works.",
+      "start": 1891.96,
+      "end": 1892.9
+    },
+    {
+      "text": "This works, right?",
+      "start": 1893.84,
+      "end": 1894.74
+    },
+    {
+      "text": "So if the second thing doesn't work, don't hold it against me.",
+      "start": 1895.36,
+      "end": 1899.52
+    },
+    {
+      "text": "But let's say if I take r and I lift it up like that,",
+      "start": 1900.04,
+      "end": 1903.3
+    },
+    {
+      "text": "yikes.",
+      "start": 1904.86,
+      "end": 1905.04
+    },
+    {
+      "text": "So r followed by y, followed by b, followed followed by P, followed by G. Hey, come on.",
+      "start": 1905.74,
+      "end": 1912.98
+    },
+    {
+      "text": "All right?",
+      "start": 1913.88,
+      "end": 1914.74
+    },
+    {
+      "text": "This works.",
+      "start": 1915.02,
+      "end": 1915.58
+    },
+    {
+      "text": "Thank you, thank you.",
+      "start": 1915.76,
+      "end": 1916.4
+    },
+    {
+      "text": "All right?",
+      "start": 1917.28,
+      "end": 1917.56
+    },
+    {
+      "text": "So there's actually, you know, a reason why I did that demo.",
+      "start": 1919.18,
+      "end": 1924.96
+    },
+    {
+      "text": "There's a greedy algorithm here, you know, and I guess greedy is gravity, right?",
+      "start": 1927.2,
+      "end": 1931.66
+    },
+    {
+      "text": "Gravity is greedy, yeah.",
+      "start": 1931.84,
+      "end": 1932.86
+    },
+    {
+      "text": "So obviously, the reason why those balls are hanging is because they have weight and they have gravity.",
+      "start": 1933.52,
+      "end": 1938.6
+    },
+    {
+      "text": "And you can imagine that you could now, the people in physics, I don't know, anybody majoring in physics.",
+      "start": 1939.1,
+      "end": 1943.32
+    },
+    {
+      "text": "Anyone double majoring in physics or something here?",
+      "start": 1943.44,
+      "end": 1945.82
+    },
+    {
+      "text": "All right.",
+      "start": 1946.24,
+      "end": 1946.6
+    },
+    {
+      "text": "So you know you're Newton's laws of mechanics, and you know about gravity and all of that.",
+      "start": 1947.12,
+      "end": 1951.54
+    },
+    {
+      "text": "So you can imagine that you said, the heck with all this priority Q stuff in the problem set and the algorithm that we're going to be talking about for Dijkstra, I'm going to do a kinetic simulation of shortest paths in order to get the actual values of these shortest paths.",
+      "start": 1951.82,
+      "end": 1967.34
+    },
+    {
+      "text": "Now, that would be cool, but it would be horribly slow.",
+      "start": 1968.02,
+      "end": 1970.74
+    },
+    {
+      "text": "And so the Dijkstra algorithm we're going to be talking about is going to just compute the steady state corresponding to the closest vertex that is closest to g. So Dijkstra, the algorithm, the intuition behind it is that it's going to greedily construct shortest paths and it's going to be starting with g, which is your source vertex.",
+      "start": 1971.86,
+      "end": 1993.53
+    },
+    {
+      "text": "And then the first thing that it's going to process s and find the shortest path to is going to be the purple vertex, and then the blue, and then the yellow, and then the red.",
+      "start": 1994.03,
+      "end": 2001.59
+    },
+    {
+      "text": "So it actually mimics, to some extent, this demo.",
+      "start": 2002.37,
+      "end": 2006.35
+    },
+    {
+      "text": "So let's take a look at the pseudocode for Dijkstra.",
+      "start": 2009.82,
+      "end": 2011.98
+    },
+    {
+      "text": "So g is your graph.",
+      "start": 2040.04,
+      "end": 2040.88
+    },
+    {
+      "text": "w are the weights.",
+      "start": 2041.26,
+      "end": 2042.0
+    },
+    {
+      "text": "Small s is the starting vertex.",
+      "start": 2042.94,
+      "end": 2044.82
+    },
+    {
+      "text": "We're going to initialize g",
+      "start": 2046.48,
+      "end": 2048.7
+    },
+    {
+      "text": "and s, which means we just mark s as a starting vertex.",
+      "start": 2052.1,
+      "end": 2057.58
+    },
+    {
+      "text": "x, and we're going to also have this capital S that I'll use these little bars to differentiate from small s. So this is a set.",
+      "start": 2057.58,
+      "end": 2067.82
+    },
+    {
+      "text": "Capital S is a set.",
+      "start": 2068.36,
+      "end": 2069.18
+    },
+    {
+      "text": "And we're going to initialize that to null.",
+      "start": 2070.76,
+      "end": 2072.48
+    },
+    {
+      "text": "And there's another set called q, which is initialized to the entire set of vertices.",
+      "start": 2073.52,
+      "end": 2079.1
+    },
+    {
+      "text": "And all this means is that initially we haven't done any processing, and we don't know the shortest paths to any vertex because this set of vertices is null, and Q is the set of vertices that need to be processed.",
+      "start": 2080.6,
+      "end": 2095.86
+    },
+    {
+      "text": "And as we start processing vertices from Q, we're going to move them to capital S, and they're going to contain the set of vertices that we know the shortest paths to already.",
+      "start": 2096.22,
+      "end": 2107.24
+    },
+    {
+      "text": "And that's the invariant in this algorithm.",
+      "start": 2108.48,
+      "end": 2110.32
+    },
+    {
+      "text": "s is going to contain the set of vertices that we know the shortest paths to.",
+      "start": 2110.32,
+      "end": 2114.72
+    },
+    {
+      "text": "And so dikstra is a little while loop that says while there are vertices that need to be processed,",
+      "start": 2117.45,
+      "end": 2126.93
+    },
+    {
+      "text": "then I'm going to take u and I'm going to extract bin from",
+      "start": 2128.61,
+      "end": 2137.11
+    },
+    {
+      "text": "q. u, and this is going to delete",
+      "start": 2138.71,
+      "end": 2147.48
+    },
+    {
+      "text": "u from q. And this initialization of, and this is a small s here, is going to set d of s to be 0.",
+      "start": 2149.28,
+      "end": 2164.16
+    },
+    {
+      "text": "That's all this initialization does, because that's all we know.",
+      "start": 2164.92,
+      "end": 2167.8
+    },
+    {
+      "text": "We have a starting vertex, and we know that the shortest path to the starting vertex from the starting vertex is 0.",
+      "start": 2168.78,
+      "end": 2174.08
+    },
+    {
+      "text": "So all that means is that all of the other ones have infinity values.",
+      "start": 2174.08,
+      "end": 2179.04
+    },
+    {
+      "text": "So at this very first step, it makes sense that extract min q is going to pull the starting vertex small s out and is going to assign it to this u value.",
+      "start": 2179.58,
+      "end": 2189.12
+    },
+    {
+      "text": "And we're going to set s to be capital s union u. u.",
+      "start": 2191.55,
+      "end": 2200.43
+    },
+    {
+      "text": "And then all we have to do is relax the edges from the vertex that we just added.",
+      "start": 2203.79,
+      "end": 2209.93
+    },
+    {
+      "text": "So for each vertex,",
+      "start": 2210.47,
+      "end": 2211.81
+    },
+    {
+      "text": "v belonging to adjacent u so that you can reach from u, we relax u",
+      "start": 2213.87,
+      "end": 2222.45
+    },
+    {
+      "text": "v w. That's it.",
+      "start": 2224.08,
+      "end": 2229.41
+    },
+    {
+      "text": "That's the extra.",
+      "start": 2229.73,
+      "end": 2230.17
+    },
+    {
+      "text": "It's a greedy algorithm,",
+      "start": 2234.38,
+      "end": 2235.78
+    },
+    {
+      "text": "it's iterative, and the reason it's greedy is because of this step here, it's just picking the min priority from the unprocessed vertices Q and essentially claiming that this min value is something that you've already computed the shortest for.",
+      "start": 2237.36,
+      "end": 2259.38
+    },
+    {
+      "text": "So when you're putting something into S, you're saying, I'm done.",
+      "start": 2259.96,
+      "end": 2264.06
+    },
+    {
+      "text": "I know the shortest path to this particular vertex and I need to now process it in the sense that I have to relax the edges that are coming out of this vertex and update the priority values because relax is going to go change the d values as we know corresponding to the vertex v, it might change the",
+      "start": 2265.1,
+      "end": 2286.58
+    },
+    {
+      "text": "value.",
+      "start": 2286.58,
+      "end": 2286.82
+    },
+    {
+      "text": "It might not, but there's a possibility that it would.",
+      "start": 2287.24,
+      "end": 2290.1
+    },
+    {
+      "text": "And you're going to do this for all of the edges that are emanating out of the vertex u. And so you may be changing a bunch of different priority values.",
+      "start": 2290.78,
+      "end": 2298.52
+    },
+    {
+      "text": "So the next time around, you will get a different minimum priority vertex.",
+      "start": 2298.7,
+      "end": 2305.5
+    },
+    {
+      "text": "And for two reasons.",
+      "start": 2306.58,
+      "end": 2307.68
+    },
+    {
+      "text": "One is that you've extracted out the minimum priority vertex.",
+      "start": 2307.82,
+      "end": 2310.86
+    },
+    {
+      "text": "You've deleted it from q. value, and the second reason is that these priority values change as you go through the loop, all right?",
+      "start": 2311.02,
+      "end": 2318.36
+    },
+    {
+      "text": "And so in our demo, essentially what happened was the first time, you know, the process of lifting the green vertex, corresponded to choosing it as a starting vertex, and you know, the first thing that was closest to it, which had the taught string hanging from it, has the min priority value, and you pull that out, and then",
+      "start": 2319.04,
+      "end": 2338.22
+    },
+    {
+      "text": "so on and so forth as you go down.",
+      "start": 2338.22,
+      "end": 2340.08
+    },
+    {
+      "text": "And I'm not going to go through a proof of this, but it's certainly something that is worth reading.",
+      "start": 2341.68,
+      "end": 2346.34
+    },
+    {
+      "text": "It's half a page proof, maybe a page in CLRS.",
+      "start": 2346.58,
+      "end": 2349.78
+    },
+    {
+      "text": "And you should read the formal proof for Dijkstra, which essentially does all the accounting and gets things right, and uses the lemma that we have with respect to the relaxation operation being safe.",
+      "start": 2350.38,
+      "end": 2363.62
+    },
+    {
+      "text": "Any questions about Dijkstra or about the pseudocode in particular?",
+      "start": 2364.9,
+      "end": 2367.94
+    },
+    {
+      "text": "I guess you guys are going to code this at some point.",
+      "start": 2369.0,
+      "end": 2371.08
+    },
+    {
+      "text": "Yeah?",
+      "start": 2371.36,
+      "end": 2371.44
+    },
+    {
+      "text": "How are the vertices comparable to your wave?",
+      "start": 2371.72,
+      "end": 2373.88
+    },
+    {
+      "text": "Oh, so that's a good question, and I should have made that clearer.",
+      "start": 2374.12,
+      "end": 2376.82
+    },
+    {
+      "text": "The extract min is a priority.",
+      "start": 2378.58,
+      "end": 2380.6
+    },
+    {
+      "text": "So q is a priority q. And the priorities of the vertices are the d values.",
+      "start": 2380.72,
+      "end": 2386.7
+    },
+    {
+      "text": "And so initially, q is, so this s being null is clear, I hope.",
+      "start": 2388.32,
+      "end": 2394.9
+    },
+    {
+      "text": "That's clear.",
+      "start": 2395.66,
+      "end": 2396.38
+    },
+    {
+      "text": "And then q being the set of vertices are clear as well.",
+      "start": 2396.38,
+      "end": 2399.1
+    },
+    {
+      "text": "Now, q is a priority q,",
+      "start": 2399.52,
+      "end": 2400.86
+    },
+    {
+      "text": "and we talk about how we'd implement this priority q and the complexity of Dijkstra before we're done here.",
+      "start": 2403.2,
+      "end": 2409.3
+    },
+    {
+      "text": "But as an ADT, as an abstract data type, think of q as being a priority q. And there's priorities associated with each vertex that's in q. And these priorities change, and they're the d values.",
+      "start": 2409.74,
+      "end": 2420.76
+    },
+    {
+      "text": "So the priorities.",
+      "start": 2421.78,
+      "end": 2422.3
+    },
+    {
+      "text": "So initially, a d of s, small s, is 0.",
+      "start": 2422.3,
+      "end": 2434.34
+    },
+    {
+      "text": "And all of the other ones are infinity.",
+      "start": 2434.74,
+      "end": 2436.3
+    },
+    {
+      "text": "So it's clear that the very first time, you're going to set u to be small s, which is a starting vertex.",
+      "start": 2437.08,
+      "end": 2441.9
+    },
+    {
+      "text": "And then you relax the edges coming out of s, potentially change some of these other infinity values of the vertices that you can reach from s to be less than infinity.",
+      "start": 2442.42,
+      "end": 2450.88
+    },
+    {
+      "text": "And you're going to essentially change the values use of the priority queue and go around and then select the min value the next time and so on and so forth.",
+      "start": 2452.96,
+      "end": 2461.7
+    },
+    {
+      "text": "Thanks for the question.",
+      "start": 2463.26,
+      "end": 2464.5
+    },
+    {
+      "text": "Any other questions?",
+      "start": 2464.72,
+      "end": 2465.24
+    },
+    {
+      "text": "OK.",
+      "start": 2469.27,
+      "end": 2469.45
+    },
+    {
+      "text": "So let's just go through a couple of steps in an example.",
+      "start": 2470.31,
+      "end": 2478.27
+    },
+    {
+      "text": "I'm not going to go through the whole thing,",
+      "start": 2479.21,
+      "end": 2480.47
+    },
+    {
+      "text": "but you'll see an execution of Dijkstra in the notes.",
+      "start": 2482.25,
+      "end": 2485.75
+    },
+    {
+      "text": "So I think it's worth spending just a couple of minutes going through the first few steps of a Dijkstra execution, just so how this priority queue works is clear.",
+      "start": 2487.27,
+      "end": 2500.03
+    },
+    {
+      "text": "And let's take a look at a directed graph that has five vertices.",
+      "start": 2502.27,
+      "end": 2508.82
+    },
+    {
+      "text": "So that's seven.",
+      "start": 2522.38,
+      "end": 2523.12
+    },
+    {
+      "text": "So we start with A being the starting vertex.",
+      "start": 2534.06,
+      "end": 2537.72
+    },
+    {
+      "text": "x. And so d of a is 0, and d of b through e are all infinity.",
+      "start": 2537.72,
+      "end": 2544.22
+    },
+    {
+      "text": "Your q, your s is null to begin with, and q has all of the five vertices in it.",
+      "start": 2546.14,
+      "end": 2554.68
+    },
+    {
+      "text": "So extract min is going to select a. That's the only one that is a 0, because you've got 0, infinity, infinity, infinity, infinity.",
+      "start": 2559.62,
+      "end": 2570.38
+    },
+    {
+      "text": "And so you select that, and you set S to be A.",
+      "start": 2571.12,
+      "end": 2574.06
+    },
+    {
+      "text": "And once you set S to be A, you relax the edges coming out of A. And there's two of them.",
+      "start": 2575.94,
+      "end": 2580.36
+    },
+    {
+      "text": "So you end up with 0, 10, 3, infinity, infinity.",
+      "start": 2580.9,
+      "end": 2585.86
+    },
+    {
+      "text": "And the next extract, men, is going to select 3.",
+      "start": 2586.8,
+      "end": 2589.66
+    },
+    {
+      "text": "And you're going to set S to be A comma C. And so you're essentially doing kind of a breadth -first search, but But you're being greedy.",
+      "start": 2590.18,
+      "end": 2600.12
+    },
+    {
+      "text": "It's sort of a mixed breadth -first, depth -first search.",
+      "start": 2600.94,
+      "end": 2602.96
+    },
+    {
+      "text": "You do a breadth -first search when you're given a particular vertex, and you look at all of the vertices that you can reach from that vertex.",
+      "start": 2603.46,
+      "end": 2608.62
+    },
+    {
+      "text": "And then you say, I'm a greedy algorithm.",
+      "start": 2609.24,
+      "end": 2611.38
+    },
+    {
+      "text": "I'm going to pick the vertex in this frontier that I've just created that is the shortest distance away from me that has the lowest priority value.",
+      "start": 2611.74,
+      "end": 2619.9
+    },
+    {
+      "text": "And in this case, it would be c, because this other one is 10, and this is shorter.",
+      "start": 2620.22,
+      "end": 2623.64
+    },
+    {
+      "text": "So that's why we pick c over here.",
+      "start": 2624.28,
+      "end": 2626.1
+    },
+    {
+      "text": "And one last one, once you process C, you're going to end up processing this edge going out here, that edge going out there, this edge going out this way.",
+      "start": 2626.1,
+      "end": 2636.94
+    },
+    {
+      "text": "And you're going to end up with 0, 7, 3, 11, 5.",
+      "start": 2637.36,
+      "end": 2644.2
+    },
+    {
+      "text": "And you've processed a bunch of edges coming out of C. And at this point, 0 is gone and 3 is gone.",
+      "start": 2644.88,
+      "end": 2651.54
+    },
+    {
+      "text": "I'm just writing the values here just so you know what they are.",
+      "start": 2651.64,
+      "end": 2654.28
+    },
+    {
+      "text": "But these are out of the picture because they're in S. Those values should never change.",
+      "start": 2654.28,
+      "end": 2658.38
+    },
+    {
+      "text": "Dijkstra essentially guarantees.",
+      "start": 2658.94,
+      "end": 2660.76
+    },
+    {
+      "text": "And that's the proof of correctness that takes a bit of doing is that this value is never going to reduce anymore.",
+      "start": 2661.48,
+      "end": 2669.16
+    },
+    {
+      "text": "The three value is never going to reduce.",
+      "start": 2669.54,
+      "end": 2671.04
+    },
+    {
+      "text": "And it's been put into S. But what's remaining now is 5.",
+      "start": 2671.5,
+      "end": 2675.1
+    },
+    {
+      "text": "And that corresponds to the E vertex.",
+      "start": 2675.58,
+      "end": 2678.78
+    },
+    {
+      "text": "So S becomes A, C, E.",
+      "start": 2678.78,
+      "end": 2682.98
+    },
+    {
+      "text": "The five gets stuck in there.",
+      "start": 2685.12,
+      "end": 2686.3
+    },
+    {
+      "text": "And so on and so forth.",
+      "start": 2686.94,
+      "end": 2687.72
+    },
+    {
+      "text": "So that's Dijkstra.",
+      "start": 2689.5,
+      "end": 2690.9
+    },
+    {
+      "text": "And now let's talk complexity.",
+      "start": 2691.86,
+      "end": 2693.04
+    },
+    {
+      "text": "So we have the code for Dijkstra on the left.",
+      "start": 2695.49,
+      "end": 2698.01
+    },
+    {
+      "text": "We have an ADT associated with the priority queue.",
+      "start": 2698.49,
+      "end": 2702.75
+    },
+    {
+      "text": "And now we're back to talking like we did early on in the term, where we compared linked lists and arrays and heaps and trees and said, for a particular set",
+      "start": 2703.57,
+      "end": 2718.33
+    },
+    {
+      "text": "of operations, which one is going to be the best?",
+      "start": 2720.06,
+      "end": 2723.14
+    },
+    {
+      "text": "So if you analyze Dijkstra, and you look at the pseudocode first,",
+      "start": 2724.89,
+      "end": 2729.3
+    },
+    {
+      "text": "and you say, what are the operations that I'm performing?",
+      "start": 2730.8,
+      "end": 2734.1
+    },
+    {
+      "text": "thing.",
+      "start": 2734.1,
+      "end": 2734.24
+    },
+    {
+      "text": "I got an operation here corresponding to theta v inserts into the priority queue.",
+      "start": 2737.52,
+      "end": 2747.55
+    },
+    {
+      "text": "And that's inserting things into queue.",
+      "start": 2753.7,
+      "end": 2755.82
+    },
+    {
+      "text": "I got theta v",
+      "start": 2757.34,
+      "end": 2759.24
+    },
+    {
+      "text": "extract min operations.",
+      "start": 2760.77,
+      "end": 2762.71
+    },
+    {
+      "text": "I'm only going to delete a vertex once, process a vertex once.",
+      "start": 2768.12,
+      "end": 2771.28
+    },
+    {
+      "text": "And that's why I have theta v extract operations.",
+      "start": 2771.86,
+      "end": 2774.46
+    },
+    {
+      "text": "operations, and I have theta e,",
+      "start": 2774.46,
+      "end": 2776.94
+    },
+    {
+      "text": "what decrease key or update key operations.",
+      "start": 2781.06,
+      "end": 2783.48
+    },
+    {
+      "text": "Because when I do a relax here, I'm decreasing the key.",
+      "start": 2786.58,
+      "end": 2791.98
+    },
+    {
+      "text": "It's in particular, it's not an update key.",
+      "start": 2794.86,
+      "end": 2796.38
+    },
+    {
+      "text": "It happens to be a decrease key, which is not a big deal.",
+      "start": 2796.5,
+      "end": 2799.0
+    },
+    {
+      "text": "We don't need to get into that.",
+      "start": 2799.26,
+      "end": 2800.18
+    },
+    {
+      "text": "But you are reducing the d value.",
+      "start": 2800.48,
+      "end": 2802.12
+    },
+    {
+      "text": "So it's a decrease key operation.",
+      "start": 2802.44,
+      "end": 2803.76
+    },
+    {
+      "text": "And again, it's theta e, because you're only going to process each edge in a directed graph.",
+      "start": 2804.78,
+      "end": 2811.36
+    },
+    {
+      "text": "we are only going to process each edge that's coming out of a vertex once, since you're processing each vertex once and you're looking at all of the outgoing edges from that vertex.",
+      "start": 2811.36,
+      "end": 2820.48
+    },
+    {
+      "text": "So that's what you can get looking at the pseudocode.",
+      "start": 2822.18,
+      "end": 2825.62
+    },
+    {
+      "text": "And now you're a data structure designer and you've got some choices here with respect to actually implementing the priority queue.",
+      "start": 2826.24,
+      "end": 2833.94
+    },
+    {
+      "text": "And let's look at the complexity of Dijkstra",
+      "start": 2834.68,
+      "end": 2836.84
+    },
+    {
+      "text": "for arrays.",
+      "start": 2839.04,
+      "end": 2840.08
+    },
+    {
+      "text": "case.",
+      "start": 2840.08,
+      "end": 2840.24
+    },
+    {
+      "text": "So suppose I ended up using an array structure for the priority queue, then what do I have?",
+      "start": 2840.86,
+      "end": 2851.04
+    },
+    {
+      "text": "I have, if I look at this, my extractment, what is the complexity of extractment in an array?",
+      "start": 2852.08,
+      "end": 2859.8
+    },
+    {
+      "text": "Theta v. And what's the complexity of a decrease key in an array?",
+      "start": 2861.1,
+      "end": 2865.76
+    },
+    {
+      "text": "I just go access that element and I change it, it's theta 1.",
+      "start": 2867.86,
+      "end": 2871.96
+    },
+    {
+      "text": "So I have theta v for extract min, I just call it ex min, theta 1 for decrease key.",
+      "start": 2872.82,
+      "end": 2884.1
+    },
+    {
+      "text": "And if I go to the multiplication, I get theta v times v plus e times 1, or the constant, which is theta v squared.",
+      "start": 2886.67,
+      "end": 2898.71
+    },
+    {
+      "text": "square, because I know that E is order v square.",
+      "start": 2898.71,
+      "end": 2902.87
+    },
+    {
+      "text": "If I have a simple graph, it may be a complete graph.",
+      "start": 2903.65,
+      "end": 2906.49
+    },
+    {
+      "text": "But we talked about this last time.",
+      "start": 2907.01,
+      "end": 2908.75
+    },
+    {
+      "text": "E is at most v square.",
+      "start": 2909.45,
+      "end": 2910.99
+    },
+    {
+      "text": "So I can just call this theta v square.",
+      "start": 2911.71,
+      "end": 2913.93
+    },
+    {
+      "text": "So we have a theta v square dikstra implementation",
+      "start": 2915.23,
+      "end": 2917.47
+    },
+    {
+      "text": "that uses an array structure.",
+      "start": 2919.71,
+      "end": 2921.45
+    },
+    {
+      "text": "But do we want to use an array structure?",
+      "start": 2921.95,
+      "end": 2923.27
+    },
+    {
+      "text": "What data structure should we use?",
+      "start": 2923.93,
+      "end": 2926.85
+    },
+    {
+      "text": "Yeah.",
+      "start": 2928.86,
+      "end": 2929.36
+    },
+    {
+      "text": "You could use a min heap.",
+      "start": 2930.9,
+      "end": 2931.88
+    },
+    {
+      "text": "Exactly right.",
+      "start": 2932.2,
+      "end": 2932.78
+    },
+    {
+      "text": "So if you use a binary min heap,",
+      "start": 2933.72,
+      "end": 2935.56
+    },
+    {
+      "text": "then my extract min",
+      "start": 2941.14,
+      "end": 2948.46
+    },
+    {
+      "text": "is finding the min is constant because you just pick it up from the top.",
+      "start": 2953.75,
+      "end": 2958.09
+    },
+    {
+      "text": "But we know that if you want to update the heap and delete it, then it's going to take theta log log v.",
+      "start": 2958.79,
+      "end": 2966.09
+    },
+    {
+      "text": "And decrease key is the same thing, theta log v.",
+      "start": 2967.95,
+      "end": 2972.03
+    },
+    {
+      "text": "So that's worse than an array.",
+      "start": 2973.53,
+      "end": 2975.43
+    },
+    {
+      "text": "And if I go do the multiplication again, I get v log v plus e log v.",
+      "start": 2977.8,
+      "end": 2983.32
+    },
+    {
+      "text": "And this is not quite the complexity that I put up, as some of you may remember last time.",
+      "start": 2985.5,
+      "end": 2992.42
+    },
+    {
+      "text": "This is not the optimum complexity of Dijkstra, or an optimal complexity of Dijkstra.",
+      "start": 2993.74,
+      "end": 2999.9
+    },
+    {
+      "text": "You can actually take this out by using a data structure that we won't talk about in 006.",
+      "start": 3001.0,
+      "end": 3007.24
+    },
+    {
+      "text": "But you can read about it's not 6006 level material.",
+      "start": 3008.56,
+      "end": 3013.86
+    },
+    {
+      "text": "You're not responsible for this in 006, but it's called a Fibonacci heap.",
+      "start": 3015.42,
+      "end": 3019.64
+    },
+    {
+      "text": "And you might learn about it in 6046.",
+      "start": 3019.64,
+      "end": 3022.0
+    },
+    {
+      "text": "The Fibonacci heap is an amortized data structure that has theta log v for extract men",
+      "start": 3022.74,
+      "end": 3030.16
+    },
+    {
+      "text": "and theta 1 amortized time",
+      "start": 3031.72,
+      "end": 3035.04
+    },
+    {
+      "text": "for decreased key.",
+      "start": 3037.72,
+      "end": 3041.1
+    },
+    {
+      "text": "And what's nice about it is that once you do that, you end up with theta v log v plus e time.",
+      "start": 3042.88,
+      "end": 3051.78
+    },
+    {
+      "text": "time, and that's the complexity I put up way back, I guess, last Thursday.",
+      "start": 3051.78,
+      "end": 3057.3
+    },
+    {
+      "text": "So that's the story with respect to two special cases.",
+      "start": 3059.38,
+      "end": 3062.72
+    },
+    {
+      "text": "We have the DAGs, which are linear time, essentially, and Dijkstra with amortized and the appropriate data structure, also, essentially, linear time.",
+      "start": 3063.84,
+      "end": 3075.54
+    },
+    {
+      "text": "Next time, we'll look at the general case where we have potentially negative cycles, and we end up with algorithms that have greater complexity.",
+      "start": 3076.18,
+      "end": 3083.44
+    },
+    {
+      "text": "See you next time.",
+      "start": 3084.08,
+      "end": 3084.66
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=2E7MmKv0Y24"
+}

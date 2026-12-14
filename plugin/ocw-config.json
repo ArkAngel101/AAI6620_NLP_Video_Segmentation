@@ -1,0 +1,95 @@
+{
+  "apiBase": "http://127.0.0.1:8000",
+  "method": "bm25",
+  "topK": 5,
+  "lectures": [
+    {
+      "lecture_id": "6.006-f11-lec16",
+      "title": "6.006 Introduction to Algorithms (Fall 2011) — Lecture 16: Dijkstra",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/6.006-f11-lec16.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/6.006-f11-lec16.json",
+      "credit": "Prof. Srini Devadas, 6.006 Introduction to Algorithms (Fall 2011). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/"
+    },
+    {
+      "lecture_id": "6.006-s20-lec21",
+      "title": "6.006 Introduction to Algorithms (Spring 2020) — Lecture 21: Algorithms—Next Steps",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/6.006-s20-lec21.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/6.006-s20-lec21.json",
+      "credit": "Prof. Erik Demaine, Dr. Jason Ku, Prof. Justin Solomon, 6.006 Introduction to Algorithms (Spring 2020). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-21-algorithms2014next-steps/"
+    },
+    {
+      "lecture_id": "6.034-f10-lec16",
+      "title": "6.034 Artificial Intelligence (Fall 2010) — Lecture 16: Learning: Support Vector Machines",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/6.034-f10-lec16.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/6.034-f10-lec16.json",
+      "credit": "Prof. Patrick H. Winston, 6.034 Artificial Intelligence (Fall 2010). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-16-learning-support-vector-machines/"
+    },
+    {
+      "lecture_id": "6.0002-f16-lec11",
+      "title": "6.0002 Introduction to Computational Thinking and Data Science (Fall 2016) — Lecture 11: Introduction to Machine Learning",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/6.0002-f16-lec11.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/6.0002-f16-lec11.json",
+      "credit": "Prof. Eric Grimson, 6.0002 Introduction to Computational Thinking and Data Science (Fall 2016). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-11-introduction-to-machine-learning/"
+    },
+    {
+      "lecture_id": "18.650-f16-lec03",
+      "title": "18.650 Statistics for Applications (Fall 2016) — Lecture 3: Parametric Inference",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/18.650-f16-lec03.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/18.650-f16-lec03.json",
+      "credit": "Prof. Philippe Rigollet, 18.650 Statistics for Applications (Fall 2016). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-3-video/"
+    },
+    {
+      "lecture_id": "18.065-s18-lec06",
+      "title": "18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning (Spring 2018) — Lecture 6: Singular Value Decomposition (SVD)",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/18.065-s18-lec06.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/18.065-s18-lec06.json",
+      "credit": "Prof. Gilbert Strang, 18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning (Spring 2018). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/"
+    },
+    {
+      "lecture_id": "18.650-f16-lec04",
+      "title": "18.650 Statistics for Applications (Fall 2016) — Lecture 4: Parametric Inference (cont.) and Maximum Likelihood Estimation",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/18.650-f16-lec04.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/18.650-f16-lec04.json",
+      "credit": "Prof. Philippe Rigollet, 18.650 Statistics for Applications (Fall 2016). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-4-video/"
+    },
+    {
+      "lecture_id": "18.s096-iap23-lec01p2",
+      "title": "18.S096 Matrix Calculus for Machine Learning and Beyond (IAP 2023) — Lecture 1 Part 2: Derivatives as Linear Operators",
+      "video": {
+        "type": "html5",
+        "src": "../data/eval/media/18.s096-iap23-lec01p2.mp4",
+        "captions": ""
+      },
+      "transcript_url": "../data/eval/transcripts/18.s096-iap23-lec01p2.json",
+      "credit": "Prof. Alan Edelman, Prof. Steven G. Johnson, 18.S096 Matrix Calculus for Machine Learning and Beyond (IAP 2023). MIT OpenCourseWare, CC BY-NC-SA 4.0. https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/"
+    }
+  ]
+}

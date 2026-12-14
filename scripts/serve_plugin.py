@@ -5,7 +5,7 @@ Why not ``python -m http.server``: it ignores ``Range`` headers, and Chrome cann
 HTML5 ``<video>`` served without byte ranges -- every jump silently snaps back to ~0 s. (YouTube
 embeds are unaffected.) Serves the repository root so ``plugin/`` can reach ``data/eval/...``.
 
-    python scripts/serve_plugin.py            # http://localhost:8080/plugin/
+    python scripts/serve_plugin.py --config configs/eval.yaml   # host/port/root: plugin_server in the config
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ import re
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from lecture_navigator.utils.config import load_config
 
 _RANGE = re.compile(r"bytes=(\d*)-(\d*)$")
 
@@ -29,8 +31,8 @@ class RangeHandler(SimpleHTTPRequestHandler):
         m = _RANGE.match(rng.strip())
         size = os.path.getsize(path)
         if not m or (not m.group(1) and not m.group(2)):
-            self.send_error(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
-            return None
+            # malformed or multi-range header: RFC 9110 says ignore it and serve the whole file
+            return super().send_head()
         if m.group(1):
             start = int(m.group(1))
             end = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
@@ -47,8 +49,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", self.guess_type(path))
         self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Content-Length", str(end - start + 1))
-        self.send_header("Accept-Ranges", "bytes")
-        self.end_headers()
+        self.end_headers()  # adds Accept-Ranges once
         self._remaining: int | None = end - start + 1
         return f
 
@@ -80,12 +81,10 @@ class RangeHandler(SimpleHTTPRequestHandler):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--port", type=int, default=8080)
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--root", default=".")
-    a = ap.parse_args(argv)
-    srv = ThreadingHTTPServer((a.host, a.port), partial(RangeHandler, directory=a.root))
-    print(f"serving {os.path.abspath(a.root)} at http://{a.host}:{a.port}/plugin/  (Ctrl+C to stop)")
+    ap.add_argument("--config", default="configs/eval.yaml")
+    c = load_config(ap.parse_args(argv).config)["plugin_server"]
+    srv = ThreadingHTTPServer((c["host"], c["port"]), partial(RangeHandler, directory=c["root"]))
+    print(f"serving {os.path.abspath(c['root'])} at http://{c['host']}:{c['port']}/plugin/  (Ctrl+C to stop)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

@@ -7,6 +7,8 @@ two unsupervised baselines differ ONLY in the representation: bag-of-words vs. S
 
 from __future__ import annotations
 
+import hashlib
+from collections import OrderedDict
 from collections.abc import Callable
 from typing import Any
 
@@ -22,22 +24,38 @@ from lecture_navigator.segmentation.baselines.base import (
 Encoder = Callable[[list[str]], np.ndarray]
 
 
-class SentenceTransformerEncoder:
-    """Lazy wrapper so importing this module never downloads a model."""
+_MODELS: dict[tuple[str, str | None], Any] = {}  # one loaded model per (name, device) per process
+_EMBEDDINGS: OrderedDict[tuple, np.ndarray] = OrderedDict()  # LRU over documents, shared by all instances
 
-    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2", device: str | None = None, batch_size: int = 64):
-        self.model_name, self.device, self.batch_size = model_name, device, batch_size
-        self._model: Any = None
+
+class SentenceTransformerEncoder:
+    """Lazy wrapper so importing this module never downloads a model.
+
+    The model is loaded once per process and shared, and the embeddings of the last ``cache_docs``
+    documents are kept, so a tuning grid over window/cutoff settings embeds each document once."""
+
+    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2", device: str | None = None,
+                 batch_size: int = 64, cache_docs: int = 512):
+        self.model_name, self.device, self.batch_size, self.cache_docs = model_name, device, batch_size, cache_docs
 
     def __call__(self, texts: list[str]) -> np.ndarray:
-        if self._model is None:
+        key = (self.model_name, hashlib.sha1("\x1f".join(texts).encode()).hexdigest())
+        if (hit := _EMBEDDINGS.get(key)) is not None:
+            _EMBEDDINGS.move_to_end(key)
+            return hit
+        if (model := _MODELS.get((self.model_name, self.device))) is None:
             from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer(self.model_name, device=self.device)
-        return self._model.encode(
+            model = _MODELS[(self.model_name, self.device)] = SentenceTransformer(self.model_name, device=self.device)
+        emb = model.encode(
             texts, batch_size=self.batch_size, normalize_embeddings=True,
             convert_to_numpy=True, show_progress_bar=False,
         )
+        if self.cache_docs > 0:
+            _EMBEDDINGS[key] = emb
+            while len(_EMBEDDINGS) > self.cache_docs:
+                _EMBEDDINGS.popitem(last=False)
+        return emb
 
 
 class EmbeddingSimilaritySegmenter:

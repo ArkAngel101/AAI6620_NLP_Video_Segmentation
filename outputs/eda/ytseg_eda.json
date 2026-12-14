@@ -1,0 +1,461 @@
+{
+  "splits": {
+    "train": {
+      "videos": 16403,
+      "sentences_total": 3211072,
+      "hours": 5541.855,
+      "sentences_per_video": {
+        "n": 16403,
+        "mean": 195.76126318356398,
+        "std": 267.234260163823,
+        "min": 3.0,
+        "p10": 42.0,
+        "median": 113.0,
+        "p90": 432.0,
+        "max": 6498.0
+      },
+      "segments_per_video": {
+        "n": 16403,
+        "mean": 9.105956227519357,
+        "std": 5.372752593885533,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 8.0,
+        "p90": 14.0,
+        "max": 57.0
+      },
+      "segment_len_sentences": {
+        "n": 149365,
+        "mean": 21.49815552505607,
+        "std": 34.33072984107297,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 11.0,
+        "p90": 48.0,
+        "max": 1943.0
+      },
+      "sentence_len_words": {
+        "n": 3211072,
+        "mean": 16.799657248420466,
+        "std": 14.111515790188575,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 14.0,
+        "p90": 32.0,
+        "max": 2918.0
+      },
+      "title_len_words": {
+        "n": 149365,
+        "mean": 3.8383557058213102,
+        "std": 2.902337732546995,
+        "min": 1.0,
+        "p10": 1.0,
+        "median": 3.0,
+        "p90": 7.0,
+        "max": 121.0
+      },
+      "duration_sec": {
+        "n": 16403,
+        "mean": 1216.282265439249,
+        "std": 1515.1615667282858,
+        "min": 23.0,
+        "p10": 300.0,
+        "median": 696.0,
+        "p90": 2923.600000000002,
+        "max": 29152.0
+      },
+      "chapter_duration_sec": {
+        "n": 132441,
+        "mean": 137.89726746249272,
+        "std": 201.526108698906,
+        "min": 1.0,
+        "p10": 28.0,
+        "median": 71.0,
+        "p90": 310.0,
+        "max": 6890.0
+      },
+      "boundary_rate": 0.04161996125420192,
+      "suggested_neg_pos_ratio_full": 23.026932507032086,
+      "single_segment_videos": 5,
+      "title_count_mismatch_videos": 0,
+      "channels": 386,
+      "top_channels": [
+        [
+          "UC4EY_qnSeAP1xGsh61eOoJA",
+          863
+        ],
+        [
+          "UCJ7dtuZhjFSJvb_CZjWJkng",
+          836
+        ],
+        [
+          "UCGvIBxqin_rx3sY9qacQEhQ",
+          768
+        ],
+        [
+          "UCT9CHbGeQlJvl3HAZok_DMA",
+          490
+        ],
+        [
+          "UCJS9pqu9BzkAMNTmzNMNhvg",
+          468
+        ],
+        [
+          "UCXuqSBlHAE6Xw-yeJA0Tunw",
+          392
+        ],
+        [
+          "UCYJyrEdlwxUu7UwtFS6jA_Q",
+          361
+        ],
+        [
+          "UCYqACVYl0c0BhlVN6X2HIMg",
+          331
+        ],
+        [
+          "UCP1iRaFlS5EYjJBryFV9JPw",
+          327
+        ],
+        [
+          "UCYeGh5VML5XPr5jYnzh3J6g",
+          309
+        ],
+        [
+          "UCWlIGsKGsvgFJHkiZml4O1A",
+          301
+        ],
+        [
+          "UC4JX40jDee_tINbkjycV4Sg",
+          220
+        ],
+        [
+          "UCMmJ5nBx9ibaBo4LegyQ52w",
+          205
+        ],
+        [
+          "UCWOfmTlbeesYiDJNflqsWQA",
+          191
+        ],
+        [
+          "UCJr72fY4cTaNZv7WPbvjaSw",
+          184
+        ]
+      ],
+      "speaker_category": {
+        "single": 12179,
+        "multi": 2102,
+        "single_weak": 2122
+      },
+      "label_source": {
+        "markers": 16403
+      }
+    },
+    "val": {
+      "videos": 1447,
+      "sentences_total": 286753,
+      "hours": 500.02777777777777,
+      "sentences_per_video": {
+        "n": 1447,
+        "mean": 198.1706979958535,
+        "std": 247.23021514190242,
+        "min": 6.0,
+        "p10": 44.0,
+        "median": 115.0,
+        "p90": 455.8000000000002,
+        "max": 1895.0
+      },
+      "segments_per_video": {
+        "n": 1447,
+        "mean": 9.240497581202488,
+        "std": 5.67091453601504,
+        "min": 2.0,
+        "p10": 4.0,
+        "median": 8.0,
+        "p90": 15.0,
+        "max": 53.0
+      },
+      "segment_len_sentences": {
+        "n": 13371,
+        "mean": 21.445890359733752,
+        "std": 33.33062721689016,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 11.0,
+        "p90": 48.0,
+        "max": 896.0
+      },
+      "sentence_len_words": {
+        "n": 286753,
+        "mean": 16.971445808762244,
+        "std": 14.039761939632015,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 14.0,
+        "p90": 32.0,
+        "max": 1342.0
+      },
+      "title_len_words": {
+        "n": 13371,
+        "mean": 3.8083165058709145,
+        "std": 2.866588735787824,
+        "min": 1.0,
+        "p10": 1.0,
+        "median": 3.0,
+        "p90": 7.0,
+        "max": 84.0
+      },
+      "duration_sec": {
+        "n": 1447,
+        "mean": 1244.0221147201105,
+        "std": 1512.1715548857158,
+        "min": 66.0,
+        "p10": 306.0,
+        "median": 706.0,
+        "p90": 2922.0000000000005,
+        "max": 11167.0
+      },
+      "chapter_duration_sec": {
+        "n": 11875,
+        "mean": 138.2043789473684,
+        "std": 198.37561094901477,
+        "min": 1.0,
+        "p10": 26.0,
+        "median": 71.0,
+        "p90": 315.0,
+        "max": 3766.0
+      },
+      "boundary_rate": 0.04179372323049638,
+      "suggested_neg_pos_ratio_full": 22.927037906742704,
+      "single_segment_videos": 0,
+      "title_count_mismatch_videos": 0,
+      "channels": 281,
+      "top_channels": [
+        [
+          "UC4EY_qnSeAP1xGsh61eOoJA",
+          76
+        ],
+        [
+          "UCJ7dtuZhjFSJvb_CZjWJkng",
+          74
+        ],
+        [
+          "UCGvIBxqin_rx3sY9qacQEhQ",
+          68
+        ],
+        [
+          "UCT9CHbGeQlJvl3HAZok_DMA",
+          43
+        ],
+        [
+          "UCJS9pqu9BzkAMNTmzNMNhvg",
+          41
+        ],
+        [
+          "UCXuqSBlHAE6Xw-yeJA0Tunw",
+          34
+        ],
+        [
+          "UCYJyrEdlwxUu7UwtFS6jA_Q",
+          32
+        ],
+        [
+          "UCYqACVYl0c0BhlVN6X2HIMg",
+          29
+        ],
+        [
+          "UCP1iRaFlS5EYjJBryFV9JPw",
+          29
+        ],
+        [
+          "UCYeGh5VML5XPr5jYnzh3J6g",
+          27
+        ],
+        [
+          "UCWlIGsKGsvgFJHkiZml4O1A",
+          26
+        ],
+        [
+          "UC4JX40jDee_tINbkjycV4Sg",
+          19
+        ],
+        [
+          "UCMmJ5nBx9ibaBo4LegyQ52w",
+          18
+        ],
+        [
+          "UCWOfmTlbeesYiDJNflqsWQA",
+          17
+        ],
+        [
+          "UCJr72fY4cTaNZv7WPbvjaSw",
+          16
+        ]
+      ],
+      "speaker_category": {
+        "single": 1051,
+        "multi": 194,
+        "single_weak": 202
+      },
+      "label_source": {
+        "markers": 1447
+      }
+    },
+    "test": {
+      "videos": 1448,
+      "sentences_total": 289936,
+      "hours": 499.1036111111111,
+      "sentences_per_video": {
+        "n": 1448,
+        "mean": 200.23204419889504,
+        "std": 287.76975029821335,
+        "min": 4.0,
+        "p10": 39.70000000000002,
+        "median": 113.0,
+        "p90": 435.5999999999999,
+        "max": 2772.0
+      },
+      "segments_per_video": {
+        "n": 1448,
+        "mean": 9.182320441988951,
+        "std": 5.750386387866001,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 8.0,
+        "p90": 15.0,
+        "max": 50.0
+      },
+      "segment_len_sentences": {
+        "n": 13296,
+        "mean": 21.806257521058964,
+        "std": 33.41367655726701,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 11.0,
+        "p90": 49.0,
+        "max": 570.0
+      },
+      "sentence_len_words": {
+        "n": 289936,
+        "mean": 16.9086522542906,
+        "std": 13.345924218977053,
+        "min": 1.0,
+        "p10": 4.0,
+        "median": 14.0,
+        "p90": 32.0,
+        "max": 930.0
+      },
+      "title_len_words": {
+        "n": 13296,
+        "mean": 4.063628158844765,
+        "std": 5.036804524477545,
+        "min": 1.0,
+        "p10": 1.0,
+        "median": 3.0,
+        "p90": 7.0,
+        "max": 154.0
+      },
+      "duration_sec": {
+        "n": 1448,
+        "mean": 1240.8653314917126,
+        "std": 1587.1210989339036,
+        "min": 50.0,
+        "p10": 284.0,
+        "median": 696.0,
+        "p90": 2919.2,
+        "max": 13578.0
+      },
+      "chapter_duration_sec": {
+        "n": 11808,
+        "mean": 139.24966124661248,
+        "std": 203.07897322351172,
+        "min": 2.0,
+        "p10": 27.0,
+        "median": 70.0,
+        "p90": 313.0,
+        "max": 3227.0
+      },
+      "boundary_rate": 0.04106929924294945,
+      "suggested_neg_pos_ratio_full": 23.349088453747466,
+      "single_segment_videos": 1,
+      "title_count_mismatch_videos": 0,
+      "channels": 280,
+      "top_channels": [
+        [
+          "UC4EY_qnSeAP1xGsh61eOoJA",
+          76
+        ],
+        [
+          "UCJ7dtuZhjFSJvb_CZjWJkng",
+          74
+        ],
+        [
+          "UCGvIBxqin_rx3sY9qacQEhQ",
+          68
+        ],
+        [
+          "UCT9CHbGeQlJvl3HAZok_DMA",
+          44
+        ],
+        [
+          "UCJS9pqu9BzkAMNTmzNMNhvg",
+          42
+        ],
+        [
+          "UCXuqSBlHAE6Xw-yeJA0Tunw",
+          35
+        ],
+        [
+          "UCYJyrEdlwxUu7UwtFS6jA_Q",
+          32
+        ],
+        [
+          "UCYqACVYl0c0BhlVN6X2HIMg",
+          30
+        ],
+        [
+          "UCP1iRaFlS5EYjJBryFV9JPw",
+          29
+        ],
+        [
+          "UCYeGh5VML5XPr5jYnzh3J6g",
+          28
+        ],
+        [
+          "UCWlIGsKGsvgFJHkiZml4O1A",
+          27
+        ],
+        [
+          "UC4JX40jDee_tINbkjycV4Sg",
+          20
+        ],
+        [
+          "UCMmJ5nBx9ibaBo4LegyQ52w",
+          18
+        ],
+        [
+          "UCWOfmTlbeesYiDJNflqsWQA",
+          17
+        ],
+        [
+          "UCJr72fY4cTaNZv7WPbvjaSw",
+          17
+        ]
+      ],
+      "speaker_category": {
+        "single": 1083,
+        "single_weak": 180,
+        "multi": 185
+      },
+      "label_source": {
+        "markers": 1448
+      }
+    }
+  },
+  "recommendations": {
+    "fixed_window_sentences": 11,
+    "fixed_window_seconds": 71,
+    "min_segment_sentences": 4,
+    "mean_segment_len_sentences": 21.49815552505607,
+    "boundary_rate": 0.04161996125420192
+  }
+}

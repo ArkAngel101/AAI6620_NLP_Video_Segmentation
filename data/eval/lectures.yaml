@@ -1,0 +1,122 @@
+lectures:
+  # ---- CS (4 lectures) ----
+  - lecture_id: 6.006-f11-lec16
+    course: "6.006 Introduction to Algorithms (Fall 2011)"
+    title: "Lecture 16: Dijkstra"
+    lecturer: "Prof. Srini Devadas"
+    domain: cs
+    ocw_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/"
+    video_url: "https://www.youtube.com/watch?v=2E7MmKv0Y24"
+    download_url: "https://archive.org/download/MIT6.006F11/MIT6_006F11_lec16_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/6.006-f11-lec16.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 6.006-s20-lec21
+    course: "6.006 Introduction to Algorithms (Spring 2020)"
+    title: "Lecture 21: Algorithms—Next Steps"
+    lecturer: "Prof. Erik Demaine, Dr. Jason Ku, Prof. Justin Solomon"
+    domain: cs
+    ocw_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-21-algorithms2014next-steps/"
+    video_url: "https://www.youtube.com/watch?v=4nXw-f6NJ9s"
+    download_url: "https://archive.org/download/MIT6.006S20/MIT6_006S20_05_12_Lecture_21_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/6.006-s20-lec21.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 6.034-f10-lec16
+    course: "6.034 Artificial Intelligence (Fall 2010)"
+    title: "Lecture 16: Learning: Support Vector Machines"
+    lecturer: "Prof. Patrick H. Winston"
+    domain: cs
+    ocw_url: "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-16-learning-support-vector-machines/"
+    video_url: "https://www.youtube.com/watch?v=_PwhiWxHK8o"
+    download_url: "https://archive.org/download/MIT6.034F10/MIT6_034F10_lec16_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/6.034-f10-lec16.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 6.0002-f16-lec11
+    course: "6.0002 Introduction to Computational Thinking and Data Science (Fall 2016)"
+    title: "Lecture 11: Introduction to Machine Learning"
+    lecturer: "Prof. Eric Grimson"
+    domain: cs
+    ocw_url: "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-11-introduction-to-machine-learning/"
+    video_url: "https://www.youtube.com/watch?v=h0e2HAPTGF4"
+    download_url: "https://archive.org/download/MIT6.0002F16/MIT6_0002F16_lec11_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/6.0002-f16-lec11.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  # ---- Statistics / Math (4 lectures) ----
+  - lecture_id: 18.650-f16-lec03
+    course: "18.650 Statistics for Applications (Fall 2016)"
+    title: "Lecture 3: Parametric Inference"
+    lecturer: "Prof. Philippe Rigollet"
+    domain: statistics
+    ocw_url: "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-3-video/"
+    video_url: "https://www.youtube.com/watch?v=TSkDZbGS94k"
+    download_url: "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec03_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/18.650-f16-lec03.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 18.065-s18-lec06
+    course: "18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning (Spring 2018)"
+    title: "Lecture 6: Singular Value Decomposition (SVD)"
+    lecturer: "Prof. Gilbert Strang"
+    domain: statistics
+    ocw_url: "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/"
+    video_url: "https://www.youtube.com/watch?v=rYz83XPxiZo"
+    download_url: "https://archive.org/download/MIT18.065S18/MIT18_065S18_Lecture06_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/18.065-s18-lec06.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 18.650-f16-lec04
+    course: "18.650 Statistics for Applications (Fall 2016)"
+    title: "Lecture 4: Parametric Inference (cont.) and Maximum Likelihood Estimation"
+    lecturer: "Prof. Philippe Rigollet"
+    domain: statistics
+    ocw_url: "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-4-video/"
+    video_url: "https://www.youtube.com/watch?v=rLlZpnT02ZU"
+    download_url: "https://archive.org/download/MIT18.650F16/MIT18_650F16_lec04_300k.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/18.650-f16-lec04.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown
+
+  - lecture_id: 18.s096-iap23-lec01p2
+    course: "18.S096 Matrix Calculus for Machine Learning and Beyond (IAP 2023)"
+    title: "Lecture 1 Part 2: Derivatives as Linear Operators"
+    lecturer: "Prof. Alan Edelman, Prof. Steven G. Johnson"
+    domain: statistics
+    ocw_url: "https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/"
+    video_url: "https://www.youtube.com/watch?v=5DUQ3-Y_gX4"
+    download_url: "https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/ocw_18s096_lecture01-part2_2023jan18_360p_16_9.mp4"   # OCW "Download video"
+    reference_transcript: "data/eval/references/18.s096-iap23-lec01p2.pdf"   # OCW "Download transcript"
+    license: "CC BY-NC-SA 4.0"
+    license_evidence_url: "https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/"
+    license_checked_by: "Abhishek Thadem"
+    license_checked_on: "2026-12-13"
+    speaker_accent: unknown

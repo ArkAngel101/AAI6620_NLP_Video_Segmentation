@@ -22,63 +22,28 @@ check: lint test test-js smoke  ## everything that runs without a browser
 lint:
 	ruff check src scripts tests
 
-# ---------------- Abhishek: data ----------------
-data:  ## YTSeg -> data/processed (needs Hugging Face access)
-	$(PY) scripts/prepare_ytseg.py --source hf
-	$(PY) scripts/prepare_ytseg.py --source hf --splits test --variants ref wt wl
+# ---------------- Abhishek: every experiment, driven by $(CFG) only ----------------
+run:  ## run the stages listed under `run:` in $(CFG) (edit the config, not the command)
+	$(PY) scripts/run.py --config $(CFG)
 
-eda:  ## statistics + derived hyper-parameters
-	$(PY) scripts/eda_ytseg.py
+serve-plugin:  ## static server with byte ranges for the plugin demo (plugin_server in $(CFG))
+	$(PY) scripts/serve_plugin.py --config $(CFG)
 
-# ---------------- Abhishek: evaluation ----------------
-seg-tune:  ## tune baselines on YTSeg val
-	$(PY) scripts/evaluate_segmentation.py --config $(CFG) --split val --tune --max-videos 300
-seg-test:  ## segmentation on YTSeg test (once)
-	$(PY) scripts/evaluate_segmentation.py --config $(CFG) --split test
-titles:  ## TF-IDF vs T5 titles on YTSeg test
-	$(PY) scripts/evaluate_titles.py --config $(CFG)
-retrieval-dev:  ## retrieval + segmentation ablation on 20 dev queries
-	$(PY) scripts/evaluate_retrieval.py --config $(CFG) --split dev
-retrieval-test:  ## ... on 40 test queries (once)
-	$(PY) scripts/evaluate_retrieval.py --config $(CFG) --split test
-asr-noise:  ## WER -> downstream degradation on YTSeg
-	$(PY) scripts/asr_noise.py --config $(CFG) ytseg
-report:  ## gather all tables into docs/report/results_tables.md
-	$(PY) scripts/collect_results.py
-
-demo:  ## baseline index + API (then in another shell: python scripts/serve_plugin.py; open :8080/plugin/)
-	$(PY) scripts/build_baseline_index.py data/eval/transcripts/*.json
+demo:  ## API on the index built by the `baseline_index` stage (then: make serve-plugin; open :8080/plugin/)
 	$(PY) scripts/serve.py
 
 # ---------------- synthetic end-to-end smoke test ----------------
-smoke:  ## whole pipeline on synthetic data (~1 min, no downloads)
-	rm -rf smoke && $(PY) scripts/make_smoke_data.py
-	$(PY) scripts/prepare_ytseg.py --source smoke/raw --out smoke/processed --splits train val
-	$(PY) scripts/prepare_ytseg.py --source smoke/raw --out smoke/processed --splits test --variants ref wt
-	$(PY) scripts/eda_ytseg.py --processed smoke/processed --out smoke/eda
-	$(PY) scripts/eval_set.py --eval-dir smoke/eval check-licenses
-	$(PY) scripts/eval_set.py --eval-dir smoke/eval validate
-	$(PY) scripts/eval_set.py --eval-dir smoke/eval split --n-dev 5
-	$(PY) scripts/evaluate_segmentation.py --config smoke/eval_smoke.yaml --split val --tune
-	$(PY) scripts/evaluate_segmentation.py --config smoke/eval_smoke.yaml --split test
-	$(PY) scripts/evaluate_titles.py --config smoke/eval_smoke.yaml
-	$(PY) scripts/evaluate_retrieval.py --config smoke/eval_smoke.yaml --split dev
-	$(PY) scripts/asr_noise.py --config smoke/eval_smoke.yaml ytseg --n-boot 300
-	$(PY) scripts/error_analysis.py --config smoke/eval_smoke.yaml --split dev
+smoke:  ## every stage on synthetic data (~1 min, no downloads)
+	rm -rf smoke && $(PY) scripts/make_smoke_data.py --config $(CFG)
+	$(PY) scripts/run.py --config smoke/eval_smoke.yaml
 	@echo "smoke test OK"
 
 smoke-models: smoke  ## smoke + Bijay's training and every model path on tiny offline models (~2 min, needs torch)
-	HF_HUB_OFFLINE=1 $(PY) scripts/make_smoke_data.py --tiny-models
 	HF_HUB_OFFLINE=1 $(PY) scripts/train_boundary.py --config smoke/boundary.yaml
 	HF_HUB_OFFLINE=1 $(PY) scripts/train_title.py --config smoke/title.yaml
-	HF_HUB_OFFLINE=1 $(PY) scripts/evaluate_segmentation.py --config smoke/eval_full.yaml --split val --tune
-	HF_HUB_OFFLINE=1 $(PY) scripts/evaluate_segmentation.py --config smoke/eval_full.yaml --split test
-	HF_HUB_OFFLINE=1 $(PY) scripts/evaluate_titles.py --config smoke/eval_full.yaml
-	HF_HUB_OFFLINE=1 $(PY) scripts/evaluate_retrieval.py --config smoke/eval_full.yaml --split dev
-	HF_HUB_OFFLINE=1 $(PY) scripts/asr_noise.py --config smoke/eval_full.yaml ytseg --n-boot 300
+	HF_HUB_OFFLINE=1 $(PY) scripts/run.py --config smoke/eval_full.yaml
 	HF_HUB_OFFLINE=1 $(PY) scripts/build_index.py smoke/eval/transcripts/*.json --config smoke/pipeline.yaml --out smoke/outputs/index.json
-	$(PY) scripts/collect_results.py --out smoke/results_tables.md
 	@echo "smoke-models OK (numbers are meaningless: random tiny models)"
 
 
-.PHONY: help install test test-js test-e2e check smoke-models lint data eda seg-tune seg-test titles retrieval-dev retrieval-test asr-noise report demo smoke
+.PHONY: help install test test-js test-e2e check lint run serve-plugin demo smoke smoke-models

@@ -1,0 +1,2436 @@
+{
+  "lecture_id": "6.034-f10-lec16",
+  "sentences": [
+    {
+      "text": "So, where are we?",
+      "start": 9.42,
+      "end": 10.44
+    },
+    {
+      "text": "We started off with simple methods for learning stuff.",
+      "start": 10.64,
+      "end": 13.88
+    },
+    {
+      "text": "Then we talked a little bit about learning, a purchase of learning that we're vaguely inspired by the fact that our heads are stuffed with neurons that we seem to evolve from primates.",
+      "start": 14.9,
+      "end": 29.64
+    },
+    {
+      "text": "Then we talked about looking at the problem and addressed the issue of phonology and how what's possible to learn concepts.",
+      "start": 31.38,
+      "end": 39.22
+    },
+    {
+      "text": "But now we're coming full circle back to the beginning and thinking about how to divide up a space with decision boundaries.",
+      "start": 40.76,
+      "end": 49.06
+    },
+    {
+      "text": "But whereas you do it with a neural net or a nearest neighbors or an ID tree, those are very simple ideas that work very often.",
+      "start": 49.82,
+      "end": 61.54
+    },
+    {
+      "text": "Today we're going to talk about a very sophisticated idea that still has a simple implementation.",
+      "start": 62.36,
+      "end": 67.9
+    },
+    {
+      "text": "So this needs to be in the tool bag of every civilized person.",
+      "start": 69.38,
+      "end": 74.62
+    },
+    {
+      "text": "This is about support vector machines, an idea that was developed.",
+      "start": 75.64,
+      "end": 80.06
+    },
+    {
+      "text": "Well, I want to talk to you today about how ideas develop, actually, because you look at stuff like this in a book and you think, well, Vladimir Vapnik, just to figure this out one Saturday afternoon when it was, the weather was too bad to go outside.",
+      "start": 80.88,
+      "end": 96.1
+    },
+    {
+      "text": "And that's not how it happens.",
+      "start": 96.1,
+      "end": 97.22
+    },
+    {
+      "text": "It happens very differently.",
+      "start": 97.44,
+      "end": 98.36
+    },
+    {
+      "text": "I want to talk to you a little bit about that.",
+      "start": 98.82,
+      "end": 100.2
+    },
+    {
+      "text": "The nice thing about great things that were done by people are still alive, is you can ask them how they did it.",
+      "start": 101.48,
+      "end": 109.68
+    },
+    {
+      "text": "You can't do that with Fourier.",
+      "start": 110.32,
+      "end": 111.78
+    },
+    {
+      "text": "You can't say to Fourier, how did you do it?",
+      "start": 112.04,
+      "end": 114.38
+    },
+    {
+      "text": "Did you dream it up on a Saturday afternoon?",
+      "start": 114.42,
+      "end": 115.86
+    },
+    {
+      "text": "But you can call VapNic on the phone and ask them questions.",
+      "start": 117.06,
+      "end": 119.4
+    },
+    {
+      "text": "That's the stuff I'm going to talk about toward the end of the hour.",
+      "start": 120.62,
+      "end": 122.8
+    },
+    {
+      "text": "Well, it's all about decision boundaries, and now we have several techniques that we can use to draw some decision boundaries, and here's the same problem, and if we drew decision boundaries in here, we might get something that would look like maybe this if we were doing a nearest neighbor approach, and if we're doing ID trees, we'd just",
+      "start": 124.16,
+      "end": 149.34
+    },
+    {
+      "text": "draw in a line like that.",
+      "start": 149.34,
+      "end": 150.56
+    },
+    {
+      "text": "And if we're doing neural nets, well, you know, you can put in a lot of straight lines wherever you like with a neural net, depending on how it's trained up.",
+      "start": 151.78,
+      "end": 158.94
+    },
+    {
+      "text": "Or if you just simply go in there and design it so you could do that if you wanted.",
+      "start": 159.26,
+      "end": 163.48
+    },
+    {
+      "text": "And you would think that after people have been working on this sort of stuff for 50 or 75 years that there wouldn't be any tricks in the bag left.",
+      "start": 165.91,
+      "end": 173.95
+    },
+    {
+      "text": "And that's when everybody got surprised, because around around the early 90s, Vladimir Vapnik introduced the ideas I'm about to talk to you about.",
+      "start": 174.73,
+      "end": 184.89
+    },
+    {
+      "text": "So what Vapnik says is something like this.",
+      "start": 185.97,
+      "end": 190.57
+    },
+    {
+      "text": "Here you have a space, and you have some negative examples, and you have some positive examples.",
+      "start": 191.53,
+      "end": 199.41
+    },
+    {
+      "text": "How do you divide the positive examples from the negative examples?",
+      "start": 200.39,
+      "end": 203.89
+    },
+    {
+      "text": "And what he says we want to do is we want to draw a straight line.",
+      "start": 204.67,
+      "end": 208.23
+    },
+    {
+      "text": "But which straight line is the question?",
+      "start": 209.23,
+      "end": 211.15
+    },
+    {
+      "text": "Well, we want to draw a straight line.",
+      "start": 212.37,
+      "end": 213.99
+    },
+    {
+      "text": "Well, would this be a good straight line?",
+      "start": 215.57,
+      "end": 216.87
+    },
+    {
+      "text": "When it went up like that, probably not so hot.",
+      "start": 218.23,
+      "end": 222.15
+    },
+    {
+      "text": "How about one that's just right here?",
+      "start": 222.89,
+      "end": 224.59
+    },
+    {
+      "text": "Well, that might separate them, but it seems awfully close to the negative examples.",
+      "start": 225.75,
+      "end": 231.01
+    },
+    {
+      "text": "So maybe what we ought to do is we ought to draw our straight line in here, sort of like this.",
+      "start": 232.07,
+      "end": 237.51
+    },
+    {
+      "text": "And that line is drawn with a view toward putting in the widest street that separates the positive samples from the negative samples.",
+      "start": 240.86,
+      "end": 254.18
+    },
+    {
+      "text": "That's why I call it the widest street approach.",
+      "start": 254.82,
+      "end": 256.54
+    },
+    {
+      "text": "So that makes way of putting in the decision boundary is to put it in a straight line, but in contrast with the the way ID tree puts in a straight line, it tries to put the line in in such a way as the separation between the positive and negative examples.",
+      "start": 257.58,
+      "end": 274.2
+    },
+    {
+      "text": "That street is as wide as possible.",
+      "start": 274.82,
+      "end": 276.6
+    },
+    {
+      "text": "So you might think to do that in a UROP project and then let it go with that.",
+      "start": 279.2,
+      "end": 282.68
+    },
+    {
+      "text": "What's the big deal?",
+      "start": 283.42,
+      "end": 284.24
+    },
+    {
+      "text": "So what we've got to do is we're going to kind of go through why it's a big deal.",
+      "start": 285.2,
+      "end": 288.12
+    },
+    {
+      "text": "So first of all, we kind of like to think about how you would make a decision rule that would use that decision boundary.",
+      "start": 289.44,
+      "end": 298.27
+    },
+    {
+      "text": "So what I'm going to ask you to imagine is that we've got a vector of any length you like constrained to be perpendicular to the median.",
+      "start": 299.51,
+      "end": 311.97
+    },
+    {
+      "text": "Or if you like perpendicular to the gutters, it's perpendicular to the median line of the street.",
+      "start": 312.69,
+      "end": 317.67
+    },
+    {
+      "text": "It's drawn in such a way that that's true.",
+      "start": 318.59,
+      "end": 320.13
+    },
+    {
+      "text": "We don't know anything about its length yet.",
+      "start": 320.45,
+      "end": 322.03
+    },
+    {
+      "text": "it.",
+      "start": 322.03,
+      "end": 322.15
+    },
+    {
+      "text": "Then we also have some unknown, say, right here.",
+      "start": 324.15,
+      "end": 329.45
+    },
+    {
+      "text": "And we have a vector that points to it, like so.",
+      "start": 330.25,
+      "end": 333.79
+    },
+    {
+      "text": "So now what we're really interested in is whether or not that unknown is on the right side of the street or on the left side of the street.",
+      "start": 335.43,
+      "end": 344.03
+    },
+    {
+      "text": "So what we want to do is we want to project that vector u down on the one that's perpendicular to the street.",
+      "start": 345.15,
+      "end": 351.53
+    },
+    {
+      "text": "Because then we'll have the distance in this direction, or a number that's proportional to the distance in this direction.",
+      "start": 352.17,
+      "end": 358.21
+    },
+    {
+      "text": "And the further out we go, the closer we'll get to being on the right side of the street.",
+      "start": 358.95,
+      "end": 363.69
+    },
+    {
+      "text": "Where the right side of the street is not the correct side, but actually the right side of the street.",
+      "start": 364.37,
+      "end": 368.47
+    },
+    {
+      "text": "So what we can do is we can say, let's take w and dot it with u and measure whether or not that number is equal to a greater than some constant c.",
+      "start": 369.31,
+      "end": 381.47
+    },
+    {
+      "text": "So remember that the dot product is taking the projection onto w. And the bigger that projection is, the further out along this line, the projection will lie.",
+      "start": 383.43,
+      "end": 393.81
+    },
+    {
+      "text": "And eventually, it would be so big that that projection crosses the median line of the street.",
+      "start": 394.51,
+      "end": 399.85
+    },
+    {
+      "text": "And we'll say it must be a positive sample.",
+      "start": 399.95,
+      "end": 401.55
+    },
+    {
+      "text": "Or we could say, without loss of generality, that the dot product plus some constant b is equal to or greater than 0.",
+      "start": 406.06,
+      "end": 415.86
+    },
+    {
+      "text": "If that's true, then it's a positive sample.",
+      "start": 416.6,
+      "end": 422.55
+    },
+    {
+      "text": "So that's our decision rule.",
+      "start": 423.31,
+      "end": 424.45
+    },
+    {
+      "text": "And this is the first in several elements that we're going to have to line up to understand what this idea calls support vector machines.",
+      "start": 432.0,
+      "end": 442.16
+    },
+    {
+      "text": "So that's the decision rule.",
+      "start": 443.5,
+      "end": 444.96
+    },
+    {
+      "text": "And the trouble is we don't know what constant to use.",
+      "start": 445.26,
+      "end": 448.66
+    },
+    {
+      "text": "And we don't know which w to use either.",
+      "start": 449.1,
+      "end": 451.44
+    },
+    {
+      "text": "We know that w has to be perpendicular to the median line of the street.",
+      "start": 452.52,
+      "end": 456.46
+    },
+    {
+      "text": "But there are lots of w's that are perpendicular to the median line of the street because it can be of any length.",
+      "start": 457.54,
+      "end": 461.9
+    },
+    {
+      "text": "So we don't have enough constraint here to fix a particular b or a particular w. Are you with me so far?",
+      "start": 462.88,
+      "end": 470.7
+    },
+    {
+      "text": "All right, so what we're going to do next,",
+      "start": 472.28,
+      "end": 474.3
+    },
+    {
+      "text": "and this minus b.",
+      "start": 477.98,
+      "end": 479.06
+    },
+    {
+      "text": "What we're going to do next is we're going to lay on some additional constraints, whether you're toward putting enough constraint on the situation that we can actually calculate a b and a w.",
+      "start": 482.85,
+      "end": 494.47
+    },
+    {
+      "text": "So what we're going to say is this.",
+      "start": 496.35,
+      "end": 498.35
+    },
+    {
+      "text": "If we look at this quantity, then we're checking out to be greater than or less than 0 to make our decision.",
+      "start": 500.35,
+      "end": 506.31
+    },
+    {
+      "text": "Then what we're going to do is we're going to say that If we take that vector w, and we take the dot product of that with some x plus, some positive sample now.",
+      "start": 507.41,
+      "end": 519.07
+    },
+    {
+      "text": "This is not an unknown.",
+      "start": 519.25,
+      "end": 519.91
+    },
+    {
+      "text": "This is a positive sample.",
+      "start": 520.09,
+      "end": 521.17
+    },
+    {
+      "text": "If we take the dot product of those two vectors, and we add b, just like in our decision rule, we're going to want that to be equal to or greater than 1.",
+      "start": 522.45,
+      "end": 531.55
+    },
+    {
+      "text": "So in other words,",
+      "start": 534.68,
+      "end": 535.36
+    },
+    {
+      "text": "you can be an unknown anywhere in this street and be just a little bit greater or just a a little bit less than 0.",
+      "start": 537.65,
+      "end": 543.13
+    },
+    {
+      "text": "But if you're a positive sample, we're going to insist that this decision function gives a value of 1 or greater.",
+      "start": 543.77,
+      "end": 550.03
+    },
+    {
+      "text": "Likewise, if w dotted with some negative sample",
+      "start": 553.51,
+      "end": 557.41
+    },
+    {
+      "text": "is provided to us, then we're going to say that that has to be equal to or less than minus 1.",
+      "start": 559.87,
+      "end": 565.95
+    },
+    {
+      "text": "So if you're a minus sample, like one of these two guys or any minus sample that may lie down here, this function that gives us the decision rule must return minus 1 or less.",
+      "start": 569.94,
+      "end": 581.62
+    },
+    {
+      "text": "So there's a separation of distance here of minus 1 to plus 1 for all of the samples.",
+      "start": 582.78,
+      "end": 587.32
+    },
+    {
+      "text": "So that's cool.",
+      "start": 591.12,
+      "end": 591.7
+    },
+    {
+      "text": "But we're not quite done because I don't know.",
+      "start": 592.92,
+      "end": 596.48
+    },
+    {
+      "text": "This is carrying around two equations like this.",
+      "start": 597.06,
+      "end": 599.32
+    },
+    {
+      "text": "It's kind of a pain.",
+      "start": 600.04,
+      "end": 600.88
+    },
+    {
+      "text": "So what we're going to do is we're going to introduce use another variable to make life a little easier,",
+      "start": 601.92,
+      "end": 608.42
+    },
+    {
+      "text": "like many things we do, and when we develop this kind of stuff, introducing this variable is not something that God says has to be done.",
+      "start": 611.77,
+      "end": 620.45
+    },
+    {
+      "text": "It's just a, we introduce this additional stuff to do what?",
+      "start": 621.33,
+      "end": 628.31
+    },
+    {
+      "text": "To make the mathematics more convenient.",
+      "start": 629.17,
+      "end": 632.85
+    },
+    {
+      "text": "It's a mathematical convenience.",
+      "start": 633.55,
+      "end": 634.75
+    },
+    {
+      "text": "So what we're going to do is we're going to introduce a variable y sub i, such that y",
+      "start": 635.77,
+      "end": 643.93
+    },
+    {
+      "text": "sub i is equal to plus 1 for plus samples,",
+      "start": 648.54,
+      "end": 654.43
+    },
+    {
+      "text": "and minus 1 for",
+      "start": 658.61,
+      "end": 660.17
+    },
+    {
+      "text": "negative samples.",
+      "start": 668.01,
+      "end": 668.91
+    },
+    {
+      "text": "So for each sample, we're going to have a value for this new quantity we've introduced y. And the value of y is going to be determined by whether it's a positive sample or a negative sample.",
+      "start": 670.91,
+      "end": 681.75
+    },
+    {
+      "text": "If it's a positive sample, it's going to be plus 1 for this situation up here.",
+      "start": 682.77,
+      "end": 687.83
+    },
+    {
+      "text": "And it's going to be minus 1 for this situation down here.",
+      "start": 688.09,
+      "end": 690.51
+    },
+    {
+      "text": "So what we're going to do with this first equation is we're going to multiply it by y sub i.",
+      "start": 691.45,
+      "end": 697.35
+    },
+    {
+      "text": "And that is now x sub i plus b is equal to or greater than 1.",
+      "start": 699.58,
+      "end": 705.28
+    },
+    {
+      "text": "And then you know what we're going to do?",
+      "start": 706.66,
+      "end": 707.88
+    },
+    {
+      "text": "We're going to multiply the left side of this equation by, we're going to multiply the left side of this equation by y sub i as well.",
+      "start": 708.14,
+      "end": 714.1
+    },
+    {
+      "text": "So the second equation becomes y sub i times x sub i plus b. And now what does that do over here?",
+      "start": 715.06,
+      "end": 725.02
+    },
+    {
+      "text": "We multiply this guy times minus 1.",
+      "start": 726.22,
+      "end": 728.5
+    },
+    {
+      "text": "So it used to be the case that that was less than minus 1, so if we multiply it by minus 1, then it has to be greater than plus 1.",
+      "start": 730.1,
+      "end": 735.86
+    },
+    {
+      "text": "Oops, the two equations are the same because of that.",
+      "start": 738.3,
+      "end": 742.64
+    },
+    {
+      "text": "Introduce this little mathematical convenience.",
+      "start": 742.7,
+      "end": 745.46
+    },
+    {
+      "text": "So now we can say that y sub i times x sub i plus b.",
+      "start": 746.96,
+      "end": 755.76
+    },
+    {
+      "text": "Well, what we're going to do,",
+      "start": 758.19,
+      "end": 760.19
+    },
+    {
+      "text": "right?",
+      "start": 762.31,
+      "end": 762.41
+    },
+    {
+      "text": "Oh, did I leave out a w?",
+      "start": 764.35,
+      "end": 765.47
+    },
+    {
+      "text": "I'm sorry.",
+      "start": 765.61,
+      "end": 765.97
+    },
+    {
+      "text": "Thank you.",
+      "start": 766.27,
+      "end": 766.53
+    },
+    {
+      "text": "Yeah, I wouldn't have gotten very far with that.",
+      "start": 768.74,
+      "end": 770.24
+    },
+    {
+      "text": "So that's dotted with w, dotted with w. Thank you very much.",
+      "start": 771.76,
+      "end": 775.22
+    },
+    {
+      "text": "Those are all vectors.",
+      "start": 775.98,
+      "end": 776.64
+    },
+    {
+      "text": "I'll pretty soon forget to put the little vector marks on there, but you know what I mean.",
+      "start": 777.06,
+      "end": 781.18
+    },
+    {
+      "text": "So that's w plus b.",
+      "start": 781.3,
+      "end": 783.84
+    },
+    {
+      "text": "And now let me bring that 1 over to the left side.",
+      "start": 785.64,
+      "end": 788.62
+    },
+    {
+      "text": "And that's equal to or greater than 0.",
+      "start": 789.7,
+      "end": 791.24
+    },
+    {
+      "text": "All right?",
+      "start": 793.98,
+      "end": 794.28
+    },
+    {
+      "text": "With Brett's correction, I think everything's OK.",
+      "start": 794.98,
+      "end": 797.1
+    },
+    {
+      "text": "But we're going to take one more step And we're going to say that y sub i times x sub i times w plus b minus 1.",
+      "start": 797.84,
+      "end": 811.56
+    },
+    {
+      "text": "It's always going to be equal to a greater than 0.",
+      "start": 814.09,
+      "end": 815.99
+    },
+    {
+      "text": "But what I'm going to say is for x",
+      "start": 816.09,
+      "end": 820.83
+    },
+    {
+      "text": "sub i in a gutter.",
+      "start": 822.97,
+      "end": 824.85
+    },
+    {
+      "text": "So they're always going to be greater than 0.",
+      "start": 829.48,
+      "end": 830.96
+    },
+    {
+      "text": "But we're going to add the additional constraint that it's going to be exactly 0 for all of the samples that end up in the gutters here on the street.",
+      "start": 831.04,
+      "end": 839.46
+    },
+    {
+      "text": "So the value of that expression is going to be exactly zero for that sample.",
+      "start": 840.56,
+      "end": 845.04
+    },
+    {
+      "text": "Exactly, sorry, zero for this sample and this sample, not zero for that sample.",
+      "start": 845.76,
+      "end": 850.72
+    },
+    {
+      "text": "It's going to be greater than one.",
+      "start": 850.8,
+      "end": 851.62
+    },
+    {
+      "text": "All right?",
+      "start": 852.6,
+      "end": 852.88
+    },
+    {
+      "text": "So that's step number two.",
+      "start": 855.2,
+      "end": 856.94
+    },
+    {
+      "text": "This is step number one.",
+      "start": 865.83,
+      "end": 867.35
+    },
+    {
+      "text": "OK, so now we've just got some expressions that talk about some constraints.",
+      "start": 871.92,
+      "end": 875.42
+    },
+    {
+      "text": "Now what are we trying to do here?",
+      "start": 876.68,
+      "end": 878.08
+    },
+    {
+      "text": "I forgot.",
+      "start": 878.08,
+      "end": 878.76
+    },
+    {
+      "text": "I remember now, we're trying to figure out how to arrange for the line to be such that the street separating the pluses from the minuses is as wide as possible.",
+      "start": 880.06,
+      "end": 889.74
+    },
+    {
+      "text": "So maybe we better figure out how we can express the distance between the two gutters.",
+      "start": 891.14,
+      "end": 896.44
+    },
+    {
+      "text": "Let's just repeat our drawing.",
+      "start": 903.8,
+      "end": 905.92
+    },
+    {
+      "text": "We've got some minuses here, pluses out here.",
+      "start": 906.84,
+      "end": 910.64
+    },
+    {
+      "text": "here.",
+      "start": 910.64,
+      "end": 910.76
+    },
+    {
+      "text": "And we got gutters that are going down here.",
+      "start": 911.56,
+      "end": 915.5
+    },
+    {
+      "text": "And now we've got a vector here to a minus.",
+      "start": 917.32,
+      "end": 920.1
+    },
+    {
+      "text": "And we've got a vector here to a plus.",
+      "start": 921.52,
+      "end": 925.2
+    },
+    {
+      "text": "So that's, we'll call that x plus and this x minus.",
+      "start": 927.66,
+      "end": 932.1
+    },
+    {
+      "text": "So what's the width of the street?",
+      "start": 933.56,
+      "end": 935.72
+    },
+    {
+      "text": "I don't know yet.",
+      "start": 936.72,
+      "end": 937.78
+    },
+    {
+      "text": "But what we can do is we can take the difference of those two vectors.",
+      "start": 938.18,
+      "end": 941.08
+    },
+    {
+      "text": "And that will be a vector that looks like this, right?",
+      "start": 942.96,
+      "end": 945.08
+    },
+    {
+      "text": "So that's x plus minus x minus.",
+      "start": 946.6,
+      "end": 950.58
+    },
+    {
+      "text": "So now, if I only had a unit normal that's normal to the media line of the street, if it's a unit normal, then I could just take the dot product of that unit normal and this difference vector.",
+      "start": 952.66,
+      "end": 963.48
+    },
+    {
+      "text": "And that would be the width of the street, right?",
+      "start": 963.52,
+      "end": 964.88
+    },
+    {
+      "text": "So in other words, if I had a unit vector in that direction, then I could just dot the two together, and that would be the width of the street.",
+      "start": 966.12,
+      "end": 976.44
+    },
+    {
+      "text": "So let me write that down before I forget.",
+      "start": 978.04,
+      "end": 980.7
+    },
+    {
+      "text": "So the width is",
+      "start": 981.84,
+      "end": 983.44
+    },
+    {
+      "text": "equal to x plus minus x minus.",
+      "start": 985.74,
+      "end": 990.06
+    },
+    {
+      "text": "That's the difference vector.",
+      "start": 994.64,
+      "end": 995.82
+    },
+    {
+      "text": "And now I've got to multiply it by a unit vector.",
+      "start": 995.96,
+      "end": 997.76
+    },
+    {
+      "text": "But wait a minute.",
+      "start": 997.76,
+      "end": 998.28
+    },
+    {
+      "text": "I said that that w is a normal, right?",
+      "start": 998.52,
+      "end": 1001.42
+    },
+    {
+      "text": "W is a normal.",
+      "start": 1002.08,
+      "end": 1003.0
+    },
+    {
+      "text": "So what I can do is I can multiply this times w, and then we'll divide by the magnitude of w, and that will make it a unit vector.",
+      "start": 1004.1,
+      "end": 1015.18
+    },
+    {
+      "text": "So that dot product, not a product, that dot product is, in fact, a scalar and it's the width of the street.",
+      "start": 1016.86,
+      "end": 1029.22
+    },
+    {
+      "text": "Doesn't do us much good because it doesn't look like we get much out of it.",
+      "start": 1031.22,
+      "end": 1036.12
+    },
+    {
+      "text": "Oh, but I don't know.",
+      "start": 1037.44,
+      "end": 1038.36
+    },
+    {
+      "text": "Let's see.",
+      "start": 1038.64,
+      "end": 1039.02
+    },
+    {
+      "text": "What can we get out of it?",
+      "start": 1039.1,
+      "end": 1040.08
+    },
+    {
+      "text": "Oh, T, you know, we've got this equation over here, this equation that constrains the samples that lie in the gutter.",
+      "start": 1041.72,
+      "end": 1049.76
+    },
+    {
+      "text": "So if we have a positive sample, for example, then And this is plus 1, and we have this equation.",
+      "start": 1051.52,
+      "end": 1058.98
+    },
+    {
+      "text": "So it says that x plus times",
+      "start": 1061.7,
+      "end": 1065.42
+    },
+    {
+      "text": "w is equal to 1 minus b.",
+      "start": 1067.4,
+      "end": 1074.04
+    },
+    {
+      "text": "See, I'm just taking this part here, this vector here, and I'm dotting it with x plus.",
+      "start": 1078.93,
+      "end": 1083.87
+    },
+    {
+      "text": "So that's this piece right here.",
+      "start": 1085.17,
+      "end": 1087.99
+    },
+    {
+      "text": "y is 1 for this kind of sample.",
+      "start": 1089.03,
+      "end": 1090.75
+    },
+    {
+      "text": "So I'll just take the 1 and the b back over to the other side and I've got 1 minus b. Well,",
+      "start": 1091.19,
+      "end": 1096.57
+    },
+    {
+      "text": "we can do the same trick with x minus.",
+      "start": 1099.19,
+      "end": 1100.73
+    },
+    {
+      "text": "If we've got a negative sample,",
+      "start": 1102.31,
+      "end": 1103.83
+    },
+    {
+      "text": "then y sub i is negative.",
+      "start": 1105.33,
+      "end": 1107.29
+    },
+    {
+      "text": "That gives us our negative w times dotted with x of i. And now we take this stuff back over to the right side And we get 1 plus b.",
+      "start": 1108.75,
+      "end": 1120.65
+    },
+    {
+      "text": "So that all licensed us to rewrite this thing as 2 over the magnitude of w.",
+      "start": 1124.92,
+      "end": 1131.5
+    },
+    {
+      "text": "How did I get there?",
+      "start": 1133.0,
+      "end": 1133.78
+    },
+    {
+      "text": "Well, I decided I was going to enforce this constraint.",
+      "start": 1134.58,
+      "end": 1137.62
+    },
+    {
+      "text": "I noted that the width of the street has got to be this difference vector times the unit vector.",
+      "start": 1139.24,
+      "end": 1145.42
+    },
+    {
+      "text": "Then I use the constraint to plug back some values here, and it discovered to my delight and amazement that the width of the street is 2 over the magnitude of w.",
+      "start": 1146.14,
+      "end": 1155.6
+    },
+    {
+      "text": "Yes, Brett?",
+      "start": 1158.78,
+      "end": 1159.18
+    },
+    {
+      "text": "Yeah?",
+      "start": 1165.4,
+      "end": 1165.82
+    },
+    {
+      "text": "Let's see, if I've got a minus here, then that makes that minus, then the b is minus, and when I take the b over the other side, it becomes plus.",
+      "start": 1167.12,
+      "end": 1174.78
+    },
+    {
+      "text": "No, sorry, this expression here is 1 plus b.",
+      "start": 1181.5,
+      "end": 1185.48
+    },
+    {
+      "text": "Trust me, it works.",
+      "start": 1187.12,
+      "end": 1188.06
+    },
+    {
+      "text": "I haven't got my legs all tangled up like last Friday.",
+      "start": 1189.0,
+      "end": 1191.54
+    },
+    {
+      "text": "Quite not yet, anyway.",
+      "start": 1191.9,
+      "end": 1192.68
+    },
+    {
+      "text": "It's possible.",
+      "start": 1193.9,
+      "end": 1194.82
+    },
+    {
+      "text": "There's going to be a lot of algebra here, eventually.",
+      "start": 1195.54,
+      "end": 1197.0
+    },
+    {
+      "text": "So this quantity here, this is miracle number three.",
+      "start": 1199.71,
+      "end": 1204.47
+    },
+    {
+      "text": "This quantity here is the width of the street.",
+      "start": 1204.65,
+      "end": 1208.33
+    },
+    {
+      "text": "And what we're trying to do is we're trying to maximize that, right?",
+      "start": 1209.81,
+      "end": 1214.99
+    },
+    {
+      "text": "So we want to maximize 2 over the",
+      "start": 1214.99,
+      "end": 1220.78
+    },
+    {
+      "text": "magnitude of w if we're to get the widest street under the constraints that we've decided that we're going to work with.",
+      "start": 1224.94,
+      "end": 1230.68
+    },
+    {
+      "text": "So that means that it's OK to maximize 1 over w instead.",
+      "start": 1232.98,
+      "end": 1244.51
+    },
+    {
+      "text": "We just dropped the constant.",
+      "start": 1246.38,
+      "end": 1247.63
+    },
+    {
+      "text": "And that means that it's OK to minimize the magnitude of w.",
+      "start": 1247.63,
+      "end": 1254.55
+    },
+    {
+      "text": "And that means that it's OK to minimize 1",
+      "start": 1256.17,
+      "end": 1263.85
+    },
+    {
+      "text": "half times the magnitude of w squared.",
+      "start": 1267.02,
+      "end": 1271.2
+    },
+    {
+      "text": "Right, Brett?",
+      "start": 1272.32,
+      "end": 1272.84
+    },
+    {
+      "text": "Why did I do that?",
+      "start": 1273.74,
+      "end": 1275.1
+    },
+    {
+      "text": "Why did I multiply it by half and square it?",
+      "start": 1276.2,
+      "end": 1278.38
+    },
+    {
+      "text": "Oh, it's mathematically convenient.",
+      "start": 1280.0,
+      "end": 1281.38
+    },
+    {
+      "text": "Thank you.",
+      "start": 1281.56,
+      "end": 1281.84
+    },
+    {
+      "text": "So this is point number three in the development.",
+      "start": 1283.04,
+      "end": 1286.84
+    },
+    {
+      "text": "So where do we go?",
+      "start": 1287.94,
+      "end": 1288.9
+    },
+    {
+      "text": "We decided that was going to be our decision rule.",
+      "start": 1289.26,
+      "end": 1291.32
+    },
+    {
+      "text": "We're going to see which side of the line we're on.",
+      "start": 1291.56,
+      "end": 1293.0
+    },
+    {
+      "text": "We decided to constrain the situation so that the value of the decision rule is plus 1 in the gutters for the positive samples and minus 1 in the gutters for the negative samples.",
+      "start": 1293.72,
+      "end": 1303.68
+    },
+    {
+      "text": "And then we discovered that maximizing the width of the street led us to an expression like that, which wish we wished to maximize.",
+      "start": 1304.42,
+      "end": 1312.32
+    },
+    {
+      "text": "Should we take a break?",
+      "start": 1316.2,
+      "end": 1318.52
+    },
+    {
+      "text": "Should we get coffee?",
+      "start": 1318.7,
+      "end": 1319.28
+    },
+    {
+      "text": "Too bad we can't do that in this kind of situation, but we would if we could.",
+      "start": 1319.78,
+      "end": 1324.54
+    },
+    {
+      "text": "And I'm sure when Vapnik got to this point, he went out for coffee.",
+      "start": 1324.66,
+      "end": 1327.94
+    },
+    {
+      "text": "So now we back up and we say, well, let's let these expressions start developing into a song.",
+      "start": 1330.22,
+      "end": 1336.24
+    },
+    {
+      "text": "Not like that.",
+      "start": 1337.36,
+      "end": 1338.24
+    },
+    {
+      "text": "That's vapid speaking of Bepnik.",
+      "start": 1338.46,
+      "end": 1341.32
+    },
+    {
+      "text": "What song is it going to sing?",
+      "start": 1349.92,
+      "end": 1351.38
+    },
+    {
+      "text": "We've got an expression here that we'd like to find the minimum of, the extremum of, and we've got some constraints here that we would like to honor.",
+      "start": 1352.2,
+      "end": 1362.6
+    },
+    {
+      "text": "What are we going to do?",
+      "start": 1364.1,
+      "end": 1365.08
+    },
+    {
+      "text": "Let me put what we're going to do to you in the form of a puzzle.",
+      "start": 1367.6,
+      "end": 1370.82
+    },
+    {
+      "text": "Is it got something to do with the genre?",
+      "start": 1372.5,
+      "end": 1377.04
+    },
+    {
+      "text": "Is it got something to do with Laplace?",
+      "start": 1378.98,
+      "end": 1382.58
+    },
+    {
+      "text": "Or does it have something to do with Lagrange?",
+      "start": 1384.34,
+      "end": 1386.56
+    },
+    {
+      "text": "She says Lagrange.",
+      "start": 1387.66,
+      "end": 1388.68
+    },
+    {
+      "text": "Actually all three were said to be on Fourier's doctoral defense committee.",
+      "start": 1389.68,
+      "end": 1393.84
+    },
+    {
+      "text": "It must have been quite an exam.",
+      "start": 1394.02,
+      "end": 1394.98
+    },
+    {
+      "text": "But we want to talk about Lagrange because we got a situation here.",
+      "start": 1395.76,
+      "end": 1399.92
+    },
+    {
+      "text": "This is 1801, 1802, 1802.",
+      "start": 1400.9,
+      "end": 1403.84
+    },
+    {
+      "text": "We learned in 1802 that if we're going to find the extremum of a function with constraints, then we're going to have to use the Lagrange multipliers.",
+      "start": 1404.94,
+      "end": 1415.04
+    },
+    {
+      "text": "That will give us a new expression, which we can maximize or minimize without thinking about the constraints anymore.",
+      "start": 1416.12,
+      "end": 1424.36
+    },
+    {
+      "text": "That's how Lagrange multipliers work.",
+      "start": 1425.3,
+      "end": 1427.0
+    },
+    {
+      "text": "So this brings us to miracle number four,",
+      "start": 1427.0,
+      "end": 1429.9
+    },
+    {
+      "text": "developmental piece number four, and it sort of works like this.",
+      "start": 1431.66,
+      "end": 1435.38
+    },
+    {
+      "text": "We're going to say that L, the thing we're going to try to maximize in order to maximize the width of the street, is equal to 1 half times the magnitude of that vector w squared minus,",
+      "start": 1436.52,
+      "end": 1450.88
+    },
+    {
+      "text": "and now we've got to have a summation over all the constraints.",
+      "start": 1452.8,
+      "end": 1456.76
+    },
+    {
+      "text": "And each of those constraints is going to have a multiplier, alpha sub i. And then we write down a constraint.",
+      "start": 1459.32,
+      "end": 1465.0
+    },
+    {
+      "text": "And when we write down a constraint, there it is up there.",
+      "start": 1466.38,
+      "end": 1468.56
+    },
+    {
+      "text": "But I've got to be hyper careful here because otherwise I'll get lost in the algebra.",
+      "start": 1469.3,
+      "end": 1473.3
+    },
+    {
+      "text": "So the constraint is y sub i times vector w dotted Added with vector x sub i plus b. And now I've got a closing parenthesis, a minus 1.",
+      "start": 1474.18,
+      "end": 1491.78
+    },
+    {
+      "text": "That's the end of my constraint, like so.",
+      "start": 1492.6,
+      "end": 1496.66
+    },
+    {
+      "text": "I sure hope I've got that right, because I'll be in deep trouble if that's wrong.",
+      "start": 1500.64,
+      "end": 1504.36
+    },
+    {
+      "text": "Is anybody seeing bugs in that?",
+      "start": 1504.56,
+      "end": 1506.06
+    },
+    {
+      "text": "That looks right, doesn't it?",
+      "start": 1506.22,
+      "end": 1507.04
+    },
+    {
+      "text": "We've got the original thing we're trying to work with.",
+      "start": 1507.98,
+      "end": 1510.48
+    },
+    {
+      "text": "Now we've got the Lagrange multipliers, all multiplied with respect to that constraint up there where each constraint is constrained to be zero.",
+      "start": 1510.76,
+      "end": 1518.56
+    },
+    {
+      "text": "Well, there's a little bit of mathematical slight of hand here because in the end the ones that are going to be zero, the Lagrange multipliers here, the ones that are going to be non -zero are going to be the ones connected with vectors that lie on the gutter.",
+      "start": 1520.86,
+      "end": 1536.42
+    },
+    {
+      "text": "The rest are going to be zero.",
+      "start": 1536.56,
+      "end": 1537.52
+    },
+    {
+      "text": "But in any event, we can pretend that this is what we're doing.",
+      "start": 1540.24,
+      "end": 1543.86
+    },
+    {
+      "text": "And then we've got to find a maximum.",
+      "start": 1544.88,
+      "end": 1546.02
+    },
+    {
+      "text": "I don't care whether it's a maximum or minimum.",
+      "start": 1546.68,
+      "end": 1548.58
+    },
+    {
+      "text": "I've lost track, but what we're going to do is we're going to try to find an extreme of that.",
+      "start": 1548.84,
+      "end": 1552.12
+    },
+    {
+      "text": "So what do we do?",
+      "start": 1552.72,
+      "end": 1553.46
+    },
+    {
+      "text": "What is 1801 teaches us about finding the maximum?",
+      "start": 1553.96,
+      "end": 1559.48
+    },
+    {
+      "text": "Well, we've got to find the derivatives and set them to zero.",
+      "start": 1559.96,
+      "end": 1563.76
+    },
+    {
+      "text": "And then after we've done a little bit of that manipulation, we're going to see a wonderful song start to emerge.",
+      "start": 1564.96,
+      "end": 1570.18
+    },
+    {
+      "text": "So let's see if we can do it.",
+      "start": 1571.06,
+      "end": 1572.26
+    },
+    {
+      "text": "But let's take the partial of L, the Lagrangian, with respect to the vector w. Oh my God, how do you differentiate with respect to a vector?",
+      "start": 1572.26,
+      "end": 1582.54
+    },
+    {
+      "text": "Turns out that it has a form that looks exactly like differentiating with respect to a scalar.",
+      "start": 1585.59,
+      "end": 1589.83
+    },
+    {
+      "text": "And the way you prove that to yourself is you just expand everything in terms of all the vectors' components.",
+      "start": 1590.71,
+      "end": 1595.17
+    },
+    {
+      "text": "You differentiate those with respect to what you're differentiating with respect to, and everything turns out the same.",
+      "start": 1595.75,
+      "end": 1601.21
+    },
+    {
+      "text": "So what you get when you differentiate this with respect to the vector w is 2 comes down, and we have just the magnitude of w. Is it the magnitude of w?",
+      "start": 1602.55,
+      "end": 1615.17
+    },
+    {
+      "text": "Yeah, like so.",
+      "start": 1616.97,
+      "end": 1618.17
+    },
+    {
+      "text": "Is it the magnitude of w?",
+      "start": 1621.98,
+      "end": 1623.0
+    },
+    {
+      "text": "Well, I think that we've got to, it's not the magnitude of w, it's just w. Like so.",
+      "start": 1623.14,
+      "end": 1628.9
+    },
+    {
+      "text": "No magnitude involved.",
+      "start": 1630.02,
+      "end": 1630.98
+    },
+    {
+      "text": "Then we've got a w over here that we got to, we So we've got to differentiate this part over with respect to w as well, but that part's a lot easier because all we have there is w. There's no magnitude.",
+      "start": 1632.58,
+      "end": 1642.32
+    },
+    {
+      "text": "It's not raised to any power.",
+      "start": 1642.54,
+      "end": 1643.34
+    },
+    {
+      "text": "So what's w multiplied by?",
+      "start": 1644.4,
+      "end": 1645.72
+    },
+    {
+      "text": "Well, it's multiplied by x and y sub i and alpha sub i. So that means that this expression, this derivative of the Lagrangian with respect to w is going to be equal to w minus the sum of alpha sub i y sub i x sub i. And that's got to be set to 0.",
+      "start": 1646.8,
+      "end": 1673.22
+    },
+    {
+      "text": "And that implies that w is equal to the sum of some alpha i, some scalars, times this minus 1 or plus 1 variable table times x of i over i. And now the math is beginning to sing, because it tells us that the vector w is a linear sum of the samples.",
+      "start": 1674.6,
+      "end": 1700.32
+    },
+    {
+      "text": "All the samples are some of the samples.",
+      "start": 1701.28,
+      "end": 1703.24
+    },
+    {
+      "text": "It didn't have to be that way.",
+      "start": 1704.64,
+      "end": 1706.32
+    },
+    {
+      "text": "It could have been raised to a power.",
+      "start": 1707.9,
+      "end": 1709.56
+    },
+    {
+      "text": "There could have been a logarithm.",
+      "start": 1709.74,
+      "end": 1710.8
+    },
+    {
+      "text": "All sorts of horrible things could have happened when we did this.",
+      "start": 1711.54,
+      "end": 1714.12
+    },
+    {
+      "text": "But when we did this, we discovered that w is going to be equal to a linear sum of these vectors here, sum of the vectors in the sample set.",
+      "start": 1714.12,
+      "end": 1727.98
+    },
+    {
+      "text": "And I say sum because for some alpha will be 0.",
+      "start": 1728.46,
+      "end": 1731.52
+    },
+    {
+      "text": "So this is something that we want to take note of as something important.",
+      "start": 1735.78,
+      "end": 1743.58
+    },
+    {
+      "text": "Now, of course, we've got to differentiate L with respect to anything else that might vary.",
+      "start": 1745.62,
+      "end": 1751.76
+    },
+    {
+      "text": "So we've got to differentiate L with respect to B as well.",
+      "start": 1752.3,
+      "end": 1755.4
+    },
+    {
+      "text": "So what's that going to be equal to?",
+      "start": 1758.7,
+      "end": 1760.24
+    },
+    {
+      "text": "Well, there's no B in here, so that makes no contribution.",
+      "start": 1761.46,
+      "end": 1764.14
+    },
+    {
+      "text": "This part here doesn't have a B in it, so that makes no contribution.",
+      "start": 1766.12,
+      "end": 1769.36
+    },
+    {
+      "text": "There's no B over here, so that makes no contribution.",
+      "start": 1769.74,
+      "end": 1772.02
+    },
+    {
+      "text": "So we get alpha i times y sub i times b. That has a contribution.",
+      "start": 1772.02,
+      "end": 1778.48
+    },
+    {
+      "text": "So that's going to be the sum of alpha i times y sub i. And then we're differentiating with respect to b. So that disappears.",
+      "start": 1779.62,
+      "end": 1789.82
+    },
+    {
+      "text": "There's a minus sign here, and that's equal to 0.",
+      "start": 1790.88,
+      "end": 1793.38
+    },
+    {
+      "text": "Or that implies that the sum of the alpha i times y sub i is equal to 0.",
+      "start": 1794.0,
+      "end": 1801.56
+    },
+    {
+      "text": "That looks like that might be helpful somewhere.",
+      "start": 1803.26,
+      "end": 1805.38
+    },
+    {
+      "text": "Now it's time for more coffee.",
+      "start": 1810.67,
+      "end": 1812.15
+    },
+    {
+      "text": "By the way, these coffee periods take months.",
+      "start": 1813.09,
+      "end": 1814.83
+    },
+    {
+      "text": "You stare at it, you work on something else.",
+      "start": 1815.71,
+      "end": 1818.19
+    },
+    {
+      "text": "You've got to worry about your finals.",
+      "start": 1819.41,
+      "end": 1821.35
+    },
+    {
+      "text": "You think about it some more, and eventually you come back from coffee and do the next thing.",
+      "start": 1821.95,
+      "end": 1826.81
+    },
+    {
+      "text": "What is the next thing?",
+      "start": 1829.7,
+      "end": 1831.2
+    },
+    {
+      "text": "Well, we still got this expression that we're trying to find the minimum for.",
+      "start": 1832.18,
+      "end": 1839.04
+    },
+    {
+      "text": "And you know, you say to yourself, this is really a job for the numerical analysts.",
+      "start": 1840.7,
+      "end": 1844.48
+    },
+    {
+      "text": "Those guys know about this sort of stuff.",
+      "start": 1844.72,
+      "end": 1846.36
+    },
+    {
+      "text": "Because of that little power in there, that square, this is a so -called quadratic optimization problem.",
+      "start": 1847.52,
+      "end": 1853.94
+    },
+    {
+      "text": "So at this point, you would be inclined to hand this problem over to a numerical analyst.",
+      "start": 1854.88,
+      "end": 1858.9
+    },
+    {
+      "text": "They'll come back in a few weeks with an algorithm.",
+      "start": 1859.62,
+      "end": 1861.34
+    },
+    {
+      "text": "them, you implement the algorithm, and maybe things work, maybe they don't converge, but in any case, you don't worry about it.",
+      "start": 1861.34,
+      "end": 1867.1
+    },
+    {
+      "text": "But we're not going to do that because we want to do a little bit more math because we're interested in stuff like this.",
+      "start": 1868.44,
+      "end": 1874.0
+    },
+    {
+      "text": "We're interested in the fact that the decision vector is a linear sum of the samples.",
+      "start": 1874.98,
+      "end": 1880.72
+    },
+    {
+      "text": "So we're going to work a little harder on this stuff.",
+      "start": 1881.36,
+      "end": 1883.34
+    },
+    {
+      "text": "And in particular, now that we've got an expression for w, this one right here, we're going to plug it back in there, and we're going to plug it back in here and see what happens to that thing we're trying to find the extremum up.",
+      "start": 1884.22,
+      "end": 1898.36
+    },
+    {
+      "text": "Is it very kind of relaxed, taken deep breath?",
+      "start": 1907.35,
+      "end": 1909.23
+    },
+    {
+      "text": "This isn't actually, this is the easiest part.",
+      "start": 1911.05,
+      "end": 1912.67
+    },
+    {
+      "text": "This is just doing a little bit of the algebra.",
+      "start": 1912.79,
+      "end": 1914.79
+    },
+    {
+      "text": "So the thing we're trying to maximize or minimize is equal to 1 half.",
+      "start": 1916.23,
+      "end": 1922.47
+    },
+    {
+      "text": "And now, we've got to have the magnitude of those, the magnitude, we've got to have this vector here in there twice, right, because we're multiplying it together.",
+      "start": 1922.47,
+      "end": 1939.75
+    },
+    {
+      "text": "So let's see, we've got, from that expression up there, one of those W's will just be the sum of the alpha i times y sub i times the vector x sub i. And then we've got the other one, too.",
+      "start": 1941.39,
+      "end": 1957.85
+    },
+    {
+      "text": "So that's just going to be the sum of alpha.",
+      "start": 1958.55,
+      "end": 1961.89
+    },
+    {
+      "text": "Now, I want to keep things.",
+      "start": 1962.05,
+      "end": 1962.83
+    },
+    {
+      "text": "I'm going to actually eventually squish those two sums together into a double summation.",
+      "start": 1963.15,
+      "end": 1967.05
+    },
+    {
+      "text": "So I have to keep the indexes straight.",
+      "start": 1967.57,
+      "end": 1969.05
+    },
+    {
+      "text": "So I'm just going to write that as alpha sub j, y sub j, x sub j. So those are my two vectors, and I'm going to take the dot product for those.",
+      "start": 1970.03,
+      "end": 1980.63
+    },
+    {
+      "text": "That's the first piece, right?",
+      "start": 1981.25,
+      "end": 1982.35
+    },
+    {
+      "text": "Boy, this is not, this is hard.",
+      "start": 1984.73,
+      "end": 1987.27
+    },
+    {
+      "text": "So minus.",
+      "start": 1987.67,
+      "end": 1988.13
+    },
+    {
+      "text": "And now the next term looks like alpha i, y sub i, x sub i times w. So we've got a whole bunch of these.",
+      "start": 1989.33,
+      "end": 1999.35
+    },
+    {
+      "text": "means we've got a sum of alpha i times y sub i times x sub i. And then that gets multiplied times w. So we'll put this like this.",
+      "start": 1999.35,
+      "end": 2012.03
+    },
+    {
+      "text": "I have a sum of alpha j, y sub j, x sub j, and there like that.",
+      "start": 2012.63,
+      "end": 2021.05
+    },
+    {
+      "text": "And then that's a dot product of that.",
+      "start": 2021.63,
+      "end": 2023.15
+    },
+    {
+      "text": "That wasn't as bad as I thought.",
+      "start": 2024.39,
+      "end": 2026.09
+    },
+    {
+      "text": "Now I've got to deal with the next term, the alpha i times y sub i times b.",
+      "start": 2030.03,
+      "end": 2035.95
+    },
+    {
+      "text": "So that's a minus sum of alpha i times y sub i times b. And then to finish it off, we have plus the sum of alpha sub i. That's that minus 1 up there, minus 1 in front of the summation, such as the sum of the alphas.",
+      "start": 2039.05,
+      "end": 2059.45
+    },
+    {
+      "text": "Are you with me so far?",
+      "start": 2060.49,
+      "end": 2061.53
+    },
+    {
+      "text": "Just a little algebra.",
+      "start": 2061.53,
+      "end": 2062.63
+    },
+    {
+      "text": "It looks good.",
+      "start": 2064.27,
+      "end": 2065.03
+    },
+    {
+      "text": "I think I haven't left it yet.",
+      "start": 2065.77,
+      "end": 2066.85
+    },
+    {
+      "text": "Let's see.",
+      "start": 2069.31,
+      "end": 2069.77
+    },
+    {
+      "text": "Alpha i times y sub i times b. b is a constant.",
+      "start": 2071.17,
+      "end": 2073.73
+    },
+    {
+      "text": "So we'll pull that out there, and then I just got the sum of alpha sub i times y sub i.",
+      "start": 2074.53,
+      "end": 2079.21
+    },
+    {
+      "text": "Oh, that's good.",
+      "start": 2081.42,
+      "end": 2082.36
+    },
+    {
+      "text": "That's zero.",
+      "start": 2082.6,
+      "end": 2082.94
+    },
+    {
+      "text": "And now, so for every one of these terms, we dot it with this whole expression.",
+      "start": 2088.72,
+      "end": 2092.74
+    },
+    {
+      "text": "So that's just like taking this thing here and dotting those two things together, right?",
+      "start": 2095.3,
+      "end": 2101.48
+    },
+    {
+      "text": "Oh, but that's just the same thing we've got here, right?",
+      "start": 2102.66,
+      "end": 2106.0
+    },
+    {
+      "text": "So now what we can do is we can say that we can rewrite this Lagrangian as we got that sum of alpha i, that's the positive element.",
+      "start": 2107.52,
+      "end": 2120.9
+    },
+    {
+      "text": "And then we got one of these and a half of these.",
+      "start": 2122.32,
+      "end": 2125.26
+    },
+    {
+      "text": "So that's minus 1 half.",
+      "start": 2125.26,
+      "end": 2128.1
+    },
+    {
+      "text": "And now I'll just convert that whole works into a double sum over both i and j of alpha i times alpha",
+      "start": 2128.98,
+      "end": 2138.06
+    },
+    {
+      "text": "j times y sub i times y sub j times x sub i dotted with x sub j.",
+      "start": 2140.17,
+      "end": 2149.79
+    },
+    {
+      "text": "We sure went through a lot of trouble to get there, but now we've got it.",
+      "start": 2152.94,
+      "end": 2156.3
+    },
+    {
+      "text": "And we know that what we're trying to do is we're trying to find a maximum of that expression.",
+      "start": 2156.54,
+      "end": 2163.72
+    },
+    {
+      "text": "And that's the one we're going to hand off to the numerical analysts.",
+      "start": 2167.56,
+      "end": 2169.9
+    },
+    {
+      "text": "So if we're going to hand this off to the numerical analysts anyway, why do they go to all this trouble?",
+      "start": 2171.32,
+      "end": 2175.16
+    },
+    {
+      "text": "Good question.",
+      "start": 2176.38,
+      "end": 2177.1
+    },
+    {
+      "text": "Wanda, do you have any idea why I went to all this trouble?",
+      "start": 2179.12,
+      "end": 2181.12
+    },
+    {
+      "text": "Because I wanted to find out the dependence of this expression, as Wanda is telling me as I'm translating as I go.",
+      "start": 2182.88,
+      "end": 2189.62
+    },
+    {
+      "text": "She's telling me in Romanian.",
+      "start": 2189.72,
+      "end": 2190.86
+    },
+    {
+      "text": "I want to find what this maximization depends on with respect to these vectors, the sample vectors.",
+      "start": 2190.86,
+      "end": 2200.5
+    },
+    {
+      "text": "And what I've discovered is that the optimization depends only on the dot product of pairs of samples.",
+      "start": 2201.2,
+      "end": 2212.72
+    },
+    {
+      "text": "And that's something we want to keep in mind.",
+      "start": 2214.1,
+      "end": 2215.46
+    },
+    {
+      "text": "That's why I put it in royal purple.",
+      "start": 2215.6,
+      "end": 2216.84
+    },
+    {
+      "text": "Now, up here, so let's see, let's, what do we call that one up there, that's two, I guess this, we'll call this piece here, three, this piece here is four, and now there's one more piece because I want to take that w and not only stick it back into that Lagrangian, I want to stick it back into",
+      "start": 2219.43,
+      "end": 2242.63
+    },
+    {
+      "text": "the decision rule.",
+      "start": 2242.63,
+      "end": 2243.47
+    },
+    {
+      "text": "So now my decision rule with this expression for w is going to be w plugged into that thing.",
+      "start": 2243.47,
+      "end": 2250.83
+    },
+    {
+      "text": "So the decision rule is going to look like the sum of alpha i times y sub i times x sub i dotted with the unknown vector like so.",
+      "start": 2251.53,
+      "end": 2267.01
+    },
+    {
+      "text": "And we're going to subtract, I guess, ad b. And we're going to say, if that's greater than or equal to 0, then plus.",
+      "start": 2268.17,
+      "end": 2277.83
+    },
+    {
+      "text": "So you see why the math is beginning to sing to us now?",
+      "start": 2281.0,
+      "end": 2284.12
+    },
+    {
+      "text": "Because now we discover that the decision rule also depends only on the dot product of those sample vectors and the unknown.",
+      "start": 2284.9,
+      "end": 2294.3
+    },
+    {
+      "text": "So there's a total dependence of all of the math on the dot products.",
+      "start": 2295.68,
+      "end": 2299.96
+    },
+    {
+      "text": "right?",
+      "start": 2301.86,
+      "end": 2302.3
+    },
+    {
+      "text": "And now I hear a whisper.",
+      "start": 2304.25,
+      "end": 2305.69
+    },
+    {
+      "text": "Someone is saying, I don't believe the mathematicians can do it.",
+      "start": 2307.39,
+      "end": 2311.81
+    },
+    {
+      "text": "I don't think those numerical analysts can find the optimization.",
+      "start": 2311.97,
+      "end": 2314.45
+    },
+    {
+      "text": "I want to be sure of it.",
+      "start": 2317.66,
+      "end": 2318.66
+    },
+    {
+      "text": "Give me ocular proof.",
+      "start": 2319.16,
+      "end": 2320.3
+    },
+    {
+      "text": "So I'd like to run a demonstration of it.",
+      "start": 2320.96,
+      "end": 2322.64
+    },
+    {
+      "text": "Okay, there's our sample problem, the one I started the hour out with.",
+      "start": 2336.95,
+      "end": 2339.57
+    },
+    {
+      "text": "Now, if the optimization optimization algorithm.",
+      "start": 2340.23,
+      "end": 2343.43
+    },
+    {
+      "text": "It doesn't get stuck in a local maximum or something.",
+      "start": 2344.35,
+      "end": 2346.67
+    },
+    {
+      "text": "It should find a nice straight line separating those two guys, defining the widest street between the minuses and the pluses.",
+      "start": 2346.77,
+      "end": 2352.95
+    },
+    {
+      "text": "So, in just a couple of steps, you can see down there at step 11, it's decided that it's done as much as it can on the optimization.",
+      "start": 2354.65,
+      "end": 2361.25
+    },
+    {
+      "text": "And it's got three alphas.",
+      "start": 2362.49,
+      "end": 2363.93
+    },
+    {
+      "text": "And you can see that the two negative samples both figure into the solution, the weights on the Lagrangian multipliers are given by those little yellow bars.",
+      "start": 2365.61,
+      "end": 2376.05
+    },
+    {
+      "text": "So the two negatives participate in the solution as does one of the positives, but the other positive doesn't so it has a zero weight.",
+      "start": 2376.95,
+      "end": 2383.27
+    },
+    {
+      "text": "So everything worked out well.",
+      "start": 2385.82,
+      "end": 2386.88
+    },
+    {
+      "text": "Now, I said as long as it doesn't get stuck in a local maximum, guess what?",
+      "start": 2387.88,
+      "end": 2392.2
+    },
+    {
+      "text": "Those mathematical friends of ours can tell us and prove to us that this thing is a convex space.",
+      "start": 2392.88,
+      "end": 2399.82
+    },
+    {
+      "text": "that means it can never get stuck in a local maximum.",
+      "start": 2400.36,
+      "end": 2402.86
+    },
+    {
+      "text": "So in contrast with things like neural nets where you have a plague of local maximum, this guy never gets stuck in a local maximum.",
+      "start": 2404.32,
+      "end": 2411.8
+    },
+    {
+      "text": "Let's try some other examples.",
+      "start": 2412.58,
+      "end": 2413.82
+    },
+    {
+      "text": "There's two vertical points.",
+      "start": 2415.66,
+      "end": 2416.98
+    },
+    {
+      "text": "No surprises there, right?",
+      "start": 2417.56,
+      "end": 2418.7
+    },
+    {
+      "text": "You say, well thing here?",
+      "start": 2429.8,
+      "end": 2430.36
+    },
+    {
+      "text": "Yeah, it only needed two of the points since any two of those pluses, any two, a plus or minus, will define the street.",
+      "start": 2432.22,
+      "end": 2440.64
+    },
+    {
+      "text": "Let's try this guy.",
+      "start": 2441.82,
+      "end": 2442.96
+    },
+    {
+      "text": "Oh, what do you think will happen here?",
+      "start": 2444.9,
+      "end": 2447.86
+    },
+    {
+      "text": "Well, we're screwed, right?",
+      "start": 2450.34,
+      "end": 2451.28
+    },
+    {
+      "text": "Because it's linearly unseparable.",
+      "start": 2451.56,
+      "end": 2452.96
+    },
+    {
+      "text": "Bad news.",
+      "start": 2457.04,
+      "end": 2457.6
+    },
+    {
+      "text": "So in situations where it's linearly unseparable, the mechanism struggles and eventually we'll just slow down and you truncate it because it's not making any progress and you see the red dots there are ones that have got wrong.",
+      "start": 2460.56,
+      "end": 2472.48
+    },
+    {
+      "text": "So you say, well, too bad for our side.",
+      "start": 2475.15,
+      "end": 2476.97
+    },
+    {
+      "text": "Doesn't look like it's all that good anyway.",
+      "start": 2477.17,
+      "end": 2478.39
+    },
+    {
+      "text": "But then a powerful idea comes to the rescue.",
+      "start": 2479.71,
+      "end": 2484.31
+    },
+    {
+      "text": "When stuck, switch to another perspective.",
+      "start": 2485.85,
+      "end": 2487.75
+    },
+    {
+      "text": "So if we don't like the space that we're in because it gives us samples that are not linearly separable, then We can say, shoot, here's our space.",
+      "start": 2489.13,
+      "end": 2500.81
+    },
+    {
+      "text": "Here are two points.",
+      "start": 2502.47,
+      "end": 2503.29
+    },
+    {
+      "text": "Here are two other points.",
+      "start": 2509.91,
+      "end": 2510.97
+    },
+    {
+      "text": "We can't separate them.",
+      "start": 2513.27,
+      "end": 2514.39
+    },
+    {
+      "text": "But if we could somehow get them into another space, maybe we can separate them because they look like this in",
+      "start": 2514.81,
+      "end": 2522.45
+    },
+    {
+      "text": "the other space, and they're easy to separate.",
+      "start": 2526.67,
+      "end": 2528.23
+    },
+    {
+      "text": "So what we need, then, is a transformation that will take us from the space we're in into a space where things are more convenient.",
+      "start": 2529.17,
+      "end": 2536.69
+    },
+    {
+      "text": "So we're going to call that transformation",
+      "start": 2536.69,
+      "end": 2538.11
+    },
+    {
+      "text": "phi of the vector x. That's the transformation.",
+      "start": 2539.65,
+      "end": 2543.83
+    },
+    {
+      "text": "And now here's the reason for all the magic.",
+      "start": 2544.27,
+      "end": 2546.55
+    },
+    {
+      "text": "I said that the maximization only depends on dot products.",
+      "start": 2549.39,
+      "end": 2554.01
+    },
+    {
+      "text": "So all I need to do the maximization is the transformation of one vector dotted with the transformation of another vector, like so.",
+      "start": 2555.09,
+      "end": 2566.59
+    },
+    {
+      "text": "Well, that's what I need to maximize, or to find the maximum one.",
+      "start": 2566.59,
+      "end": 2571.91
+    },
+    {
+      "text": "Then in order to recognize where to go underneath the chalkboard.",
+      "start": 2573.17,
+      "end": 2579.71
+    },
+    {
+      "text": "Oh yes, here it is.",
+      "start": 2585.77,
+      "end": 2586.69
+    },
+    {
+      "text": "To recognize, all I need is dot products, too.",
+      "start": 2587.19,
+      "end": 2589.19
+    },
+    {
+      "text": "So for that one, I need phi of x dotted with phi of u. And just to make this a little bit more consistent in notation, I'll call it xj and this x of i. And that's x of i. Those are the quantities I need in order to do it.",
+      "start": 2589.89,
+      "end": 2606.09
+    },
+    {
+      "text": "So that means that if I have a function, let's call it k of x of i and x of j, that's equal to phi of x sub i dotted with phi of x of j, then I'm done.",
+      "start": 2607.75,
+      "end": 2630.17
+    },
+    {
+      "text": "This is what I need.",
+      "start": 2630.55,
+      "end": 2631.29
+    },
+    {
+      "text": "I don't actually need this.",
+      "start": 2632.41,
+      "end": 2634.23
+    },
+    {
+      "text": "All I need is that function k, which happens to be called a kernel function, which provides me with the dot product of those two vectors in another space.",
+      "start": 2637.38,
+      "end": 2647.72
+    },
+    {
+      "text": "I don't have to know the transformation into the other space.",
+      "start": 2648.06,
+      "end": 2650.48
+    },
+    {
+      "text": "And that's the reason that this stuff is a miracle.",
+      "start": 2651.28,
+      "end": 2654.48
+    },
+    {
+      "text": "So what are some of the kernels that are popular?",
+      "start": 2654.48,
+      "end": 2658.86
+    },
+    {
+      "text": "One is the linear kernel that says that u dotted with v plus 1 to the nth is such a kernel, because it's got u in it and v in it, the two vectors.",
+      "start": 2659.86,
+      "end": 2675.4
+    },
+    {
+      "text": "And this is what the dot product is in the other space.",
+      "start": 2675.62,
+      "end": 2677.82
+    },
+    {
+      "text": "So that's one choice.",
+      "start": 2678.28,
+      "end": 2679.14
+    },
+    {
+      "text": "Another choice is a kernel that looks like this.",
+      "start": 2680.0,
+      "end": 2682.96
+    },
+    {
+      "text": "e to the minus, let's take the dot product, the difference of those two guys,",
+      "start": 2684.28,
+      "end": 2691.48
+    },
+    {
+      "text": "let's take the magnitude of that and divide it by some sigma.",
+      "start": 2694.29,
+      "end": 2697.69
+    },
+    {
+      "text": "That's a second kind of kernel that we can use.",
+      "start": 2697.97,
+      "end": 2700.17
+    },
+    {
+      "text": "So let's go back and see if we can solve this problem by transforming it into another space where we have another perspective.",
+      "start": 2701.35,
+      "end": 2706.95
+    },
+    {
+      "text": "So that's it.",
+      "start": 2713.32,
+      "end": 2714.4
+    },
+    {
+      "text": "it.",
+      "start": 2714.4,
+      "end": 2714.48
+    },
+    {
+      "text": "That's another kernel.",
+      "start": 2715.84,
+      "end": 2716.78
+    },
+    {
+      "text": "And so sure we can.",
+      "start": 2718.04,
+      "end": 2719.02
+    },
+    {
+      "text": "And that's the answer when transformed back into the original space.",
+      "start": 2719.3,
+      "end": 2722.0
+    },
+    {
+      "text": "We can also try doing that with a so -called radial basis kernel.",
+      "start": 2723.08,
+      "end": 2725.92
+    },
+    {
+      "text": "That's the one with the exponential in it.",
+      "start": 2726.08,
+      "end": 2727.32
+    },
+    {
+      "text": "We can learn on that one.",
+      "start": 2728.12,
+      "end": 2729.14
+    },
+    {
+      "text": "Boom.",
+      "start": 2729.64,
+      "end": 2729.82
+    },
+    {
+      "text": "No problem.",
+      "start": 2730.82,
+      "end": 2731.44
+    },
+    {
+      "text": "So we've got a general method that's convex and guaranteed to produce a global solution.",
+      "start": 2733.66,
+      "end": 2738.62
+    },
+    {
+      "text": "We've got a mechanism that easily allows us to transform this into another space.",
+      "start": 2738.62,
+      "end": 2744.2
+    },
+    {
+      "text": "So it works like a charm.",
+      "start": 2745.8,
+      "end": 2747.24
+    },
+    {
+      "text": "Of course, it doesn't remove all possible problems.",
+      "start": 2747.9,
+      "end": 2749.8
+    },
+    {
+      "text": "Look at that exponential thing here.",
+      "start": 2750.96,
+      "end": 2752.48
+    },
+    {
+      "text": "If we choose a sigma that is small enough, then those sigmas are essentially shrunk right around the sample points and we can get overfitting.",
+      "start": 2753.74,
+      "end": 2764.98
+    },
+    {
+      "text": "So it doesn't immunize us against overfitting, but it does immunize us against local maxima and doesn't provide us with a general mechanism for doing a transformation into another space with a better perspective.",
+      "start": 2766.12,
+      "end": 2778.38
+    },
+    {
+      "text": "Now the history lesson.",
+      "start": 2779.2,
+      "end": 2780.08
+    },
+    {
+      "text": "All this stuff feels fairly new.",
+      "start": 2780.26,
+      "end": 2781.94
+    },
+    {
+      "text": "It feels like it's younger than you are.",
+      "start": 2782.68,
+      "end": 2784.4
+    },
+    {
+      "text": "Here's the history of it.",
+      "start": 2786.08,
+      "end": 2787.02
+    },
+    {
+      "text": "Bapmic emigrated from the Soviet Union to the United States in about 1991.",
+      "start": 2788.1,
+      "end": 2792.9
+    },
+    {
+      "text": "No one ever heard of this stuff before he emigrated.",
+      "start": 2793.72,
+      "end": 2796.16
+    },
+    {
+      "text": "He actually had done this work on the basic support vector idea in his PhD thesis at Moscow University in the early 60s.",
+      "start": 2796.82,
+      "end": 2805.82
+    },
+    {
+      "text": "But it wasn't possible for him to do anything with it because he didn't have any computers that he could try anything out with.",
+      "start": 2806.54,
+      "end": 2812.18
+    },
+    {
+      "text": "So he spent the next 25 years at some oncology institute in the Soviet Union doing applications.",
+      "start": 2813.12,
+      "end": 2819.48
+    },
+    {
+      "text": "Somebody from Bell Labs discovers him, invites him over to the United States where he subsequently decides to emigrate.",
+      "start": 2820.48,
+      "end": 2826.5
+    },
+    {
+      "text": "In 1992 or thereabouts, Vapnik submits three papers to NIPS, the Neural Information Processing Systems Journal.",
+      "start": 2827.64,
+      "end": 2836.46
+    },
+    {
+      "text": "All of them were rejected.",
+      "start": 2837.26,
+      "end": 2838.5
+    },
+    {
+      "text": "He's still sore about it, but it's motivating.",
+      "start": 2839.3,
+      "end": 2842.12
+    },
+    {
+      "text": "So around 1992, 1993, Bell Labs was interested in handwritten character recognition and in neural nets.",
+      "start": 2843.9,
+      "end": 2849.52
+    },
+    {
+      "text": "Vapnik thinks that neural nets, what would be a good word to use?",
+      "start": 2850.74,
+      "end": 2854.78
+    },
+    {
+      "text": "I can think of the vernacular, but he thinks that they're not very good.",
+      "start": 2856.5,
+      "end": 2859.18
+    },
+    {
+      "text": "So he bets a colleague a good dinner that support vector machines will eventually do better handwriting recognition than neural nets.",
+      "start": 2860.58,
+      "end": 2869.0
+    },
+    {
+      "text": "And it's a dinner bet, right?",
+      "start": 2870.54,
+      "end": 2871.82
+    },
+    {
+      "text": "It's not that big a deal.",
+      "start": 2871.88,
+      "end": 2872.76
+    },
+    {
+      "text": "But as Napoleon said, it's amazing what a soldier will do for a bit of ribbon.",
+      "start": 2872.8,
+      "end": 2876.16
+    },
+    {
+      "text": "So, Vapnik's colleague, who's working on this problem of handwritten recognition, decides to try a support vector machine with a kernel in which n equals 2, just slightly nonlinear.",
+      "start": 2877.66,
+      "end": 2893.76
+    },
+    {
+      "text": "Works like a charm.",
+      "start": 2894.18,
+      "end": 2895.04
+    },
+    {
+      "text": "Was this the first time anybody tried a kernel?",
+      "start": 2897.52,
+      "end": 2899.28
+    },
+    {
+      "text": "Vapnik actually had the idea in his thesis, but never thought it was very important.",
+      "start": 2899.9,
+      "end": 2904.28
+    },
+    {
+      "text": "As soon as it was shown to work in the early 90s on the problem of handwriting recognition Vapnik resuscitated the idea of the kernel, began to develop it and became an essential part of the whole approach of using support vector machines.",
+      "start": 2905.16,
+      "end": 2919.4
+    },
+    {
+      "text": "So the main point about this is that it was 30 years in between the concept and anybody ever hearing about it, it was 30 years between Vapnik's understanding of kernels and is appreciation of their importance, and that's the way things often go.",
+      "start": 2920.24,
+      "end": 2937.56
+    },
+    {
+      "text": "Great ideas followed by long periods of nothing happening, followed by an epiphanous moment when the original idea is seen to have great power with just a little bit of a twist, and then the world never looks back and Vapnik, who nobody ever heard of until the early 90s, becomes famous for something that everybody knows about today who",
+      "start": 2938.6,
+      "end": 2958.98
+    },
+    {
+      "text": "does machine learning.",
+      "start": 2958.98,
+      "end": 2959.66
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=_PwhiWxHK8o"
+}

@@ -25,7 +25,7 @@ is the first run on real data.
   (`len(sentences) == len(labels)`, `labels[0] == 1`, one label per chapter); BM25 works inside
   Bijay's `HybridRetriever`; `LearnedSegmenter` wraps `BoundaryPredictor`.
 - **Proposal rules**: the ±15 s hit rule reproduces Fig. 3 exactly (305 s and 378 s hit, 450 s
-  misses for answer 312–368 s); `--tune` refuses the test split; the query split refuses to re-split.
+  misses for answer 312–368 s); tuning refuses the test split; the query split refuses to re-split.
 - **Model code paths** (`tests/test_models_integration.py`): tiny BERT / T5 / SBERT /
   cross-encoder built offline by `lecture_navigator.testing.build_tiny_models`.
 - **Whisper flow** (`tests/test_transcribe_and_loaders.py`): fake faster-whisper backend →
@@ -40,7 +40,8 @@ Each step is cheap and catches a different class of problem before you spend GPU
 !make test                                         # same tests as locally, now on Colab's library versions
 
 # 1. Real YTSeg schema: 50 videos first
-!python scripts/prepare_ytseg.py --source hf --max-videos 50 --out data/processed_try
+# in configs/eval.yaml: run: [prepare], data.max_videos: 50, paths.processed: data/processed_try
+!python scripts/run.py --config configs/eval.yaml
 !head -c 600 data/processed_try/ytseg_train.jsonl  # sentences look like sentences? labels start with 1?
 !python -c "import json; m=json.load(open('data/processed_try/manifest.json')); print(m['splits'][0]['variants']['ref']['label_sources'], m['splits'][0]['variants']['ref']['convention'])"
 #    expect label_sources == {'markers': ~50} and marker agreement ~1.0 for one convention.
@@ -48,18 +49,21 @@ Each step is cheap and catches a different class of problem before you spend GPU
 #    --label-convention start|end explicitly.
 
 # 2. Full preprocessing + EDA
-!python scripts/prepare_ytseg.py --source hf && python scripts/prepare_ytseg.py --source hf --splits test --variants ref wt wl
-!python scripts/eda_ytseg.py        # sanity: ~19k videos, boundary rate a few %, segment length tens of sentences
+# run: [prepare, eda]   (sanity: ~19k videos, boundary rate a few %, segment length tens of sentences)
+!python scripts/run.py --config configs/eval.yaml
 
 # 3. Whisper on ONE lecture, then listen-check 3 random timestamps against the transcript
-!python scripts/transcribe.py --model small --only <lecture_id>
+# run: [transcribe], transcribe.only: [<lecture_id>]
+!python scripts/run.py --config configs/eval.yaml
 
 # 4. Baselines on a slice of val before the full runs
-!python scripts/evaluate_segmentation.py --split val --max-videos 100 --methods fixed texttiling embedding
+# run: [segmentation], segmentation.splits: {val: 100}
+!python scripts/run.py --config configs/eval.yaml
 #    sanity: texttiling/embedding should beat fixed on WindowDiff; if not, check EDA-derived params
 
 # 5. Retrieval on dev queries (once queries exist)
-!python scripts/evaluate_retrieval.py --split dev
+# run: [retrieval], retrieval.split: dev
+!python scripts/run.py --config configs/eval.yaml
 #    sanity: 'ceiling' should be high (> 0.8) for every segmenter; keyword baseline non-zero
 ```
 

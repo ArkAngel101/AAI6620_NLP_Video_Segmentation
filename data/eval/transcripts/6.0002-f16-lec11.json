@@ -1,0 +1,3646 @@
+{
+  "lecture_id": "6.0002-f16-lec11",
+  "sentences": [
+    {
+      "text": "The following content is provided under a Creative Commons license.",
+      "start": 0.37,
+      "end": 3.77
+    },
+    {
+      "text": "Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.",
+      "start": 4.41,
+      "end": 10.01
+    },
+    {
+      "text": "To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.",
+      "start": 10.69,
+      "end": 19.75
+    },
+    {
+      "text": "OK, welcome back.",
+      "start": 31.3,
+      "end": 32.22
+    },
+    {
+      "text": "You know, it's that time of term when we're all kind of doing this.",
+      "start": 34.43,
+      "end": 37.79
+    },
+    {
+      "text": "So let me see if I can get a few smiles by simply noting to you that two weeks from today is the last class.",
+      "start": 38.79,
+      "end": 44.61
+    },
+    {
+      "text": "Should be worth at least a little bit of a smile, right?",
+      "start": 45.85,
+      "end": 47.95
+    },
+    {
+      "text": "Professor Goodtag is smiling, he likes that idea.",
+      "start": 48.05,
+      "end": 50.33
+    },
+    {
+      "text": "You're almost there.",
+      "start": 50.79,
+      "end": 51.61
+    },
+    {
+      "text": "What are we doing for the last couple of lectures?",
+      "start": 53.33,
+      "end": 55.39
+    },
+    {
+      "text": "We're talking about linear regression.",
+      "start": 56.47,
+      "end": 58.11
+    },
+    {
+      "text": "And I just want to remind you, this was the idea of I have some experimental data, case of a spring, where I put different weights on, measured displacements.",
+      "start": 58.73,
+      "end": 66.89
+    },
+    {
+      "text": "And regression was giving us a way of deducing a model to fit that data.",
+      "start": 66.89,
+      "end": 72.87
+    },
+    {
+      "text": "In some cases, it was easy.",
+      "start": 73.65,
+      "end": 75.15
+    },
+    {
+      "text": "We knew, for example, it was going to be a linear model.",
+      "start": 75.27,
+      "end": 77.19
+    },
+    {
+      "text": "We found the best line that would fit that data.",
+      "start": 77.33,
+      "end": 79.21
+    },
+    {
+      "text": "In some cases, we said we could use validation to actually let us explore to find the best model that would fit it, whether it's a linear or a quadratic, a cubic, some higher order thing.",
+      "start": 79.31,
+      "end": 90.49
+    },
+    {
+      "text": "So we'd be using that to deduce something about a model.",
+      "start": 91.31,
+      "end": 94.85
+    },
+    {
+      "text": "That's a nice segue into the topic for the next three lectures, the last big topic of the class, which is machine learning.",
+      "start": 96.29,
+      "end": 103.55
+    },
+    {
+      "text": "And I'm going to argue, you can debate whether that's actually an example of learning, but it has many of the elements that we want to talk about when we talk about machine learning.",
+      "start": 104.17,
+      "end": 111.35
+    },
+    {
+      "text": "So as always, there's a reading assignment.",
+      "start": 112.31,
+      "end": 114.39
+    },
+    {
+      "text": "Chapter 22 of the book gives you a good start on this and it will follow up with other pieces.",
+      "start": 115.17,
+      "end": 118.81
+    },
+    {
+      "text": "And I want to start by basically outlining what we're going to do.",
+      "start": 119.89,
+      "end": 123.75
+    },
+    {
+      "text": "And I'm going to begin by saying, as I'm sure you're aware, this is a huge topic.",
+      "start": 123.75,
+      "end": 127.81
+    },
+    {
+      "text": "I've listed just five subjects in course six that all focus on machine learning.",
+      "start": 128.95,
+      "end": 134.15
+    },
+    {
+      "text": "And that doesn't include other subjects where learning is the central part.",
+      "start": 134.57,
+      "end": 138.25
+    },
+    {
+      "text": "So natural language processing, computational biology, computer vision, robotics all rely today heavily on machine learning.",
+      "start": 138.91,
+      "end": 146.95
+    },
+    {
+      "text": "And you'll see those in those subjects as well.",
+      "start": 147.03,
+      "end": 148.83
+    },
+    {
+      "text": "So we're not going to compress five subjects into three lectures.",
+      "start": 149.55,
+      "end": 153.19
+    },
+    {
+      "text": "But what we are going to do is give you the introduction.",
+      "start": 153.97,
+      "end": 156.29
+    },
+    {
+      "text": "We're going to start by talking about the basic concepts of machine learning, the idea of having examples and how do you talk about features representing those examples, how do you measure distances between them, and use the notion of distance to try and group similar things together as a way of doing machine learning.",
+      "start": 156.75,
+      "end": 173.25
+    },
+    {
+      "text": "And we're going to look, as a consequence, at two different standard ways of doing learning.",
+      "start": 173.33,
+      "end": 178.25
+    },
+    {
+      "text": "One we call classification methods.",
+      "start": 179.33,
+      "end": 181.11
+    },
+    {
+      "text": "Example, we're going to see there's something called K nearest neighbor.",
+      "start": 181.93,
+      "end": 184.29
+    },
+    {
+      "text": "In the second class, called clustering methods.",
+      "start": 184.75,
+      "end": 187.21
+    },
+    {
+      "text": "Classification works well when I have what we would call labeled data.",
+      "start": 188.53,
+      "end": 191.95
+    },
+    {
+      "text": "I know labels on my examples, and I'm going to use that to try and define classes that I can learn.",
+      "start": 192.07,
+      "end": 197.73
+    },
+    {
+      "text": "And clustering working well when I don't have labeled data.",
+      "start": 198.21,
+      "end": 200.67
+    },
+    {
+      "text": "And we'll see what that means in a couple of minutes.",
+      "start": 200.71,
+      "end": 202.81
+    },
+    {
+      "text": "But we're going to give you an early view of this.",
+      "start": 202.91,
+      "end": 205.85
+    },
+    {
+      "text": "Unless Professor Guttag changes his mind, We're probably not going to show you the current really sophisticated machine learning methods, like convolutional neural nets or deep learning, things you'll read about in the news.",
+      "start": 207.35,
+      "end": 216.89
+    },
+    {
+      "text": "But you're going to get a sense of what's behind those by looking at what we do when we talk about learning algorithms.",
+      "start": 217.01,
+      "end": 221.69
+    },
+    {
+      "text": "Before I do it, I want to point out to you just how prevalent this is.",
+      "start": 223.75,
+      "end": 227.09
+    },
+    {
+      "text": "And I'm going to admit with my gray hair, I started working in AI in 1975 when machine learning was a pretty simple thing to do.",
+      "start": 227.17,
+      "end": 234.97
+    },
+    {
+      "text": "And it's been fascinating to watch over 40 years the change.",
+      "start": 235.03,
+      "end": 238.01
+    },
+    {
+      "text": "And if you think about it, just think about where you see it.",
+      "start": 238.01,
+      "end": 240.37
+    },
+    {
+      "text": "AlphaGo, machine learning based system from Google that beat a world class level Go player.",
+      "start": 241.61,
+      "end": 248.45
+    },
+    {
+      "text": "Chess has already been conquered by computers for a while.",
+      "start": 248.93,
+      "end": 251.79
+    },
+    {
+      "text": "Go now belongs to computers.",
+      "start": 251.99,
+      "end": 253.83
+    },
+    {
+      "text": "Best Go players in the world are computers.",
+      "start": 254.01,
+      "end": 255.57
+    },
+    {
+      "text": "I'm sure many of you use Netflix, any recommendation system.",
+      "start": 256.85,
+      "end": 259.85
+    },
+    {
+      "text": "Netflix, Amazon, pick your favorite.",
+      "start": 260.03,
+      "end": 261.63
+    },
+    {
+      "text": "Uses a machine learning algorithm to suggest things for you.",
+      "start": 261.83,
+      "end": 264.87
+    },
+    {
+      "text": "In fact, you've probably seen it on Google, right?",
+      "start": 265.39,
+      "end": 267.15
+    },
+    {
+      "text": "The ads that pop up on Google are coming from a machine learning algorithm that's looking at your preferences.",
+      "start": 267.15,
+      "end": 272.71
+    },
+    {
+      "text": "Scary thought.",
+      "start": 273.19,
+      "end": 273.79
+    },
+    {
+      "text": "Drug discovery, character recognition.",
+      "start": 274.73,
+      "end": 277.47
+    },
+    {
+      "text": "The post office does character recognition of hand -written characters using a machine learning algorithm and a computer vision system behind it.",
+      "start": 277.71,
+      "end": 284.81
+    },
+    {
+      "text": "You probably don't know this company.",
+      "start": 285.83,
+      "end": 287.63
+    },
+    {
+      "text": "It's actually an MIT spinoff called Two Sigma.",
+      "start": 288.21,
+      "end": 289.99
+    },
+    {
+      "text": "It's a hedge fund in New York.",
+      "start": 290.09,
+      "end": 291.21
+    },
+    {
+      "text": "They heavily use AI and machine learning techniques.",
+      "start": 291.93,
+      "end": 294.81
+    },
+    {
+      "text": "And two years ago, their fund returned a 56 % return.",
+      "start": 294.81,
+      "end": 300.55
+    },
+    {
+      "text": "I wish I'd invested in the fund.",
+      "start": 301.79,
+      "end": 303.17
+    },
+    {
+      "text": "I don't have the kinds of millions you need.",
+      "start": 303.25,
+      "end": 304.73
+    },
+    {
+      "text": "But that's an impressive return.",
+      "start": 304.81,
+      "end": 306.17
+    },
+    {
+      "text": "56 % return on your money in one year.",
+      "start": 306.41,
+      "end": 308.99
+    },
+    {
+      "text": "Last year, they didn't do quite as well.",
+      "start": 309.69,
+      "end": 311.09
+    },
+    {
+      "text": "But they do extremely well using machine learning techniques.",
+      "start": 311.11,
+      "end": 313.37
+    },
+    {
+      "text": "Siri, another great MIT company called Mobileye that does computer vision systems with a heavy machine learning component that is used in assistive driving and will be used in completely autonomous driving.",
+      "start": 315.59,
+      "end": 326.25
+    },
+    {
+      "text": "It will do things like kick in your brakes if you're closing too fast on the car in front of you, which is going to be really bad for me because I drive like a Bostonian and it would be kicking in constantly.",
+      "start": 326.43,
+      "end": 336.91
+    },
+    {
+      "text": "Face recognition, Facebook uses this, many other systems do to recognize, both detect and recognize faces.",
+      "start": 338.03,
+      "end": 345.05
+    },
+    {
+      "text": "IBM, Watson, cancer diagnosis.",
+      "start": 345.85,
+      "end": 348.31
+    },
+    {
+      "text": "These are all just examples of machine learning being used everywhere, and it really is.",
+      "start": 348.59,
+      "end": 353.47
+    },
+    {
+      "text": "I've only picked 9.",
+      "start": 353.47,
+      "end": 354.57
+    },
+    {
+      "text": "So what is it?",
+      "start": 356.91,
+      "end": 358.17
+    },
+    {
+      "text": "I'm going to make an obnoxious statement.",
+      "start": 360.17,
+      "end": 361.53
+    },
+    {
+      "text": "You're now used to that.",
+      "start": 362.05,
+      "end": 362.87
+    },
+    {
+      "text": "I'm going to claim that you could argue that almost every computer program learns something.",
+      "start": 363.75,
+      "end": 368.29
+    },
+    {
+      "text": "But the level of learning really varies a lot.",
+      "start": 369.19,
+      "end": 371.51
+    },
+    {
+      "text": "So if you think back to the first lecture in 6.001, we showed you Newton's method for computing square roots.",
+      "start": 371.61,
+      "end": 377.43
+    },
+    {
+      "text": "And you could argue, you'd have to stretch it, but you could argue that that method learned something about how to compute square roots.",
+      "start": 378.55,
+      "end": 385.11
+    },
+    {
+      "text": "In fact, you could generalize it to roots of any order power.",
+      "start": 385.23,
+      "end": 388.73
+    },
+    {
+      "text": "But it really didn't learn.",
+      "start": 389.61,
+      "end": 390.97
+    },
+    {
+      "text": "I really had to program it.",
+      "start": 391.05,
+      "end": 392.39
+    },
+    {
+      "text": "I think about last week, when we talked about linear regression, that starts to feel a little bit more like a learning algorithm.",
+      "start": 393.63,
+      "end": 400.87
+    },
+    {
+      "text": "Because what did we do?",
+      "start": 400.93,
+      "end": 401.83
+    },
+    {
+      "text": "We gave you a set of data points, mass displacement data points.",
+      "start": 401.91,
+      "end": 406.23
+    },
+    {
+      "text": "And then we showed you how the computer could essentially fit a curve to that data point.",
+      "start": 406.89,
+      "end": 411.57
+    },
+    {
+      "text": "And it was in some sense learning a model for that data that it could then use to predict behavior in other situations.",
+      "start": 411.57,
+      "end": 419.61
+    },
+    {
+      "text": "And that's getting closer to what we would like when we think about a machine learning algorithm.",
+      "start": 420.37,
+      "end": 424.07
+    },
+    {
+      "text": "We'd like to have a program that can learn from experience, something that it can then use to deduce new facts.",
+      "start": 424.21,
+      "end": 432.55
+    },
+    {
+      "text": "Now, it's been a problem in AI for a very long time.",
+      "start": 434.09,
+      "end": 436.85
+    },
+    {
+      "text": "And I love this quote.",
+      "start": 436.85,
+      "end": 437.87
+    },
+    {
+      "text": "It's from a gentleman named Art Samuel.",
+      "start": 438.15,
+      "end": 440.13
+    },
+    {
+      "text": "1959 is the quote in which he says, his definition of machine learning is the field of study that gives computers the ability to learn without being explicitly programmed.",
+      "start": 441.67,
+      "end": 451.45
+    },
+    {
+      "text": "And I think many people would argue he wrote the first such program.",
+      "start": 452.47,
+      "end": 455.73
+    },
+    {
+      "text": "It learned from experience.",
+      "start": 456.07,
+      "end": 457.43
+    },
+    {
+      "text": "In his case, it played checkers.",
+      "start": 458.43,
+      "end": 459.97
+    },
+    {
+      "text": "Kind of shows you how the field has progressed.",
+      "start": 460.57,
+      "end": 462.23
+    },
+    {
+      "text": "We started with checkers.",
+      "start": 462.45,
+      "end": 463.41
+    },
+    {
+      "text": "We got to chess.",
+      "start": 463.49,
+      "end": 464.09
+    },
+    {
+      "text": "We now do go.",
+      "start": 464.21,
+      "end": 464.85
+    },
+    {
+      "text": "But it played checkers.",
+      "start": 465.55,
+      "end": 466.45
+    },
+    {
+      "text": "it beat national level players.",
+      "start": 466.45,
+      "end": 468.07
+    },
+    {
+      "text": "Most importantly, it learned to improve its methods by watching how it did in games and then inferring something to change what it thought about as it did that.",
+      "start": 468.27,
+      "end": 477.43
+    },
+    {
+      "text": "Samuel did a bunch of other things.",
+      "start": 478.43,
+      "end": 479.83
+    },
+    {
+      "text": "I've just highlighted one.",
+      "start": 479.91,
+      "end": 480.81
+    },
+    {
+      "text": "You may see in a follow -on course.",
+      "start": 480.93,
+      "end": 482.03
+    },
+    {
+      "text": "He invented what's called alpha -beta pruning, which is a really useful technique for doing search.",
+      "start": 482.13,
+      "end": 485.91
+    },
+    {
+      "text": "The idea is how can we have the computer learn without being explicitly programmed?",
+      "start": 487.15,
+      "end": 491.69
+    },
+    {
+      "text": "And one way to think about this is to think about the difference between how we would normally program and what we would like from a machine learning algorithm.",
+      "start": 493.35,
+      "end": 500.17
+    },
+    {
+      "text": "Normal programming, I know you're not convinced there's such a thing as normal programming, but if you think of traditional programming, what's the process?",
+      "start": 501.85,
+      "end": 508.55
+    },
+    {
+      "text": "I write a program that I input to the computer so that it can then take data and produce some appropriate output.",
+      "start": 509.71,
+      "end": 517.23
+    },
+    {
+      "text": "And the square root finder really sits there, right?",
+      "start": 518.23,
+      "end": 520.59
+    },
+    {
+      "text": "I wrote code for using Newton method to find a square root And then it gave me the process of giving any number, I'll give you the square root.",
+      "start": 520.67,
+      "end": 528.17
+    },
+    {
+      "text": "But if you think about what we did last time, it was a little different.",
+      "start": 530.68,
+      "end": 533.56
+    },
+    {
+      "text": "And in fact, in a machine learning approach, the idea is that I'm going to give the computer output.",
+      "start": 533.72,
+      "end": 540.54
+    },
+    {
+      "text": "I'm going to give it examples of what I want the program to do.",
+      "start": 541.52,
+      "end": 545.18
+    },
+    {
+      "text": "Labels on data, characterizations of different classes of things.",
+      "start": 545.94,
+      "end": 549.58
+    },
+    {
+      "text": "And what I want the computer to do is, given that characterization of output and data, I wanted that machine learning algorithm to actually produce for me a program.",
+      "start": 550.3,
+      "end": 559.24
+    },
+    {
+      "text": "A program that I can then use to infer new information about things.",
+      "start": 560.28,
+      "end": 565.22
+    },
+    {
+      "text": "And that creates, if you like, a really nice loop, where I can have the machine learning algorithm learn the program which I can then use to solve some other problem.",
+      "start": 565.32,
+      "end": 575.14
+    },
+    {
+      "text": "That would be really great if we could do it.",
+      "start": 576.02,
+      "end": 577.7
+    },
+    {
+      "text": "And as I suggested, that curve fitting algorithm is a simple version of that.",
+      "start": 578.3,
+      "end": 581.76
+    },
+    {
+      "text": "It learned a model for the data, which I could then use to label any other instances of the data or predict what I would see in terms of spring displacement as I changed the masses.",
+      "start": 581.76,
+      "end": 590.54
+    },
+    {
+      "text": "So that's the kind of idea we're going to explore.",
+      "start": 591.8,
+      "end": 593.74
+    },
+    {
+      "text": "If we want to learn things, we could also ask, so how do you learn?",
+      "start": 595.04,
+      "end": 598.06
+    },
+    {
+      "text": "And how should a computer learn?",
+      "start": 598.92,
+      "end": 600.18
+    },
+    {
+      "text": "Well, for you as a human, there are a couple of possibilities.",
+      "start": 602.34,
+      "end": 604.66
+    },
+    {
+      "text": "This is the boring one.",
+      "start": 605.06,
+      "end": 606.02
+    },
+    {
+      "text": "This is the old style way of doing it, right?",
+      "start": 606.14,
+      "end": 608.42
+    },
+    {
+      "text": "Memorize facts.",
+      "start": 609.0,
+      "end": 609.68
+    },
+    {
+      "text": "Memorize as many facts as you can and hope that we ask you on the final exam instances of those facts as opposed to some other facts you haven't memorized.",
+      "start": 610.98,
+      "end": 617.86
+    },
+    {
+      "text": "This is, if you think way back to the first lecture, an example of declarative knowledge.",
+      "start": 619.04,
+      "end": 624.34
+    },
+    {
+      "text": "Statements of truth.",
+      "start": 625.2,
+      "end": 625.9
+    },
+    {
+      "text": "Memorize as many as you can.",
+      "start": 626.8,
+      "end": 627.9
+    },
+    {
+      "text": "Have Wikipedia in your back pocket.",
+      "start": 628.32,
+      "end": 629.78
+    },
+    {
+      "text": "Better way to learn is to be able to infer, to deduce new information from old.",
+      "start": 631.3,
+      "end": 637.1
+    },
+    {
+      "text": "And if you think about this, this gets closer to what we called imperative knowledge.",
+      "start": 637.88,
+      "end": 641.92
+    },
+    {
+      "text": "Ways to deduce new things.",
+      "start": 642.76,
+      "end": 644.66
+    },
+    {
+      "text": "Now, in the first cases, we built that in when we wrote that program to do square roots.",
+      "start": 646.18,
+      "end": 650.74
+    },
+    {
+      "text": "But what we'd like in a learning algorithm is to have much more like that generalization idea.",
+      "start": 651.3,
+      "end": 656.56
+    },
+    {
+      "text": "We're interested in extending our capabilities to write programs that can infer useful information from implicit patterns in the data.",
+      "start": 656.78,
+      "end": 665.92
+    },
+    {
+      "text": "So not something explicitly built in like that comparison of weights and displacements, but actually implicit patterns in the data and have the algorithm figure out what those patterns are and use those to generate a program you can use to infer new data about objects, about spring displacements, whatever it is you're trying to do.",
+      "start": 666.04,
+      "end": 685.06
+    },
+    {
+      "text": "OK, so the idea then, the basic paradigm that we're going to see is we're going to give the system some training data, some observations.",
+      "start": 687.48,
+      "end": 696.14
+    },
+    {
+      "text": "We did that last time with just the spring displacements.",
+      "start": 696.68,
+      "end": 699.82
+    },
+    {
+      "text": "We're going to then try and have a way to figure out how do we write code?",
+      "start": 700.94,
+      "end": 704.46
+    },
+    {
+      "text": "How do we write a program, a system that will infer something about the process that generated the data?",
+      "start": 704.6,
+      "end": 710.04
+    },
+    {
+      "text": "And then from that, we want to be able to use that to make predictions about things we haven't seen before.",
+      "start": 710.96,
+      "end": 716.18
+    },
+    {
+      "text": "So again, I want to drive home this point.",
+      "start": 717.42,
+      "end": 719.48
+    },
+    {
+      "text": "If you think about it, the spring example fit that model.",
+      "start": 719.6,
+      "end": 723.58
+    },
+    {
+      "text": "I gave you a set of data, spatial deviations relative to mass displacements.",
+      "start": 724.42,
+      "end": 729.58
+    },
+    {
+      "text": "For different masses, how far did the spring move?",
+      "start": 729.66,
+      "end": 731.46
+    },
+    {
+      "text": "I then inferred something about the underlying process.",
+      "start": 732.4,
+      "end": 735.78
+    },
+    {
+      "text": "In the first case, I said, I know it's linear, but let me figure out what the actual linear equation is, what's the spring constant associated with it.",
+      "start": 736.72,
+      "end": 743.4
+    },
+    {
+      "text": "And based on that result, I got a piece of code I could use to predict new displacements.",
+      "start": 744.02,
+      "end": 749.1
+    },
+    {
+      "text": "So it's got all of those elements.",
+      "start": 749.92,
+      "end": 751.1
+    },
+    {
+      "text": "training data, inference engine, and then the ability to use that to make new predictions.",
+      "start": 751.1,
+      "end": 756.42
+    },
+    {
+      "text": "But that's a very simple kind of learning setting.",
+      "start": 757.76,
+      "end": 760.16
+    },
+    {
+      "text": "So the more common one is what I'm going to use as an example, which is when I give you a set of examples.",
+      "start": 760.32,
+      "end": 766.34
+    },
+    {
+      "text": "Those examples have some data associated with them, some features, and some labels.",
+      "start": 767.1,
+      "end": 771.36
+    },
+    {
+      "text": "For each example, I might say, this is a particular kind of thing.",
+      "start": 772.26,
+      "end": 775.32
+    },
+    {
+      "text": "This other one's another kind of thing.",
+      "start": 775.84,
+      "end": 777.38
+    },
+    {
+      "text": "And what I want to do is figure out how to do inference on labeling new things.",
+      "start": 777.86,
+      "end": 781.8
+    },
+    {
+      "text": "So it's not just what's the displacement of the masses, it's actually a label.",
+      "start": 781.92,
+      "end": 785.3
+    },
+    {
+      "text": "And I'm going to use one of my favorite examples.",
+      "start": 785.4,
+      "end": 787.2
+    },
+    {
+      "text": "I'm a big New England Patriots fan, if you're not, my apologies.",
+      "start": 787.5,
+      "end": 791.14
+    },
+    {
+      "text": "But I'm going to use football players.",
+      "start": 791.86,
+      "end": 793.04
+    },
+    {
+      "text": "So I'm going to show you in a second.",
+      "start": 793.14,
+      "end": 794.2
+    },
+    {
+      "text": "I'm going to give you a set of examples of football players.",
+      "start": 794.96,
+      "end": 797.14
+    },
+    {
+      "text": "The label is the position they play.",
+      "start": 797.72,
+      "end": 799.66
+    },
+    {
+      "text": "And the data, well, it could be lots of things.",
+      "start": 800.44,
+      "end": 802.06
+    },
+    {
+      "text": "We're going to use height and weight.",
+      "start": 802.12,
+      "end": 803.02
+    },
+    {
+      "text": "But what we want to do is then see if how would we come up with a way of characterizing the implicit pattern of how does weight and height predict the kind of position this player could play and then come up with an algorithm that will predict the position of new players.",
+      "start": 803.02,
+      "end": 818.0
+    },
+    {
+      "text": "We do the draft for next year.",
+      "start": 818.64,
+      "end": 819.84
+    },
+    {
+      "text": "Where do we want them to play?",
+      "start": 819.92,
+      "end": 820.82
+    },
+    {
+      "text": "That's the paradigm.",
+      "start": 822.52,
+      "end": 823.42
+    },
+    {
+      "text": "Set of observations, potentially label, potentially not.",
+      "start": 824.38,
+      "end": 827.68
+    },
+    {
+      "text": "Think about how do we do inference to find a model and then how do we use that model to make predictions.",
+      "start": 828.66,
+      "end": 833.3
+    },
+    {
+      "text": "What we're going to see, and we're going to see multiple examples today, is that that learning can be done in one of two very broad ways.",
+      "start": 834.58,
+      "end": 841.72
+    },
+    {
+      "text": "The first one's called supervised learning.",
+      "start": 842.58,
+      "end": 844.44
+    },
+    {
+      "text": "And in that case, for every new example I give you as part of the training data, I have a label on it.",
+      "start": 845.26,
+      "end": 851.24
+    },
+    {
+      "text": "I know the kind of thing it is.",
+      "start": 851.38,
+      "end": 852.94
+    },
+    {
+      "text": "And what I'm going to do is look for how do I find a rule that would predict the label associated with unseen input based on those examples.",
+      "start": 853.48,
+      "end": 861.0
+    },
+    {
+      "text": "It's supervised because I know what the labeling is.",
+      "start": 861.0,
+      "end": 863.8
+    },
+    {
+      "text": "Second kind, if this is supervised, the obvious other one is called unsupervised.",
+      "start": 864.86,
+      "end": 868.48
+    },
+    {
+      "text": "In that case, I'm just going to give you a bunch of examples.",
+      "start": 868.76,
+      "end": 871.14
+    },
+    {
+      "text": "But I don't know the labels associated with them.",
+      "start": 871.96,
+      "end": 874.42
+    },
+    {
+      "text": "I'm going to just try and find what are the natural ways to group those examples together into different models.",
+      "start": 874.5,
+      "end": 880.6
+    },
+    {
+      "text": "And in some cases, I may know how many models are there.",
+      "start": 881.48,
+      "end": 883.78
+    },
+    {
+      "text": "In some cases, I may want to just say, what's the best grouping I can find?",
+      "start": 884.02,
+      "end": 886.96
+    },
+    {
+      "text": "Okay.",
+      "start": 890.08,
+      "end": 890.44
+    },
+    {
+      "text": "What I'm going to do today is not a lot of code.",
+      "start": 890.44,
+      "end": 892.28
+    },
+    {
+      "text": "I was expecting cheers for that, John, but I didn't get them.",
+      "start": 893.04,
+      "end": 895.38
+    },
+    {
+      "text": "Not a lot of code.",
+      "start": 895.48,
+      "end": 896.16
+    },
+    {
+      "text": "What I'm going to do is show you basically the intuitions behind doing this learning.",
+      "start": 897.14,
+      "end": 900.9
+    },
+    {
+      "text": "And I'm going to start with my New England Patriots example.",
+      "start": 901.0,
+      "end": 903.16
+    },
+    {
+      "text": "So here are some data points about current Patriots players.",
+      "start": 903.34,
+      "end": 906.22
+    },
+    {
+      "text": "And I've got two kinds, sorry, positions.",
+      "start": 906.76,
+      "end": 908.74
+    },
+    {
+      "text": "I've got receivers and I have linemen.",
+      "start": 909.1,
+      "end": 911.24
+    },
+    {
+      "text": "And each one is just labeled by the name, the height, in inches and the weight in pounds,",
+      "start": 912.12,
+      "end": 916.18
+    },
+    {
+      "text": "five of each.",
+      "start": 917.7,
+      "end": 918.22
+    },
+    {
+      "text": "If I plot those on a two -dimensional plot, this is what I get.",
+      "start": 920.45,
+      "end": 924.95
+    },
+    {
+      "text": "OK, no big deal.",
+      "start": 925.95,
+      "end": 927.21
+    },
+    {
+      "text": "What am I trying to do?",
+      "start": 928.87,
+      "end": 929.97
+    },
+    {
+      "text": "I'm trying to learn are there characteristics that distinguish the two classes from one another?",
+      "start": 930.73,
+      "end": 935.49
+    },
+    {
+      "text": "And in the unlabeled case, all I have are just a set of examples.",
+      "start": 935.95,
+      "end": 939.21
+    },
+    {
+      "text": "So what I want to do is decide what makes two players similar?",
+      "start": 939.97,
+      "end": 944.17
+    },
+    {
+      "text": "With the goal of seeing, can I separate this distribution into two or more natural groups?",
+      "start": 944.85,
+      "end": 950.87
+    },
+    {
+      "text": "Similar is a distance measure.",
+      "start": 952.23,
+      "end": 953.67
+    },
+    {
+      "text": "It says, how do I take two examples with values or features associated and decide how far apart are they?",
+      "start": 954.37,
+      "end": 958.81
+    },
+    {
+      "text": "And in the unlabeled case, the simple way to do it is to say, if I know that there are at least k groups there.",
+      "start": 959.61,
+      "end": 966.57
+    },
+    {
+      "text": "In this case, I'm going to tell you there are two different groups there.",
+      "start": 966.87,
+      "end": 969.13
+    },
+    {
+      "text": "How could I decide how best to cluster things together, so that all the examples in one group are close to each other, all the examples in the other group are close to each other, and they're reasonably far apart.",
+      "start": 969.77,
+      "end": 980.39
+    },
+    {
+      "text": "There are many ways to do it.",
+      "start": 981.89,
+      "end": 983.17
+    },
+    {
+      "text": "I'm going to show you one.",
+      "start": 983.63,
+      "end": 984.53
+    },
+    {
+      "text": "It's a very standard way, and it works basically as follows.",
+      "start": 985.23,
+      "end": 988.45
+    },
+    {
+      "text": "If all I know is that there are two groups there, I'm going to start by just picking two examples as my exemplars.",
+      "start": 989.55,
+      "end": 996.33
+    },
+    {
+      "text": "Pick them at random.",
+      "start": 997.33,
+      "end": 998.15
+    },
+    {
+      "text": "Actually, at random, it's not great.",
+      "start": 998.27,
+      "end": 999.27
+    },
+    {
+      "text": "I don't want to pick too close to each other.",
+      "start": 999.35,
+      "end": 1000.69
+    },
+    {
+      "text": "I'm going to try and pick them far apart.",
+      "start": 1000.77,
+      "end": 1001.93
+    },
+    {
+      "text": "But I picked two examples as my exemplars.",
+      "start": 1001.93,
+      "end": 1004.35
+    },
+    {
+      "text": "And for all the other examples in the training data, I say which one is it closest to?",
+      "start": 1005.15,
+      "end": 1010.03
+    },
+    {
+      "text": "What I'm going to try and do is create clusters with the property that the distances between all of the examples in that cluster are small.",
+      "start": 1010.77,
+      "end": 1017.43
+    },
+    {
+      "text": "The average distance is small.",
+      "start": 1017.83,
+      "end": 1019.27
+    },
+    {
+      "text": "And see if I can find clusters that gets the average distance for both clusters as small as possible.",
+      "start": 1019.93,
+      "end": 1024.17
+    },
+    {
+      "text": "This algorithm works by picking two examples, clustering all the other examples by simply saying, put it in the group to which it's closest to that example.",
+      "start": 1025.15,
+      "end": 1034.45
+    },
+    {
+      "text": "Once I've got those clusters, I'm going to find the median element of that group.",
+      "start": 1035.41,
+      "end": 1039.73
+    },
+    {
+      "text": "Not mean but median.",
+      "start": 1040.05,
+      "end": 1041.13
+    },
+    {
+      "text": "What's the one closest to the center?",
+      "start": 1041.27,
+      "end": 1043.21
+    },
+    {
+      "text": "And treat those as my exemplars and repeat the process.",
+      "start": 1043.85,
+      "end": 1047.61
+    },
+    {
+      "text": "And I'll just do it either some number of times or until I don't get any change in the process.",
+      "start": 1048.25,
+      "end": 1052.83
+    },
+    {
+      "text": "So it's clustering based on distance.",
+      "start": 1053.47,
+      "end": 1055.33
+    },
+    {
+      "text": "And we'll come back to distance in a second.",
+      "start": 1055.43,
+      "end": 1056.95
+    },
+    {
+      "text": "So here's what would happen with my football players.",
+      "start": 1058.53,
+      "end": 1060.51
+    },
+    {
+      "text": "If I just did this based on weight, there's the natural dividing line.",
+      "start": 1060.63,
+      "end": 1065.27
+    },
+    {
+      "text": "And it kind of makes sense, right?",
+      "start": 1065.37,
+      "end": 1067.19
+    },
+    {
+      "text": "These three are obviously clustered.",
+      "start": 1067.41,
+      "end": 1068.95
+    },
+    {
+      "text": "And again, it's just on this axis.",
+      "start": 1069.27,
+      "end": 1070.47
+    },
+    {
+      "text": "They're all down here.",
+      "start": 1070.61,
+      "end": 1071.43
+    },
+    {
+      "text": "These seven are at a different place.",
+      "start": 1071.95,
+      "end": 1073.47
+    },
+    {
+      "text": "There's a natural dividing line there.",
+      "start": 1073.55,
+      "end": 1075.17
+    },
+    {
+      "text": "If I were to do it based on height, not as clean.",
+      "start": 1076.13,
+      "end": 1080.61
+    },
+    {
+      "text": "This is what my algorithm came up with as the best dividing line here, meaning that these four, again, just based on this axis, are close together.",
+      "start": 1081.53,
+      "end": 1089.81
+    },
+    {
+      "text": "These six are close together.",
+      "start": 1090.53,
+      "end": 1091.99
+    },
+    {
+      "text": "But it's not nearly as clean.",
+      "start": 1092.11,
+      "end": 1093.33
+    },
+    {
+      "text": "And that's part of the issue we'll look at is, how do I find the best clusters?",
+      "start": 1094.29,
+      "end": 1097.05
+    },
+    {
+      "text": "If I use both height and weight, I get that, which is actually kind of nice, right?",
+      "start": 1098.21,
+      "end": 1105.35
+    },
+    {
+      "text": "Those three cluster together, they're near each other in terms of just distance in the plane.",
+      "start": 1105.59,
+      "end": 1110.33
+    },
+    {
+      "text": "Those seven are near each other.",
+      "start": 1110.85,
+      "end": 1112.67
+    },
+    {
+      "text": "There's a nice natural dividing line through here.",
+      "start": 1112.67,
+      "end": 1115.67
+    },
+    {
+      "text": "And in fact, that gives me a classifier.",
+      "start": 1116.47,
+      "end": 1119.03
+    },
+    {
+      "text": "This line is the equidistant line between the centers of those two clusters, meaning any point along this line is the same distance to the center of that group as it is to that group.",
+      "start": 1120.15,
+      "end": 1130.59
+    },
+    {
+      "text": "And so any new example, if it's above the line, I would say it gets that label.",
+      "start": 1131.41,
+      "end": 1134.75
+    },
+    {
+      "text": "If it's below the line, it gets that label.",
+      "start": 1134.83,
+      "end": 1136.73
+    },
+    {
+      "text": "In a second, we'll come back to look at how do we measure the distances.",
+      "start": 1138.15,
+      "end": 1140.95
+    },
+    {
+      "text": "But the idea here is pretty simple.",
+      "start": 1140.95,
+      "end": 1142.71
+    },
+    {
+      "text": "I want to find groupings near each other and far apart from the other group.",
+      "start": 1142.81,
+      "end": 1146.69
+    },
+    {
+      "text": "Now, suppose I actually knew the labels on these players.",
+      "start": 1149.07,
+      "end": 1153.55
+    },
+    {
+      "text": "I shouldn't call them objects, they're people, these players.",
+      "start": 1153.71,
+      "end": 1155.63
+    },
+    {
+      "text": "These are the receivers, those are the linemen.",
+      "start": 1156.63,
+      "end": 1160.37
+    },
+    {
+      "text": "And for those of you who are football fans, you can figure out right.",
+      "start": 1161.03,
+      "end": 1163.57
+    },
+    {
+      "text": "Those are the two tight ends, they're much bigger.",
+      "start": 1163.71,
+      "end": 1165.35
+    },
+    {
+      "text": "I think that's Bennett and that's Gronk if you're really a big Patriots fan.",
+      "start": 1166.15,
+      "end": 1169.29
+    },
+    {
+      "text": "But those are tight ends, those are wide receivers.",
+      "start": 1169.33,
+      "end": 1171.23
+    },
+    {
+      "text": "And it's going to come back in a second.",
+      "start": 1171.23,
+      "end": 1172.41
+    },
+    {
+      "text": "But there are the labels.",
+      "start": 1172.45,
+      "end": 1173.31
+    },
+    {
+      "text": "Now what I want to do is say, if I could take advantage of knowing the labels, how would I divide these groups up?",
+      "start": 1174.25,
+      "end": 1179.79
+    },
+    {
+      "text": "And that's kind of easy to see.",
+      "start": 1180.15,
+      "end": 1181.51
+    },
+    {
+      "text": "Basic idea in this case is, if I've got labeled groups in that feature space, what I want to do is find a subsurface that naturally divides that space.",
+      "start": 1182.69,
+      "end": 1192.05
+    },
+    {
+      "text": "Now subsurface is a fancy word.",
+      "start": 1192.19,
+      "end": 1193.67
+    },
+    {
+      "text": "It says, in the two -dimensional case, I don't want to know what's the best line.",
+      "start": 1193.81,
+      "end": 1197.31
+    },
+    {
+      "text": "If I can find a single line that separates all the examples with one label from all the examples of the second label.",
+      "start": 1198.13,
+      "end": 1203.85
+    },
+    {
+      "text": "We'll see that if the examples are well separated, this is easy to do, and it's great.",
+      "start": 1204.85,
+      "end": 1209.05
+    },
+    {
+      "text": "But in some cases, it's going to be more complicated, because some of the examples may be very close to one another.",
+      "start": 1209.85,
+      "end": 1215.23
+    },
+    {
+      "text": "And that's going to raise a problem that you saw last lecture.",
+      "start": 1215.83,
+      "end": 1218.37
+    },
+    {
+      "text": "I want to avoid overfitting.",
+      "start": 1218.91,
+      "end": 1220.73
+    },
+    {
+      "text": "I don't want to create a really complicated surface to separate things.",
+      "start": 1220.85,
+      "end": 1224.29
+    },
+    {
+      "text": "And so we may have to tolerate a few incorrectly labeled things if we can't pull it out.",
+      "start": 1224.75,
+      "end": 1229.25
+    },
+    {
+      "text": "And as you already figured out, in this case, with the labeled data, there's the best fitting line right there.",
+      "start": 1230.65,
+      "end": 1235.35
+    },
+    {
+      "text": "Anybody over 280 pounds is going to be a great lineman.",
+      "start": 1236.35,
+      "end": 1239.91
+    },
+    {
+      "text": "Anybody under 280 pounds is more likely to be a receiver.",
+      "start": 1240.13,
+      "end": 1243.17
+    },
+    {
+      "text": "OK, so I've got two different ways of trying to think about doing this labeling.",
+      "start": 1245.53,
+      "end": 1248.63
+    },
+    {
+      "text": "I'm going to come back to both of them in a second.",
+      "start": 1248.67,
+      "end": 1250.37
+    },
+    {
+      "text": "Now, suppose I add in some new data.",
+      "start": 1251.97,
+      "end": 1254.19
+    },
+    {
+      "text": "I want to label new instances.",
+      "start": 1255.11,
+      "end": 1256.87
+    },
+    {
+      "text": "Now these are actually players of a different position.",
+      "start": 1258.03,
+      "end": 1260.03
+    },
+    {
+      "text": "These are running backs.",
+      "start": 1260.13,
+      "end": 1260.91
+    },
+    {
+      "text": "But I say all I know about is receivers and linemen.",
+      "start": 1261.17,
+      "end": 1263.97
+    },
+    {
+      "text": "I get these two new data points.",
+      "start": 1264.47,
+      "end": 1266.27
+    },
+    {
+      "text": "I'd like to know, are they more likely to be a receiver or a lineman?",
+      "start": 1266.51,
+      "end": 1270.23
+    },
+    {
+      "text": "And there's the data for these two gentlemen.",
+      "start": 1271.09,
+      "end": 1272.87
+    },
+    {
+      "text": "So if I go back to now plotting them, oh, you notice one of the issues.",
+      "start": 1273.81,
+      "end": 1278.97
+    },
+    {
+      "text": "So there are my linemen.",
+      "start": 1279.11,
+      "end": 1280.17
+    },
+    {
+      "text": "The red ones are my receivers.",
+      "start": 1280.27,
+      "end": 1281.93
+    },
+    {
+      "text": "Whereas the two black dots are the two running backs.",
+      "start": 1281.93,
+      "end": 1285.23
+    },
+    {
+      "text": "Notice right here, it's going to be really hard to separate those two examples from one another.",
+      "start": 1286.21,
+      "end": 1292.61
+    },
+    {
+      "text": "They are so close to each other.",
+      "start": 1292.63,
+      "end": 1293.93
+    },
+    {
+      "text": "And that's going to be one of the things we have to trade off.",
+      "start": 1294.03,
+      "end": 1295.77
+    },
+    {
+      "text": "But if I think about using what I learned as a classifier with unlabeled data, there were my two clusters.",
+      "start": 1296.75,
+      "end": 1305.01
+    },
+    {
+      "text": "And now you see, oh, I've got an interesting example.",
+      "start": 1305.99,
+      "end": 1308.21
+    },
+    {
+      "text": "This new example, I would say, is clearly more like a receiver than a lineman.",
+      "start": 1308.21,
+      "end": 1313.25
+    },
+    {
+      "text": "But that one there, unclear.",
+      "start": 1313.99,
+      "end": 1316.59
+    },
+    {
+      "text": "Almost exactly lies along that dividing line between those two clusters.",
+      "start": 1317.53,
+      "end": 1321.19
+    },
+    {
+      "text": "And that would either say, I want to rethink the clustering, or I want to say, you know what?",
+      "start": 1322.19,
+      "end": 1325.99
+    },
+    {
+      "text": "As I know, maybe there aren't two clusters here, maybe there are three.",
+      "start": 1326.53,
+      "end": 1329.95
+    },
+    {
+      "text": "And I want to classify them a little differently.",
+      "start": 1330.41,
+      "end": 1332.25
+    },
+    {
+      "text": "So I'll come back to that.",
+      "start": 1333.11,
+      "end": 1333.97
+    },
+    {
+      "text": "On the other hand, if I'd used the labeled data, there was my dividing line.",
+      "start": 1335.11,
+      "end": 1339.71
+    },
+    {
+      "text": "This is really easy.",
+      "start": 1340.29,
+      "end": 1341.19
+    },
+    {
+      "text": "Both of those new examples are clearly below the dividing line.",
+      "start": 1341.91,
+      "end": 1345.21
+    },
+    {
+      "text": "They are clearly examples that I would categorize as being more like receivers than they are like linemen.",
+      "start": 1345.31,
+      "end": 1350.77
+    },
+    {
+      "text": "And I know it's a football example.",
+      "start": 1352.25,
+      "end": 1353.73
+    },
+    {
+      "text": "If you don't like football, pick another example.",
+      "start": 1353.85,
+      "end": 1355.57
+    },
+    {
+      "text": "But you get the sense of why I can use the data in the labeled case in the unlabeled case to come up with different ways of building the clusters.",
+      "start": 1355.89,
+      "end": 1363.45
+    },
+    {
+      "text": "So what we're going to do over the next two and a half lectures is look at how can we write code to learn that way of separating things out.",
+      "start": 1365.71,
+      "end": 1373.69
+    },
+    {
+      "text": "We're going to learn models based on unlabeled data.",
+      "start": 1374.47,
+      "end": 1376.59
+    },
+    {
+      "text": "That's the case where I don't know what the labels are by simply trying to find ways to cluster things together nearby and then use the clusters to assign labels to new data.",
+      "start": 1377.41,
+      "end": 1386.25
+    },
+    {
+      "text": "And we're going to learn models by looking at labeled data and seeing how do we best come up with a way of separating with a line or a plane or a collection of lines, examples from one group, from examples of the other group.",
+      "start": 1386.87,
+      "end": 1399.51
+    },
+    {
+      "text": "With the acknowledgement that we want to avoid overfitting, we don't want to create a really complicated system.",
+      "start": 1400.17,
+      "end": 1405.51
+    },
+    {
+      "text": "And as a consequence, we're going to have to make some trade -offs between what we call false positives and false negatives.",
+      "start": 1405.63,
+      "end": 1411.23
+    },
+    {
+      "text": "But the resulting classifier can then label any new data by just deciding where you are with respect to that separating line.",
+      "start": 1412.01,
+      "end": 1417.61
+    },
+    {
+      "text": "So, here's what you're going to see over the next two and a half lectures.",
+      "start": 1419.97,
+      "end": 1423.45
+    },
+    {
+      "text": "Every machine learning method has five essential components.",
+      "start": 1424.53,
+      "end": 1428.37
+    },
+    {
+      "text": "We need to decide what's the training data and how are we going to evaluate the success of that system.",
+      "start": 1429.21,
+      "end": 1433.95
+    },
+    {
+      "text": "I've already seen some examples of that.",
+      "start": 1434.51,
+      "end": 1435.95
+    },
+    {
+      "text": "We need to decide how are we going to represent each instance that we're giving it.",
+      "start": 1436.47,
+      "end": 1441.59
+    },
+    {
+      "text": "I happen to choose height and weight for football players, but I might have been better off to pick average speed or, I don't know, arm length, something else.",
+      "start": 1442.33,
+      "end": 1450.07
+    },
+    {
+      "text": "How do I figure out what are the right features?",
+      "start": 1450.17,
+      "end": 1451.81
+    },
+    {
+      "text": "And associated with that, how do I measure distances between those features?",
+      "start": 1452.57,
+      "end": 1457.15
+    },
+    {
+      "text": "How do I decide what's close and what's not close?",
+      "start": 1457.29,
+      "end": 1459.35
+    },
+    {
+      "text": "Maybe it should be different in terms of weight versus height, for example.",
+      "start": 1460.11,
+      "end": 1463.09
+    },
+    {
+      "text": "I need to make that decision.",
+      "start": 1463.27,
+      "end": 1464.27
+    },
+    {
+      "text": "And those are the two things we're going to show you examples of today, how to go through that.",
+      "start": 1465.05,
+      "end": 1468.35
+    },
+    {
+      "text": "Starting next week, Professor Gutteig is going to show you how you take those and actually start building more detailed versions of measuring clustering, measuring similarities, to find an objective function that you want to minimize to decide what is the best cluster to use and then what is the best optimization method you want to use to learn that",
+      "start": 1470.05,
+      "end": 1488.19
+    },
+    {
+      "text": "model.",
+      "start": 1488.19,
+      "end": 1488.43
+    },
+    {
+      "text": "So let's start talking about features.",
+      "start": 1490.09,
+      "end": 1491.75
+    },
+    {
+      "text": "I've got a set of examples labeled or not.",
+      "start": 1493.91,
+      "end": 1496.19
+    },
+    {
+      "text": "I need to decide what is it about those examples that's useful to use when I want to decide what's close to another thing or not.",
+      "start": 1496.89,
+      "end": 1503.83
+    },
+    {
+      "text": "And one of the problems is if it was really easy, it would be really easy.",
+      "start": 1504.99,
+      "end": 1508.83
+    },
+    {
+      "text": "Features don't always capture what you want.",
+      "start": 1509.73,
+      "end": 1511.67
+    },
+    {
+      "text": "I'm going to belabor that football analogy.",
+      "start": 1512.37,
+      "end": 1514.33
+    },
+    {
+      "text": "But why did I pick height and weight?",
+      "start": 1514.45,
+      "end": 1515.75
+    },
+    {
+      "text": "Because it was easy to find.",
+      "start": 1515.95,
+      "end": 1517.09
+    },
+    {
+      "text": "But what is, if you work for the New England Patriots, what is the thing that you really look for when you're asking what's the right feature?",
+      "start": 1517.53,
+      "end": 1523.53
+    },
+    {
+      "text": "It's probably some other combination thing.",
+      "start": 1523.67,
+      "end": 1525.55
+    },
+    {
+      "text": "So you, as a designer, have to say, what are the features I want to use?",
+      "start": 1525.65,
+      "end": 1528.95
+    },
+    {
+      "text": "A quote, by the way, is from one of the great statisticians of the 20th century, which I think captures it well.",
+      "start": 1530.09,
+      "end": 1534.45
+    },
+    {
+      "text": "So feature engineering, as you as a programmer, comes down to deciding both what are the features I want to measure in that vector that I'm going to put together, and how do I decide relative ways to weight it?",
+      "start": 1536.25,
+      "end": 1547.69
+    },
+    {
+      "text": "So John and Anna and I could have made our chore this wrong term, John, our job this term really easy.",
+      "start": 1549.25,
+      "end": 1556.65
+    },
+    {
+      "text": "If we had sat down at the beginning of the term and said, you know, we've taught this course many times, Sometimes we've got data from, I don't know, John thousands of students, probably over this time.",
+      "start": 1557.51,
+      "end": 1564.95
+    },
+    {
+      "text": "Let's just build a little learning algorithm.",
+      "start": 1565.61,
+      "end": 1567.53
+    },
+    {
+      "text": "It takes a set of data and predicts your final grade.",
+      "start": 1567.67,
+      "end": 1570.15
+    },
+    {
+      "text": "You don't have to come to class.",
+      "start": 1571.15,
+      "end": 1572.29
+    },
+    {
+      "text": "You don't have to go through all the problems, that's, we'll just predict your final grade.",
+      "start": 1572.47,
+      "end": 1575.31
+    },
+    {
+      "text": "Wouldn't that be nice?",
+      "start": 1575.43,
+      "end": 1575.99
+    },
+    {
+      "text": "Make our job a little easier and you may or may not like that idea.",
+      "start": 1576.11,
+      "end": 1579.61
+    },
+    {
+      "text": "But I could think about predicting that grade.",
+      "start": 1580.67,
+      "end": 1582.69
+    },
+    {
+      "text": "Now, why am I telling you this example?",
+      "start": 1583.17,
+      "end": 1584.47
+    },
+    {
+      "text": "I was trying to see if I could get a few smiles.",
+      "start": 1584.55,
+      "end": 1586.09
+    },
+    {
+      "text": "I saw a couple of them there.",
+      "start": 1586.23,
+      "end": 1587.25
+    },
+    {
+      "text": "But think about the features.",
+      "start": 1588.49,
+      "end": 1589.69
+    },
+    {
+      "text": "years.",
+      "start": 1589.69,
+      "end": 1589.79
+    },
+    {
+      "text": "What would I measure?",
+      "start": 1590.47,
+      "end": 1591.33
+    },
+    {
+      "text": "Actually, I'll put this on John because it's his idea.",
+      "start": 1592.17,
+      "end": 1594.09
+    },
+    {
+      "text": "What would he measure?",
+      "start": 1594.19,
+      "end": 1594.95
+    },
+    {
+      "text": "Well, GPA is probably not a bad predictor performance.",
+      "start": 1595.81,
+      "end": 1600.39
+    },
+    {
+      "text": "You do well in other classes, you're likely to do well in this class.",
+      "start": 1600.93,
+      "end": 1603.95
+    },
+    {
+      "text": "I'm going to use this one very carefully.",
+      "start": 1604.79,
+      "end": 1606.75
+    },
+    {
+      "text": "Prior programming experience is at least a predictor, but it is not a perfect predictor.",
+      "start": 1607.03,
+      "end": 1613.09
+    },
+    {
+      "text": "Those of you who haven't programmed before in this class, you can still do really well in this class.",
+      "start": 1613.91,
+      "end": 1617.23
+    },
+    {
+      "text": "But it's an indication that you've seen in other programming languages.",
+      "start": 1617.25,
+      "end": 1620.05
+    },
+    {
+      "text": "On the other hand, I don't believe in astrology.",
+      "start": 1621.17,
+      "end": 1623.09
+    },
+    {
+      "text": "So I don't think the month in which you're born, the astrological sign under which you were born, it has probably anything to do with how well you'd program.",
+      "start": 1624.17,
+      "end": 1631.57
+    },
+    {
+      "text": "I doubt that iColor has anything to do with how well you'd program.",
+      "start": 1632.29,
+      "end": 1635.27
+    },
+    {
+      "text": "You get the idea.",
+      "start": 1635.45,
+      "end": 1636.01
+    },
+    {
+      "text": "Some features matter, others don't.",
+      "start": 1636.21,
+      "end": 1638.27
+    },
+    {
+      "text": "Now, I could just throw all the features in and hope that the machine learning algorithm sorts out those it wants to keep from those it doesn't.",
+      "start": 1639.63,
+      "end": 1646.81
+    },
+    {
+      "text": "But I remind you that idea of overfitting.",
+      "start": 1647.53,
+      "end": 1649.87
+    },
+    {
+      "text": "If I do that, there is the danger that it will find some correlation between birth month, eye color, and GPA.",
+      "start": 1650.51,
+      "end": 1657.69
+    },
+    {
+      "text": "And that's going to lead to a conclusion that we really don't like.",
+      "start": 1658.89,
+      "end": 1661.85
+    },
+    {
+      "text": "By the way, in case you're worried, I can assure you that Stouche -Millen, the Dean of Admissions Department, does not use machine learning to pick you.",
+      "start": 1663.05,
+      "end": 1669.93
+    },
+    {
+      "text": "He actually looks at a whole bunch of things because does, it's not easy to replace him with a machine yet.",
+      "start": 1670.49,
+      "end": 1675.31
+    },
+    {
+      "text": "So what this says is we need to think about how do we pick the features.",
+      "start": 1677.03,
+      "end": 1681.01
+    },
+    {
+      "text": "And mostly what we're trying to do is to maximize something called the signal -to -noise ratio.",
+      "start": 1681.19,
+      "end": 1685.67
+    },
+    {
+      "text": "Maximize those features that carry the most information and remove the ones that don't.",
+      "start": 1686.35,
+      "end": 1690.71
+    },
+    {
+      "text": "So I want to show you an example of how you might think about this.",
+      "start": 1692.25,
+      "end": 1695.35
+    },
+    {
+      "text": "I want to label reptiles.",
+      "start": 1697.09,
+      "end": 1699.51
+    },
+    {
+      "text": "I want to come up with a way of labeling animals as are they a reptile or not.",
+      "start": 1699.51,
+      "end": 1703.91
+    },
+    {
+      "text": "And I give you a single example.",
+      "start": 1704.79,
+      "end": 1706.27
+    },
+    {
+      "text": "Well, with a single example, you can't really do much, but from this example, I know that a cobra, it lays eggs, it has scales, it's poisonous, it's cold -blooded, it has no legs, and it's a reptile.",
+      "start": 1706.43,
+      "end": 1717.11
+    },
+    {
+      "text": "So I could say my model of a reptile is, well, I'm not certain, I don't have enough data yet, but if I give you a second example, and it also happens to be egg laying, have scales, poisonous, cold -blooded node legs, there's my model, right?",
+      "start": 1717.21,
+      "end": 1730.93
+    },
+    {
+      "text": "Perfectly reasonable model, whether I design it or a machine learning algorithm would do it, says if all of these are true, label it as a reptile, OK?",
+      "start": 1731.71,
+      "end": 1740.39
+    },
+    {
+      "text": "And now I give you a boa constrictor.",
+      "start": 1741.99,
+      "end": 1743.91
+    },
+    {
+      "text": "Ah, it's a reptile, but it doesn't fit the model.",
+      "start": 1745.39,
+      "end": 1750.19
+    },
+    {
+      "text": "And in particular, it's not egg laying, and it's not poisonous.",
+      "start": 1750.95,
+      "end": 1755.47
+    },
+    {
+      "text": "So I've got to refine the model, or the algorithm's got to refine the model.",
+      "start": 1756.67,
+      "end": 1760.01
+    },
+    {
+      "text": "And this, I want to remind you, is looking at the features.",
+      "start": 1760.09,
+      "end": 1761.83
+    },
+    {
+      "text": "So I started out with five features.",
+      "start": 1761.93,
+      "end": 1763.37
+    },
+    {
+      "text": "This doesn't fit.",
+      "start": 1763.79,
+      "end": 1764.69
+    },
+    {
+      "text": "So probably what I should do is reduce it.",
+      "start": 1765.55,
+      "end": 1767.81
+    },
+    {
+      "text": "I'm going to look at scales, I'm going to look at cold blooded, I'm going to look at legs.",
+      "start": 1768.65,
+      "end": 1771.85
+    },
+    {
+      "text": "That captures all three examples.",
+      "start": 1772.71,
+      "end": 1774.31
+    },
+    {
+      "text": "Again, if you think about this in terms of clustering, all three of them would fit with that.",
+      "start": 1774.49,
+      "end": 1778.11
+    },
+    {
+      "text": "OK, now I give you another example.",
+      "start": 1779.49,
+      "end": 1781.27
+    },
+    {
+      "text": "Chicken.",
+      "start": 1782.59,
+      "end": 1782.85
+    },
+    {
+      "text": "I don't think it's a reptile.",
+      "start": 1783.91,
+      "end": 1784.95
+    },
+    {
+      "text": "In fact, I'm pretty sure it's not a reptile.",
+      "start": 1786.11,
+      "end": 1787.65
+    },
+    {
+      "text": "And it nicely still fits this model.",
+      "start": 1788.45,
+      "end": 1791.53
+    },
+    {
+      "text": "Because while it has scales, which you may or not realize, it's not cold -blooded and it has legs.",
+      "start": 1793.13,
+      "end": 1797.95
+    },
+    {
+      "text": "So it is a negative example that reinforces the model.",
+      "start": 1798.35,
+      "end": 1801.27
+    },
+    {
+      "text": "Sounds good?",
+      "start": 1802.27,
+      "end": 1802.79
+    },
+    {
+      "text": "And now I give you an alligator.",
+      "start": 1804.91,
+      "end": 1805.91
+    },
+    {
+      "text": "It's a reptile, you know, fudge, right?",
+      "start": 1807.41,
+      "end": 1811.03
+    },
+    {
+      "text": "It doesn't satisfy the model.",
+      "start": 1811.41,
+      "end": 1813.49
+    },
+    {
+      "text": "Because, well, it does have scales, and it is cold -blooded.",
+      "start": 1814.77,
+      "end": 1818.35
+    },
+    {
+      "text": "It has legs.",
+      "start": 1819.05,
+      "end": 1819.73
+    },
+    {
+      "text": "I'm almost done with the example, but you see the point.",
+      "start": 1821.19,
+      "end": 1823.17
+    },
+    {
+      "text": "Again, I've got to think about how do I refine this?",
+      "start": 1823.27,
+      "end": 1825.47
+    },
+    {
+      "text": "And I could by saying, all right, let's make it a little more complicated.",
+      "start": 1825.59,
+      "end": 1829.69
+    },
+    {
+      "text": "Has scales, cold -blooded, zero or four legs?",
+      "start": 1830.17,
+      "end": 1832.47
+    },
+    {
+      "text": "I'm going to say it's a reptile.",
+      "start": 1832.89,
+      "end": 1834.05
+    },
+    {
+      "text": "Now, I'll give you the dart frog, not a reptile, it's an amphibian, and that's nice because it still satisfies it.",
+      "start": 1834.05,
+      "end": 1842.96
+    },
+    {
+      "text": "So it's an example outside of the cluster that says, no scales, not cold -blooded, but happens to have four legs, it's not a reptile, that's good.",
+      "start": 1843.0,
+      "end": 1852.52
+    },
+    {
+      "text": "And then I give you, I have to get Python, right, I mean there has to be a Python in here.",
+      "start": 1853.68,
+      "end": 1858.04
+    },
+    {
+      "text": "Oh, come on, at least groan at me when I say that, there has to be a Python here, and I give you that in a salmon.",
+      "start": 1858.94,
+      "end": 1864.04
+    },
+    {
+      "text": "And now I am in trouble because look at scales, look at cold -blooded, look at legs.",
+      "start": 1865.0,
+      "end": 1873.56
+    },
+    {
+      "text": "I can't separate them.",
+      "start": 1874.7,
+      "end": 1875.6
+    },
+    {
+      "text": "On those features, there's no way to come up with a way that will correctly say that the Python is a reptile and the salmon is not.",
+      "start": 1876.54,
+      "end": 1883.64
+    },
+    {
+      "text": "And so there's no easy way to add in that rule.",
+      "start": 1884.76,
+      "end": 1887.6
+    },
+    {
+      "text": "And probably my best thing is to simply go back to just two features, scales and cold -blooded.",
+      "start": 1888.14,
+      "end": 1893.34
+    },
+    {
+      "text": "And basically say, if something has scales and it's cold blooded, I'm going to call it a reptile.",
+      "start": 1894.12,
+      "end": 1898.1
+    },
+    {
+      "text": "If it doesn't have both of those, I'm going to say it's not a reptile.",
+      "start": 1898.74,
+      "end": 1901.36
+    },
+    {
+      "text": "It won't be perfect.",
+      "start": 1902.04,
+      "end": 1903.16
+    },
+    {
+      "text": "It's going to incorrectly label the salmon.",
+      "start": 1903.72,
+      "end": 1905.66
+    },
+    {
+      "text": "But I've made a design choice here that's important.",
+      "start": 1905.78,
+      "end": 1908.42
+    },
+    {
+      "text": "And the design choice is that I will have no false negatives.",
+      "start": 1909.16,
+      "end": 1913.28
+    },
+    {
+      "text": "What that means is there's not going to be any instance of something that's not a reptile that I'm going to call a reptile.",
+      "start": 1914.26,
+      "end": 1920.24
+    },
+    {
+      "text": "I may have some false positives.",
+      "start": 1921.02,
+      "end": 1923.54
+    },
+    {
+      "text": "So I did the wrong way.",
+      "start": 1924.22,
+      "end": 1925.22
+    },
+    {
+      "text": "False negative says everything that's not a reptile, I'm going to say, I'm going to categorize that direction.",
+      "start": 1925.32,
+      "end": 1929.9
+    },
+    {
+      "text": "I may have some false positives in that I may have a few things that I will incorrectly label as a reptile.",
+      "start": 1929.98,
+      "end": 1934.88
+    },
+    {
+      "text": "And in particular, oops, sorry, salmon is going to be an instance of that.",
+      "start": 1935.68,
+      "end": 1938.54
+    },
+    {
+      "text": "This trade off of false positives and false negatives is something that we worry about as we think about it, because there's no perfect way, in many cases, separate out of the data.",
+      "start": 1939.32,
+      "end": 1947.54
+    },
+    {
+      "text": "And if you think back to my example of the New England Patriots, that running back in that wide receiver were so close together in height and weight, there was no way I'm going to be able to separate them apart.",
+      "start": 1948.48,
+      "end": 1957.72
+    },
+    {
+      "text": "And I just have to be willing to decide how many false positive or false negatives do I want to tolerate.",
+      "start": 1958.02,
+      "end": 1963.04
+    },
+    {
+      "text": "Once I've figured out what features to use, which is good, then I have to decide about distance.",
+      "start": 1965.28,
+      "end": 1971.32
+    },
+    {
+      "text": "How do I compare two feature vectors?",
+      "start": 1972.04,
+      "end": 1973.78
+    },
+    {
+      "text": "I'm going to say vector because there'd be multiple dimensions to it.",
+      "start": 1973.9,
+      "end": 1976.06
+    },
+    {
+      "text": "How do I decide how to compare them?",
+      "start": 1976.44,
+      "end": 1978.14
+    },
+    {
+      "text": "Because I want to use the distances to figure out either how to group things together or how to find a dividing line that separates things apart.",
+      "start": 1978.14,
+      "end": 1985.04
+    },
+    {
+      "text": "So one of the things I have to decide is which features.",
+      "start": 1985.9,
+      "end": 1988.26
+    },
+    {
+      "text": "I also have to decide the distance.",
+      "start": 1989.3,
+      "end": 1990.78
+    },
+    {
+      "text": "And finally, I may want to decide how to weigh relative importance of different dimensions in the feature vector.",
+      "start": 1990.96,
+      "end": 1997.34
+    },
+    {
+      "text": "Some may be more valuable than others in making that decision.",
+      "start": 1997.92,
+      "end": 2000.54
+    },
+    {
+      "text": "And I want to show you an example of that.",
+      "start": 2001.2,
+      "end": 2002.6
+    },
+    {
+      "text": "So let's go back to my animals.",
+      "start": 2004.18,
+      "end": 2005.48
+    },
+    {
+      "text": "I've got, I started off with a feature vector that actually had five dimensions to it.",
+      "start": 2007.02,
+      "end": 2011.32
+    },
+    {
+      "text": "It was what, egg laying, cold -blooded, house scales.",
+      "start": 2011.36,
+      "end": 2015.5
+    },
+    {
+      "text": "I forget what the other one was, a number of legs.",
+      "start": 2016.36,
+      "end": 2018.38
+    },
+    {
+      "text": "So one of the ways I could think about this is saying I've got four binary features and one integer feature associated with each animal.",
+      "start": 2019.5,
+      "end": 2027.84
+    },
+    {
+      "text": "And one way to learn to separate out reptiles from non -reptiles is to measure the distance between pairs of examples, and use that distance to decide what's near each other and what's not.",
+      "start": 2028.74,
+      "end": 2039.28
+    },
+    {
+      "text": "And as we've said before, it'd either be used to cluster things or to find a classifier surface that separates them.",
+      "start": 2040.0,
+      "end": 2044.8
+    },
+    {
+      "text": "So here's a simple way to do it.",
+      "start": 2046.28,
+      "end": 2047.76
+    },
+    {
+      "text": "For each of these examples, I'm going to just let true be one, false be zero.",
+      "start": 2048.9,
+      "end": 2052.9
+    },
+    {
+      "text": "So the first four are either zeros or ones.",
+      "start": 2053.06,
+      "end": 2054.82
+    },
+    {
+      "text": "And the last one's the number of legs.",
+      "start": 2055.16,
+      "end": 2056.68
+    },
+    {
+      "text": "And now I could say, all right, how do I measure distances between animals or anything else, but these kinds of feature vectors.",
+      "start": 2057.78,
+      "end": 2064.26
+    },
+    {
+      "text": "Here we're going to use something called the Minkowski metric, or the Minkowski difference.",
+      "start": 2065.86,
+      "end": 2069.6
+    },
+    {
+      "text": "Given two vectors and a power p, we basically take the absolute value of the difference between each of the components of the vector, raise it to the p -th power, take the sum, and take the p -th root of that.",
+      "start": 2070.68,
+      "end": 2085.42
+    },
+    {
+      "text": "So let's do the two obvious examples.",
+      "start": 2086.64,
+      "end": 2088.22
+    },
+    {
+      "text": "If p is equal to 1, I just measure the absolute distance between each component, add them up, and that's my distance.",
+      "start": 2088.52,
+      "end": 2095.8
+    },
+    {
+      "text": "It's called the Manhattan metric.",
+      "start": 2096.42,
+      "end": 2097.62
+    },
+    {
+      "text": "The one you've seen more, the one we saw last time, if p is equal to 2, this is Euclidean distance, right?",
+      "start": 2098.86,
+      "end": 2103.82
+    },
+    {
+      "text": "It's the sum of the squares of the differences of the components, take the square root.",
+      "start": 2103.9,
+      "end": 2107.7
+    },
+    {
+      "text": "Take the square root because it makes it have certain properties of a distance.",
+      "start": 2108.2,
+      "end": 2111.06
+    },
+    {
+      "text": "Sorry, that's the Euclidean distance.",
+      "start": 2112.66,
+      "end": 2114.76
+    },
+    {
+      "text": "So now, if I want to measure difference between these two.",
+      "start": 2116.16,
+      "end": 2119.0
+    },
+    {
+      "text": "Here's the question.",
+      "start": 2119.98,
+      "end": 2120.92
+    },
+    {
+      "text": "Is this circle closer to the star or closer to the cross?",
+      "start": 2122.6,
+      "end": 2126.38
+    },
+    {
+      "text": "Unfortunately I put the answer up here.",
+      "start": 2127.5,
+      "end": 2129.14
+    },
+    {
+      "text": "But it differs depending on the metric I use.",
+      "start": 2130.0,
+      "end": 2132.58
+    },
+    {
+      "text": "Right, Euclidean distance, well that's square root of 2 times 2, so it's about 2.8.",
+      "start": 2133.54,
+      "end": 2138.04
+    },
+    {
+      "text": "And that's 3.",
+      "start": 2138.58,
+      "end": 2139.3
+    },
+    {
+      "text": "So in terms of just standard distance in the plane, we would say that these two closer than those two are.",
+      "start": 2139.34,
+      "end": 2145.18
+    },
+    {
+      "text": "Manhattan distance.",
+      "start": 2146.52,
+      "end": 2147.46
+    },
+    {
+      "text": "Why is it called that?",
+      "start": 2147.64,
+      "end": 2148.36
+    },
+    {
+      "text": "Because you can only walk along the avenues and the streets.",
+      "start": 2148.48,
+      "end": 2151.18
+    },
+    {
+      "text": "Manhattan distance would basically say this is one, two, three, four units away.",
+      "start": 2151.88,
+      "end": 2156.04
+    },
+    {
+      "text": "This is one, two, three units away.",
+      "start": 2156.48,
+      "end": 2158.54
+    },
+    {
+      "text": "And under Manhattan distance, this is closer.",
+      "start": 2159.18,
+      "end": 2161.76
+    },
+    {
+      "text": "This pairing is closer than that pairing is.",
+      "start": 2162.0,
+      "end": 2164.34
+    },
+    {
+      "text": "Now, you're used to thinking Euclidean.",
+      "start": 2165.56,
+      "end": 2167.32
+    },
+    {
+      "text": "We're going to use that.",
+      "start": 2167.4,
+      "end": 2168.02
+    },
+    {
+      "text": "But this is going to be important when we think about how How are we comparing distances between these different pieces?",
+      "start": 2168.08,
+      "end": 2173.08
+    },
+    {
+      "text": "So typically we'll use Euclidean, we're going to see Manhattan actually have some value.",
+      "start": 2175.34,
+      "end": 2178.92
+    },
+    {
+      "text": "So if I go back to my three examples, boy, that's a gross slide, isn't it?",
+      "start": 2179.04,
+      "end": 2181.9
+    },
+    {
+      "text": "But there we go.",
+      "start": 2181.92,
+      "end": 2182.38
+    },
+    {
+      "text": "Rattlesnake, boa constrictor and dart frog.",
+      "start": 2182.88,
+      "end": 2184.76
+    },
+    {
+      "text": "There's the representation.",
+      "start": 2185.48,
+      "end": 2186.38
+    },
+    {
+      "text": "I can ask what's the distance between them?",
+      "start": 2186.84,
+      "end": 2188.88
+    },
+    {
+      "text": "In the handout for today, we're giving you a little piece of code that would do that.",
+      "start": 2189.72,
+      "end": 2192.68
+    },
+    {
+      "text": "And if I actually run through it, I get actually a nice little result.",
+      "start": 2192.78,
+      "end": 2197.2
+    },
+    {
+      "text": "Here are the distances between those vectors using Euclidean metric.",
+      "start": 2197.82,
+      "end": 2202.24
+    },
+    {
+      "text": "I'm going to come back to them, but you can see the two snakes nicely are reasonably close to each other, whereas the dart frog is a fair distance away from that.",
+      "start": 2203.26,
+      "end": 2212.88
+    },
+    {
+      "text": "Nice, right?",
+      "start": 2213.92,
+      "end": 2214.58
+    },
+    {
+      "text": "That's a nice separation that says there's a difference between these two.",
+      "start": 2214.88,
+      "end": 2217.74
+    },
+    {
+      "text": "OK.",
+      "start": 2218.42,
+      "end": 2218.64
+    },
+    {
+      "text": "Now I throw in the alligator.",
+      "start": 2219.98,
+      "end": 2221.4
+    },
+    {
+      "text": "Sounds like a Dungeons and Dragons game.",
+      "start": 2222.98,
+      "end": 2224.64
+    },
+    {
+      "text": "I throw in the alligator, and I want to do the same comparison.",
+      "start": 2224.64,
+      "end": 2227.42
+    },
+    {
+      "text": "And I don't get nearly as nice a result.",
+      "start": 2229.26,
+      "end": 2231.36
+    },
+    {
+      "text": "Because now it says, as before, the two snakes are close to each other.",
+      "start": 2232.64,
+      "end": 2238.1
+    },
+    {
+      "text": "But it says that the dart frog and the alligator are much closer under this measurement than either of them is to the other.",
+      "start": 2239.1,
+      "end": 2246.7
+    },
+    {
+      "text": "And to remind you, the alligator and the two snakes, I would like to be close to one another and a distance away from the frog, because I'm trying to classify reptiles versus not.",
+      "start": 2247.56,
+      "end": 2256.78
+    },
+    {
+      "text": "So what happened here?",
+      "start": 2258.06,
+      "end": 2259.14
+    },
+    {
+      "text": "Well, this is a place where the feature engineering is going to be important, because in fact, the alligator differs from the frog in three features,",
+      "start": 2260.88,
+      "end": 2268.98
+    },
+    {
+      "text": "but and only in two features from, say, the boa constrictor.",
+      "start": 2270.86,
+      "end": 2274.28
+    },
+    {
+      "text": "But one of those features is the number of legs.",
+      "start": 2275.1,
+      "end": 2277.3
+    },
+    {
+      "text": "And there, while on the binary axes, the difference differences between a 0 and 1, here it can be between 0 and 4.",
+      "start": 2277.48,
+      "end": 2284.64
+    },
+    {
+      "text": "So that is weighing the distance a lot more than we would like.",
+      "start": 2285.36,
+      "end": 2288.86
+    },
+    {
+      "text": "The legs dimension is too large, if you like.",
+      "start": 2289.12,
+      "end": 2291.8
+    },
+    {
+      "text": "How would I fix this?",
+      "start": 2293.08,
+      "end": 2294.26
+    },
+    {
+      "text": "This is actually, I would argue, a natural place to use Manhattan distance.",
+      "start": 2295.44,
+      "end": 2299.4
+    },
+    {
+      "text": "Why should I think that the difference in the number of legs, or the number of legs difference is more important than whether it has scales or not.",
+      "start": 2300.4,
+      "end": 2308.9
+    },
+    {
+      "text": "Why should I think that measuring that distance euclidean -wise makes sense?",
+      "start": 2310.08,
+      "end": 2314.12
+    },
+    {
+      "text": "They are really completely different measurements.",
+      "start": 2314.28,
+      "end": 2316.32
+    },
+    {
+      "text": "And in fact, I'm not going to do it, but if I ran Manhattan metric on this, it would get the alligator much closer to the snakes, exactly because it differs only in two features, not three.",
+      "start": 2316.8,
+      "end": 2326.44
+    },
+    {
+      "text": "The other way I could fix it would be to say, I'm letting too much weight be associated with the difference in the number of legs.",
+      "start": 2327.74,
+      "end": 2333.86
+    },
+    {
+      "text": "So let's just make it a binary feature.",
+      "start": 2334.26,
+      "end": 2336.16
+    },
+    {
+      "text": "Either it doesn't have legs, or it does have legs.",
+      "start": 2336.16,
+      "end": 2339.24
+    },
+    {
+      "text": "Run the same classification, and now you see the snakes and the alligator are all close to each other.",
+      "start": 2340.0,
+      "end": 2348.5
+    },
+    {
+      "text": "Whereas the dart frog, not as far away as it was before, but there's a pretty natural separation, especially using that number between them.",
+      "start": 2349.16,
+      "end": 2356.74
+    },
+    {
+      "text": "What's my point?",
+      "start": 2358.04,
+      "end": 2359.02
+    },
+    {
+      "text": "Choice of features matters.",
+      "start": 2360.08,
+      "end": 2361.56
+    },
+    {
+      "text": "Throwing too many features in may in fact give us It's some overfitting.",
+      "start": 2362.56,
+      "end": 2366.4
+    },
+    {
+      "text": "And in particular, deciding the weights that I want on those features has a real impact.",
+      "start": 2367.28,
+      "end": 2371.94
+    },
+    {
+      "text": "And you as a designer or a programmer have a lot of influence on how you think about using those.",
+      "start": 2372.08,
+      "end": 2376.1
+    },
+    {
+      "text": "So feature engineering really matters.",
+      "start": 2377.22,
+      "end": 2378.76
+    },
+    {
+      "text": "How you've picked the features, what you use is going to be important.",
+      "start": 2378.88,
+      "end": 2381.34
+    },
+    {
+      "text": "OK.",
+      "start": 2383.54,
+      "end": 2383.82
+    },
+    {
+      "text": "The last piece of this, then, is we're going to look at some examples where we give you data, got features associated with them.",
+      "start": 2384.74,
+      "end": 2392.54
+    },
+    {
+      "text": "We're going to, in some cases, have them labeled.",
+      "start": 2393.42,
+      "end": 2395.04
+    },
+    {
+      "text": "In other cases, not.",
+      "start": 2395.14,
+      "end": 2395.96
+    },
+    {
+      "text": "And we know how now to think about how do we measure distances between them.",
+      "start": 2395.96,
+      "end": 2399.18
+    },
+    {
+      "text": "John?",
+      "start": 2399.24,
+      "end": 2399.34
+    },
+    {
+      "text": "You probably didn't intend to say weights of features.",
+      "start": 2400.54,
+      "end": 2402.92
+    },
+    {
+      "text": "You didn't intend to say other scales.",
+      "start": 2403.18,
+      "end": 2404.32
+    },
+    {
+      "text": "Sorry, the scales are not though.",
+      "start": 2404.58,
+      "end": 2405.82
+    },
+    {
+      "text": "Thank you, John.",
+      "start": 2405.9,
+      "end": 2406.32
+    },
+    {
+      "text": "No, I did.",
+      "start": 2406.44,
+      "end": 2406.72
+    },
+    {
+      "text": "I take that back.",
+      "start": 2406.94,
+      "end": 2407.62
+    },
+    {
+      "text": "I did not mean to say weights of features.",
+      "start": 2407.72,
+      "end": 2409.18
+    },
+    {
+      "text": "I meant to say the scale of the dimension is going to be important here.",
+      "start": 2409.3,
+      "end": 2412.48
+    },
+    {
+      "text": "Thank you for the amplification and correction.",
+      "start": 2412.56,
+      "end": 2415.08
+    },
+    {
+      "text": "You're absolutely right.",
+      "start": 2415.36,
+      "end": 2416.08
+    },
+    {
+      "text": "And we're going to see next time why we're going to use weights of different weights.",
+      "start": 2419.07,
+      "end": 2421.31
+    },
+    {
+      "text": "So rephrase it.",
+      "start": 2421.43,
+      "end": 2422.15
+    },
+    {
+      "text": "Block that out of your mind.",
+      "start": 2422.43,
+      "end": 2423.35
+    },
+    {
+      "text": "We're going to talk about scales and the scale on the axes as being important here.",
+      "start": 2423.43,
+      "end": 2426.99
+    },
+    {
+      "text": "And we already said we're going to look at two different kinds of learning, labeled and unlabeled, clustering and classifying.",
+      "start": 2427.93,
+      "end": 2434.11
+    },
+    {
+      "text": "And I want to just finish up by showing you two examples of that, how we would think about them algorithmically, and we'll look at them in more detail next time.",
+      "start": 2434.75,
+      "end": 2442.93
+    },
+    {
+      "text": "As we look at it, I want to remind you the things that are going to be important to you.",
+      "start": 2443.79,
+      "end": 2447.35
+    },
+    {
+      "text": "How do I measure distance between examples?",
+      "start": 2448.19,
+      "end": 2450.37
+    },
+    {
+      "text": "What's the right way to design that?",
+      "start": 2450.83,
+      "end": 2452.19
+    },
+    {
+      "text": "What is the right set of features to use?",
+      "start": 2452.75,
+      "end": 2455.01
+    },
+    {
+      "text": "in that vector.",
+      "start": 2455.01,
+      "end": 2456.01
+    },
+    {
+      "text": "And then what constraints do I want to put on the model?",
+      "start": 2456.79,
+      "end": 2460.43
+    },
+    {
+      "text": "In the case of unlabeled data, how do I decide how many clusters I want to have?",
+      "start": 2461.25,
+      "end": 2465.61
+    },
+    {
+      "text": "Because I can give you a really easy way to do clustering.",
+      "start": 2466.37,
+      "end": 2468.67
+    },
+    {
+      "text": "If I give you 100 examples, I say, build 100 clusters.",
+      "start": 2468.87,
+      "end": 2471.25
+    },
+    {
+      "text": "Every example is this own cluster.",
+      "start": 2472.03,
+      "end": 2473.47
+    },
+    {
+      "text": "Distance is really good.",
+      "start": 2474.27,
+      "end": 2475.23
+    },
+    {
+      "text": "It's really close to itself.",
+      "start": 2475.33,
+      "end": 2476.31
+    },
+    {
+      "text": "But it does a lousy job of labeling things on it.",
+      "start": 2476.77,
+      "end": 2479.09
+    },
+    {
+      "text": "So I have to think about how do I decide how many clusters?",
+      "start": 2479.09,
+      "end": 2481.91
+    },
+    {
+      "text": "What's the complexity of that separating service?",
+      "start": 2482.39,
+      "end": 2484.49
+    },
+    {
+      "text": "How do I basically avoid the overfitting problem, which I don't want to have?",
+      "start": 2484.49,
+      "end": 2488.41
+    },
+    {
+      "text": "So just remind you, we've already seen a little version of this, the clustering method.",
+      "start": 2491.03,
+      "end": 2494.81
+    },
+    {
+      "text": "This is a standard way to do it, simply repeating what we had on an earlier slide.",
+      "start": 2495.85,
+      "end": 2500.17
+    },
+    {
+      "text": "If I want to cluster it into groups, I start by saying, how many clusters am I looking for?",
+      "start": 2500.55,
+      "end": 2504.95
+    },
+    {
+      "text": "Pick an example.",
+      "start": 2505.31,
+      "end": 2506.07
+    },
+    {
+      "text": "I take as my early representation.",
+      "start": 2506.39,
+      "end": 2507.87
+    },
+    {
+      "text": "For every other example in the training data, put it to the closest cluster.",
+      "start": 2508.47,
+      "end": 2512.37
+    },
+    {
+      "text": "Once I've got those, find the median, repeat the process.",
+      "start": 2512.87,
+      "end": 2515.63
+    },
+    {
+      "text": "And that led to that separation.",
+      "start": 2516.73,
+      "end": 2519.55
+    },
+    {
+      "text": "Now, once I've got it, I like to validate it.",
+      "start": 2521.49,
+      "end": 2523.73
+    },
+    {
+      "text": "And in fact, I should have said this better.",
+      "start": 2523.79,
+      "end": 2525.65
+    },
+    {
+      "text": "Those two clusters came without looking at the two black dots.",
+      "start": 2525.77,
+      "end": 2529.11
+    },
+    {
+      "text": "Once I put the black dots in, I'd like to validate, how well does this really work?",
+      "start": 2529.71,
+      "end": 2533.91
+    },
+    {
+      "text": "And that example there is really not very encouraging.",
+      "start": 2534.37,
+      "end": 2537.57
+    },
+    {
+      "text": "It's too close.",
+      "start": 2537.75,
+      "end": 2538.33
+    },
+    {
+      "text": "So that's a natural place to say, OK, what if I did this with three clusters?",
+      "start": 2538.33,
+      "end": 2542.71
+    },
+    {
+      "text": "That's what I get.",
+      "start": 2545.26,
+      "end": 2545.76
+    },
+    {
+      "text": "I like that.",
+      "start": 2547.84,
+      "end": 2548.5
+    },
+    {
+      "text": "That has a really nice cluster up here.",
+      "start": 2549.74,
+      "end": 2552.58
+    },
+    {
+      "text": "The fact that the algorithm didn't know the labeling is irrelevant.",
+      "start": 2553.74,
+      "end": 2556.0
+    },
+    {
+      "text": "There's a nice grouping of five.",
+      "start": 2556.16,
+      "end": 2557.56
+    },
+    {
+      "text": "There's a nice grouping of four.",
+      "start": 2557.7,
+      "end": 2559.0
+    },
+    {
+      "text": "And there's a nice grouping of three in between.",
+      "start": 2559.48,
+      "end": 2561.48
+    },
+    {
+      "text": "And in fact, if I looked at the distance, the average distance between examples in each of these clusters, it It is much tighter than in that example.",
+      "start": 2562.44,
+      "end": 2571.26
+    },
+    {
+      "text": "And so that, oops, sorry, that leads to then the question of, should I look for four clusters?",
+      "start": 2572.46,
+      "end": 2577.34
+    },
+    {
+      "text": "Question, please.",
+      "start": 2577.62,
+      "end": 2578.18
+    },
+    {
+      "text": "The question is, is the overlap between the two clusters a problem?",
+      "start": 2581.9,
+      "end": 2584.88
+    },
+    {
+      "text": "No.",
+      "start": 2585.02,
+      "end": 2585.14
+    },
+    {
+      "text": "I just drew it here so I could let you see where those pieces are.",
+      "start": 2585.74,
+      "end": 2588.66
+    },
+    {
+      "text": "But in fact, if you like, the boundary is that the center is there.",
+      "start": 2589.0,
+      "end": 2592.58
+    },
+    {
+      "text": "Those three points are all closer to that center than they are to that center.",
+      "start": 2592.98,
+      "end": 2596.68
+    },
+    {
+      "text": "So the fact that they overlap is a good question.",
+      "start": 2596.8,
+      "end": 2598.2
+    },
+    {
+      "text": "It's just the way I happen to draw them.",
+      "start": 2598.26,
+      "end": 2599.48
+    },
+    {
+      "text": "I should really draw these not as circles, but as some little bit more convoluted surface.",
+      "start": 2599.48,
+      "end": 2603.96
+    },
+    {
+      "text": "Having done three, I could say, should I look for four?",
+      "start": 2605.76,
+      "end": 2608.0
+    },
+    {
+      "text": "Well, those points down there, as I've already said, are an example where it's going to be hard to separate them out.",
+      "start": 2609.8,
+      "end": 2614.6
+    },
+    {
+      "text": "And I don't want to overfit, because the only way to separate those out is going to be to come up with a really convoluted cluster, which I don't like.",
+      "start": 2614.72,
+      "end": 2621.5
+    },
+    {
+      "text": "Let me finish with showing you one other example from the other direction.",
+      "start": 2622.84,
+      "end": 2627.22
+    },
+    {
+      "text": "Which is, suppose I give you labeled examples.",
+      "start": 2627.22,
+      "end": 2630.38
+    },
+    {
+      "text": "So again, the goal is I've got features associated with each example that are going to have multiple dimensions on it.",
+      "start": 2631.82,
+      "end": 2636.88
+    },
+    {
+      "text": "But I also know the label associated with them.",
+      "start": 2636.88,
+      "end": 2639.08
+    },
+    {
+      "text": "And I want to learn, what is the best way to come up with the rule that will let me take new examples and assign them to the right group?",
+      "start": 2639.22,
+      "end": 2645.92
+    },
+    {
+      "text": "Number of ways to do this.",
+      "start": 2647.46,
+      "end": 2648.7
+    },
+    {
+      "text": "You can simply say, I'm looking for the simplest surface that will separate those examples.",
+      "start": 2648.78,
+      "end": 2653.02
+    },
+    {
+      "text": "In my football case that we're in the plane, what's the best line that separates them, which turns out to be easy.",
+      "start": 2654.12,
+      "end": 2658.58
+    },
+    {
+      "text": "I might look for a more complicated surface.",
+      "start": 2659.48,
+      "end": 2661.82
+    },
+    {
+      "text": "And we're going to see an example in a second where maybe it's a sequence of line segments that separates them out, because there's not just one line that does the separation.",
+      "start": 2662.02,
+      "end": 2669.82
+    },
+    {
+      "text": "As before, I want to be careful.",
+      "start": 2670.82,
+      "end": 2672.5
+    },
+    {
+      "text": "If I make it too complicated, I may get a really good separator, but I overfit to the data.",
+      "start": 2672.66,
+      "end": 2677.4
+    },
+    {
+      "text": "And you're going to see next time, I'm going to highlight it here.",
+      "start": 2678.22,
+      "end": 2680.42
+    },
+    {
+      "text": "There's a third wave, which will lead to almost the same kind of result called k nearest neighbors.",
+      "start": 2680.52,
+      "end": 2685.02
+    },
+    {
+      "text": "And the idea here is I've got a set of labeled data.",
+      "start": 2686.02,
+      "end": 2688.58
+    },
+    {
+      "text": "And what I'm going to do is, for every new example, say, find the k, say the five closest labeled examples, and take a vote.",
+      "start": 2689.22,
+      "end": 2697.74
+    },
+    {
+      "text": "If three out of five, or four out of five, or five out of five of those labels are the same, I'm going to say it's part of that group.",
+      "start": 2698.48,
+      "end": 2703.72
+    },
+    {
+      "text": "And if I have less than that, I'm going to leave it as unclassified.",
+      "start": 2704.66,
+      "end": 2707.2
+    },
+    {
+      "text": "And that's a nice way of actually thinking about how to learn them.",
+      "start": 2707.4,
+      "end": 2709.82
+    },
+    {
+      "text": "And let me just finish by showing you an example.",
+      "start": 2710.52,
+      "end": 2712.74
+    },
+    {
+      "text": "And I won't use football players on this one, I'll use a different example.",
+      "start": 2712.88,
+      "end": 2715.7
+    },
+    {
+      "text": "I'm going to give you some voting data.",
+      "start": 2717.14,
+      "end": 2718.58
+    },
+    {
+      "text": "I think this is actually simulated data, but these are a set of voters in the United States with their preference.",
+      "start": 2719.68,
+      "end": 2726.64
+    },
+    {
+      "text": "They tend to vote Republican, they tend to vote Democrat.",
+      "start": 2726.88,
+      "end": 2729.02
+    },
+    {
+      "text": "And the two categories are their age and how far away they live from Boston.",
+      "start": 2729.26,
+      "end": 2733.56
+    },
+    {
+      "text": "Whether those are relevant or not, I don't know, but they're just two things we're going to use to classify them.",
+      "start": 2734.62,
+      "end": 2738.4
+    },
+    {
+      "text": "And I'd like to say, how would I fit a curve to separate those two classes?",
+      "start": 2738.4,
+      "end": 2743.54
+    },
+    {
+      "text": "I'm going to keep half the data to test.",
+      "start": 2745.96,
+      "end": 2748.0
+    },
+    {
+      "text": "I'm going to use half the data to train.",
+      "start": 2748.6,
+      "end": 2750.04
+    },
+    {
+      "text": "So if this is my training data, I can say what's the best line that separates these?",
+      "start": 2750.74,
+      "end": 2755.22
+    },
+    {
+      "text": "I don't know about best, but here are two examples.",
+      "start": 2756.8,
+      "end": 2759.0
+    },
+    {
+      "text": "This solid line has the property that all the Democrats are on one side.",
+      "start": 2760.02,
+      "end": 2764.6
+    },
+    {
+      "text": "Everything on the other side is a Republican, but But there are some Republicans on this side of the line.",
+      "start": 2765.42,
+      "end": 2769.9
+    },
+    {
+      "text": "I can't find a line that completely separates these as I did with the football players.",
+      "start": 2769.96,
+      "end": 2773.48
+    },
+    {
+      "text": "But there's a decent line to separate them.",
+      "start": 2774.02,
+      "end": 2776.68
+    },
+    {
+      "text": "Here's another candidate, that dash line has the property that on the right side, you've got, boy, I don't think this is deliberate, John, right?",
+      "start": 2777.36,
+      "end": 2785.14
+    },
+    {
+      "text": "But on the right side, you've got almost all Republicans.",
+      "start": 2785.22,
+      "end": 2787.7
+    },
+    {
+      "text": "Seems perfectly appropriate.",
+      "start": 2788.3,
+      "end": 2789.66
+    },
+    {
+      "text": "One Democrat, but there's a pretty good separation there.",
+      "start": 2790.6,
+      "end": 2793.66
+    },
+    {
+      "text": "And on the left side, you've got a mix of things, but most of the Democrats are on the left side of that line.",
+      "start": 2794.1,
+      "end": 2799.06
+    },
+    {
+      "text": "The fact that left and right correlates with distance from Boston is completely irrelevant here, but it has a nice punch to it.",
+      "start": 2800.06,
+      "end": 2805.78
+    },
+    {
+      "text": "But not accidental, thank you.",
+      "start": 2807.97,
+      "end": 2809.59
+    },
+    {
+      "text": "So now the question is, how would I evaluate these?",
+      "start": 2810.81,
+      "end": 2812.99
+    },
+    {
+      "text": "How do I decide which one's better?",
+      "start": 2813.15,
+      "end": 2814.65
+    },
+    {
+      "text": "And I'm simply going to show you very quickly some examples.",
+      "start": 2815.35,
+      "end": 2817.85
+    },
+    {
+      "text": "First one is to look at what's called the confusion matrix.",
+      "start": 2818.69,
+      "end": 2821.91
+    },
+    {
+      "text": "What does that mean?",
+      "start": 2822.71,
+      "end": 2823.39
+    },
+    {
+      "text": "It says for one of these classifiers, For example, the solid line.",
+      "start": 2823.65,
+      "end": 2827.63
+    },
+    {
+      "text": "Here are the predictions based on the solid line of whether they would be more likely to be Democrat or Republican.",
+      "start": 2827.77,
+      "end": 2833.01
+    },
+    {
+      "text": "And here's the actual label.",
+      "start": 2833.37,
+      "end": 2835.03
+    },
+    {
+      "text": "Same thing for the dash line.",
+      "start": 2836.01,
+      "end": 2837.23
+    },
+    {
+      "text": "And that diagonal is important, because those are the correctly labeled results.",
+      "start": 2837.41,
+      "end": 2843.23
+    },
+    {
+      "text": "It correctly, in the dash line case, solid line case gets all of the correct labelings of the Democrats.",
+      "start": 2844.29,
+      "end": 2849.75
+    },
+    {
+      "text": "It gets half of the Republicans right.",
+      "start": 2850.33,
+      "end": 2851.97
+    },
+    {
+      "text": "But it has some where it's actually Republican, but it labels it as a Democrat.",
+      "start": 2852.09,
+      "end": 2856.33
+    },
+    {
+      "text": "That we'd like to be really large.",
+      "start": 2857.59,
+      "end": 2859.85
+    },
+    {
+      "text": "And in fact, it leads to a natural measure called the accuracy, which is, just to go back to that, we say that these are true positives, meaning I labeled it as being an instance, and it really is.",
+      "start": 2860.51,
+      "end": 2871.41
+    },
+    {
+      "text": "These are true negatives.",
+      "start": 2871.95,
+      "end": 2873.03
+    },
+    {
+      "text": "I labeled it as not being an instance, and it really isn't.",
+      "start": 2873.29,
+      "end": 2875.69
+    },
+    {
+      "text": "And then these are the false positives.",
+      "start": 2876.23,
+      "end": 2878.61
+    },
+    {
+      "text": "I labeled it as being an instance and not, and these are the false negatives.",
+      "start": 2879.35,
+      "end": 2882.63
+    },
+    {
+      "text": "I label it as not being an instance, and it is.",
+      "start": 2882.63,
+      "end": 2884.89
+    },
+    {
+      "text": "And an easy way to measure it is to look at the correct labels over all of the labels.",
+      "start": 2885.61,
+      "end": 2890.39
+    },
+    {
+      "text": "The true positives and the true negatives.",
+      "start": 2891.27,
+      "end": 2892.85
+    },
+    {
+      "text": "The ones I got right.",
+      "start": 2893.03,
+      "end": 2893.71
+    },
+    {
+      "text": "And in that case, both models come up with a value of 0.7.",
+      "start": 2894.81,
+      "end": 2898.83
+    },
+    {
+      "text": "So which one's better?",
+      "start": 2899.87,
+      "end": 2900.69
+    },
+    {
+      "text": "Well, I should validate that, and I'm going to do that in a second by looking at other data.",
+      "start": 2900.81,
+      "end": 2903.81
+    },
+    {
+      "text": "We could also ask, could we find something with less training error?",
+      "start": 2905.29,
+      "end": 2908.55
+    },
+    {
+      "text": "This is only getting 70 % right.",
+      "start": 2908.65,
+      "end": 2910.55
+    },
+    {
+      "text": "great.",
+      "start": 2910.55,
+      "end": 2910.69
+    },
+    {
+      "text": "Not great.",
+      "start": 2911.11,
+      "end": 2911.69
+    },
+    {
+      "text": "Well, here's a more complicated model.",
+      "start": 2912.93,
+      "end": 2915.13
+    },
+    {
+      "text": "And this is where you start getting worried about overfitting.",
+      "start": 2915.93,
+      "end": 2917.97
+    },
+    {
+      "text": "Now what I've done is I've come up with a sequence of lines that separate them.",
+      "start": 2918.11,
+      "end": 2922.33
+    },
+    {
+      "text": "So everything above this line, I'm going to say is a Republican.",
+      "start": 2922.43,
+      "end": 2925.79
+    },
+    {
+      "text": "Everything below this line, I'm going to say is a Democrat.",
+      "start": 2926.05,
+      "end": 2928.91
+    },
+    {
+      "text": "So I'm avoiding that one.",
+      "start": 2929.07,
+      "end": 2930.23
+    },
+    {
+      "text": "I'm avoiding that one.",
+      "start": 2930.35,
+      "end": 2931.19
+    },
+    {
+      "text": "I'm still capturing many of the same things.",
+      "start": 2931.27,
+      "end": 2933.03
+    },
+    {
+      "text": "And in this case, I get 12 true positives, 13 true negatives, and only five false positives.",
+      "start": 2933.87,
+      "end": 2940.87
+    },
+    {
+      "text": "And that's kind of nice.",
+      "start": 2941.65,
+      "end": 2942.83
+    },
+    {
+      "text": "You can see the five.",
+      "start": 2942.97,
+      "end": 2943.65
+    },
+    {
+      "text": "It's those five red ones down there.",
+      "start": 2943.77,
+      "end": 2945.57
+    },
+    {
+      "text": "Its accuracy is 0.833.",
+      "start": 2946.01,
+      "end": 2947.57
+    },
+    {
+      "text": "And now if I apply that to the test data, I get an okay result.",
+      "start": 2948.91,
+      "end": 2954.63
+    },
+    {
+      "text": "Has an accuracy of about 0.6.",
+      "start": 2955.65,
+      "end": 2957.59
+    },
+    {
+      "text": "I could use this idea to try and generalize and say, could I come up with a better model, and you're going to see that next time.",
+      "start": 2959.01,
+      "end": 2964.23
+    },
+    {
+      "text": "There could be other ways in which I measure this, and I want to use this as the last example.",
+      "start": 2965.67,
+      "end": 2969.69
+    },
+    {
+      "text": "Another good measure we use is called PPV, positive predictive value, which is how many true positives do I come up with out of all the things I labeled positively.",
+      "start": 2969.83,
+      "end": 2981.33
+    },
+    {
+      "text": "And in the solid model, in the dash line, I get values about 0.57, the complex model on the training data is better in the testing data is even stronger.",
+      "start": 2982.57,
+      "end": 2992.75
+    },
+    {
+      "text": "And finally, two other examples are called sensitivity and specificity.",
+      "start": 2993.87,
+      "end": 2997.63
+    },
+    {
+      "text": "Sensitivity basically tells you what percentage did I correctly find?",
+      "start": 2999.01,
+      "end": 3002.43
+    },
+    {
+      "text": "And specificity said what percentage did I correctly reject?",
+      "start": 3003.45,
+      "end": 3006.55
+    },
+    {
+      "text": "And I show you this because this is where the trade -off comes in.",
+      "start": 3007.49,
+      "end": 3010.35
+    },
+    {
+      "text": "I could make sense that sensitivity is how many did I correctly label out of those that I both correctly labeled and incorrectly labeled as being negative.",
+      "start": 3011.33,
+      "end": 3019.69
+    },
+    {
+      "text": "How many of them did I correctly label as being the kind that I want?",
+      "start": 3020.29,
+      "end": 3022.79
+    },
+    {
+      "text": "I can make sensitivity one.",
+      "start": 3023.53,
+      "end": 3026.09
+    },
+    {
+      "text": "Label everything is the thing I'm looking for.",
+      "start": 3027.13,
+      "end": 3029.01
+    },
+    {
+      "text": "Great, everything's correct.",
+      "start": 3029.73,
+      "end": 3031.37
+    },
+    {
+      "text": "But the specificity will be zero because I'll have a bunch of things incorrectly labeled.",
+      "start": 3031.87,
+      "end": 3037.85
+    },
+    {
+      "text": "I could make the specificity one.",
+      "start": 3038.59,
+      "end": 3041.19
+    },
+    {
+      "text": "Reject everything.",
+      "start": 3042.05,
+      "end": 3042.91
+    },
+    {
+      "text": "Say nothing is an instance.",
+      "start": 3043.43,
+      "end": 3044.55
+    },
+    {
+      "text": "True negatives goes to 0, but the sensitivity, sorry, true negatives goes to 1, and I'm in a great place there, but my sensitivity goes to 0.",
+      "start": 3045.07,
+      "end": 3053.91
+    },
+    {
+      "text": "I've got a trade -off.",
+      "start": 3054.81,
+      "end": 3055.87
+    },
+    {
+      "text": "As I think about the machine learning algorithm I'm using, and my choice of that classifier, I'm going to see a trade -off where I can increase specificity at the cost of sensitivity or vice versa.",
+      "start": 3056.13,
+      "end": 3067.51
+    },
+    {
+      "text": "And you'll see a nice technique called ROC, or receiver operator curve, that gives you a sense of how you want to deal with that.",
+      "start": 3067.93,
+      "end": 3073.59
+    },
+    {
+      "text": "And with that, we'll see you next time.",
+      "start": 3075.03,
+      "end": 3076.03
+    },
+    {
+      "text": "We'll take your question offline, if you don't mind, because I've run over time.",
+      "start": 3076.13,
+      "end": 3078.35
+    },
+    {
+      "text": "But we'll see you next time where Professor Guttec will show you examples of this.",
+      "start": 3078.67,
+      "end": 3081.49
+    },
+    {
+      "text": "Thank you.",
+      "start": 3081.49,
+      "end": 3081.65
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=h0e2HAPTGF4"
+}

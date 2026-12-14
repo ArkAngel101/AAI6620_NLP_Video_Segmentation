@@ -182,3 +182,87 @@ def test_tables(tmp_path):
     write_table(tmp_path / "t", rows, ["mrr", "pk"], caption="x")
     assert (tmp_path / "t.csv").read_text().startswith("system,mrr,mrr_low,mrr_high,pk")
     assert r"\textbf" in (tmp_path / "t.tex").read_text()
+
+
+def test_bm25_gets_no_credit_for_unmatched_query(lecture):
+    # regression: zero-score segments used to pad the ranking in lecture order and score hits
+    segs = {"L1": make_segments(lecture, [0, 12, 24, 36])}
+    q = Query("q3", "L1", "zebra", 60.0, 100.0)
+
+    def factory(lid):
+        r = BM25Retriever()
+        r.index(segs[lid])
+        return r
+
+    (row,) = evaluate_retrieval("bm25", factory, [q], top_k=4)
+    assert row.n_results == 0 and row.rr == 0.0 and row.hits["hit@3"] == 0.0
+
+
+def test_rating_ci_averages_raters_per_candidate():
+    from lecture_navigator.evaluation.titles import score_rating_sheets
+
+    key = [{"candidate_id": f"c{i}", "system": "t5"} for i in range(4)]
+    r1 = [{"candidate_id": f"c{i}", "rating_1to3": "3"} for i in range(4)]
+    r2 = [{"candidate_id": f"c{i}", "rating_1to3": "1"} for i in range(4)]
+    out = score_rating_sheets([r1, r2], key, n_boot=200)
+    # 4 items (not 8 pooled ratings), each averaging to 2.0 -> zero-width CI around 2
+    assert out["t5"]["n"] == 4 and out["t5"]["estimate"] == pytest.approx(2.0) and out["t5"]["low"] == pytest.approx(2.0)
+
+
+def test_collect_stage_with_agreement_file(tmp_path, run_stages):
+    # regression: the agreement JSON used to overwrite the parsed CLI args -> AttributeError
+    import json as _json
+
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "query_agreement.json").write_text(_json.dumps({
+        "cohens_kappa_binned": 0.7, "kappa_band": "substantial", "mean_iou": {"estimate": 0.6}, "bin_sec": 5.0,
+        "rule_agreement": {"estimate": 0.9}, "queries": 15}))
+    cfg = {"run": ["collect"], "out_dir": str(tmp_path / "results"),
+           "paths": {"eda": str(tmp_path / "eda" / "ytseg_eda.json"), "report_tables": str(tmp_path / "tables.md")}}
+    assert run_stages(cfg) == 0
+    assert "κ (5 s bins) = 0.70" in (tmp_path / "tables.md").read_text()
+
+
+def test_bertscore_scores_empty_titles_zero(monkeypatch):
+    import sys
+    import types
+
+    from lecture_navigator.evaluation.titles import bertscore
+
+    seen = {}
+
+    def fake_score(cands, refs, **kw):  # bert_score crashes on "" under transformers 5
+        assert all(c.strip() for c in cands)
+        seen["n"] = len(cands)
+        return None, None, [0.5] * len(cands)
+
+    monkeypatch.setitem(sys.modules, "bert_score", types.SimpleNamespace(score=fake_score))
+    assert bertscore(["a title", "", "x"], ["ref", "ref", "ref"]) == [0.5, 0.0, 0.5]
+    assert seen["n"] == 2
+
+
+def test_titles_stage_scoring_ratings_stops_there(tmp_path, run_stages):
+    # regression: scoring rater sheets fell through to a full title evaluation (+ a test-ledger entry)
+    from lecture_navigator.utils.io import write_csv
+
+    out = tmp_path / "results"
+    write_csv(out / "titles_rating_key.csv", [{"candidate_id": f"c{i}", "item_id": f"t{i}", "system": "tfidf"} for i in range(3)])
+    write_csv(tmp_path / "r1.csv", [{"candidate_id": f"c{i}", "rating_1to3": "2"} for i in range(3)])
+    cfg = {"run": ["titles"], "out_dir": str(out), "paths": {"processed": str(tmp_path / "nothing_here")},
+           "titles": {"rating_files": [str(tmp_path / "r1.csv")], "splits": ["test"]}}
+    assert run_stages(cfg) == 0
+    assert (out / "titles_manual_ratings.json").exists()
+    assert not (out / "test_ledger.jsonl").exists() and not (out / "titles_test.json").exists()
+
+
+def test_titles_stage_stops_before_test_when_bertscore_missing(tmp_path, run_stages, monkeypatch):
+    # regression: a missing bert-score crashed the stage AFTER it had logged a test-split use
+    import importlib.util
+
+    real = importlib.util.find_spec
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name, *a, **k: None if name == "bert_score" else real(name, *a, **k))
+    out = tmp_path / "results"
+    cfg = {"run": ["titles"], "out_dir": str(out), "paths": {"processed": str(tmp_path)},
+           "titles": {"bertscore": True, "rating_sheet": False, "rating_files": [], "splits": ["test"]}}
+    assert run_stages(cfg) == 1
+    assert not (out / "test_ledger.jsonl").exists()

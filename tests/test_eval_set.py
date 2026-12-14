@@ -85,3 +85,13 @@ def load_manifest_from(tmp_path):
     p = tmp_path / "lectures.yaml"
     p.write_text(yaml.safe_dump({"lectures": LECS}))
     return load_manifest(p)
+
+
+def test_license_canonicalisation_ignores_qualifiers():
+    from lecture_navigator.data.eval_set import _canon_license
+
+    canon = _canon_license("CC BY-NC-SA 4.0")
+    for s in ["CC BY-NC-SA 4.0 International", "Creative Commons BY-NC-SA 4.0 International License", "cc by-nc-sa 3.0 unported"]:
+        assert _canon_license(s) == canon
+    assert _canon_license("CC BY-ND 4.0 International") != canon
+    assert _canon_license("CC0 1.0 Universal") == "CC0" != _canon_license("CC BY 4.0")

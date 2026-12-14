@@ -43,13 +43,27 @@
 
   // ?config=demo-config.json&lecture=ID&mode=navigator|baseline&participant=P01&tasks=usertest/tasks.json
   const qs = new URLSearchParams(location.search);
-  const cfg = await (await fetch(qs.get("config") || "demo-config.json")).json();
+  const fail = (msg) => {
+    const p = Object.assign(document.createElement("p"), { className: "ln-error", role: "alert", textContent: msg });
+    document.getElementById("navigator").replaceChildren(p);
+    throw new Error(msg);
+  };
+  async function getJson(url, what) {
+    let res;
+    try { res = await fetch(url); } catch (e) { fail(`Could not load ${what} (${url}): ${e.message}`); }
+    if (!res.ok) fail(`Could not load ${what} (${url}): HTTP ${res.status}`);
+    try { return await res.json(); } catch { fail(`${what} (${url}) is not valid JSON`); }
+  }
+  const cfg = await getJson(qs.get("config") || "demo-config.json", "the page config");
+  if (!cfg.lectures?.length) fail("The page config lists no lectures.");
   const mode = qs.get("mode") || "navigator";
   const select = document.getElementById("lecture");
   for (const l of cfg.lectures) select.append(new Option(l.title || l.lecture_id, l.lecture_id));
-  select.value = qs.get("lecture") || cfg.lectures[0].lecture_id;
+  const wanted = qs.get("lecture");
+  const lec = cfg.lectures.find((l) => l.lecture_id === wanted) || cfg.lectures[0];
+  if (wanted && lec.lecture_id !== wanted) console.warn(`unknown lecture ${wanted}; showing ${lec.lecture_id}`);
+  select.value = lec.lecture_id;
   select.addEventListener("change", () => { qs.set("lecture", select.value); location.search = qs; });
-  const lec = cfg.lectures.find((l) => l.lecture_id === select.value);
 
   // player
   const host = document.getElementById("player");
@@ -71,15 +85,17 @@
   let session = null;
   const participant = qs.get("participant");
   if (participant && qs.get("tasks")) {
-    const all = await (await fetch(qs.get("tasks"))).json();
+    const all = await getJson(qs.get("tasks"), "the task list");
     const tasks = all.filter((t) => t.lecture_id === lec.lecture_id);
     const box = document.getElementById("usertest");
     box.hidden = false;
-    session = new UserTestSession({ participant, condition: mode, tasks, player, root: box });
-    session.start();
+    // gate = search widget + boundary timeline: inert until "Start task", so nobody searches before the clock starts
+    session = new UserTestSession({ participant, condition: mode, tasks, player, root: box,
+                                    gate: [document.getElementById("navigator"), document.getElementById("timeline")] });
   }
 
-  const transcript = mode === "baseline" && lec.transcript_url ? await (await fetch(lec.transcript_url)).json() : null;
+  if (mode === "baseline" && !lec.transcript_url) fail(`Baseline mode needs transcript_url for lecture ${lec.lecture_id} in the config.`);
+  const transcript = mode === "baseline" ? await getJson(lec.transcript_url, "the transcript") : null;
   document.getElementById("mode-note").textContent = mode === "baseline" ? "Control condition: find in transcript" : `Semantic search (${cfg.method || "server default"})`;
   mountNavigator(document.getElementById("navigator"), {
     apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
@@ -87,6 +103,7 @@
     mode, transcript, autoSeek: mode === "navigator",
     onEvent: (type, detail) => session?.event(type, detail),
   });
+  session?.start(); // after mounting, so the session can lock the widget
 </script>
 </body>
 </html>

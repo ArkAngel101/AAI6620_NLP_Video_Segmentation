@@ -1,0 +1,2841 @@
+{
+  "lecture_id": "6.006-s20-lec21",
+  "sentences": [
+    {
+      "text": "Hi, everybody.",
+      "start": 18.22,
+      "end": 19.0
+    },
+    {
+      "text": "Welcome to the last lecture of 6.006.",
+      "start": 19.42,
+      "end": 22.08
+    },
+    {
+      "text": "Last lecture, we talked about summing up this class and talking about future courses in the department that use this material.",
+      "start": 22.56,
+      "end": 31.56
+    },
+    {
+      "text": "Just as a pointer to some of those classes, I have a little slide here I didn't get to at the last lecture, talking about kind of what I was talking about at the end of last lecture about different models, different specialized classes on different aspects of 006 material.",
+      "start": 33.1,
+      "end": 51.08
+    },
+    {
+      "text": "For example, more graph stuff, different models of computation, randomness, complexity, all of these things have their own specialized classes in the department, as well as a lot of applications for this material in subjects like biology, cryptography, and in particular for your instructors, the realm of graphics and geometry, OK?",
+      "start": 51.64,
+      "end": 76.88
+    },
+    {
+      "text": "So all of your instructors this term happen to be geometers and be interested in geometry related problems.",
+      "start": 77.14,
+      "end": 84.16
+    },
+    {
+      "text": "Me in particular, I didn't start out in computer science.",
+      "start": 85.82,
+      "end": 88.88
+    },
+    {
+      "text": "I started out in mechanical engineering.",
+      "start": 89.32,
+      "end": 90.96
+    },
+    {
+      "text": "And the thing that was my passion coming into MIT was origami.",
+      "start": 92.2,
+      "end": 98.02
+    },
+    {
+      "text": "And so here's a couple of pieces that I designed, origami pieces, one square sheet of paper without cutting.",
+      "start": 98.02,
+      "end": 106.84
+    },
+    {
+      "text": "Here's a lobster, and here's a copyrighted dinosaur from a particular movie of the year that I designed it.",
+      "start": 107.16,
+      "end": 116.9
+    },
+    {
+      "text": "When I was young in high school, I started designing my own origami models.",
+      "start": 121.29,
+      "end": 126.05
+    },
+    {
+      "text": "And what I didn't realize was the procedures that I went about designing these models was actually algorithms, right?",
+      "start": 126.05,
+      "end": 134.87
+    },
+    {
+      "text": "I just didn't have the mathematical language to understand exactly what I was doing, but I could gain some intuition as an origami artist and design these things by using some of those algorithmic techniques.",
+      "start": 134.97,
+      "end": 148.09
+    },
+    {
+      "text": "It wasn't until grad school as a mechanical engineer that I started talking with our other instructor here, Professor Domain, about using algorithms in computer science to design not just origami, which we both do, but also folded structures that can be used for mechanical applications like space flight, deployable bridges",
+      "start": 148.09,
+      "end": 178.29
+    },
+    {
+      "text": "in times when you need a temporary bridge or shelter or something like that, deployable structures where you might need to make folding structures, transformable structures that can have different applications",
+      "start": 178.29,
+      "end": 195.09
+    },
+    {
+      "text": "for different purposes need to reconfigure.",
+      "start": 196.63,
+      "end": 199.45
+    },
+    {
+      "text": "The dream being that we have these powerful devices in our pockets right now, cell phones, which are really powerful because we can reconfigure the bits in them to make software of all different kinds.",
+      "start": 199.45,
+      "end": 212.35
+    },
+    {
+      "text": "There's an exponential number of different programs that we can write, and that's part of why you're here is to write the next best one.",
+      "start": 213.65,
+      "end": 221.01
+    },
+    {
+      "text": "So that's how to make kind of a universal device at the electronic level.",
+      "start": 221.61,
+      "end": 229.07
+    },
+    {
+      "text": "What if we could do that from a material standpoint?",
+      "start": 229.49,
+      "end": 233.77
+    },
+    {
+      "text": "What if I could reprogram the matter in my phone so that not only could I reprogram the app that's on your phone, but instead of having the, say, the iPhone X or whatever that you have and you want to go buy the iPhone 11, instead you download a software app that then reconfigures the matter in your phone.",
+      "start": 233.95,
+      "end": 254.97
+    },
+    {
+      "text": "It folds or reconfigures into the next generation iPhone.",
+      "start": 255.43,
+      "end": 260.13
+    },
+    {
+      "text": "You don't have to throw away that old one.",
+      "start": 260.69,
+      "end": 262.89
+    },
+    {
+      "text": "You can essentially recycle the material that you have to potentially save material, save cost, and be better for the environment potentially.",
+      "start": 263.03,
+      "end": 272.49
+    },
+    {
+      "text": "So, I started moving into computer science because I found that it was a really good way to model the world and solve some really interesting problems about folding that I really enjoyed.",
+      "start": 272.49,
+      "end": 286.55
+    },
+    {
+      "text": "So, the three of us today are going to spend some time talking a little bit about how we can use algorithms, 6006 material and beyond, in our own research, and we're going to and start off with Professor DeMaine and then Professor Salomon.",
+      "start": 286.99,
+      "end": 304.69
+    },
+    {
+      "text": "Sweet.",
+      "start": 307.11,
+      "end": 307.79
+    },
+    {
+      "text": "So what if I just jump into computational bargaining and geometric folding algorithms is sort of a broader umbrella for folding related things, which is encapsulated by this class 6.849, which is happening next fall.",
+      "start": 308.63,
+      "end": 323.53
+    },
+    {
+      "text": "So you should all take it.",
+      "start": 323.63,
+      "end": 324.93
+    },
+    {
+      "text": "006 should be a reasonable background.",
+      "start": 325.79,
+      "end": 328.29
+    },
+    {
+      "text": "and in general we're interested in two kinds of problems one the big one is origami design or in general folding design where you have some specifications of what you'd like to build in this case I wanted to make a logo for 6849 and I imagined extruding that text into third third dimension and then I wanted an algorithm",
+      "start": 329.59,
+      "end": 351.55
+    },
+    {
+      "text": "to figure tell me how to fold that structure and so there is an algorithm which I'll talk about in a moment that gives you a crease pattern, and then currently you fold it by hand.",
+      "start": 351.55,
+      "end": 359.63
+    },
+    {
+      "text": "The dream is we'll eventually have folding machines that do it all for us.",
+      "start": 360.07,
+      "end": 363.19
+    },
+    {
+      "text": "And so that's the origami design, where you go from the target shape back to the crease pattern.",
+      "start": 364.97,
+      "end": 373.45
+    },
+    {
+      "text": "The reverse direction is sort of foldability.",
+      "start": 373.97,
+      "end": 375.69
+    },
+    {
+      "text": "If I gave you a structure like this, and I wanted to know, does it fold?",
+      "start": 375.81,
+      "end": 379.71
+    },
+    {
+      "text": "That's a problem we call foldability in general, class of problems.",
+      "start": 380.65,
+      "end": 385.43
+    },
+    {
+      "text": "And sadly, most of those problems are NP -hard.",
+      "start": 385.43,
+      "end": 387.59
+    },
+    {
+      "text": "Jason and I proved that foldability is hard for general, given a crease pattern like that, telling you whether it folds into anything.",
+      "start": 387.93,
+      "end": 395.47
+    },
+    {
+      "text": "It turns out to be NP -hard, so that's bad news.",
+      "start": 395.89,
+      "end": 398.31
+    },
+    {
+      "text": "So we focus a lot on the design problem because that actually tends to be easier.",
+      "start": 398.89,
+      "end": 403.17
+    },
+    {
+      "text": "We can solve it with algorithms like that one you're seeing.",
+      "start": 403.25,
+      "end": 406.17
+    },
+    {
+      "text": "And so a long time ago, we proved that you can fold everything.",
+      "start": 408.05,
+      "end": 412.05
+    },
+    {
+      "text": "If I give you a square piece of paper and you take any polygon you want to make or maybe the paper is white on one side, black on the other, you want to fold some two -color pattern like a zebra, or in general some three -dimensional surface like these guys, there is a way to fold it from",
+      "start": 412.71,
+      "end": 428.51
+    },
+    {
+      "text": "a large enough square paper.",
+      "start": 428.51,
+      "end": 429.79
+    },
+    {
+      "text": "And it's actually really easy to prove that with an algorithm.",
+      "start": 430.61,
+      "end": 433.15
+    },
+    {
+      "text": "I have the sketch of the two pages of proof that we go over in 6849, but I'll just hand -wave a little bit.",
+      "start": 433.53,
+      "end": 440.01
+    },
+    {
+      "text": "If you take a piece of paper, like my lecture notes here, the first thing you do is fold it down into a very long, narrow strip, much longer and narrower than this one, wasting most of the material, and then you take your strip and you just figure out how to turn it in some general way, and then",
+      "start": 440.39,
+      "end": 458.01
+    },
+    {
+      "text": "you just sort of zigzag back and forth along the surface.",
+      "start": 458.01,
+      "end": 460.39
+    },
+    {
+      "text": "So it's very cool in that you can prove with an algorithm and a very short amount of time to someone you can actually fold everything.",
+      "start": 460.99,
+      "end": 467.31
+    },
+    {
+      "text": "Of course, it's a terrible folding, because in the very first step we throw away all but epsilon of the material.",
+      "start": 467.49,
+      "end": 473.29
+    },
+    {
+      "text": "But it's a starting point.",
+      "start": 473.29,
+      "end": 474.91
+    },
+    {
+      "text": "And then that was back in the 90s, late 90s, one of the first results in computational origami.",
+      "start": 475.19,
+      "end": 479.97
+    },
+    {
+      "text": "And in modern times, we look for better algorithms that are more efficient, that try to minimize the scale factor from how big of a piece of paper do I start from to how big of a model do I get.",
+      "start": 480.55,
+      "end": 491.97
+    },
+    {
+      "text": "And one of the cool ways these days are just invented by Tomohiro Atachi and then analyzed by the two of us.",
+      "start": 492.87,
+      "end": 499.09
+    },
+    {
+      "text": "It's called Origamizer.",
+      "start": 499.39,
+      "end": 500.47
+    },
+    {
+      "text": "It's free software.",
+      "start": 500.59,
+      "end": 501.21
+    },
+    {
+      "text": "where you take a 3D model and you can, it makes it into a crease pattern that you fold from a square.",
+      "start": 501.21,
+      "end": 507.65
+    },
+    {
+      "text": "In this case, it uses 22 % of the area, which is pretty good, similar to these guys in terms of efficiency, but very different kind of folding than what you would get from more traditional origami design, which uses different algorithms, which I'm not gonna talk about, but you should take the class.",
+      "start": 507.83,
+      "end": 526.35
+    },
+    {
+      "text": "Jason gives a lecture in the class that you can learn from him.",
+      "start": 526.53,
+      "end": 529.19
+    },
+    {
+      "text": "But, you know, the vision is we can take any sheet of material that can hold a crease, like this sheet of steel that Tomohiro is folding, cut by a big laser cutter at MIT, and this is him in the Stata Center several years ago, folding it into a steel bunny.",
+      "start": 530.41,
+      "end": 548.09
+    },
+    {
+      "text": "And so this is like a totally new way to manufacture 3D objects, and you can make particularly interesting objects that either collapse flat for transportation or transform like Jason was talking about.",
+      "start": 548.57,
+      "end": 563.53
+    },
+    {
+      "text": "But I'm just giving you a flavor.",
+      "start": 563.85,
+      "end": 565.31
+    },
+    {
+      "text": "I think the first paper we wrote together was on maze folding.",
+      "start": 565.91,
+      "end": 569.57
+    },
+    {
+      "text": "So this is an example of folding a maze from a rectangle of paper and you can all try this out.",
+      "start": 570.15,
+      "end": 577.19
+    },
+    {
+      "text": "You just Google for our maze folder, you can generate a random maze and this 3D structure can be folded from this crease pattern.",
+      "start": 578.21,
+      "end": 588.45
+    },
+    {
+      "text": "That's a really hard one, so maybe try something smaller.",
+      "start": 589.31,
+      "end": 592.19
+    },
+    {
+      "text": "You can also write your favorite message and fold this maze extruded graph from this crease pattern.",
+      "start": 592.73,
+      "end": 601.21
+    },
+    {
+      "text": "You might want to start with something smaller, but that's the general idea.",
+      "start": 602.81,
+      "end": 606.09
+    },
+    {
+      "text": "And it's actually quite easy to prove this algorithmically if you have a really good origabist like Jason on your team.",
+      "start": 606.09,
+      "end": 612.55
+    },
+    {
+      "text": "What you do is design how to fold each type of vertex.",
+      "start": 612.93,
+      "end": 616.77
+    },
+    {
+      "text": "This is just a graph on a grid.",
+      "start": 616.99,
+      "end": 618.77
+    },
+    {
+      "text": "So there are some constant number of different ways that each vertex could look.",
+      "start": 619.17,
+      "end": 623.21
+    },
+    {
+      "text": "It could be degree four, it could be degree three as a T, it could be degree two either as a turn or a straight.",
+      "start": 623.31,
+      "end": 629.31
+    },
+    {
+      "text": "And you design little gadgets, little crease patterns that fold into each of those little structures.",
+      "start": 629.65,
+      "end": 634.65
+    },
+    {
+      "text": "And if you can do it in a way that these boundaries are compatible, then to fold the whole thing, you just sort of glue together those crease patterns, and that's how that software works.",
+      "start": 634.65,
+      "end": 642.77
+    },
+    {
+      "text": "And so that was, this is particularly interesting because you can fold an arbitrarily complicated graph, arbitrarily complicated maze, m by n, with a constant scale factor.",
+      "start": 644.39,
+      "end": 654.27
+    },
+    {
+      "text": "As long as the height that you're extruding that maze is constant, then this is one family of shapes we know how to fold really well.",
+      "start": 654.39,
+      "end": 660.65
+    },
+    {
+      "text": "In general, we're trying to understand, you know, what makes this lobster a nice shape and that it can be represented with a not too large piece of paper.",
+      "start": 660.65,
+      "end": 669.41
+    },
+    {
+      "text": "And we don't have general answers to that problem.",
+      "start": 669.53,
+      "end": 672.41
+    },
+    {
+      "text": "I think that was a whirlwind tour of computational origami.",
+      "start": 673.51,
+      "end": 677.05
+    },
+    {
+      "text": "I also play a lot in the, in algorithmic sculpture.",
+      "start": 677.51,
+      "end": 681.33
+    },
+    {
+      "text": "One of the leading edges in origami, in origami math is understanding how curved creases work.",
+      "start": 681.71,
+      "end": 687.47
+    },
+    {
+      "text": "work.",
+      "start": 687.47,
+      "end": 687.55
+    },
+    {
+      "text": "And one of our favorite models is this one where you fold concentric circles, alternating mountain and valley, cut a circular hole out, and it folds into this kind of Pringle shape as a nice physics equilibrium thing.",
+      "start": 688.17,
+      "end": 701.93
+    },
+    {
+      "text": "And then you can turn it into fun sculptures like this.",
+      "start": 702.41,
+      "end": 705.83
+    },
+    {
+      "text": "These are done with my dad, Martin Domain, who's also here at MIT, or this guy.",
+      "start": 706.39,
+      "end": 711.31
+    },
+    {
+      "text": "This paper has been printed with a pattern according to getting burned by glass, And then it gets folded, and then put inside glass also, made here at MIT.",
+      "start": 711.75,
+      "end": 721.21
+    },
+    {
+      "text": "And so we use sculpture to try to explore and understand intuitively how curve creases work, and then we get better and better understanding of the mathematics of even we don't even know whether this surface exists, whether it's possible to fold in this way, although getting close to proving it.",
+      "start": 722.61,
+      "end": 737.83
+    },
+    {
+      "text": "So that was sort of in the top level of this hierarchy.",
+      "start": 739.83,
+      "end": 745.47
+    },
+    {
+      "text": "computational geometry is a bigger umbrella which is represented by another class 6,850 that's being taught this term and then I talked about geometric folding within that branch.",
+      "start": 746.51,
+      "end": 756.53
+    },
+    {
+      "text": "Let me briefly tell you about another world of geometry very different in terms of model of computation.",
+      "start": 757.09,
+      "end": 761.93
+    },
+    {
+      "text": "Oh, I jumped ahead a little bit.",
+      "start": 762.81,
+      "end": 764.59
+    },
+    {
+      "text": "Rewind.",
+      "start": 765.49,
+      "end": 766.01
+    },
+    {
+      "text": "Let me show you one more fun demo which if I find my my scissors.",
+      "start": 766.53,
+      "end": 770.85
+    },
+    {
+      "text": "So if I take a rectangle of paper and I fold it flat and make one straight cut, what shapes can I get?",
+      "start": 773.78,
+      "end": 782.38
+    },
+    {
+      "text": "This is called the folding cut problem.",
+      "start": 783.16,
+      "end": 784.76
+    },
+    {
+      "text": "This is hundreds of years old.",
+      "start": 785.72,
+      "end": 787.52
+    },
+    {
+      "text": "Here, for example, I get a swan.",
+      "start": 789.08,
+      "end": 793.5
+    },
+    {
+      "text": "Here I get one",
+      "start": 795.22,
+      "end": 798.08
+    },
+    {
+      "text": "straight cut.",
+      "start": 805.31,
+      "end": 805.95
+    },
+    {
+      "text": "I unfold and get Angelfish.",
+      "start": 806.29,
+      "end": 810.09
+    },
+    {
+      "text": "Tough audience today.",
+      "start": 811.47,
+      "end": 813.17
+    },
+    {
+      "text": "I keep seeing all these before.",
+      "start": 814.07,
+      "end": 815.87
+    },
+    {
+      "text": "This one is a particularly difficult one to fold.",
+      "start": 816.47,
+      "end": 820.31
+    },
+    {
+      "text": "Only fold and a cut, yeah.",
+      "start": 820.97,
+      "end": 823.53
+    },
+    {
+      "text": "This is the MIT logo,",
+      "start": 825.81,
+      "end": 835.12
+    },
+    {
+      "text": "yeah, go MIT.",
+      "start": 840.1,
+      "end": 841.36
+    },
+    {
+      "text": "All right, so that's actually the first problem I worked on in computational origami.",
+      "start": 842.16,
+      "end": 846.86
+    },
+    {
+      "text": "It's a lot of fun, and there's a really interesting algorithm here also for computing the crease pattern, how to fold your piece of paper to align.",
+      "start": 847.02,
+      "end": 854.56
+    },
+    {
+      "text": "In fact, any graph you draw on a piece of paper, you can align all those edges and nothing else.",
+      "start": 854.92,
+      "end": 860.0
+    },
+    {
+      "text": "So you cut along the line, you get exactly what you want.",
+      "start": 860.06,
+      "end": 862.04
+    },
+    {
+      "text": "Cool, all right, now I want to talk about something completely different which is self -assembly.",
+      "start": 863.42,
+      "end": 868.48
+    },
+    {
+      "text": "A fun thing you can do with DNA, which we all have, just pick out some cool DNA strands and design them in a clever way so they fit together to form a kind of square with dangling ends, which I'll call glues, and each of those dangling ends can have a very particular pattern and only identical or complementary",
+      "start": 868.92,
+      "end": 888.72
+    },
+    {
+      "text": "patterns will attach to each other.",
+      "start": 888.72,
+      "end": 890.76
+    },
+    {
+      "text": "And so you can use this to design your own self -assembling system, like biology does, but engineered, for example, to build a computer.",
+      "start": 891.68,
+      "end": 899.72
+    },
+    {
+      "text": "This is an example of taking a bunch of these square tiles and building a binary counter.",
+      "start": 899.98,
+      "end": 905.18
+    },
+    {
+      "text": "This thing is roughly counting in binary along the diagonal.",
+      "start": 905.36,
+      "end": 908.16
+    },
+    {
+      "text": "It's a little skewed, so it's hard to see.",
+      "start": 908.52,
+      "end": 909.9
+    },
+    {
+      "text": "But the general model is you have squares.",
+      "start": 909.9,
+      "end": 918.48
+    },
+    {
+      "text": "This is sort of the computational model with four different glues.",
+      "start": 919.06,
+      "end": 923.92
+    },
+    {
+      "text": "And you can build any square you want, but you don't have very many of these different glues, ideally.",
+      "start": 924.08,
+      "end": 929.16
+    },
+    {
+      "text": "And then if you have two tiles with complementary glues, they'll want to match together.",
+      "start": 929.7,
+      "end": 937.1
+    },
+    {
+      "text": "But it depends how strong this glue is, how much affinity there is for how long those DNA dangling ends are, and also the temperature of your system.",
+      "start": 937.1,
+      "end": 946.02
+    },
+    {
+      "text": "If you have really high temperature, nothing will stick together.",
+      "start": 946.12,
+      "end": 948.02
+    },
+    {
+      "text": "Low temperature things will stick together even if they're not supposed to.",
+      "start": 948.48,
+      "end": 951.08
+    },
+    {
+      "text": "And so you can, if you tune your system really well, you can design a system so that maybe these glue's are really strong, and so let's, I don't know, write E here, Eric, and so these tiles will always glue together.",
+      "start": 951.98,
+      "end": 968.54
+    },
+    {
+      "text": "But only when all three of these are glued together can this tile, which has C compliment and F compliment, then it will, if you set the temperatures just right, only because both of these edges match will this tile be able to come in.",
+      "start": 969.14,
+      "end": 983.74
+    },
+    {
+      "text": "And that's the basis for building that binary counter.",
+      "start": 983.98,
+      "end": 986.42
+    },
+    {
+      "text": "And so this is a very different model of computation from what we're used to in this class, where you think of instructions and they run one at a time.",
+      "start": 987.0,
+      "end": 994.0
+    },
+    {
+      "text": "Here, the model of computation is geometric.",
+      "start": 994.0,
+      "end": 996.82
+    },
+    {
+      "text": "It's these squares that are just floating around and gluing together.",
+      "start": 997.4,
+      "end": 1000.48
+    },
+    {
+      "text": "And so your program at any moment is some conglomerate of squares.",
+      "start": 1000.7,
+      "end": 1005.58
+    },
+    {
+      "text": "And so I just wanted to mention it because it's a really fun model.",
+      "start": 1006.16,
+      "end": 1008.58
+    },
+    {
+      "text": "You can prove cool things in this model like how to build any shape by a sequence of pores and mixings between tiles that you can execute in parallel.",
+      "start": 1008.88,
+      "end": 1018.58
+    },
+    {
+      "text": "And so it only takes log n time in parallel steps, a linear number of different mix operations to make an arbitrary shape, even using a constant number of different glues, which is cool and maybe practical.",
+      "start": 1018.82,
+      "end": 1032.5
+    },
+    {
+      "text": "You can also use it to build a replicator where you're given an object like this that you don't know the shape of, like we don't know whether this exists, and we can't model it mathematically very well, and you would stick it in a vat and all these tiles would attach and basically build a mold and then start",
+      "start": 1033.76,
+      "end": 1049.64
+    },
+    {
+      "text": "photocopying in 3D that mold.",
+      "start": 1049.64,
+      "end": 1051.5
+    },
+    {
+      "text": "And you can build that with a system with only two steps, I believe, and a constant number of tile types, and it does all of that in this model in constant time.",
+      "start": 1052.04,
+      "end": 1062.0
+    },
+    {
+      "text": "In reality, you'd have to feed this machine and wait for it to print out all these things, and these experiments take hours, if not days, to run.",
+      "start": 1062.1,
+      "end": 1069.86
+    },
+    {
+      "text": "But in theory, it's really cool, and you get some really fun models and very general results.",
+      "start": 1070.14,
+      "end": 1073.8
+    },
+    {
+      "text": "You can also use it to build a miniaturizer or a magnifier and other fun stuff.",
+      "start": 1074.14,
+      "end": 1078.7
+    },
+    {
+      "text": "OK, so that was a brief tour of computational geometry.",
+      "start": 1080.36,
+      "end": 1083.64
+    },
+    {
+      "text": "I work mostly in four different areas of algorithms.",
+      "start": 1084.04,
+      "end": 1086.78
+    },
+    {
+      "text": "Geometry, data structures, graph algorithms, and what I call recreational algorithms.",
+      "start": 1087.4,
+      "end": 1091.24
+    },
+    {
+      "text": "I think I made up that term.",
+      "start": 1091.76,
+      "end": 1093.04
+    },
+    {
+      "text": "And let's go into data structures, which is represented by this class 6851.",
+      "start": 1094.32,
+      "end": 1099.54
+    },
+    {
+      "text": "All of the classes I mentioned have online video lectures, So especially for those watching at home on OpenCourseWare, most of these classes are on OpenCourseWare, and if not, they're on my web page.",
+      "start": 1100.38,
+      "end": 1112.06
+    },
+    {
+      "text": "So 6851, Advanced Data Structures is an extension of the sorts of data structures you've seen here in 006 and the ones you will see in 6046.",
+      "start": 1113.32,
+      "end": 1121.56
+    },
+    {
+      "text": "I thought I'd give you a flavor of one such result,",
+      "start": 1122.36,
+      "end": 1126.04
+    },
+    {
+      "text": "which is a problem we've seen in this class, done better.",
+      "start": 1127.73,
+      "end": 1137.78
+    },
+    {
+      "text": "So suppose you want to store a dynamic ordered set.",
+      "start": 1139.56,
+      "end": 1143.54
+    },
+    {
+      "text": "So this is the set interface, dynamic in the sense that I have insert and delete,",
+      "start": 1147.07,
+      "end": 1152.53
+    },
+    {
+      "text": "and ordered in the sense that I want to support find next and finds previous.",
+      "start": 1157.14,
+      "end": 1161.18
+    },
+    {
+      "text": "So exactly which subset of the set interface you choose influences what data structure you've seen.",
+      "start": 1166.88,
+      "end": 1172.76
+    },
+    {
+      "text": "We've seen for dynamic sets, you want to use hashing.",
+      "start": 1173.08,
+      "end": 1175.98
+    },
+    {
+      "text": "If you don't care about find next, if you just care about find, then hashing Everything is great, constant expected.",
+      "start": 1176.42,
+      "end": 1181.2
+    },
+    {
+      "text": "You can prove stronger things about hashing than we do in that class.",
+      "start": 1181.78,
+      "end": 1185.18
+    },
+    {
+      "text": "But if you want dynamic and ordered, you cannot do constant time for operation.",
+      "start": 1185.92,
+      "end": 1191.84
+    },
+    {
+      "text": "You can prove that, which is cool.",
+      "start": 1192.0,
+      "end": 1194.32
+    },
+    {
+      "text": "So what data structure have we seen that solves this problem pretty well?",
+      "start": 1195.12,
+      "end": 1198.88
+    },
+    {
+      "text": "Set AVL trees, which solve everything in log n. that.",
+      "start": 1199.54,
+      "end": 1202.84
+    },
+    {
+      "text": "So log n is one competitor.",
+      "start": 1203.54,
+      "end": 1206.7
+    },
+    {
+      "text": "I'm interested in this in the WordRAM model,",
+      "start": 1214.47,
+      "end": 1217.75
+    },
+    {
+      "text": "which is the only model we see in this class.",
+      "start": 1220.48,
+      "end": 1222.5
+    },
+    {
+      "text": "This happens to work in a stronger model.",
+      "start": 1222.92,
+      "end": 1224.44
+    },
+    {
+      "text": "And we can do better than log n in the following.",
+      "start": 1225.64,
+      "end": 1230.84
+    },
+    {
+      "text": "It'll take me a while before I get better.",
+      "start": 1231.9,
+      "end": 1233.74
+    },
+    {
+      "text": "But here's at least a different bound we can get, log w.",
+      "start": 1234.0,
+      "end": 1237.54
+    },
+    {
+      "text": "This is via a structure called van Emde Boas,",
+      "start": 1239.38,
+      "end": 1241.76
+    },
+    {
+      "text": "who's a person.",
+      "start": 1243.69,
+      "end": 1244.65
+    },
+    {
+      "text": "AVL is two people, van Emde Boas I've actually met.",
+      "start": 1245.67,
+      "end": 1248.55
+    },
+    {
+      "text": "So log w, remember w is our word size.",
+      "start": 1249.85,
+      "end": 1252.25
+    },
+    {
+      "text": "So this is a bit of a weird running time.",
+      "start": 1252.85,
+      "end": 1254.49
+    },
+    {
+      "text": "It's great if w is like log n, then this is log log n. And we know w is at least log n, but it could be bigger.",
+      "start": 1254.61,
+      "end": 1260.57
+    },
+    {
+      "text": "We don't really have a sense of how big w could get.",
+      "start": 1261.61,
+      "end": 1263.99
+    },
+    {
+      "text": "Maybe it's even n. Maybe it's big and then these are the same.",
+      "start": 1264.05,
+      "end": 1266.85
+    },
+    {
+      "text": "Maybe it's bigger than n and then this is maybe worse But for most W's this is actually pretty good and indeed optimal",
+      "start": 1267.19,
+      "end": 1275.07
+    },
+    {
+      "text": "But it's not strictly better in any sense yet on the other hand there's another data structure Which runs in log n divided by log W?",
+      "start": 1276.99,
+      "end": 1286.43
+    },
+    {
+      "text": "This is called fusion trees This was invented around the time that cold fusion was in the news.",
+      "start": 1287.45,
+      "end": 1293.25
+    },
+    {
+      "text": "And so they wanted data structures to represent.",
+      "start": 1293.55,
+      "end": 1296.91
+    },
+    {
+      "text": "And so we can achieve this bound, or we can achieve this bound.",
+      "start": 1299.07,
+      "end": 1302.73
+    },
+    {
+      "text": "And this bound is good if w is large.",
+      "start": 1303.05,
+      "end": 1305.53
+    },
+    {
+      "text": "This bound is good if w is small.",
+      "start": 1306.37,
+      "end": 1308.17
+    },
+    {
+      "text": "And so you can always take the min of the two, whatever's better.",
+      "start": 1308.95,
+      "end": 1312.11
+    },
+    {
+      "text": "And in particular, the min",
+      "start": 1312.77,
+      "end": 1315.57
+    },
+    {
+      "text": "of those two things is at most, I think it's square root log n over log log n. If you want to bound just in terms of n, then the crossover point between these two is this place.",
+      "start": 1317.94,
+      "end": 1336.94
+    },
+    {
+      "text": "And so you're always at most this, which is quite a bit better than the log n of a v l. We've got a square root, and we've got a slight thing in the denominator, pretty tiny.",
+      "start": 1337.16,
+      "end": 1345.92
+    },
+    {
+      "text": "But the big thing is the square root.",
+      "start": 1346.48,
+      "end": 1347.72
+    },
+    {
+      "text": "And that's kind of cool.",
+      "start": 1347.9,
+      "end": 1348.64
+    },
+    {
+      "text": "And it turns out that's pretty much optimal.",
+      "start": 1349.0,
+      "end": 1350.72
+    },
+    {
+      "text": "In terms of an n bound, this is optimal.",
+      "start": 1351.06,
+      "end": 1352.6
+    },
+    {
+      "text": "The min of these two, in general, is roughly optimal up to log log terms.",
+      "start": 1353.06,
+      "end": 1358.18
+    },
+    {
+      "text": "For fun, I threw up the actual formula for the right bound, which is tight up to constant factors.",
+      "start": 1358.78,
+      "end": 1365.96
+    },
+    {
+      "text": "There's matching upper and lower bounds, which we talk about.",
+      "start": 1366.1,
+      "end": 1369.0
+    },
+    {
+      "text": "It's min of three things, four things, including log of w over a divided by log of log w over a over log of log n over a. So that's the last term that I just read.",
+      "start": 1369.36,
+      "end": 1381.32
+    },
+    {
+      "text": "It's messy.",
+      "start": 1381.8,
+      "end": 1382.38
+    },
+    {
+      "text": "Surprisingly, that is the right answer for this very particular problem, very natural problem.",
+      "start": 1383.26,
+      "end": 1387.98
+    },
+    {
+      "text": "A is the log of the space you're using.",
+      "start": 1389.22,
+      "end": 1392.12
+    },
+    {
+      "text": "So it's the address size.",
+      "start": 1392.46,
+      "end": 1393.6
+    },
+    {
+      "text": "Good question.",
+      "start": 1394.68,
+      "end": 1395.44
+    },
+    {
+      "text": "So if you have a polynomial space data structure, then basically these are optimal.",
+      "start": 1396.68,
+      "end": 1402.3
+    },
+    {
+      "text": "And this is generalizing to beyond that.",
+      "start": 1403.26,
+      "end": 1405.5
+    },
+    {
+      "text": "Maybe you have a little bit more than polynomial space.",
+      "start": 1406.46,
+      "end": 1408.5
+    },
+    {
+      "text": "Cool.",
+      "start": 1410.0,
+      "end": 1410.48
+    },
+    {
+      "text": "So that's data structures.",
+      "start": 1411.14,
+      "end": 1413.32
+    },
+    {
+      "text": "I'm going to jump ahead to graph algorithms,",
+      "start": 1413.74,
+      "end": 1416.86
+    },
+    {
+      "text": "which if you want to take this class I recommend a time travel device go back to fall 2011 it may never get taught again but it has videos so you can watch instead of time traveling if you don't want to watch it live you can just watch the recorded version it was taught by a bunch of postdocs",
+      "start": 1418.42,
+      "end": 1434.8
+    },
+    {
+      "text": "that were here and bit myself and so what I like to do with graphs is the world of planar graphs or near planar graphs.",
+      "start": 1434.8,
+      "end": 1444.94
+    },
+    {
+      "text": "So we've talked a lot about this class for algorithms that work for arbitrary graphs.",
+      "start": 1448.23,
+      "end": 1451.93
+    },
+    {
+      "text": "And the algorithms we've seen in this class are pretty much the best we know for a lot of problems for arbitrary graphs.",
+      "start": 1452.39,
+      "end": 1458.89
+    },
+    {
+      "text": "But if your graph has some structure, like it's a road network and there aren't too many overpasses, you can usually draw these graphs in the plane without crossings.",
+      "start": 1459.01,
+      "end": 1467.01
+    },
+    {
+      "text": "That's the meaning of planar.",
+      "start": 1467.23,
+      "end": 1468.15
+    },
+    {
+      "text": "Maybe not exactly.",
+      "start": 1468.49,
+      "end": 1469.31
+    },
+    {
+      "text": "Maybe just a few crossings.",
+      "start": 1469.53,
+      "end": 1470.75
+    },
+    {
+      "text": "There's a generalization of this which I won't go into.",
+      "start": 1470.97,
+      "end": 1472.85
+    },
+    {
+      "text": "to, but let's just think about planar graphs.",
+      "start": 1472.85,
+      "end": 1475.05
+    },
+    {
+      "text": "Planar graphs have some nice features, like they always have a linear number of edges.",
+      "start": 1475.17,
+      "end": 1479.67
+    },
+    {
+      "text": "They're always sparse.",
+      "start": 1480.15,
+      "end": 1480.83
+    },
+    {
+      "text": "So you can immediately plug that into our existing bounds.",
+      "start": 1483.15,
+      "end": 1485.91
+    },
+    {
+      "text": "But even so, Dijkstra,",
+      "start": 1486.49,
+      "end": 1487.87
+    },
+    {
+      "text": "in such a graph, would take v log v time.",
+      "start": 1489.63,
+      "end": 1492.51
+    },
+    {
+      "text": "For planar graphs, you can do the equivalent of Dijkstra, meaning I can compute single source shortest paths with on negative edge weights in linear time.",
+      "start": 1493.11,
+      "end": 1501.63
+    },
+    {
+      "text": "No log.",
+      "start": 1507.17,
+      "end": 1507.71
+    },
+    {
+      "text": "Not that impressive, but remove a log.",
+      "start": 1509.47,
+      "end": 1511.61
+    },
+    {
+      "text": "More impressive is we can do the equivalent of Bellman -Ford,",
+      "start": 1512.15,
+      "end": 1514.57
+    },
+    {
+      "text": "which is single source shortest paths with arbitrary edge weights in a planar graph in some time.",
+      "start": 1516.17,
+      "end": 1524.91
+    },
+    {
+      "text": "Almost linear time.",
+      "start": 1525.77,
+      "end": 1526.79
+    },
+    {
+      "text": "v log squared v over log log v. So there's a couple of log factors here.",
+      "start": 1530.04,
+      "end": 1536.66
+    },
+    {
+      "text": "But for the almost linear time, whereas Bellman -Ford would take v squared time.",
+      "start": 1537.22,
+      "end": 1540.62
+    },
+    {
+      "text": "So this is a huge improvement over what we've seen in the class.",
+      "start": 1540.88,
+      "end": 1543.88
+    },
+    {
+      "text": "These are quite complicated algorithms, but they're covered in that class if you're interested in them.",
+      "start": 1544.32,
+      "end": 1547.62
+    },
+    {
+      "text": "Then the area I work in a lot is approximation algorithms for planar graphs.",
+      "start": 1549.16,
+      "end": 1554.96
+    },
+    {
+      "text": "And let me just give you a fun flavor using something we know, which is breadth -first search.",
+      "start": 1556.42,
+      "end": 1563.68
+    },
+    {
+      "text": "So breadth -first search you can think of as building these sort of rings around a single root node.",
+      "start": 1565.32,
+      "end": 1570.88
+    },
+    {
+      "text": "And there's this general approach as introduced by Baker in 1994.",
+      "start": 1573.06,
+      "end": 1577.06
+    },
+    {
+      "text": "We've used for lots of different problems.",
+      "start": 1577.48,
+      "end": 1579.08
+    },
+    {
+      "text": "You want to solve some NP -hard problem on a graph.",
+      "start": 1579.7,
+      "end": 1582.8
+    },
+    {
+      "text": "So just run breadth -first search from an arbitrary vertex and decompose your graph into these layers.",
+      "start": 1582.8,
+      "end": 1588.76
+    },
+    {
+      "text": "You could number them, you know, zero, one, two, three, these are the levels.",
+      "start": 1589.1,
+      "end": 1593.32
+    },
+    {
+      "text": "And let's just, like, delete some of those layers.",
+      "start": 1595.06,
+      "end": 1598.54
+    },
+    {
+      "text": "Let's say let's delete every fourth layer.",
+      "start": 1598.76,
+      "end": 1600.78
+    },
+    {
+      "text": "So maybe I delete this one.",
+      "start": 1601.5,
+      "end": 1602.9
+    },
+    {
+      "text": "I delete all the vertices in that layer.",
+      "start": 1603.12,
+      "end": 1604.46
+    },
+    {
+      "text": "And then I delete all the things in layer 8 and layer 12 and so on.",
+      "start": 1604.72,
+      "end": 1608.94
+    },
+    {
+      "text": "I don't know which one to start with, but I'll just try them all and then I delete every fourth layer after that.",
+      "start": 1611.42,
+      "end": 1617.28
+    },
+    {
+      "text": "So I've deleted on average about a quarter of the graph and it turns out for a lot of problems that you care about, like choosing where to place fire stations in this graph to minimize travel time for if there's a fire somewhere in the graph, this happens, fires in graphs.",
+      "start": 1618.12,
+      "end": 1636.2
+    },
+    {
+      "text": "Then this will only hurt your solution by a factor of 1 plus a quarter.",
+      "start": 1636.2,
+      "end": 1644.72
+    },
+    {
+      "text": "So you'll get a solution that's within 25 % of the optimal for a lot of problems.",
+      "start": 1646.24,
+      "end": 1652.9
+    },
+    {
+      "text": "And that works for any value of 4.",
+      "start": 1656.04,
+      "end": 1658.2
+    },
+    {
+      "text": "So I could do it for 10.",
+      "start": 1658.42,
+      "end": 1659.66
+    },
+    {
+      "text": "And then I'd get within 10 % of the optimal solution.",
+      "start": 1659.92,
+      "end": 1662.72
+    },
+    {
+      "text": "OK, but how do I actually solve the problem Once I delete every fourth layer, well then your graph has this extra special structure, which is a constant number of layers, let's say, a constant number of breadth -first search layers.",
+      "start": 1663.98,
+      "end": 1674.44
+    },
+    {
+      "text": "If you just look at this portion, this connected component, or this connected component in here, you can, your graph is almost like a cycle.",
+      "start": 1674.58,
+      "end": 1682.92
+    },
+    {
+      "text": "It's like four cycles kind of stacked up together with some connections between them.",
+      "start": 1683.76,
+      "end": 1687.34
+    },
+    {
+      "text": "And it turns out that's something you can solve with very fancy dynamic programming, like the stuff we've seen in this class, which focuses on just a single path or a single cycle, if you just have a constant number of cycles with more work, you can still do everything in polynomial time.",
+      "start": 1687.7,
+      "end": 1701.6
+    },
+    {
+      "text": "And so this is a very general approach for getting arbitrarily good approximation algorithms.",
+      "start": 1702.22,
+      "end": 1707.18
+    },
+    {
+      "text": "We call these 1 plus epsilon approximation for any epsilon.",
+      "start": 1707.4,
+      "end": 1711.14
+    },
+    {
+      "text": "But the larger the epsilon, the more time you take.",
+      "start": 1711.86,
+      "end": 1713.9
+    },
+    {
+      "text": "It's something like 2 to the order 1 over epsilon times polynomial on n. So as long as epsilon's constant, this is polynomial time.",
+      "start": 1714.24,
+      "end": 1723.98
+    },
+    {
+      "text": "It's called a p -task.",
+      "start": 1724.72,
+      "end": 1725.86
+    },
+    {
+      "text": "Anyway, those graph algorithms.",
+      "start": 1728.86,
+      "end": 1731.12
+    },
+    {
+      "text": "Last topic is recreational algorithms, which is maybe best encompassed by this class, 6, 8, 9, 2, is its latest name.",
+      "start": 1731.36,
+      "end": 1738.72
+    },
+    {
+      "text": "It changes names every once in a while.",
+      "start": 1738.82,
+      "end": 1740.24
+    },
+    {
+      "text": "And I mentioned it in the hardness complexity lecture because this class is all about hardness proofs, analyzing fun games and puzzles.",
+      "start": 1740.6,
+      "end": 1748.22
+    },
+    {
+      "text": "we saw the Tetris NP -hardness in that lecture, but you can also prove Super Mario Bros.",
+      "start": 1748.22,
+      "end": 1754.6
+    },
+    {
+      "text": "is hard, or Portal is hard, or Mario Kart is hard, or The Witness, some modern video game is hard, or one of our latest results is that Recurst, that game in the top right, is undecidable.",
+      "start": 1754.84,
+      "end": 1766.48
+    },
+    {
+      "text": "There's no algorithm to play that game perfectly.",
+      "start": 1766.74,
+      "end": 1770.58
+    },
+    {
+      "text": "So, and you can even download the level and an example of the level and play it if you You dare.",
+      "start": 1771.94,
+      "end": 1777.72
+    },
+    {
+      "text": "So that's a lot of, we have a lot of fun in that world of hardness of different games and puzzles.",
+      "start": 1780.08,
+      "end": 1786.32
+    },
+    {
+      "text": "I want to go next.",
+      "start": 1787.14,
+      "end": 1788.42
+    },
+    {
+      "text": "OK, next topic is balloon twisting, totally different.",
+      "start": 1790.2,
+      "end": 1792.96
+    },
+    {
+      "text": "This is recreational, but not about hardness.",
+      "start": 1793.48,
+      "end": 1795.32
+    },
+    {
+      "text": "So this is an octahedron twisted from one balloon.",
+      "start": 1795.98,
+      "end": 1800.1
+    },
+    {
+      "text": "I made another one on a stick.",
+      "start": 1801.0,
+      "end": 1802.66
+    },
+    {
+      "text": "And so each of these is made from one balloon.",
+      "start": 1803.54,
+      "end": 1805.26
+    },
+    {
+      "text": "What graphs can you make for one balloon?",
+      "start": 1805.26,
+      "end": 1807.6
+    },
+    {
+      "text": "Well, but you should read our paper and you can characterize how many balloons you need to make each each polyhedron and Some of these problems are NP hard and it's a lot of fun",
+      "start": 1808.6,
+      "end": 1818.58
+    },
+    {
+      "text": "Cool, I think that's the end of those slides the last thing I wanted to show you is a",
+      "start": 1821.04,
+      "end": 1826.24
+    },
+    {
+      "text": "A puzzle slash magic trick comes from the puzzle world called the picture hanging problem.",
+      "start": 1830.62,
+      "end": 1835.68
+    },
+    {
+      "text": "So imagine you have a picture.",
+      "start": 1836.02,
+      "end": 1837.32
+    },
+    {
+      "text": "You want to hang it on a wall, so you invest it in some nice rope, and you hang it.",
+      "start": 1837.78,
+      "end": 1841.74
+    },
+    {
+      "text": "And then on a nail, if the nail falls out, the picture falls and you're sad.",
+      "start": 1842.48,
+      "end": 1847.02
+    },
+    {
+      "text": "So you invest in two nails, like I have here, and maybe you hang your picture on both those nails.",
+      "start": 1847.38,
+      "end": 1853.06
+    },
+    {
+      "text": "Now, if one of the nails falls out, you still have a crookedly hung picture.",
+      "start": 1853.06,
+      "end": 1858.12
+    },
+    {
+      "text": "The other nail falls out.",
+      "start": 1858.56,
+      "end": 1859.56
+    },
+    {
+      "text": "Okay, it's gone.",
+      "start": 1860.0,
+      "end": 1860.56
+    },
+    {
+      "text": "I wanna hang a picture on two nails such that if I remove either nail, the picture falls.",
+      "start": 1861.2,
+      "end": 1868.0
+    },
+    {
+      "text": "So, Jason pick a nail left or right.",
+      "start": 1868.16,
+      "end": 1869.92
+    },
+    {
+      "text": "Left, we remove, make sure this doesn't fall off and boom, the picture falls.",
+      "start": 1870.88,
+      "end": 1875.98
+    },
+    {
+      "text": "Same wrapping, you can rewind the video, make sure I did the same wrapping.",
+      "start": 1876.4,
+      "end": 1880.26
+    },
+    {
+      "text": "Take out the right one, good choice.",
+      "start": 1881.54,
+      "end": 1883.24
+    },
+    {
+      "text": "Then also the picture falls.",
+      "start": 1884.8,
+      "end": 1886.62
+    },
+    {
+      "text": "And so this is a classic puzzle, but you can generalize it.",
+      "start": 1888.3,
+      "end": 1891.3
+    },
+    {
+      "text": "So let me do it for three nails, which is all I have here.",
+      "start": 1891.42,
+      "end": 1895.6
+    },
+    {
+      "text": "This nail's sagging a little bit.",
+      "start": 1896.5,
+      "end": 1897.9
+    },
+    {
+      "text": "Y, X, Y inverse, X inverse.",
+      "start": 1899.14,
+      "end": 1901.7
+    },
+    {
+      "text": "OK, I think that's right.",
+      "start": 1902.12,
+      "end": 1903.06
+    },
+    {
+      "text": "So this is one way to hang a picture on three nails, such that if I remove any of the nails, picture falls.",
+      "start": 1903.8,
+      "end": 1908.82
+    },
+    {
+      "text": "Justin, one, two, or three?",
+      "start": 1909.72,
+      "end": 1911.82
+    },
+    {
+      "text": "Two.",
+      "start": 1912.56,
+      "end": 1913.04
+    },
+    {
+      "text": "Two.",
+      "start": 1913.38,
+      "end": 1913.74
+    },
+    {
+      "text": "Okay.",
+      "start": 1914.3,
+      "end": 1914.6
+    },
+    {
+      "text": "Yeah, I want to get out of the way and make sure I don't go over the edge here.",
+      "start": 1915.6,
+      "end": 1920.0
+    },
+    {
+      "text": "Yeah, it's a lot easier to make this one work, but you can see, boom, picture falls there and of course imagine infinite gravity and a picture falls, ta -da.",
+      "start": 1924.14,
+      "end": 1935.22
+    },
+    {
+      "text": "And so you can generalize this to do essentially any, it's called a monotone Boolean function on any set of nails.",
+      "start": 1936.04,
+      "end": 1942.72
+    },
+    {
+      "text": "I mean, you can make any subset of the nails cause the picture to fall, and any collection of subsets of nails to make it fall.",
+      "start": 1943.24,
+      "end": 1948.7
+    },
+    {
+      "text": "Of course, if you remove more nails, it's still gonna fall.",
+      "start": 1948.74,
+      "end": 1950.72
+    },
+    {
+      "text": "That's the monotone sense, but otherwise you can do an arbitrary pattern, which is fun.",
+      "start": 1951.14,
+      "end": 1956.9
+    },
+    {
+      "text": "That's actually a result with Ron Revest and a bunch of other people.",
+      "start": 1956.98,
+      "end": 1961.26
+    },
+    {
+      "text": "Well, I think I'm approximately on time.",
+      "start": 1961.26,
+      "end": 1965.88
+    },
+    {
+      "text": "So that was a quick tour and there are obviously various classes here.",
+      "start": 1966.48,
+      "end": 1970.46
+    },
+    {
+      "text": "You can take 6892, the hardness class was just offered last semester.",
+      "start": 1970.6,
+      "end": 1975.46
+    },
+    {
+      "text": "So probably won't be for a while.",
+      "start": 1975.54,
+      "end": 1976.58
+    },
+    {
+      "text": "All these classes are online.",
+      "start": 1976.92,
+      "end": 1978.06
+    },
+    {
+      "text": "Watch the videos.",
+      "start": 1978.26,
+      "end": 1978.82
+    },
+    {
+      "text": "Feel free to ask me questions.",
+      "start": 1978.96,
+      "end": 1980.54
+    },
+    {
+      "text": "And now we have Justin.",
+      "start": 1981.32,
+      "end": 1982.82
+    },
+    {
+      "text": "I left you space here for your outline.",
+      "start": 1983.1,
+      "end": 1985.62
+    },
+    {
+      "text": "time.",
+      "start": 1985.62,
+      "end": 1985.82
+    },
+    {
+      "text": "You don't have to.",
+      "start": 1987.94,
+      "end": 1988.96
+    },
+    {
+      "text": "But I'll put your name up.",
+      "start": 1991.28,
+      "end": 1992.62
+    },
+    {
+      "text": "So Justin is also a geometer.",
+      "start": 1997.83,
+      "end": 2000.21
+    },
+    {
+      "text": "Yeah, we've got a lot of geometry people in 006 this semester.",
+      "start": 2000.75,
+      "end": 2003.15
+    },
+    {
+      "text": "Thank you.",
+      "start": 2004.15,
+      "end": 2004.95
+    },
+    {
+      "text": "Okay, you know, it's like, I can't help but share that on our instructor chat Eric was texting that he was going to be, he was somehow nervous that the applied guy I would have all the cool stuff to show off, and now I feel totally boring.",
+      "start": 2005.63,
+      "end": 2018.59
+    },
+    {
+      "text": "Right.",
+      "start": 2020.69,
+      "end": 2021.17
+    },
+    {
+      "text": "Yeah, so yeah, we have three different geometry instructors in this class, I think.",
+      "start": 2022.83,
+      "end": 2028.37
+    },
+    {
+      "text": "We have many different flavors of geometry that are kind of represented in this room here, from mechanical engineering to theory, plus lots of other cool stuff, to whatever it is that I do.",
+      "start": 2029.25,
+      "end": 2038.77
+    },
+    {
+      "text": "So I'm a professor also in PCL and lead a group that studies slightly more applied geometry problems in some sense here in CSAIL.",
+      "start": 2039.87,
+      "end": 2050.51
+    },
+    {
+      "text": "We kind of cross a lot of boundaries actually closer to the math department than to the theory group in computer science, which I would argue is largely a historical artifact rather than anything interesting about computer science or math.",
+      "start": 2050.59,
+      "end": 2063.49
+    },
+    {
+      "text": "So continuing in our whirlwind tour of interesting geometry classes here at MIT, I have some more fun things to add to the list, and we'll introduce some of the ideas in the next couple slides here.",
+      "start": 2064.89,
+      "end": 2076.11
+    },
+    {
+      "text": "So normally every fall, I teach 6837, which is the Introduction to Computer Graphics course.",
+      "start": 2077.67,
+      "end": 2083.33
+    },
+    {
+      "text": "In fact, my background was working in an animation studio for a little bit of time, and got one movie credit out of it until they changed the standards for movie credits and then that stopped happening.",
+      "start": 2083.53,
+      "end": 2094.19
+    },
+    {
+      "text": "But in any event, if you watch what's that movie up with the old man if you hit pause at just the right moment, you can find me right above the list of babies that were born during production.",
+      "start": 2094.85,
+      "end": 2104.63
+    },
+    {
+      "text": "But in any event, although computer graphics might not sound like an algorithmic discipline, I'll try to convince you guys that, in some sense, you could take just about anybody in our department, have them teach 6.006 and give a similar talk that the material that you've encountered in this course is going to be relevant to your life.",
+      "start": 2105.53,
+      "end": 2121.39
+    },
+    {
+      "text": "The other course that I teach that might be of interest and actually is a little more theoretically flavored that I teach as a 6 -8 -3 -8.",
+      "start": 2122.71,
+      "end": 2130.51
+    },
+    {
+      "text": "So since Eric so kindly put my name on the board here, I guess I can draw a picture.",
+      "start": 2131.17,
+      "end": 2134.89
+    },
+    {
+      "text": "So the main object of interest in 6 -8 -3 -8 is a particular thing called the synclitional complex.",
+      "start": 2135.41,
+      "end": 2141.45
+    },
+    {
+      "text": "So usually in 6 -006, we spend a lot of time thinking about graphs.",
+      "start": 2147.02,
+      "end": 2151.2
+    },
+    {
+      "text": "So let me draw you a graph.",
+      "start": 2151.9,
+      "end": 2153.48
+    },
+    {
+      "text": "So I'm going to take a square and subdivide it.",
+      "start": 2153.98,
+      "end": 2156.94
+    },
+    {
+      "text": "And now, let's say I put edges diagonally, like that.",
+      "start": 2157.74,
+      "end": 2162.78
+    },
+    {
+      "text": "Now, let's say the function nodes can connect to my edges.",
+      "start": 2165.42,
+      "end": 2169.86
+    },
+    {
+      "text": "In fact, if I took this edge and I moved it down or something, it would be the same graph.",
+      "start": 2170.02,
+      "end": 2173.34
+    },
+    {
+      "text": "But of course, in a lot of computer graphics applications, this thing also looks an awful lot like a square.",
+      "start": 2174.0,
+      "end": 2179.54
+    },
+    {
+      "text": "And the reason is that, of course, the graph here contains triangles inside of it.",
+      "start": 2180.44,
+      "end": 2184.96
+    },
+    {
+      "text": "And so for instance, maybe I think of my graph as a collection of vertices, collection of edges.",
+      "start": 2184.96,
+      "end": 2191.76
+    },
+    {
+      "text": "This is a sort of notation we've seen before.",
+      "start": 2191.98,
+      "end": 2193.34
+    },
+    {
+      "text": "And then I add a third thing to my description, which is a set of triplets.",
+      "start": 2193.9,
+      "end": 2199.04
+    },
+    {
+      "text": "That's a set of triangles here.",
+      "start": 2199.22,
+      "end": 2200.48
+    },
+    {
+      "text": "And we can take a lot of the algorithms that we've talked about in this class and extend it to this case.",
+      "start": 2201.38,
+      "end": 2205.4
+    },
+    {
+      "text": "So for example, here's a deceptively annoying one.",
+      "start": 2205.54,
+      "end": 2209.54
+    },
+    {
+      "text": "Let's say that I want the shortest path between two vertices of my graph.",
+      "start": 2210.4,
+      "end": 2213.62
+    },
+    {
+      "text": "Yeah, so we certainly have learned Dijkstra's algorithm as one technique to do that.",
+      "start": 2214.06,
+      "end": 2218.96
+    },
+    {
+      "text": "And indeed, common practice in computer graphics, which is shameful, is on your triangle mesh if you want the shortest path between two vertices, you run Dijkstra's algorithm on the edges.",
+      "start": 2219.36,
+      "end": 2229.66
+    },
+    {
+      "text": "And let's see if that works really quick.",
+      "start": 2230.8,
+      "end": 2232.24
+    },
+    {
+      "text": "So let's say that I want the shortest path between, and by the way, I'm going to assume the lengths of my edges are like the lengths as I've drawn them on the board here.",
+      "start": 2232.36,
+      "end": 2239.1
+    },
+    {
+      "text": "So it's like one, one, square root of two.",
+      "start": 2239.16,
+      "end": 2241.96
+    },
+    {
+      "text": "Okay.",
+      "start": 2242.52,
+      "end": 2242.84
+    },
+    {
+      "text": "So let's say I want the shortest path between the bottom left and the upper right.",
+      "start": 2242.84,
+      "end": 2245.84
+    },
+    {
+      "text": "If I run Dexter's algorithm, we're in good shape.",
+      "start": 2246.22,
+      "end": 2247.88
+    },
+    {
+      "text": "We get a, I'll let you do the computations at home.",
+      "start": 2248.08,
+      "end": 2251.0
+    },
+    {
+      "text": "You'll get the path that is these two edges.",
+      "start": 2251.42,
+      "end": 2254.12
+    },
+    {
+      "text": "But here's a really annoying thing.",
+      "start": 2255.5,
+      "end": 2257.08
+    },
+    {
+      "text": "Let's say instead I wanted the shortest path from the upper left to the lower right.",
+      "start": 2257.92,
+      "end": 2263.9
+    },
+    {
+      "text": "If I run Dexter's algorithm on this triangulated square, what's gonna be the shortest path?",
+      "start": 2264.76,
+      "end": 2270.56
+    },
+    {
+      "text": "path.",
+      "start": 2270.56,
+      "end": 2270.74
+    },
+    {
+      "text": "Yeah, in fact, there's a bunch of them.",
+      "start": 2271.9,
+      "end": 2273.18
+    },
+    {
+      "text": "One of them might go all the way down and then all the way to the right.",
+      "start": 2273.84,
+      "end": 2276.3
+    },
+    {
+      "text": "What's the length of this path?",
+      "start": 2277.2,
+      "end": 2278.3
+    },
+    {
+      "text": "One, two, three, four.",
+      "start": 2278.6,
+      "end": 2280.18
+    },
+    {
+      "text": "Is that the length of the shortest path?",
+      "start": 2280.84,
+      "end": 2282.2
+    },
+    {
+      "text": "Well, probably not.",
+      "start": 2282.76,
+      "end": 2283.84
+    },
+    {
+      "text": "Well, we'd like our shortest path to do something like that, but graphs don't know how to talk to triangles, and this is going to be a problem.",
+      "start": 2284.1,
+      "end": 2292.16
+    },
+    {
+      "text": "In fact, it wasn't until fair history terms that we were We're able to kind of work out the correct algorithm for a shortness on a triangulated domain like this.",
+      "start": 2293.1,
+      "end": 2302.06
+    },
+    {
+      "text": "That's the runtime that we would expect.",
+      "start": 2303.0,
+      "end": 2304.48
+    },
+    {
+      "text": "This is called MMP.",
+      "start": 2304.72,
+      "end": 2306.62
+    },
+    {
+      "text": "I'm guessing Eric and Jason could do a better job describing it than I can.",
+      "start": 2307.02,
+      "end": 2310.96
+    },
+    {
+      "text": "But the basic idea of the MMP algorithm actually is it really happens to be a nice extension of the way that we taught Dexter's algorithm in 6.006, because they really do keep track of these sort of level sets of the distance function.",
+      "start": 2311.8,
+      "end": 2323.18
+    },
+    {
+      "text": "But now the level sets have to like, oops, I have to window an edge like that when I compute shortest path, which is a giant headache This is one of these algorithms that was known in theory about 10 years before Anybody bothered to implement it in a way that they could give them themselves really ran in and",
+      "start": 2323.8,
+      "end": 2339.76
+    },
+    {
+      "text": "log n time And nowadays is a cottage industry in computer graphics research papers to implement this and then speed it up in different ways And sadly the reality is that a different level we cover in 6838 called fast marching Which doesn't actually give you the shortest path, but some approximation thereof is faster, easier to use, and basically",
+      "start": 2339.76,
+      "end": 2358.52
+    },
+    {
+      "text": "indistinguishable.",
+      "start": 2358.52,
+      "end": 2359.96
+    },
+    {
+      "text": "So in any event, we kind of have an interesting durable mindset.",
+      "start": 2360.44,
+      "end": 2367.24
+    },
+    {
+      "text": "In the one hand, we'll talk about a lot of algorithms that look like what we've done in whatever this class is, 6,006.",
+      "start": 2367.72,
+      "end": 2374.04
+    },
+    {
+      "text": "But at the same time, start to have a more geometric flavor.",
+      "start": 2375.04,
+      "end": 2377.5
+    },
+    {
+      "text": "And we don't worry quite as much about integers.",
+      "start": 2377.68,
+      "end": 2380.76
+    },
+    {
+      "text": "So in our computation model, oftentimes we're kind of OK with real numbers, because that's not where the headache is.",
+      "start": 2381.0,
+      "end": 2386.02
+    },
+    {
+      "text": "And of course, when you write your code in this class, you use double precision floating point.",
+      "start": 2386.14,
+      "end": 2389.2
+    },
+    {
+      "text": "If you're more responsible, like in Jason's previous lecture, you should probably keep track of the number of operations to make sure that your error is bounded.",
+      "start": 2389.66,
+      "end": 2396.36
+    },
+    {
+      "text": "But I'm not sure that we really bother with that.",
+      "start": 2396.72,
+      "end": 2398.98
+    },
+    {
+      "text": "In any event, this allows us to kind of have two different mindsets, right?",
+      "start": 2400.42,
+      "end": 2404.44
+    },
+    {
+      "text": "There's one mindset, which is discrete.",
+      "start": 2404.74,
+      "end": 2406.3
+    },
+    {
+      "text": "There's another mindset, which is smooth, right?",
+      "start": 2406.84,
+      "end": 2409.0
+    },
+    {
+      "text": "So we think about understanding geometry, like these triangulated domains, is as an approximation of a smooth surface.",
+      "start": 2409.08,
+      "end": 2414.62
+    },
+    {
+      "text": "And then we might want to do stuff like compute curvature and so on, which is really associated with computing derivatives, which of course we don't have on these kind of complicit objects.",
+      "start": 2415.24,
+      "end": 2422.6
+    },
+    {
+      "text": "And that leads to this really fun area of math, computer science, whatever, called discrete differential geometry, which sounds like a contradiction in terms.",
+      "start": 2423.2,
+      "end": 2431.18
+    },
+    {
+      "text": "And it's something that we covered quite so in detail in this course.",
+      "start": 2432.14,
+      "end": 2435.28
+    },
+    {
+      "text": "So we build up all of calculus if the only calculations you're allowed to do are on the vertices and triangles of a triangle mesh.",
+      "start": 2435.42,
+      "end": 2442.78
+    },
+    {
+      "text": "And you're pretty far, including some constructions of topology, like the Diron complex and so on.",
+      "start": 2443.4,
+      "end": 2448.4
+    },
+    {
+      "text": "I would argue, actually, if you take our course and then the differential geometric course is in that department, somehow some of the indices and headaches that you often encounter in that world are much more concrete when you try to make them work on the mesh.",
+      "start": 2449.0,
+      "end": 2461.48
+    },
+    {
+      "text": "In any event, I think I've already spent all of my time.",
+      "start": 2462.22,
+      "end": 2464.18
+    },
+    {
+      "text": "I can tell you a little bit about research in our group.",
+      "start": 2464.36,
+      "end": 2467.98
+    },
+    {
+      "text": "group.",
+      "start": 2467.98,
+      "end": 2468.08
+    },
+    {
+      "text": "So I believe kind of a weird, extremely blown group where some of our students are essentially theory students who put your keyboard.",
+      "start": 2468.6,
+      "end": 2475.76
+    },
+    {
+      "text": "I'm sorry, it was a refund.",
+      "start": 2477.0,
+      "end": 2478.0
+    },
+    {
+      "text": "But it was fast.",
+      "start": 2479.38,
+      "end": 2480.34
+    },
+    {
+      "text": "Right, so we have some students whose background is in math, other ones that like we're in autonomous driving industry and decided to come back and work in research.",
+      "start": 2480.92,
+      "end": 2490.12
+    },
+    {
+      "text": "And so because of that we have this extremely broad set of research problems.",
+      "start": 2490.92,
+      "end": 2494.28
+    },
+    {
+      "text": "Everything thing from the sort of classic machine learning problems you might encounter in a geometry world, like if I have a self -driving car and I want to identify pedestrians and other cars on the road in an efficient and accurate fashion, by the way, part of that is machine learning in deep whatever.",
+      "start": 2494.4,
+      "end": 2511.8
+    },
+    {
+      "text": "But there's another part which is algorithms, because actually what comes into your LiDAR scanner is on the order of like a fraction of time and time complexity of your learning algorithm actually it's really critical to get right and something that there are a lot of open problems right now because it's really not compatible with the hardware architecture",
+      "start": 2512.12,
+      "end": 2531.8
+    },
+    {
+      "text": "that these cards often use.",
+      "start": 2531.8,
+      "end": 2533.46
+    },
+    {
+      "text": "We also look at more geometric problems like if I give you data can I find a geometric structure so it's a classic example of natural language processing where we use words like near and far you know in terms of semantics and meaning on the time.",
+      "start": 2534.7,
+      "end": 2549.38
+    },
+    {
+      "text": "And the question is, can we actually find an embedding of our word data into a geometric space to facilitate the statistical algorithms that we care about?",
+      "start": 2549.38,
+      "end": 2558.98
+    },
+    {
+      "text": "And of course, we apply it to lots of practical problems.",
+      "start": 2559.76,
+      "end": 2562.7
+    },
+    {
+      "text": "Everything from meshing and scientific computing, which I think is a classic one.",
+      "start": 2562.76,
+      "end": 2567.76
+    },
+    {
+      "text": "In fact, I think we're the first group that enumerated all the cool things that may happen to hexahedral meshes, which is the bottom figure here.",
+      "start": 2567.98,
+      "end": 2575.44
+    },
+    {
+      "text": "I should share this with you because it's to look at it.",
+      "start": 2575.54,
+      "end": 2577.6
+    },
+    {
+      "text": "To other practical problems, like taking Eric took the zebra and told him that we can take the zebra and move its texture onto a cat or a pig, or actually get off the side of the screen.",
+      "start": 2579.24,
+      "end": 2589.74
+    },
+    {
+      "text": "But if we don't move the paper, we did also have a 3D scan of one of my gratitude.",
+      "start": 2589.86,
+      "end": 2592.8
+    },
+    {
+      "text": "So in any event, in my five minutes remaining here, I thought I'd dig into a little bit of detail of two or maybe one application, depending on when Jason in an etiquette board.",
+      "start": 2594.6,
+      "end": 2605.16
+    },
+    {
+      "text": "And essentially, my message for you guys is, of course, it's a book.",
+      "start": 2607.04,
+      "end": 2610.98
+    },
+    {
+      "text": "I'm not really a central CS theory group member here at MIT.",
+      "start": 2611.5,
+      "end": 2615.54
+    },
+    {
+      "text": "But unfortunately, for you guys, 6006 is unavoidable.",
+      "start": 2616.48,
+      "end": 2619.86
+    },
+    {
+      "text": "Even if you want to go into deep learning, statistics, whatever data science, you're going to encounter the material that you see in this course.",
+      "start": 2619.94,
+      "end": 2626.04
+    },
+    {
+      "text": "And in fact, it's really the bread and butter of just about everything everybody does here in this data center.",
+      "start": 2626.26,
+      "end": 2632.38
+    },
+    {
+      "text": "So I thought I'd give you two quick examples, one of which looked different from my teaching, one from my research.",
+      "start": 2632.38,
+      "end": 2637.18
+    },
+    {
+      "text": "So if you continue with me next fall, we'll teach 6837, which is the Intro to Computer Graphics course.",
+      "start": 2638.74,
+      "end": 2645.36
+    },
+    {
+      "text": "One thing that's always amazing to students is these algorithms that produce these beautiful images can fit in about 10, 20 lines of code.",
+      "start": 2645.9,
+      "end": 2652.52
+    },
+    {
+      "text": "So really, this is totally facetious, because if you want those beautiful images and you use those 20 lines of code, you'll be waiting until the universe to actually compute these things but in any event one nice one for rendering so drawing a bunch of shapes and something called ray casting or it's better known cousin ray tracing typically",
+      "start": 2653.46,
+      "end": 2673.6
+    },
+    {
+      "text": "the difference is whether your rays can bounce off of the surface and have a secondary thing right so here's the ray casting algorithm let's say I have a scene built out of spheres and cubes I'm gonna have a for loop over every pixel on the computer screen for every pixel I got to discover what color that should",
+      "start": 2673.6,
+      "end": 2690.24
+    },
+    {
+      "text": "be.",
+      "start": 2690.24,
+      "end": 2690.44
+    },
+    {
+      "text": "So I shoot a ray from my eyeball through that pixel and find the first object that it runs into.",
+      "start": 2690.88,
+      "end": 2696.92
+    },
+    {
+      "text": "It's not so hard to intersect a line in a sphere or a line in a cube.",
+      "start": 2697.34,
+      "end": 2699.98
+    },
+    {
+      "text": "So what is that algorithm?",
+      "start": 2700.84,
+      "end": 2702.2
+    },
+    {
+      "text": "Well I've given it to you on the screen here, not too bad to think about.",
+      "start": 2702.4,
+      "end": 2705.32
+    },
+    {
+      "text": "And I think you guys are all extremely well equipped to analyze the runtime of this, which is roughly the number of pixels times the number of objects, right?",
+      "start": 2705.96,
+      "end": 2714.26
+    },
+    {
+      "text": "Because for every pixel I gotta decide what object the ray out of my eyeball hits first, so I need a for loop over every object.",
+      "start": 2714.42,
+      "end": 2720.72
+    },
+    {
+      "text": "Make sense?",
+      "start": 2721.76,
+      "end": 2722.04
+    },
+    {
+      "text": "Cool, so let's look at sort of a basic rendering problem.",
+      "start": 2723.3,
+      "end": 2727.08
+    },
+    {
+      "text": "In fact, Eric already secretly stuck this one in here.",
+      "start": 2727.46,
+      "end": 2730.76
+    },
+    {
+      "text": "So there's a very famous 3D model called the Stanford Bunny.",
+      "start": 2731.04,
+      "end": 2733.7
+    },
+    {
+      "text": "The Stanford Bunny is actually a great example of a simplistic complex.",
+      "start": 2734.52,
+      "end": 2738.02
+    },
+    {
+      "text": "It is, in fact, a manifold one triangulated surface.",
+      "start": 2738.26,
+      "end": 2740.56
+    },
+    {
+      "text": "Actually, I'm not sure it's manifold in its original form, but usually it is.",
+      "start": 2742.04,
+      "end": 2746.06
+    },
+    {
+      "text": "And this innocent -looking, extremely famous 3D model is actually quite pernicious.",
+      "start": 2746.68,
+      "end": 2752.02
+    },
+    {
+      "text": "It's composed of 69,000 triangles, and if I want a 1080p, like, you know, a high -def rendering of my triangle, then of course there's 2 million pixels on the screen.",
+      "start": 2752.44,
+      "end": 2764.04
+    },
+    {
+      "text": "So if we look at our big O expression, roughly our computation times scales like the product of those two big numbers.",
+      "start": 2764.76,
+      "end": 2769.64
+    },
+    {
+      "text": "So just to render this ugly gray Bonnie takes me a pretty large amount of time.",
+      "start": 2770.24,
+      "end": 2775.14
+    },
+    {
+      "text": "Yeah, and in fact the reality by the way the bunny is like this famous test case computer graphics So if you take my class, you'll be rendering bunnies all day You know the reality is we don't want just like great flat -shaded bunnies We want bunnies that are Transparent and reflecting stuff and you know I shoot my",
+      "start": 2775.14,
+      "end": 2791.12
+    },
+    {
+      "text": "bunny with a bullet and it shatters into a million pieces and all these cool things So of course that ray -casting algorithm in each one of these new graphics features I add Only adds the time complexity of the techniques that I implement So pretty quickly, and indeed if you write your own ray tracer at home, which I",
+      "start": 2791.12,
+      "end": 2808.12
+    },
+    {
+      "text": "strongly encourage you to do, what you'll discover is that it's hella slow.",
+      "start": 2808.12,
+      "end": 2812.4
+    },
+    {
+      "text": "It would be the technical phrase.",
+      "start": 2812.62,
+      "end": 2813.88
+    },
+    {
+      "text": "So what is our way out of this?",
+      "start": 2814.7,
+      "end": 2816.06
+    },
+    {
+      "text": "Well, if you take A3 -7, you'll see that our way out of these problems in graphics is data structures and algorithms.",
+      "start": 2816.3,
+      "end": 2822.66
+    },
+    {
+      "text": "It's completely unavoidable.",
+      "start": 2823.06,
+      "end": 2824.08
+    },
+    {
+      "text": "So for instance, obviously we spent quite a bit of time in this course talking about ADL trees.",
+      "start": 2824.94,
+      "end": 2829.62
+    },
+    {
+      "text": "In 837, we'll spend a big chunk of our course talking about space partitioning trees.",
+      "start": 2830.72,
+      "end": 2835.48
+    },
+    {
+      "text": "So here, I actually forgot what kind of tree this is.",
+      "start": 2836.36,
+      "end": 2839.52
+    },
+    {
+      "text": "I think it's a KG tree.",
+      "start": 2840.22,
+      "end": 2841.68
+    },
+    {
+      "text": "Doesn't matter.",
+      "start": 2842.94,
+      "end": 2843.5
+    },
+    {
+      "text": "In any event, one thing I could do is take all the triangles of my bunny and I could put the entire bunny in a giant cube.",
+      "start": 2844.34,
+      "end": 2851.8
+    },
+    {
+      "text": "Right then with the property that the cube is outside the bunny.",
+      "start": 2852.46,
+      "end": 2855.08
+    },
+    {
+      "text": "Let's say I cast a ray and the ray doesn't touch the cube.",
+      "start": 2855.68,
+      "end": 2858.64
+    },
+    {
+      "text": "Can the ray touch the bunny?",
+      "start": 2859.52,
+      "end": 2860.6
+    },
+    {
+      "text": "No, right?",
+      "start": 2861.72,
+      "end": 2862.16
+    },
+    {
+      "text": "Zing's very passive, right?",
+      "start": 2862.42,
+      "end": 2863.78
+    },
+    {
+      "text": "So suddenly I just saved myself a lot of computation time, right?",
+      "start": 2864.12,
+      "end": 2866.74
+    },
+    {
+      "text": "I don't have to iterate over all the triangles inside of the bunny to see whether they hit the ray or not, because I already convinced myself by this conservative test that I didn't hit even the bounding box of the whole bunny.",
+      "start": 2866.8,
+      "end": 2877.96
+    },
+    {
+      "text": "Yeah?",
+      "start": 2878.9,
+      "end": 2879.3
+    },
+    {
+      "text": "Well, that's sort of a nice order -one speed -up, but depending on how big the bunny is relative to the size of my rendered image, that might not be a super useful efficiency test, but of course, what could I do?",
+      "start": 2879.66,
+      "end": 2890.22
+    },
+    {
+      "text": "I could take the box containing the bunny, I could slice it in half, and I would say, does my ray hit the front or the back of the bunny?",
+      "start": 2890.7,
+      "end": 2897.44
+    },
+    {
+      "text": "Or maybe both, that's where you gotta, that's where things get in the way.",
+      "start": 2897.68,
+      "end": 2900.04
+    },
+    {
+      "text": "And so on.",
+      "start": 2901.28,
+      "end": 2902.22
+    },
+    {
+      "text": "So now you have this nice recursive tree structure where I keep taking the box containing my bunny and chopping it in half, and placing, in some sense, usually the triangles, maybe not the leaves of my tree, but abstractly that was probably good enough.",
+      "start": 2902.7,
+      "end": 2915.8
+    },
+    {
+      "text": "You get a structure like what you see on the screen here.",
+      "start": 2916.46,
+      "end": 2918.72
+    },
+    {
+      "text": "And why should you do that?",
+      "start": 2919.62,
+      "end": 2920.78
+    },
+    {
+      "text": "Well remember it takes sort of pn time to render my image of my bunny normally.",
+      "start": 2921.0,
+      "end": 2925.0
+    },
+    {
+      "text": "Well now the picture is actually misleadingly suggestive, but you might think that maybe it takes roughly, remember n is the number of objects in my scene, p log n time to render my bunny now because I can kind of traverse this tree of objects in my scene.",
+      "start": 2925.82,
+      "end": 2942.04
+    },
+    {
+      "text": "Of course, notice I put a question mark here, and the devils in the details here.",
+      "start": 2942.54,
+      "end": 2948.18
+    },
+    {
+      "text": "In fact, I think computer graphics people often believe that their rendering algorithm takes key log n time.",
+      "start": 2948.3,
+      "end": 2953.3
+    },
+    {
+      "text": "That's often not possible, although kind of an interesting question, which is that the heuristics they use for building these sorts of trees often do on average give them log n time.",
+      "start": 2953.58,
+      "end": 2963.4
+    },
+    {
+      "text": "And so there's something about their data that's making this problem easier than it might seem.",
+      "start": 2963.94,
+      "end": 2968.0
+    },
+    {
+      "text": "So we'll dig into that a little bit in the graphics class.",
+      "start": 2968.78,
+      "end": 2970.94
+    },
+    {
+      "text": "Of course, we're not going to prove as many bounds as we might in a theory course.",
+      "start": 2970.94,
+      "end": 2974.14
+    },
+    {
+      "text": "But we're certainly building on the intuition that you've seen in this class to build up practical data structures.",
+      "start": 2974.76,
+      "end": 2979.58
+    },
+    {
+      "text": "And these data structures appear everywhere in computer graphics.",
+      "start": 2980.24,
+      "end": 2982.76
+    },
+    {
+      "text": "So for instance, directed asyclic graphs appear all over the place in computer graphics literature to describe three you've seen.",
+      "start": 2982.98,
+      "end": 2991.86
+    },
+    {
+      "text": "So for example, this classroom is a stark reminder of why we need DAGs in computer because we have all of these empty seats here, and they're all copies of one another.",
+      "start": 2992.08,
+      "end": 3001.86
+    },
+    {
+      "text": "So would it make sense for me to store however many, like, 100 3D models of the same chair?",
+      "start": 3002.64,
+      "end": 3008.74
+    },
+    {
+      "text": "Probably not.",
+      "start": 3008.92,
+      "end": 3009.5
+    },
+    {
+      "text": "So instead, what do I do?",
+      "start": 3010.38,
+      "end": 3011.82
+    },
+    {
+      "text": "I store one instance of a chair and then some instructions on how to tile it into my entire scene.",
+      "start": 3012.08,
+      "end": 3017.22
+    },
+    {
+      "text": "So one way that I can do that is to think of there being a node in a graph which knows how to draw one chair.",
+      "start": 3018.26,
+      "end": 3024.1
+    },
+    {
+      "text": "And now I can have a bunch of different nodes in my scene for all the instances of the chair that store like a different transformation for each one.",
+      "start": 3025.04,
+      "end": 3031.02
+    },
+    {
+      "text": "So what if you think about the graph structure here, usually those nodes are going to point into the same 3D model of the chair for rendering, and that makes a directed acyclic graph structure called a scene graph, which will spend quite a bit of time talking about in AG7 how to traverse, instruct all that good stuff.",
+      "start": 3031.78,
+      "end": 3047.58
+    },
+    {
+      "text": "And there are lots of different models of computation in that universe as well, your graphics card is a very specific kind of parallel processor that's kind of like Lucille Ball on the conveyor belt, you know, hammering the same object over and over again, but if you ask it to do anything other than one thing it knows how",
+      "start": 3049.64,
+      "end": 3067.26
+    },
+    {
+      "text": "to do to bunch of data at a time, then all of your computation is going to be a halt.",
+      "start": 3067.26,
+      "end": 3071.28
+    },
+    {
+      "text": "This is called single instruction multiple data parallelism, SIMD.",
+      "start": 3071.54,
+      "end": 3075.42
+    },
+    {
+      "text": "Numerical algorithms matter a lot for things like fluid simulation.",
+      "start": 3076.34,
+      "end": 3079.18
+    },
+    {
+      "text": "And approximation algorithms are quite critical too.",
+      "start": 3080.0,
+      "end": 3083.42
+    },
+    {
+      "text": "In computer graphics the complexity is kind of interesting because of course your eyeball is sensitive to about 29.97 frames per second worth of material.",
+      "start": 3084.04,
+      "end": 3093.94
+    },
+    {
+      "text": "You can choose that time to do like really well rendering one object but then you take out of the time rendering something else.",
+      "start": 3095.42,
+      "end": 3101.9
+    },
+    {
+      "text": "So there's kind of an interesting conservation law that you have to balance when you solve these kinds of problems, which is an interesting balance now between complexity and runtime of your algorithm and perception, like what things can you get away with when you draw a scene, and maybe I can do tons of extra computation to get that",
+      "start": 3102.54,
+      "end": 3120.12
+    },
+    {
+      "text": "extra shout out, but it's just not worth it.",
+      "start": 3120.12,
+      "end": 3121.6
+    },
+    {
+      "text": "So I'll quickly sketch out another completely different application of the material that we've covered in 6.006 from my own research.",
+      "start": 3123.74,
+      "end": 3131.68
+    },
+    {
+      "text": "Again, just like Eric, I guess in a funny where both of our groups, I think, are kind of raw in terms of subject material rather than some of our colleagues have really laser -focused on one topic or another.",
+      "start": 3132.48,
+      "end": 3142.24
+    },
+    {
+      "text": "Another research area that I sort of backed into is the area of political redistricting.",
+      "start": 3143.46,
+      "end": 3148.76
+    },
+    {
+      "text": "This is relevant in the United States.",
+      "start": 3149.4,
+      "end": 3151.18
+    },
+    {
+      "text": "Recently, I've raised great proposals about other countries which is really interesting how they do this stuff.",
+      "start": 3151.68,
+      "end": 3155.84
+    },
+    {
+      "text": "So in the US, when we vote for people in Congress, by the way, not necessarily for presidents, It's a common misconception, but certainly for Congress, your state gets divided into little regions, each of which elects one member of the House.",
+      "start": 3156.86,
+      "end": 3171.88
+    },
+    {
+      "text": "And there's sort of a subtle problem, if you're not used to thinking about it, or one that's like staring you in the face and screaming, depending on how often you read the news and politics.",
+      "start": 3174.74,
+      "end": 3183.18
+    },
+    {
+      "text": "There's an issue called gerrymandering, where your legislature draws the lines for what area on the map elects a member of Congress.",
+      "start": 3183.58,
+      "end": 3190.84
+    },
+    {
+      "text": "And depending on how you draw the lines, you can engineer different results for who's likely to get elected.",
+      "start": 3191.42,
+      "end": 3196.68
+    },
+    {
+      "text": "So for instance, maybe there's some minority, I can cluster them all together into one voting district, then they'll only get the opportunity to elect one person, but maybe if I divide the space where they live into two, I could manage to engineer two districts with a high probability of electing somebody with their political interests in mind.",
+      "start": 3197.12,
+      "end": 3214.32
+    },
+    {
+      "text": "So, it turns out that flitocopy districting in a broad sense is a great problem computationally, even if you're a totally heartless theorist, there's some really fun problems here.",
+      "start": 3215.6,
+      "end": 3224.58
+    },
+    {
+      "text": "So for example, the state of Iowa, we all pick on Iowa because it has a unique law, which is that your districts have to be built out of counties, which are much larger than the typical census unit, so computationally it's easier.",
+      "start": 3225.2,
+      "end": 3235.86
+    },
+    {
+      "text": "But even in Iowa, which is a giant grid with the exception of one ship in the middle, which is fascinating to me.",
+      "start": 3236.52,
+      "end": 3242.78
+    },
+    {
+      "text": "I know I'm blowing up time.",
+      "start": 3244.58,
+      "end": 3245.5
+    },
+    {
+      "text": "This is a fun fact, like, literally people were making the map of Iowa, and they worked from the bottom up and the top down, and it means from the middle that their grids were shifted, and now we're stuck with that.",
+      "start": 3245.62,
+      "end": 3254.42
+    },
+    {
+      "text": "And it has an interesting effect on the topology of the graph, because it looks like squares, but though there's trends in the middle.",
+      "start": 3254.76,
+      "end": 3259.04
+    },
+    {
+      "text": "But in any event, even though there's only 99 counties in four districts, there's approximately quintillions of possible ways you could divide that state into four contiguous districts that satisfy the rules, as they were, at least if you read them now, literally, in the law.",
+      "start": 3260.2,
+      "end": 3277.08
+    },
+    {
+      "text": "So it seems like computers are useful, but unfortunately it's a little subtle help, right?",
+      "start": 3278.24,
+      "end": 3281.96
+    },
+    {
+      "text": "So for instance, there's no single best districting plan out there.",
+      "start": 3282.08,
+      "end": 3285.42
+    },
+    {
+      "text": "I can't think of a single state of the law that gives you an objective function, you know, similar to, you know, whatever cute, you know, characters that we've had in 6706, you know, they often have very clear objectives in life, but unfortunately redistricting, That's very rarely the case, you know, you have to balance coneguity, population balance, compactness,",
+      "start": 3286.22,
+      "end": 3304.02
+    },
+    {
+      "text": "all these different things.",
+      "start": 3304.06,
+      "end": 3304.86
+    },
+    {
+      "text": "Reality check number two is that even if somebody did give you an objective function, for just about any interesting objective function, it's very obvious that generating the best possible districting plan is NP -hard.",
+      "start": 3306.86,
+      "end": 3318.52
+    },
+    {
+      "text": "And by the way, it doesn't even matter because the law doesn't say that computers have to draw the best district, right?",
+      "start": 3320.0,
+      "end": 3325.84
+    },
+    {
+      "text": "So even if P equals NP, you really could extract the best possible districting plan using an algorithm.",
+      "start": 3325.84,
+      "end": 3331.12
+    },
+    {
+      "text": "It doesn't mean you have to use it, at least in a lot of things now.",
+      "start": 3332.52,
+      "end": 3335.34
+    },
+    {
+      "text": "Interestingly, this is not true in certain parts of Mexico, where they actually make you compare your districting plan against the computer -generated one, which is philosophically really interesting, although in practice, it doesn't work very well.",
+      "start": 3336.3,
+      "end": 3345.94
+    },
+    {
+      "text": "Right, so our research has studied analysis of districting plans instead of writing a piece of software that takes in your state, it draws your districts and then you're done.",
+      "start": 3347.76,
+      "end": 3356.74
+    },
+    {
+      "text": "Instead, we ask statistical questions about, I propose a district team plan and what does it look like relative to the states of the possibilities.",
+      "start": 3357.44,
+      "end": 3365.48
+    },
+    {
+      "text": "So that, of course, begs the question of, what are the possibilities?",
+      "start": 3367.12,
+      "end": 3369.72
+    },
+    {
+      "text": "So these are like connected graph partitions.",
+      "start": 3370.34,
+      "end": 3372.36
+    },
+    {
+      "text": "Meaning you have a graph and now you take the vertices and you cluster them together in a way where they're connected to one another.",
+      "start": 3372.98,
+      "end": 3378.98
+    },
+    {
+      "text": "The one thing that we all agree on, actually philosophically, it's a question of a why, is that you should be able to start at any point in your district and walk to any other one without leaving.",
+      "start": 3379.22,
+      "end": 3388.34
+    },
+    {
+      "text": "These days, if the internet is not clear, that's actually the best criterion, but that's a law that I think is never going to get passed in your future.",
+      "start": 3389.44,
+      "end": 3398.12
+    },
+    {
+      "text": "So anyway, I think I'm out of time, so I don't think I'll walk you guys through the theory here.",
+      "start": 3399.4,
+      "end": 3403.4
+    },
+    {
+      "text": "If maybe I'll leave it in the slides, there's a very simple proof that can show that at least the very simplest thing you might think of for analyzing your districting plan, which is to say, you propose a plan, and now I want your plan to be at least as good under some access as to randomly draw on",
+      "start": 3404.3,
+      "end": 3421.08
+    },
+    {
+      "text": "one from the space of all possible connected partitions, all possible ways I could draw the lines.",
+      "start": 3421.08,
+      "end": 3425.5
+    },
+    {
+      "text": "Well then it might be useful to have a piece of software that could just randomly draw such a thing.",
+      "start": 3426.58,
+      "end": 3430.98
+    },
+    {
+      "text": "So in other words, to draw something where the probability of any one partition There's one over the number of partitions.",
+      "start": 3431.78,
+      "end": 3436.88
+    },
+    {
+      "text": "This seems as if, in fact, actually, there's a number of papers that claim to do things like this.",
+      "start": 3438.46,
+      "end": 3442.14
+    },
+    {
+      "text": "But it turns out that it's computationally difficult, assuming that you believe that p doesn't equal np.",
+      "start": 3442.76,
+      "end": 3449.88
+    },
+    {
+      "text": "So I'll maybe leave some suggestive pictures in the slides so that we can, if you guys text me or if we have a professor student chat, I'm happy to sketch it out to you then.",
+      "start": 3450.02,
+      "end": 3460.0
+    },
+    {
+      "text": "There's a very nice, easy proof that reduces the Hamiltonian cycle and shows you that maybe you shouldn't trust these tools as much as they're argued about literally in the Supreme Court a couple months ago.",
+      "start": 3460.98,
+      "end": 3471.86
+    },
+    {
+      "text": "By the way, it was pretty fun.",
+      "start": 3472.34,
+      "end": 3473.6
+    },
+    {
+      "text": "Our expert report was referenced in the dissent of the case last summer.",
+      "start": 3473.82,
+      "end": 3477.78
+    },
+    {
+      "text": "When you read the discussion, you can see the judges trying to talk their way around complexity.",
+      "start": 3478.4,
+      "end": 3482.34
+    },
+    {
+      "text": "It's interesting if it's somewhat dry to read.",
+      "start": 3483.4,
+      "end": 3486.24
+    },
+    {
+      "text": "So in any event, that's just the starting point for our research, which says that of course these sampling problems are really hard, and the question is what can you do, like you fill the baby out with bath water or not.",
+      "start": 3487.44,
+      "end": 3496.46
+    },
+    {
+      "text": "But the real message here is, of course, that this course is unavoidable, even in these extremely applied problems showing up in court cases or on your graphics card, you still complexity and algorithms and data shifting are going to come back to play.",
+      "start": 3497.68,
+      "end": 3512.32
+    },
+    {
+      "text": "So with that, I'll invite our other two instructors up here for our final farewell, suitably distance circles.",
+      "start": 3513.02,
+      "end": 3520.1
+    },
+    {
+      "text": "So, algorithms are everywhere.",
+      "start": 3520.6,
+      "end": 3522.2
+    },
+    {
+      "text": "I hope you enjoyed this class.",
+      "start": 3522.66,
+      "end": 3524.44
+    },
+    {
+      "text": "It's been a lot of fun teaching you and having you as students.",
+      "start": 3524.66,
+      "end": 3526.94
+    },
+    {
+      "text": "Even though you're not here physically in the room, we still feel your presence.",
+      "start": 3527.24,
+      "end": 3530.12
+    },
+    {
+      "text": "And I look forward to seeing you all soon.",
+      "start": 3530.8,
+      "end": 3533.28
+    },
+    {
+      "text": "Thanks for being a part of this fun thing.",
+      "start": 3533.56,
+      "end": 3536.92
+    },
+    {
+      "text": "I want to thank our two code instructors for an awesome time this semester.",
+      "start": 3536.92,
+      "end": 3543.14
+    },
+    {
+      "text": "It's been a lot of fun teaching to you guys.",
+      "start": 3543.3,
+      "end": 3545.12
+    },
+    {
+      "text": "Thanks for spending 006 with us this term.",
+      "start": 3546.14,
+      "end": 3548.96
+    },
+    {
+      "text": "Yeah, thank you and hopefully we'll see you again soon.",
+      "start": 3549.24,
+      "end": 3550.7
+    },
+    {
+      "text": "Bye.",
+      "start": 3551.1,
+      "end": 3551.44
+    },
+    {
+      "text": "Bye.",
+      "start": 3551.74,
+      "end": 3551.94
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=4nXw-f6NJ9s"
+}

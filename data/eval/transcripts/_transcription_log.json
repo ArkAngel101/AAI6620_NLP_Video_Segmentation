@@ -1,0 +1,58 @@
+[
+  {
+    "lecture_id": "6.006-f11-lec16",
+    "sentences": 511,
+    "model": "small",
+    "duration": 3085.1626875,
+    "seconds": 332.5
+  },
+  {
+    "lecture_id": "6.006-s20-lec21",
+    "sentences": 567,
+    "model": "small",
+    "duration": 3564.9906875,
+    "seconds": 522.4
+  },
+  {
+    "lecture_id": "6.034-f10-lec16",
+    "sentences": 486,
+    "model": "small",
+    "duration": 2973.8453125,
+    "seconds": 304.3
+  },
+  {
+    "lecture_id": "6.0002-f16-lec11",
+    "sentences": 728,
+    "model": "small",
+    "duration": 3090.3253125,
+    "seconds": 526.8
+  },
+  {
+    "lecture_id": "18.650-f16-lec03",
+    "sentences": 782,
+    "model": "small",
+    "duration": 4956.5013125,
+    "seconds": 668.2
+  },
+  {
+    "lecture_id": "18.065-s18-lec06",
+    "sentences": 595,
+    "model": "small",
+    "duration": 3213.012,
+    "seconds": 389.9
+  },
+  {
+    "lecture_id": "18.650-f16-lec04",
+    "sentences": 814,
+    "model": "small",
+    "duration": 4676.3733125,
+    "seconds": 702.8
+  },
+  {
+    "lecture_id": "18.s096-iap23-lec01p2",
+    "sentences": 431,
+    "model": "small",
+    "duration": 2907.188,
+    "seconds": 405.3
+  }
+]

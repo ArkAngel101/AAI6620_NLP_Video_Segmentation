@@ -16,9 +16,14 @@ from dataclasses import dataclass
 from lecture_navigator.schemas import Sentence
 
 ABBREVIATIONS = frozenset(
-    "e.g i.e etc vs mr mrs ms dr prof sr jr st fig eq eqs approx no al cf resp dept univ".split()
+    "e.g i.e vs mr mrs ms dr prof sr jr st fig eq eqs approx al cf resp dept univ".split()
 )
+# abbreviations that are also ordinary sentence-final words: an end unless context says otherwise
+# ("No. 5" / "etc. and" are not ends; "the answer is no. Next ..." / "... etc. Then ..." are)
+AMBIGUOUS = frozenset({"no", "etc"})
 _END_RE = re.compile(r"[.!?]+[\"')\]]*$")
+_INITIALISM = re.compile(r"^[a-z]{1,2}(\.[a-z]{1,2})+$")  # "u.s", "a.m", "ph.d" (trailing dot stripped)
+_DEC_HEAD = re.compile(r"\d\.$")
 
 
 @dataclass
@@ -33,12 +38,16 @@ def _is_sentence_end(token: str, next_token: str | None) -> bool:
     if not _END_RE.search(t):
         return False
     core = t.rstrip(".!?\"')]").lower().lstrip("(\"'")
-    if t.endswith(".") and (core in ABBREVIATIONS or (len(core) == 1 and core.isalpha())):
-        return False  # "Dr." / "e.g." / initials "J."
-    if next_token is not None:
-        nt = next_token.strip()
-        if t.endswith(".") and nt[:1].isdigit() and core[-1:].isdigit():
-            return False  # "3." "5" split tokens of a decimal
+    nt = next_token.strip() if next_token is not None else ""
+    if t.endswith("."):
+        if core in ABBREVIATIONS or (len(core) == 1 and core.isalpha()) or _INITIALISM.match(core):
+            return False  # "Dr." / "e.g." / initials "J." / "U.S."
+        if core in AMBIGUOUS and nt and not nt[:1].isupper():
+            return False  # "No. 5", "etc. and so on"
+        # "3." + "5": the split tokens of a decimal. A next token that starts with a space is a
+        # new word (faster-whisper convention), so "1995." + " 2000" is a real sentence end.
+        if nt[:1].isdigit() and core[-1:].isdigit() and not (next_token or "")[:1].isspace():
+            return False
     return True
 
 
@@ -54,7 +63,18 @@ def words_to_sentences(
 
     def flush():
         if cur:
-            text = " ".join(w.text.strip() for w in cur if w.text.strip())
+            parts: list[str] = []
+            for w in cur:
+                piece = w.text.strip()
+                if not piece:
+                    continue
+                # Whisper marks a continuation of the previous word by NO leading space: rejoin
+                # a decimal split across tokens (" 3." + "5" -> "3.5") but not "1995." + " 2000"
+                if parts and not w.text[:1].isspace() and _DEC_HEAD.search(parts[-1]) and piece[:1].isdigit():
+                    parts[-1] += piece
+                else:
+                    parts.append(piece)
+            text = " ".join(parts)
             text = re.sub(r"\s+([,.!?;:])", r"\1", text)
             if text:
                 out.append(Sentence(text=text, start=round(cur[0].start, 3), end=round(cur[-1].end, 3)))
@@ -89,7 +109,9 @@ def text_to_sentences(text: str) -> list[str]:
         sents, cur = [], []
         for i, t in enumerate(toks):
             cur.append(t)
-            if _is_sentence_end(t, toks[i + 1] if i + 1 < len(toks) else None):
+            # whitespace-split tokens are always separate words: give the next one a leading
+            # space so the decimal guard reads "1995." + "2000" as a sentence end, not "3.5"
+            if _is_sentence_end(t, " " + toks[i + 1] if i + 1 < len(toks) else None):
                 sents.append(" ".join(cur))
                 cur = []
         if cur:

@@ -1,13 +1,13 @@
 # Building the MIT OCW evaluation set (the part code cannot do)
 
 This is ~10 of Abhishek's hours and the **single biggest threat to the validity of the retrieval
-results**. The tooling (`scripts/eval_set.py`) enforces the mechanics; the judgment is yours.
+results**. The tooling (the `eval_set` stage of `scripts/run.py`, steps set in `eval_set.steps` of `configs/eval.yaml`) enforces the mechanics; the judgment is yours.
 
 ## 1. Choose 8 lectures (~8 h total)
 Criteria, in order:
 1. **Licence**: the OCW course page states a Creative Commons licence (OCW uses
    CC BY-NC-SA 4.0). Record the exact string + URL + who checked + date in `lectures.yaml`.
-   `check-licenses` refuses anything else (and anything *ND*), and `transcribe.py` won't touch a FAIL.
+   `check-licenses` refuses anything else (and anything *ND*), and the `transcribe` stage won't touch a FAIL.
 2. **Mix**: 4 CS + 4 statistics, at least 4 different lecturers (the accent / WER breakdown is
    meaningless with one speaker), a mix of board-heavy and slide-heavy lectures.
 3. **Topical structure**: lectures that move through 4+ identifiable sub-topics. A 50-minute
@@ -28,10 +28,19 @@ from names or voices; the report's accent analysis is descriptive and must say h
 
 ## 2. Transcribe
 ```bash
-python scripts/transcribe.py --model small --initial-prompt "eigenvalue, gradient descent, backpropagation"
+# run: [transcribe]; transcribe.whisper: {model: small, initial_prompt: "eigenvalue, gradient descent, backpropagation"}
+python scripts/run.py --config configs/eval.yaml
 ```
-Spot-check each transcript (`python scripts/eval_set.py context <query_id>` after queries exist):
+Spot-check each transcript (`eval_set.steps: [context]` with `eval_set.context_query: <query_id>`, after queries exist):
 look for domain terms Whisper mangles — these become the ASR examples in the error analysis.
+
+**WER against OCW's own transcripts (accent analysis).** Save each lecture's OCW "Download transcript"
+file (.pdf, .txt, .srt or .vtt) under `data/eval/references/` and set its `reference_transcript` in
+`lectures.yaml`. PDFs need `pip install pypdf`; their page headers, speaker labels and `[notes]` are removed.
+```bash
+# run: [asr_noise]; asr_noise.tasks: [ocw]   -> outputs/results/asr_ocw_wer.*, grouped by speaker_accent
+python scripts/run.py --config configs/eval.yaml
+```
 
 ## 3. Write ~60 queries (7–8 per lecture)
 Write them **while watching**, in the sheet `data/eval/queries.csv` (`init` creates it):
@@ -50,16 +59,17 @@ Rules that keep the evaluation honest:
 - Do not look at any system output before the split is frozen.
 
 ```bash
-python scripts/eval_set.py import-queries data/eval/queries.csv
-python scripts/eval_set.py validate          # fix every ERROR; read every warning
-python scripts/eval_set.py split             # 20 dev / 40 test, stratified by lecture; refuses to re-split
+# run: [eval_set]; eval_set.steps: [import-queries, validate, split]   (sheet: paths.query_sheet)
+python scripts/run.py --config configs/eval.yaml   # fix every ERROR; read every warning; 20 dev / 40 test, refuses to re-split
 ```
 
 ## 4. Peer check (15 queries, Cohen's κ)
 ```bash
-python scripts/eval_set.py peer-sheet        # data/eval/peer/peer_sheet.csv, answers hidden
+# eval_set.steps: [peer-sheet]   -> paths.peer_sheet, answers hidden
+python scripts/run.py --config configs/eval.yaml
 # classmate fills answer_start / answer_end (m:ss) independently -> peer_answers.csv
-python scripts/eval_set.py agreement data/eval/peer/peer_answers.csv
+# eval_set.steps: [agreement]    (reads paths.peer_answers)
+python scripts/run.py --config configs/eval.yaml
 ```
 Kappa is computed on 5-second bins of the timeline (inside/outside the answer), because a time
 range has no categorical label of its own; the script also reports temporal IoU and the share of

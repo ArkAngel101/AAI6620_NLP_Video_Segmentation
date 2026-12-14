@@ -119,3 +119,63 @@ def test_eda(tmp_path, raw_videos):
     res = run_eda(tmp_path, tmp_path / "eda", splits=("train",), make_plots=True)
     assert (tmp_path / "eda" / "ytseg_eda.md").exists()
     assert res["recommendations"]["fixed_window_sentences"] == rec["fixed_window_sentences"]
+
+
+def test_labels_from_markers_rejects_small_mismatch():
+    # regression: a 1-sentence difference used to pass the 1% tolerance and shift later boundaries
+    sents = [f"sentence number {i} here" for i in range(160)]
+    body = lambda a, b: " ".join(sents[a:b])  # noqa: E731
+    marked = "".join(f"[CSTART] T{k} [CEND] {body(40 * k, 40 * k + 40)} " for k in range(4))
+    assert labels_from_markers(sents, marked) is not None
+    missing_one = marked.replace(sents[5] + " ", "", 1)
+    assert labels_from_markers(sents, missing_one) is None
+
+
+def test_undetermined_convention_fails_loudly_only_when_needed():
+    sents = ["a b", "c d", "e f", "g h"]
+    raw = {"video_id": "v", "text": sents, "targets": "0100"}
+    with pytest.raises(ValueError, match="label-convention"):
+        normalize_record(raw, "ref", None)
+
+
+@pytest.mark.parametrize("stride", [10, 7])
+def test_window_start_boundaries_survive_stitching(stride):
+    from lecture_navigator.data.ytseg import YTSegVideo
+
+    labels = [0] * 23
+    for b in (0, 10, 14):
+        labels[b] = 1
+    v = YTSegVideo(video_id="v", sentences=[f"s{i}" for i in range(23)], labels=labels)
+    ws = window_video(v, 10, stride)
+    assert all(len(w["sentences"]) == 10 for w in ws) and ws[-1]["offset"] == 13  # no short tail
+    # pretend the model predicts the true labels except the artificial labels[0] of each window
+    preds = [(w["offset"], [float(v.labels[w["offset"] + j]) for j in range(10)]) for w in ws]
+    p = stitch_window_probs(preds, 23)
+    assert [i for i, x in enumerate(p) if x > 0.5] == [0, 10, 14]
+
+
+def test_parquet_reads_one_config_only(tmp_path):
+    from lecture_navigator.data.ytseg import _one_parquet_config
+
+    a = [tmp_path / "text" / "test-00000.parquet", tmp_path / "audio" / "test-00000.parquet"]
+    assert _one_parquet_config(a) == [a[0]]
+    b = [tmp_path / "x" / "test-0.parquet", tmp_path / "y" / "test-0.parquet"]
+    with pytest.raises(ValueError):
+        _one_parquet_config(b)
+    assert _one_parquet_config(b[:1]) == b[:1]
+
+
+def test_prepare_stage_manifest_keeps_earlier_runs(tmp_path, raw_videos, run_stages):
+    src = tmp_path / "raw"
+    src.mkdir()
+    for split in ("train", "test"):
+        (src / f"yt_seg.{split}.json").write_text("\n".join(json.dumps(r) for r in raw_videos))
+    out = tmp_path / "processed"
+    data = {"source": str(src), "splits": {"train": ["ref"], "test": ["ref"]}}
+    assert run_stages({"run": ["prepare"], "paths": {"processed": str(out)}, "data": data}) == 0
+    assert run_stages({"run": ["prepare"], "paths": {"processed": str(out)}, "data": {**data, "splits": {"test": ["ref", "wt"]}}}) == 0
+    m = json.loads((out / "manifest.json").read_text())
+    assert [s["split"] for s in m["splits"]] == ["train", "test"]  # train survived the second run
+    assert set(m["splits"][1]["variants"]) == {"ref", "wt"}
+    assert len(m["runs"]) == 2 and m["data"]["splits"] == {"test": ["ref", "wt"]}
+    assert set(m["sha1"]) == {str(out / f) for f in ("ytseg_train.jsonl", "ytseg_test.jsonl", "ytseg_test_wt.jsonl")}

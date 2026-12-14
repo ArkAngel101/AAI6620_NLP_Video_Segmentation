@@ -1,0 +1,8 @@
+{"time": "2026-12-13T20:02:51", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "4b5581d04485", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T20:07:16", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "4b5581d04485", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T20:08:57", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "d14f3de21371", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T22:55:54", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T23:00:36", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T23:11:08", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T23:18:28", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
+{"time": "2026-12-13T23:19:15", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}

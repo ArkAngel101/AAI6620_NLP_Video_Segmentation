@@ -1,0 +1,2161 @@
+{
+  "lecture_id": "18.s096-iap23-lec01p2",
+  "sentences": [
+    {
+      "text": "So I want to revisit the things that that Alan talked about, but just, you know, a little bit more slowly and more.",
+      "start": 10.22,
+      "end": 18.6
+    },
+    {
+      "text": "Just try and lay out the rules for you as clearly as I can.",
+      "start": 20.56,
+      "end": 23.48
+    },
+    {
+      "text": "And what we're going to try and do is, again, just revisit the notion of a derivative to try and write it in a way that we can generalize to other kinds of objects.",
+      "start": 23.66,
+      "end": 34.74
+    },
+    {
+      "text": "And so I'm going to start with H01 and then go to 1802 and so forth.",
+      "start": 34.74,
+      "end": 39.06
+    },
+    {
+      "text": "So as Alan said, you know, the, the key notion of a derivative, which is, I think it's, it's easy to get so good at taking derivatives, like, you know, knowing the rule for the derivative of sine or cosine or x squared, you're so good at doing them that you forget what they are.",
+      "start": 39.38,
+      "end": 55.54
+    },
+    {
+      "text": "Right.",
+      "start": 55.88,
+      "end": 56.26
+    },
+    {
+      "text": "And so the very first thing you learn about a derivative is that it's the slope of the tangent.",
+      "start": 56.6,
+      "end": 62.52
+    },
+    {
+      "text": "But what that really is, is linearization right so you have some arbitrary maybe nonlinear function f of x, and you're at a point x.",
+      "start": 62.52,
+      "end": 74.38
+    },
+    {
+      "text": "And near that point you're going to approximate the function with the straight line.",
+      "start": 76.66,
+      "end": 81.42
+    },
+    {
+      "text": "That's the tangent.",
+      "start": 82.04,
+      "end": 82.74
+    },
+    {
+      "text": "So it's really the linear approximation of f. And then if you move a little bit away from X, so let me call that delta X, so not D. Delta is going to be a finite change.",
+      "start": 83.32,
+      "end": 96.32
+    },
+    {
+      "text": "E is going to be infinitesimal pretty soon.",
+      "start": 97.08,
+      "end": 99.36
+    },
+    {
+      "text": "But if you move just a finite amount, a little finite amount delta X away, of course the function value changes.",
+      "start": 100.12,
+      "end": 106.08
+    },
+    {
+      "text": "values.",
+      "start": 106.08,
+      "end": 106.26
+    },
+    {
+      "text": "But in the linear approximation, the new function value is the red dot here.",
+      "start": 106.86,
+      "end": 113.32
+    },
+    {
+      "text": "So that linear approximation is, if you're taking the function f of x at x plus delta x,",
+      "start": 113.48,
+      "end": 122.14
+    },
+    {
+      "text": "the new value is f of x.",
+      "start": 123.72,
+      "end": 126.46
+    },
+    {
+      "text": "And then this linear thing is just the slope, which we call f prime of x times delta x, right?",
+      "start": 128.06,
+      "end": 133.42
+    },
+    {
+      "text": "It's just the definition of the slope.",
+      "start": 133.5,
+      "end": 135.3
+    },
+    {
+      "text": "it's the little change in y for a little change in x. And of course, these two terms are not exact.",
+      "start": 135.3,
+      "end": 143.02
+    },
+    {
+      "text": "This red dot doesn't exactly match where you are in the real function, so there are also corrections, but the corrections are higher order.",
+      "start": 143.34,
+      "end": 151.64
+    },
+    {
+      "text": "They're terms that look like delta x squared, delta x cubed.",
+      "start": 152.14,
+      "end": 154.76
+    },
+    {
+      "text": "Maybe if the function is not higher, it doesn't have higher derivatives, it might have square root of delta x. So delta x to the 1.1.",
+      "start": 154.92,
+      "end": 163.12
+    },
+    {
+      "text": "But these are all terms that are like going to be like higher powers of delta x terms that if delta x is sufficiently small these terms will become more and more negligible compared to this linear term.",
+      "start": 163.74,
+      "end": 176.82
+    },
+    {
+      "text": "And there's a nice notation for this from that's used a lot in computer science less so in outside of that but it is used in calculus as well maybe not in 1801 is this asymptotic notation.",
+      "start": 177.68,
+      "end": 190.82
+    },
+    {
+      "text": "In computer science you probably, many of you have seen big O notation, here I'm going to use a variant called little o notation.",
+      "start": 191.3,
+      "end": 199.06
+    },
+    {
+      "text": "So this is not a capital O, this is lower case O. So these terms we call little o of delta x. That's a little o of delta x. It denotes any function that decays, that goes to zero faster than linear, faster than, you know, than delta x. So delta x squared goes to zero faster than delta x",
+      "start": 199.86,
+      "end": 221.94
+    },
+    {
+      "text": "as delta x goes to zero, right, as I should say as, as delta x goes to zero.",
+      "start": 221.94,
+      "end": 228.96
+    },
+    {
+      "text": "Right.",
+      "start": 229.46,
+      "end": 229.94
+    },
+    {
+      "text": "And so you, you look at this thing.",
+      "start": 230.68,
+      "end": 234.5
+    },
+    {
+      "text": "And this probably looks a lot like a Taylor series right you do a Taylor expansion of f of x plus delta x around f of x is the first term.",
+      "start": 234.9,
+      "end": 243.56
+    },
+    {
+      "text": "This is the second term, the third term remember is like one half f double prime delta x squared or something like that.",
+      "start": 243.56,
+      "end": 251.34
+    },
+    {
+      "text": "Right.",
+      "start": 251.74,
+      "end": 252.3
+    },
+    {
+      "text": "But that's the wrong way to look at this a Taylor series is a much more advanced concept it's something you get to much later in calculus and for good reason because not not every function even has a Taylor series that converges.",
+      "start": 252.68,
+      "end": 266.24
+    },
+    {
+      "text": "This is more basic.",
+      "start": 266.24,
+      "end": 267.84
+    },
+    {
+      "text": "This is really the definition of a derivative.",
+      "start": 268.18,
+      "end": 270.34
+    },
+    {
+      "text": "The derivative is the linearization.",
+      "start": 270.94,
+      "end": 274.72
+    },
+    {
+      "text": "If you make a small change in delta x, the change in f is a linear term plus smaller stuff.",
+      "start": 275.26,
+      "end": 283.72
+    },
+    {
+      "text": "And that smaller stuff only gives you a Taylor series if it's basically a polynomial, right?",
+      "start": 283.72,
+      "end": 289.96
+    },
+    {
+      "text": "If it might be smaller stuff like delta X to the 1.1 in which case it doesn't have a Taylor series, but this is always true.",
+      "start": 290.08,
+      "end": 297.12
+    },
+    {
+      "text": "This is just, this is what it means to be the slope of a tangent, right?",
+      "start": 297.34,
+      "end": 300.66
+    },
+    {
+      "text": "And so the nice thing about this is Alan says is this notion, if we keep the delta X on the right, This is going to be much easier to to to to generalize to other kinds of X's that are vectors or matrices or even other functions other other kinds of things.",
+      "start": 301.38,
+      "end": 320.82
+    },
+    {
+      "text": "Right.",
+      "start": 321.48,
+      "end": 321.56
+    },
+    {
+      "text": "So, so that so this is the, the linearization upset.",
+      "start": 322.14,
+      "end": 326.44
+    },
+    {
+      "text": "Right.",
+      "start": 331.62,
+      "end": 332.14
+    },
+    {
+      "text": "So, we're going to have a delta F,",
+      "start": 332.74,
+      "end": 336.26
+    },
+    {
+      "text": "which is which I'm going to define.",
+      "start": 338.16,
+      "end": 341.4
+    },
+    {
+      "text": "define as f of x plus delta x. And again, the delta with the Greek letter delta is not infinitesimal.",
+      "start": 344.76,
+      "end": 353.52
+    },
+    {
+      "text": "It's just a small number.",
+      "start": 353.6,
+      "end": 354.52
+    },
+    {
+      "text": "It's just a number, right?",
+      "start": 355.56,
+      "end": 358.4
+    },
+    {
+      "text": "This is that thing, right?",
+      "start": 361.04,
+      "end": 363.58
+    },
+    {
+      "text": "But I'm going to drop terms,",
+      "start": 363.58,
+      "end": 366.94
+    },
+    {
+      "text": "higher order terms.",
+      "start": 371.14,
+      "end": 372.14
+    },
+    {
+      "text": "So there'll be an error there.",
+      "start": 372.26,
+      "end": 373.36
+    },
+    {
+      "text": "So this is, well, yeah, actually let me put this in that way.",
+      "start": 374.1,
+      "end": 379.16
+    },
+    {
+      "text": "So this is, it's going to be approximately f prime of x delta x plus higher order terms.",
+      "start": 379.54,
+      "end": 390.08
+    },
+    {
+      "text": "This is the higher order.",
+      "start": 393.8,
+      "end": 395.58
+    },
+    {
+      "text": "right?",
+      "start": 395.58,
+      "end": 396.6
+    },
+    {
+      "text": "So this is the small change",
+      "start": 400.32,
+      "end": 402.24
+    },
+    {
+      "text": "change in the input of",
+      "start": 404.9,
+      "end": 409.76
+    },
+    {
+      "text": "the function.",
+      "start": 411.55,
+      "end": 412.05
+    },
+    {
+      "text": "And this is the resulting small change in the output.",
+      "start": 415.21,
+      "end": 421.81
+    },
+    {
+      "text": "And this, this is going to be the definition of the derivative that the derivative is whatever you do to delta x to give you the first order to give you the linear a change in the output for a small change in the input.",
+      "start": 428.12,
+      "end": 445.0
+    },
+    {
+      "text": "It's a little annoying, though, to keep these O's right around.",
+      "start": 446.6,
+      "end": 452.12
+    },
+    {
+      "text": "So we keep always having this, whenever we have a finite change in the input and a finite change in the output, this is never exact.",
+      "start": 452.3,
+      "end": 459.06
+    },
+    {
+      "text": "This is an approximate relationship.",
+      "start": 459.28,
+      "end": 461.78
+    },
+    {
+      "text": "And we have to keep saying plus high rotor terms, plus high rotor terms, plus little o delta x, and it's annoying.",
+      "start": 463.26,
+      "end": 470.02
+    },
+    {
+      "text": "So it's easier to switch to differential notation.",
+      "start": 470.94,
+      "end": 479.16
+    },
+    {
+      "text": "So I'm just gonna change my delta to D.",
+      "start": 487.24,
+      "end": 491.3
+    },
+    {
+      "text": "So Df is gonna be f of x plus DX minus f of x",
+      "start": 493.32,
+      "end": 505.86
+    },
+    {
+      "text": "And we're going to, and this is going to be f primed of x dx, where this is, I'm just going to write equal, right, so we can think of this, this is this differentiable, this differential in dx is being arbitrarily small.",
+      "start": 507.42,
+      "end": 528.36
+    },
+    {
+      "text": "So it's really a limit, some kind of limit, of course.",
+      "start": 530.57,
+      "end": 533.17
+    },
+    {
+      "text": "Right.",
+      "start": 537.72,
+      "end": 537.74
+    },
+    {
+      "text": "And so you can also think of it as really it's just this, but I'm just implicitly going to drop any higher order terms.",
+      "start": 538.16,
+      "end": 544.54
+    },
+    {
+      "text": "That's how I like to think of it.",
+      "start": 546.66,
+      "end": 548.04
+    },
+    {
+      "text": "Right.",
+      "start": 548.32,
+      "end": 548.52
+    },
+    {
+      "text": "Yeah, so we don't have to get too fancy with defining differentials.",
+      "start": 549.28,
+      "end": 553.26
+    },
+    {
+      "text": "I mean, this is a definition right to do.",
+      "start": 553.78,
+      "end": 555.76
+    },
+    {
+      "text": "This, this is just shorthand for this, where I don't have to write plus a little over deltax all the time.",
+      "start": 555.76,
+      "end": 563.54
+    },
+    {
+      "text": "See.",
+      "start": 566.15,
+      "end": 566.43
+    },
+    {
+      "text": "Right.",
+      "start": 580.45,
+      "end": 581.05
+    },
+    {
+      "text": "And so it's important to keep in.",
+      "start": 582.01,
+      "end": 583.99
+    },
+    {
+      "text": "So this f prime to deltax this is is the derivative here.",
+      "start": 584.23,
+      "end": 588.95
+    },
+    {
+      "text": "DF is the differential.",
+      "start": 591.35,
+      "end": 593.09
+    },
+    {
+      "text": "So if I ask you for the derivative I'm asking for f prime I'm not asking for DF of course they're related.",
+      "start": 595.37,
+      "end": 602.31
+    },
+    {
+      "text": "So what I want to do is basically use this as the definition of a derivative, a more general definition of the derivatives that this is the linear algebra notion is that is that we have a what's called a linear operator so this is so",
+      "start": 614.33,
+      "end": 633.31
+    },
+    {
+      "text": "that the basically the change in the output,",
+      "start": 637.6,
+      "end": 641.6
+    },
+    {
+      "text": "df is going to be a linear operator.",
+      "start": 644.44,
+      "end": 652.6
+    },
+    {
+      "text": "Let me write that as times",
+      "start": 655.18,
+      "end": 657.58
+    },
+    {
+      "text": "which I mean, I'm going to call f prime of x times the change in the input.",
+      "start": 666.0,
+      "end": 673.7
+    },
+    {
+      "text": "This is our section and then but my input is in red, right, it's my color code.",
+      "start": 681.06,
+      "end": 687.14
+    },
+    {
+      "text": "My color scheme is input is red and output is blue.",
+      "start": 687.32,
+      "end": 693.06
+    },
+    {
+      "text": "So this is our dx, right?",
+      "start": 694.18,
+      "end": 697.2
+    },
+    {
+      "text": "So I'm going to interpret this more generally if x is going to be some kind of vector or matrix or whatever, this is just going to be a linear operation on this.",
+      "start": 698.66,
+      "end": 708.78
+    },
+    {
+      "text": "And of course for numbers, a linear operation, this is just a number.",
+      "start": 708.86,
+      "end": 713.0
+    },
+    {
+      "text": "If dx is number, the only linear operation you can do is multiply by a number.",
+      "start": 713.24,
+      "end": 717.22
+    },
+    {
+      "text": "So let me just remind you of,",
+      "start": 717.32,
+      "end": 719.2
+    },
+    {
+      "text": "you know, if you haven't taken Linear Algebra for a while, a review.",
+      "start": 721.82,
+      "end": 726.22
+    },
+    {
+      "text": "Let me call them, talk about what a linear operator is.",
+      "start": 737.32,
+      "end": 743.34
+    },
+    {
+      "text": "So suppose we have some, You know, given, you know, vectors, you know, V in some vector space,",
+      "start": 743.46,
+      "end": 756.26
+    },
+    {
+      "text": "capital V, right.",
+      "start": 761.6,
+      "end": 762.96
+    },
+    {
+      "text": "And remember a vector space is anything where you can basically add multiply and add subtract and multiply by scalars as sort of the informally.",
+      "start": 763.28,
+      "end": 774.14
+    },
+    {
+      "text": "We have a plus or minus and times the scalar operations that stay in our vector space.",
+      "start": 774.14,
+      "end": 787.05
+    },
+    {
+      "text": "That's what the informal definition of a vector space is.",
+      "start": 787.23,
+      "end": 789.61
+    },
+    {
+      "text": "You can write out axioms and so forth, but that's basically what it means.",
+      "start": 789.65,
+      "end": 792.75
+    },
+    {
+      "text": "A linear operator, this is what we're going to mean by linearization in the derivative.",
+      "start": 794.77,
+      "end": 802.21
+    },
+    {
+      "text": "of it.",
+      "start": 802.21,
+      "end": 802.73
+    },
+    {
+      "text": "It has to be linear.",
+      "start": 802.73,
+      "end": 803.61
+    },
+    {
+      "text": "What does it mean to be linear in general, right?",
+      "start": 804.07,
+      "end": 806.69
+    },
+    {
+      "text": "So we're going to call this, I'm going to denote this by let's just say l of, let me denote it by square brackets,",
+      "start": 806.99,
+      "end": 819.27
+    },
+    {
+      "text": "right?",
+      "start": 822.46,
+      "end": 822.98
+    },
+    {
+      "text": "Or just by lv.",
+      "start": 823.48,
+      "end": 827.16
+    },
+    {
+      "text": "When it's clear enough, I'll just write it as if it were a multiplication.",
+      "start": 827.5,
+      "end": 830.3
+    },
+    {
+      "text": "Sometimes often that'll be clear enough, right?",
+      "start": 831.32,
+      "end": 834.0
+    },
+    {
+      "text": "This is really acting on, when I write L, V, it's not necessarily an ordinary like multiplication.",
+      "start": 834.2,
+      "end": 841.14
+    },
+    {
+      "text": "This is just going to be acting on V. So a linear operator is a rule that basically takes a vector and gives you a vector out, maybe in a different vector space, right?",
+      "start": 841.56,
+      "end": 856.18
+    },
+    {
+      "text": "So this is l takes a",
+      "start": 856.18,
+      "end": 859.9
+    },
+    {
+      "text": "vector in, v in, and it gives you a vector,",
+      "start": 861.63,
+      "end": 871.05
+    },
+    {
+      "text": "you know, l, that's a terrible l, l, lv out,",
+      "start": 873.6,
+      "end": 879.26
+    },
+    {
+      "text": "maybe in a different vector space.",
+      "start": 881.53,
+      "end": 883.55
+    },
+    {
+      "text": "And linearity means means what you think it means, right?",
+      "start": 884.19,
+      "end": 892.9
+    },
+    {
+      "text": "It means if you take, for example, L of V1 plus V2, right, if you take the sum of the inputs, that's the same thing as L of V1 plus L of V2.",
+      "start": 892.94,
+      "end": 915.44
+    },
+    {
+      "text": "So if you add inputs, that's the same thing as adding the outputs.",
+      "start": 915.52,
+      "end": 918.56
+    },
+    {
+      "text": "Or if you multiply by a scalar.",
+      "start": 918.56,
+      "end": 920.9
+    },
+    {
+      "text": "So as usual in linear algebra, Greek letters are going to denote scalars.",
+      "start": 922.36,
+      "end": 929.0
+    },
+    {
+      "text": "So that's equal to, you can pull out the scalar, right?",
+      "start": 930.94,
+      "end": 936.08
+    },
+    {
+      "text": "And so the nice thing about linear operators is we can define them on lots of kinds of vector spaces, right?",
+      "start": 942.83,
+      "end": 948.65
+    },
+    {
+      "text": "So let's just do a couple of examples just to make sure.",
+      "start": 948.73,
+      "end": 951.03
+    },
+    {
+      "text": "We're on the same page here.",
+      "start": 952.49,
+      "end": 954.17
+    },
+    {
+      "text": "So if, for example, you could just have L is multiplication by scalar.",
+      "start": 958.52,
+      "end": 967.6
+    },
+    {
+      "text": "So you can have just L of V is just alpha V.",
+      "start": 972.65,
+      "end": 980.41
+    },
+    {
+      "text": "That's a perfectly good linear operation.",
+      "start": 983.2,
+      "end": 985.34
+    },
+    {
+      "text": "And if your vector space, if your Vs are scalars, This is the only option.",
+      "start": 985.76,
+      "end": 990.96
+    },
+    {
+      "text": "These are say real numbers, right?",
+      "start": 992.62,
+      "end": 1006.15
+    },
+    {
+      "text": "That's a perfectly good vector space.",
+      "start": 1007.15,
+      "end": 1008.79
+    },
+    {
+      "text": "Another one that you're very familiar with is if L is a multiplication by a matrix, right?",
+      "start": 1009.11,
+      "end": 1016.49
+    },
+    {
+      "text": "Stephen, maybe I'll just point out sometimes people like to ask me, wait, I thought that there's the linear operators on scalars or like, you know, like I think in high school notation like y equals mx plus b right it's scalar times yeah yeah plus plus an offset that may not be zero so what's going on here is",
+      "start": 1017.45,
+      "end": 1038.09
+    },
+    {
+      "text": "that linear or not linear yeah what about so what about um yes let's do that let",
+      "start": 1038.09,
+      "end": 1046.67
+    },
+    {
+      "text": "me let me call it a different thing.",
+      "start": 1051.28,
+      "end": 1052.6
+    },
+    {
+      "text": "What's, what letter should I use?",
+      "start": 1054.7,
+      "end": 1056.84
+    },
+    {
+      "text": "Oh, let's use O.",
+      "start": 1057.26,
+      "end": 1058.36
+    },
+    {
+      "text": "O V equals two, two, two V plus one, right for, for, for V is, you know, V is the real numbers, right?",
+      "start": 1061.57,
+      "end": 1076.51
+    },
+    {
+      "text": "Is that linear or not linear?",
+      "start": 1077.27,
+      "end": 1078.55
+    },
+    {
+      "text": "That is the question.",
+      "start": 1078.69,
+      "end": 1079.25
+    },
+    {
+      "text": "The graph is a line.",
+      "start": 1081.88,
+      "end": 1083.04
+    },
+    {
+      "text": "So we all think of it is linear, but good.",
+      "start": 1084.1,
+      "end": 1086.94
+    },
+    {
+      "text": "Yeah, is it so does it satisfy the rules?",
+      "start": 1087.94,
+      "end": 1091.94
+    },
+    {
+      "text": "That's the question.",
+      "start": 1092.12,
+      "end": 1092.68
+    },
+    {
+      "text": "So if I multiply the input by two, does it multiply the output by two?",
+      "start": 1092.84,
+      "end": 1096.68
+    },
+    {
+      "text": "No.",
+      "start": 1097.2,
+      "end": 1097.66
+    },
+    {
+      "text": "Right.",
+      "start": 1098.96,
+      "end": 1099.28
+    },
+    {
+      "text": "So, because, you know, So if we do O of 2, let's do 3, 3V,",
+      "start": 1099.5,
+      "end": 1109.8
+    },
+    {
+      "text": "that's 6V plus 1.",
+      "start": 1111.64,
+      "end": 1118.46
+    },
+    {
+      "text": "And that's very much not equal to 3O of V,",
+      "start": 1121.11,
+      "end": 1127.55
+    },
+    {
+      "text": "which is that would be 6V plus, plus three.",
+      "start": 1130.51,
+      "end": 1138.69
+    },
+    {
+      "text": "So, so this is the, so this, this one, it does have a name.",
+      "start": 1142.82,
+      "end": 1146.92
+    },
+    {
+      "text": "It's related.",
+      "start": 1147.04,
+      "end": 1147.4
+    },
+    {
+      "text": "These, these are sometimes called affine,",
+      "start": 1147.58,
+      "end": 1149.54
+    },
+    {
+      "text": "affine, but not linear, even if the graph is demonstrably aligned.",
+      "start": 1156.28,
+      "end": 1161.08
+    },
+    {
+      "text": "Yeah.",
+      "start": 1161.62,
+      "end": 1162.02
+    },
+    {
+      "text": "They're not linear in the sense of linear algebra.",
+      "start": 1162.54,
+      "end": 1164.56
+    },
+    {
+      "text": "Right.",
+      "start": 1169.74,
+      "end": 1170.26
+    },
+    {
+      "text": "So, so another, another one is clearly multiplication by, by, by a matrix.",
+      "start": 1170.38,
+      "end": 1176.38
+    },
+    {
+      "text": "Right.",
+      "start": 1176.82,
+      "end": 1177.16
+    },
+    {
+      "text": "That's why we do matrices and linear algebra, because there are a nice way of writing down a linear operation, you know, if, if you're a visa column vectors, they're not the only way of writing that linear operation some.",
+      "start": 1177.2,
+      "end": 1188.56
+    },
+    {
+      "text": "So, for example, if you take a column vector and multiply by three that you could write that down as a matrix with all three is among the diagonal, but it's a lot easier to write that down as three.",
+      "start": 1188.76,
+      "end": 1198.38
+    },
+    {
+      "text": "And say that as a scalar than to write it down as a matrix.",
+      "start": 1198.72,
+      "end": 1201.3
+    },
+    {
+      "text": "So, you know, another example just to be more,",
+      "start": 1204.96,
+      "end": 1209.38
+    },
+    {
+      "text": "so another vector space, if you take 1806, you learn that we can have a, I forget my code scheme, yes, my vectors, vectors are read.",
+      "start": 1212.79,
+      "end": 1221.93
+    },
+    {
+      "text": "Suppose the vector space v is the set of functions f",
+      "start": 1226.02,
+      "end": 1231.98
+    },
+    {
+      "text": "of x for real numbers in and give you real numbers out.",
+      "start": 1234.32,
+      "end": 1241.66
+    },
+    {
+      "text": "Those are perfectly good vector space.",
+      "start": 1242.4,
+      "end": 1244.46
+    },
+    {
+      "text": "I can take two functions, I can add them or subtract them, get another function.",
+      "start": 1244.62,
+      "end": 1248.26
+    },
+    {
+      "text": "I can take a function multiply by two, get another function.",
+      "start": 1248.38,
+      "end": 1250.94
+    },
+    {
+      "text": "How do we get sine plus cosine?",
+      "start": 1251.82,
+      "end": 1253.58
+    },
+    {
+      "text": "I get sine x plus cosine x. That's some other function.",
+      "start": 1254.58,
+      "end": 1259.06
+    },
+    {
+      "text": "If you take sine plus cosine x, that's the function f of x equals sine x plus cosine x. It's another rule that gives you, takes real numbers to real numbers.",
+      "start": 1265.93,
+      "end": 1275.53
+    },
+    {
+      "text": "And so what would be a linear operators on this?",
+      "start": 1277.57,
+      "end": 1280.77
+    },
+    {
+      "text": "Well, multiplication by scalar.",
+      "start": 1285.45,
+      "end": 1287.19
+    },
+    {
+      "text": "That, that of course works so L, L, let's think of L on a function f of x is just to f of x that's that takes a function in function out that's linear.",
+      "start": 1287.19,
+      "end": 1303.35
+    },
+    {
+      "text": "Right.",
+      "start": 1303.87,
+      "end": 1304.33
+    },
+    {
+      "text": "What about a linear operator on a function of f of x that gives you the derivative.",
+      "start": 1304.77,
+      "end": 1312.75
+    },
+    {
+      "text": "derivative.",
+      "start": 1312.75,
+      "end": 1312.99
+    },
+    {
+      "text": "There's the ordinary 1801 derivative.",
+      "start": 1319.92,
+      "end": 1321.94
+    },
+    {
+      "text": "This is the 1801 derivative.",
+      "start": 1323.02,
+      "end": 1326.22
+    },
+    {
+      "text": "Obviously, that only works if the function is differentiable.",
+      "start": 1327.62,
+      "end": 1330.8
+    },
+    {
+      "text": "Maybe we can subspace this to look at the subspace of differentiable functions.",
+      "start": 1331.0,
+      "end": 1337.98
+    },
+    {
+      "text": "That's also a vector space because if I take two differential functions and add or subtract or multiply by constants are still differentiable.",
+      "start": 1341.72,
+      "end": 1348.98
+    },
+    {
+      "text": "I could also do integration, right?",
+      "start": 1349.68,
+      "end": 1353.56
+    },
+    {
+      "text": "So if I have f of x, that takes a function f of x in and gives you the integral from, I don't know, zero to x of f prime, f of x primed dx prime, if they're integrable.",
+      "start": 1354.56,
+      "end": 1369.98
+    },
+    {
+      "text": "Again, we need to restrict what functions are allowed if we were taking derivatives or integrals, so things where these exist.",
+      "start": 1370.94,
+      "end": 1377.4
+    },
+    {
+      "text": "But this is perfectly linear.",
+      "start": 1378.66,
+      "end": 1380.72
+    },
+    {
+      "text": "Why?",
+      "start": 1380.94,
+      "end": 1381.02
+    },
+    {
+      "text": "Because if I take the function and I double it, if I double the integrand, it doubles the integrals.",
+      "start": 1381.16,
+      "end": 1386.5
+    },
+    {
+      "text": "If I add two integrands, you add the integrals.",
+      "start": 1386.98,
+      "end": 1391.6
+    },
+    {
+      "text": "Integration is a linear operation.",
+      "start": 1391.76,
+      "end": 1393.04
+    },
+    {
+      "text": "Derivative L and f of x and we the output is the function f of x squared.",
+      "start": 1398.82,
+      "end": 1416.96
+    },
+    {
+      "text": "So this doesn't look linear.",
+      "start": 1417.92,
+      "end": 1420.56
+    },
+    {
+      "text": "I have a square there.",
+      "start": 1420.78,
+      "end": 1421.98
+    },
+    {
+      "text": "right?",
+      "start": 1421.98,
+      "end": 1422.88
+    },
+    {
+      "text": "But why is this linear?",
+      "start": 1423.64,
+      "end": 1426.98
+    },
+    {
+      "text": "Why?",
+      "start": 1427.22,
+      "end": 1427.26
+    },
+    {
+      "text": "Because if I take, if I take, let's see, if I take l of",
+      "start": 1427.4,
+      "end": 1435.62
+    },
+    {
+      "text": "two functions, if f of x plus g of x, right, that should be f of x squared plus g of x squared, right?",
+      "start": 1437.38,
+      "end": 1450.0
+    },
+    {
+      "text": "I'm squaring the input, not the output.",
+      "start": 1450.14,
+      "end": 1451.84
+    },
+    {
+      "text": "So that's equal to L of f plus L of g. So I'll just comment to leave it to mathematicians to take what most people would think of as just a column of numbers and abstract it out and say that, you know, this finite dimensional, column of numbers is somehow the same as continuous functions or differentiable functions satisfies",
+      "start": 1452.56,
+      "end": 1482.7
+    },
+    {
+      "text": "the same axioms.",
+      "start": 1482.7,
+      "end": 1483.78
+    },
+    {
+      "text": "So we'll call it a vector space as well.",
+      "start": 1484.02,
+      "end": 1487.0
+    },
+    {
+      "text": "But it's incredibly useful though because very often, especially with physical scientists, you have something where conceptually you're solving for functions.",
+      "start": 1487.8,
+      "end": 1499.32
+    },
+    {
+      "text": "So you're solving for like the fluid flow or something around an airplane wing, right?",
+      "start": 1499.6,
+      "end": 1503.64
+    },
+    {
+      "text": "And what you want is that then take that fluid flow and compute the drag, right, on the airplane wing.",
+      "start": 1504.4,
+      "end": 1511.22
+    },
+    {
+      "text": "And then in order to optimize it, you want the derivative of the drag with respect to that flow field with respect to the function or with respect to the shape of the airplane, which is a function.",
+      "start": 1511.96,
+      "end": 1522.84
+    },
+    {
+      "text": "So it's very, very nice to be able to take derivatives with respect to functions and work with vector functions as vector spaces.",
+      "start": 1523.2,
+      "end": 1529.9
+    },
+    {
+      "text": "And we're very soon, we're gonna be able to do that with this notion of a derivative because we can define,",
+      "start": 1531.18,
+      "end": 1537.58
+    },
+    {
+      "text": "we're gonna be able to define linear operators, functions that act on functions and linear operators or functions.",
+      "start": 1539.14,
+      "end": 1544.8
+    },
+    {
+      "text": "But that's getting a bit too far ahead of ourselves.",
+      "start": 1545.02,
+      "end": 1548.02
+    },
+    {
+      "text": "So, okay, so the point is that the 18 and one, so far we haven't done any derivatives more than 18 and one, at least in my half, then Allen went a bit further, right?",
+      "start": 1548.5,
+      "end": 1558.04
+    },
+    {
+      "text": "But already we can start to see how hopefully how this is gonna generalize.",
+      "start": 1558.98,
+      "end": 1563.2
+    },
+    {
+      "text": "So if you take a, if you have a function f of x, and you make a small change in the input, delta x, and you ask for the change, small change in the output to first order, which we can denote with this d notation, the derivative is the linear operator that gives us that, the linearization of that",
+      "start": 1563.36,
+      "end": 1582.6
+    },
+    {
+      "text": "function for a small change in the input.",
+      "start": 1582.6,
+      "end": 1584.26
+    },
+    {
+      "text": "And that is exactly equivalent to what you learned in 1801.",
+      "start": 1585.44,
+      "end": 1589.38
+    },
+    {
+      "text": "But it's going to be easier now to generalize this to other kinds of inputs and other kinds of outputs.",
+      "start": 1590.66,
+      "end": 1597.42
+    },
+    {
+      "text": "In 1801, we sort of move this to the other side where we take df dx, we kind of divide them for numbers that's fine for other kinds of things that becomes a little bit weird to talk about.",
+      "start": 1598.22,
+      "end": 1609.96
+    },
+    {
+      "text": "Of course, you can define it as notation.",
+      "start": 1610.06,
+      "end": 1611.46
+    },
+    {
+      "text": "But I think it's a lot clearer if you think of it in this sense once you start generalizing other kinds of objects.",
+      "start": 1613.2,
+      "end": 1619.8
+    },
+    {
+      "text": "So with that said, let's do that.",
+      "start": 1620.3,
+      "end": 1622.64
+    },
+    {
+      "text": "Let's revisit 1802.",
+      "start": 1623.38,
+      "end": 1624.98
+    },
+    {
+      "text": "1802.",
+      "start": 1629.84,
+      "end": 1630.28
+    },
+    {
+      "text": "And then we do it in two parts.",
+      "start": 1631.2,
+      "end": 1632.86
+    },
+    {
+      "text": "So part one is going to be functions.",
+      "start": 1635.93,
+      "end": 1639.17
+    },
+    {
+      "text": "The first thing you usually do in 1802, which functions to take a vector in or multiple variables in, but we'll think it as a vector in and a scalar out.",
+      "start": 1640.19,
+      "end": 1649.63
+    },
+    {
+      "text": "So we're going to have a scalar, my output is blue, right?",
+      "start": 1650.55,
+      "end": 1655.85
+    },
+    {
+      "text": "So yes, I'm going to keep the same color scheme good.",
+      "start": 1656.15,
+      "end": 1660.31
+    },
+    {
+      "text": "So we're going to have a scalar function",
+      "start": 1660.75,
+      "end": 1663.27
+    },
+    {
+      "text": "f of a vector input x. So I'll put a little vector sign above it, I won't always do that.",
+      "start": 1668.2,
+      "end": 1678.7
+    },
+    {
+      "text": "But it's nice to be clear sometimes which is a vector which is a k. So x is going to live in Rm.",
+      "start": 1682.04,
+      "end": 1690.18
+    },
+    {
+      "text": "So this is going to be an m component column vector.",
+      "start": 1690.46,
+      "end": 1694.54
+    },
+    {
+      "text": "And what we want to do is imagine what happens to the output right?",
+      "start": 1702.71,
+      "end": 1709.25
+    },
+    {
+      "text": "When you change the input by a little bit, right?",
+      "start": 1712.24,
+      "end": 1717.02
+    },
+    {
+      "text": "So we're going to take f of x plus",
+      "start": 1717.14,
+      "end": 1723.28
+    },
+    {
+      "text": "dx.",
+      "start": 1727.04,
+      "end": 1727.56
+    },
+    {
+      "text": "So this is, I think if this isn't really a small change, we're just going to, it's infinitesimal, we're going to drop anything that goes like dx squared or anything like that, any higher returns, minus",
+      "start": 1728.2,
+      "end": 1740.36
+    },
+    {
+      "text": "f of x. And we're going to define this as",
+      "start": 1742.6,
+      "end": 1748.48
+    },
+    {
+      "text": "f prime of x, okay, dx, right?",
+      "start": 1755.36,
+      "end": 1762.62
+    },
+    {
+      "text": "So what we want to know, we have an arbitrary change in the inputs.",
+      "start": 1763.02,
+      "end": 1766.98
+    },
+    {
+      "text": "dx is an arbitrary very, very small vector.",
+      "start": 1767.42,
+      "end": 1769.68
+    },
+    {
+      "text": "And we want to ask what's the change in the output differential of the f?",
+      "start": 1771.76,
+      "end": 1776.26
+    },
+    {
+      "text": "And the answer is going to be that this is going to be, for a very small dx, we can approximate this by a linear operator on dx.",
+      "start": 1776.26,
+      "end": 1784.68
+    },
+    {
+      "text": "So this is going to be a linear operator.",
+      "start": 1786.06,
+      "end": 1787.8
+    },
+    {
+      "text": "It's always going to be a linear operator.",
+      "start": 1794.63,
+      "end": 1796.01
+    },
+    {
+      "text": "And what does that linear operator do?",
+      "start": 1797.41,
+      "end": 1799.37
+    },
+    {
+      "text": "This one takes a vector in and gives you a scalar.",
+      "start": 1800.21,
+      "end": 1805.71
+    },
+    {
+      "text": "right?",
+      "start": 1805.71,
+      "end": 1806.19
+    },
+    {
+      "text": "So this has to equal as df is a scalar,",
+      "start": 1806.41,
+      "end": 1810.51
+    },
+    {
+      "text": "but dx is a vector.",
+      "start": 1812.21,
+      "end": 1813.57
+    },
+    {
+      "text": "So what this has to be is it has to be kind of a row vector.",
+      "start": 1814.79,
+      "end": 1818.75
+    },
+    {
+      "text": "You can think of it as a one row matrix or",
+      "start": 1819.23,
+      "end": 1828.22
+    },
+    {
+      "text": "there's fancier names for this like covector or dual vector.",
+      "start": 1831.1,
+      "end": 1836.84
+    },
+    {
+      "text": "We won't really use that.",
+      "start": 1837.76,
+      "end": 1839.06
+    },
+    {
+      "text": "I just So if you want to take it a vector in and take a vector out, you need to multiply by row vector.",
+      "start": 1843.16,
+      "end": 1851.92
+    },
+    {
+      "text": "Another way of thinking about it is you need to take the vector in scalar, sorry.",
+      "start": 1852.02,
+      "end": 1857.3
+    },
+    {
+      "text": "You need to multiply by one row thing.",
+      "start": 1857.78,
+      "end": 1860.02
+    },
+    {
+      "text": "Another way of thinking about it is that if you have a linear operation that takes a vector in and gives you a scalar out, product.",
+      "start": 1860.58,
+      "end": 1872.38
+    },
+    {
+      "text": "The only type of thing that does that is a dot product.",
+      "start": 1872.38,
+      "end": 1877.02
+    },
+    {
+      "text": "And if you take a dot product of the vector, you get a scalar, and that's the only linear operation that gives you a scalar from a vector.",
+      "start": 1881.06,
+      "end": 1889.46
+    },
+    {
+      "text": "In some sense.",
+      "start": 1890.02,
+      "end": 1890.32
+    },
+    {
+      "text": "And so this is a dot product of some vector.",
+      "start": 1890.86,
+      "end": 1893.4
+    },
+    {
+      "text": "That vector must be pretty special.",
+      "start": 1893.62,
+      "end": 1896.06
+    },
+    {
+      "text": "And we'll give it a name, and we'll call that the gradient.",
+      "start": 1897.48,
+      "end": 1902.06
+    },
+    {
+      "text": "So this is going to be the gradient of f and this is the thing we take the dot product with",
+      "start": 1903.99,
+      "end": 1914.73
+    },
+    {
+      "text": "to get our scalar df.",
+      "start": 1919.35,
+      "end": 1922.69
+    },
+    {
+      "text": "Right?",
+      "start": 1923.99,
+      "end": 1923.99
+    },
+    {
+      "text": "So you can think of this in linear algebra terms.",
+      "start": 1924.47,
+      "end": 1927.39
+    },
+    {
+      "text": "So this This adopt product is the same thing as multiplying by the transpose.",
+      "start": 1929.71,
+      "end": 1937.11
+    },
+    {
+      "text": "So this is the same thing as this is saying that f prime is",
+      "start": 1938.51,
+      "end": 1946.61
+    },
+    {
+      "text": "really grad f transpose or equivalently f prime dx is the operation of adopt product with a gradient.",
+      "start": 1949.33,
+      "end": 1956.61
+    },
+    {
+      "text": "This is going to be really powerful pretty soon because it's going to allow also allow to generalize as gradients to other kinds of vector spaces as long as we have a dot product and a scalar function, you'll be able to find a gradient.",
+      "start": 1956.85,
+      "end": 1968.79
+    },
+    {
+      "text": "So if you have a scalar function of this and then it takes a matrix in and a scalar out like a determinant, pretty soon we're going to be able to take a gradient of a determinant and we'll be able to define what that means.",
+      "start": 1969.03,
+      "end": 1980.53
+    },
+    {
+      "text": "Just to be clear, what is on the other side of that equal sign that you just wrote?",
+      "start": 1981.89,
+      "end": 1985.53
+    },
+    {
+      "text": "So, the, sorry, yes, the F, I should write that, that's the F prime.",
+      "start": 1988.07,
+      "end": 1992.77
+    },
+    {
+      "text": "So, yeah, so this is, yeah, I need, I need to, my, my equals, let's see, the gradient of F is the thing we take a dot product.",
+      "start": 1993.05,
+      "end": 2004.23
+    },
+    {
+      "text": "And here it's, it's F prime of X is this.",
+      "start": 2004.29,
+      "end": 2009.01
+    },
+    {
+      "text": "Exactly, it's F prime of X and it's not the F. Yeah, it's not knowing with no DX just the f prime by itself is the is a row vector that's the transpose of the gradient right so that's going to be that's so now that's the definition of the gradient it's only defined for the only something we're usually",
+      "start": 2010.85,
+      "end": 2028.11
+    },
+    {
+      "text": "to define for scalar functions of vectors and pretty soon be able to generalize it to other kinds of vectors, but will still be a scalar.",
+      "start": 2028.11,
+      "end": 2035.87
+    },
+    {
+      "text": "And it's the thing you take the dot product with of dx of the differential, the change in the input with to get the change in the output.",
+      "start": 2036.55,
+      "end": 2043.81
+    },
+    {
+      "text": "Okay.",
+      "start": 2046.21,
+      "end": 2046.51
+    },
+    {
+      "text": "So, you know, so, yeah, so that's, that's, yeah, so, so we did the, you know, Alan did the example of X transpose X, let's, let's do another example just for fun.",
+      "start": 2048.91,
+      "end": 2066.75
+    },
+    {
+      "text": "So suppose f of x,",
+      "start": 2070.36,
+      "end": 2073.38
+    },
+    {
+      "text": "x is going to be a vector.",
+      "start": 2078.92,
+      "end": 2080.44
+    },
+    {
+      "text": "Suppose that's X transpose AX where so this is X here is going to have m components.",
+      "start": 2082.46,
+      "end": 2095.26
+    },
+    {
+      "text": "And so we're going to let a be an m by m matrix.",
+      "start": 2096.32,
+      "end": 2099.38
+    },
+    {
+      "text": "And are you assuming a symmetric or no, I'm not.",
+      "start": 2101.6,
+      "end": 2105.0
+    },
+    {
+      "text": "I won't make it symmetric.",
+      "start": 2105.34,
+      "end": 2106.6
+    },
+    {
+      "text": "Just just for general.",
+      "start": 2107.48,
+      "end": 2109.02
+    },
+    {
+      "text": "Okay.",
+      "start": 2109.7,
+      "end": 2110.06
+    },
+    {
+      "text": "So, and so this is going to be a, a, a, a, a, a, a not a is not going to be an input.",
+      "start": 2111.28,
+      "end": 2118.18
+    },
+    {
+      "text": "This is just going to be a constant matrix.",
+      "start": 2118.24,
+      "end": 2119.76
+    },
+    {
+      "text": "So when I do my D's and I change X, a does not change.",
+      "start": 2122.75,
+      "end": 2126.47
+    },
+    {
+      "text": "Right.",
+      "start": 2127.05,
+      "end": 2127.41
+    },
+    {
+      "text": "So.",
+      "start": 2127.53,
+      "end": 2127.67
+    },
+    {
+      "text": "Okay.",
+      "start": 2128.87,
+      "end": 2129.31
+    },
+    {
+      "text": "Okay, so let me do it the long way first and then we'll then then we'll try and derive some rules.",
+      "start": 2129.31,
+      "end": 2137.11
+    },
+    {
+      "text": "Right, so let's do the the long way,",
+      "start": 2138.09,
+      "end": 2140.25
+    },
+    {
+      "text": "where long way, but still faster than doing a component by component",
+      "start": 2142.7,
+      "end": 2146.64
+    },
+    {
+      "text": "faster than the 1802 component by component.",
+      "start": 2149.01,
+      "end": 2156.59
+    },
+    {
+      "text": "Because I could take the derivative with respect to x1, with respect to x2, with respect to all the components, and then build up the gradient that starts to become really awkward really quickly.",
+      "start": 2165.31,
+      "end": 2176.13
+    },
+    {
+      "text": "I know it can be tempting when you're faced with new problems to sort of fall back on what you know.",
+      "start": 2176.35,
+      "end": 2181.73
+    },
+    {
+      "text": "And that's not a bad strategy, but we really want to encourage you to look to even though you know calculus really, really well.",
+      "start": 2182.05,
+      "end": 2189.03
+    },
+    {
+      "text": "You know how to take derivative is really, really well, 1802 and 1801 style.",
+      "start": 2189.03,
+      "end": 2193.73
+    },
+    {
+      "text": "We're going to try and learn something new here, a new way that's can be really a lot more powerful.",
+      "start": 2194.09,
+      "end": 2199.45
+    },
+    {
+      "text": "It's not I call it the way for big boys and big girls.",
+      "start": 2199.47,
+      "end": 2201.87
+    },
+    {
+      "text": "Yes, for big kids, a big kid way.",
+      "start": 2202.49,
+      "end": 2205.51
+    },
+    {
+      "text": "OK, so, um, so D F, let's just do it slowly.",
+      "start": 2206.17,
+      "end": 2210.13
+    },
+    {
+      "text": "OK, so what we want to do is when we take F, we're going to take I'm going to draw my vector symbols here.",
+      "start": 2211.03,
+      "end": 2216.73
+    },
+    {
+      "text": "Yeah, I guess I'll put them here, but I get tired of writing them all the time, right?",
+      "start": 2216.73,
+      "end": 2221.07
+    },
+    {
+      "text": "But all my, all my x's and therefore my d x's are vectors, right?",
+      "start": 2221.95,
+      "end": 2225.89
+    },
+    {
+      "text": "So as I think of it as an arbitrary small change in an arbitrary direction, we want it to be any l the handle, anything like that.",
+      "start": 2225.95,
+      "end": 2231.39
+    },
+    {
+      "text": "And in case it wasn't already obvious to everybody, what is, what is the output of f?",
+      "start": 2232.17,
+      "end": 2237.93
+    },
+    {
+      "text": "Is it a scalar, a vector, a matrix?",
+      "start": 2238.09,
+      "end": 2239.67
+    },
+    {
+      "text": "It's a scalar, exactly.",
+      "start": 2242.82,
+      "end": 2243.94
+    },
+    {
+      "text": "Just want to make sure everybody I realized that this is a scalar function of a vector.",
+      "start": 2244.14,
+      "end": 2248.9
+    },
+    {
+      "text": "Yes, this is, you could also write this as X dot product with AX.",
+      "start": 2249.4,
+      "end": 2258.24
+    },
+    {
+      "text": "So I'm just gonna do this out.",
+      "start": 2264.79,
+      "end": 2266.47
+    },
+    {
+      "text": "I think it's still a little bit laboriously, but we'll have a better rule for, you know, we'll do the product rule in a minute, but let's do it without the benefit of that.",
+      "start": 2266.71,
+      "end": 2275.61
+    },
+    {
+      "text": "I guess you're effectively deriving the product rule and what's about to come.",
+      "start": 2275.91,
+      "end": 2278.91
+    },
+    {
+      "text": "Exactly, yes.",
+      "start": 2279.45,
+      "end": 2280.25
+    },
+    {
+      "text": "So what do we do?",
+      "start": 2280.25,
+      "end": 2281.51
+    },
+    {
+      "text": "So I'm gonna plug, I'm gonna take f of x plus dx, I'm gonna subtract fx and I'm gonna drop, because it's d's, I'm gonna drop anything that looks like a d squared, right, dx squared.",
+      "start": 2282.03,
+      "end": 2291.05
+    },
+    {
+      "text": "Something that's faster than, goes to zero faster than dx.",
+      "start": 2291.75,
+      "end": 2294.13
+    },
+    {
+      "text": "So what's f of x plus dx?",
+      "start": 2294.69,
+      "end": 2296.23
+    },
+    {
+      "text": "Well, I take x, I add dx and I plug it into f. So there's a transpose there.",
+      "start": 2296.53,
+      "end": 2305.43
+    },
+    {
+      "text": "There's an A, there's an X plus DX there,",
+      "start": 2305.43,
+      "end": 2310.43
+    },
+    {
+      "text": "and then let's subtract X transpose AX.",
+      "start": 2312.43,
+      "end": 2317.73
+    },
+    {
+      "text": "And I can just multiply everything out.",
+      "start": 2319.51,
+      "end": 2321.27
+    },
+    {
+      "text": "Just think of DX as a really small vector and just use your ordinary rules for linear algebra, right?",
+      "start": 2321.73,
+      "end": 2332.31
+    },
+    {
+      "text": "So I just, I just, this is, I can just use the distributed, you know, whatever, whatever we call it, distributive rule, right?",
+      "start": 2332.31,
+      "end": 2338.63
+    },
+    {
+      "text": "I just have to make sure I don't change the orders of anything, but since these are vectors and matrices.",
+      "start": 2338.81,
+      "end": 2342.41
+    },
+    {
+      "text": "So I can multiply, there's this term times this term times this term, that's the first term.",
+      "start": 2343.27,
+      "end": 2348.77
+    },
+    {
+      "text": "So there's an X, X transpose AX, right?",
+      "start": 2348.85,
+      "end": 2355.59
+    },
+    {
+      "text": "There's also this term times this term times this term.",
+      "start": 2356.03,
+      "end": 2361.75
+    },
+    {
+      "text": "So that's a dx transpose",
+      "start": 2361.91,
+      "end": 2365.77
+    },
+    {
+      "text": "a x. So dx is just a little vector.",
+      "start": 2367.95,
+      "end": 2371.07
+    },
+    {
+      "text": "It's perfectly fine to transpose it, right?",
+      "start": 2371.29,
+      "end": 2373.87
+    },
+    {
+      "text": "And then I also have of this term times this term times this term.",
+      "start": 2374.27,
+      "end": 2379.11
+    },
+    {
+      "text": "So that's, that's a X transpose A DX.",
+      "start": 2379.79,
+      "end": 2389.15
+    },
+    {
+      "text": "And then I have this term times this term times this term, but that has a DX squared.",
+      "start": 2392.36,
+      "end": 2399.66
+    },
+    {
+      "text": "So that, that, I'm gonna just,",
+      "start": 2402.31,
+      "end": 2405.05
+    },
+    {
+      "text": "let's see.",
+      "start": 2407.57,
+      "end": 2408.43
+    },
+    {
+      "text": "Well, actually here.",
+      "start": 2408.43,
+      "end": 2410.19
+    },
+    {
+      "text": "So that term is your dx transpose a dx.",
+      "start": 2410.77,
+      "end": 2418.19
+    },
+    {
+      "text": "This term is gone.",
+      "start": 2419.27,
+      "end": 2421.07
+    },
+    {
+      "text": "This is higher order,",
+      "start": 2421.73,
+      "end": 2422.37
+    },
+    {
+      "text": "right?",
+      "start": 2426.1,
+      "end": 2426.28
+    },
+    {
+      "text": "So within, in the limit, as dx gets smaller and smaller and smaller, this term is negligible compared to these terms.",
+      "start": 2426.5,
+      "end": 2433.38
+    },
+    {
+      "text": "And then I have, still have this term over here, can't forget that otherwise these terms are negligible compared to this right but it's okay because I'm going to subtract that and",
+      "start": 2435.71,
+      "end": 2448.69
+    },
+    {
+      "text": "that term cancels right and what's left is these two terms and this is a pretty perfectly good linear operation on dx but it's not in a written in a a very nice form, right?",
+      "start": 2454.45,
+      "end": 2470.65
+    },
+    {
+      "text": "So the trick is to, since these are numbers, I can transpose them.",
+      "start": 2471.89,
+      "end": 2480.57
+    },
+    {
+      "text": "So this is, and this is something, I feel like in 1806, people get very confused by for some, that normally you're not allowed to change the order of anything, right?",
+      "start": 2480.71,
+      "end": 2493.95
+    },
+    {
+      "text": "And normally a matrix is not equal to its transpose, but a number is also always equal to its transpose.",
+      "start": 2494.27,
+      "end": 2500.61
+    },
+    {
+      "text": "So this is since, since, you know, so let me do a note over here,",
+      "start": 2500.61,
+      "end": 2507.41
+    },
+    {
+      "text": "since, you know, dx transpose ax is a scalar,",
+      "start": 2512.59,
+      "end": 2519.95
+    },
+    {
+      "text": "a scalar is always equal to its transpose, right.",
+      "start": 2523.96,
+      "end": 2528.02
+    },
+    {
+      "text": "So then we can take this and set it equal to its own transpose,",
+      "start": 2528.02,
+      "end": 2536.86
+    },
+    {
+      "text": "which is the same thing as X transpose A transpose DX.",
+      "start": 2542.32,
+      "end": 2548.36
+    },
+    {
+      "text": "And again, this this this is a make sure you understand that this sense of somehow as a source of endless confusion.",
+      "start": 2549.5,
+      "end": 2555.64
+    },
+    {
+      "text": "All right, Alan already talked about it when he said, for example, dx transpose x equals x transpose dx.",
+      "start": 2555.64,
+      "end": 2563.6
+    },
+    {
+      "text": "That's a little easier to understand because it's just a, you know, a dot product, you can swap things, right, a scalar product.",
+      "start": 2564.3,
+      "end": 2570.6
+    },
+    {
+      "text": "So this is also an instance of the same rule, but, you know, it's a little bit more complicated looking.",
+      "start": 2571.1,
+      "end": 2575.7
+    },
+    {
+      "text": "It's the same idea.",
+      "start": 2575.86,
+      "end": 2576.64
+    },
+    {
+      "text": "This is because this is a number, I can transpose it and that swaps everything around.",
+      "start": 2577.22,
+      "end": 2583.36
+    },
+    {
+      "text": "And the transpose of a product, hopefully remember when you're algebraed that the transpose of a product is the product of the transposer in reverse order.",
+      "start": 2583.36,
+      "end": 2592.48
+    },
+    {
+      "text": "So this term here",
+      "start": 2593.39,
+      "end": 2594.78
+    },
+    {
+      "text": "equals this whole term equals X transpose A transpose DX.",
+      "start": 2596.93,
+      "end": 2604.23
+    },
+    {
+      "text": "And what that allows me to do is it allows me to combine the two terms.",
+      "start": 2605.87,
+      "end": 2609.95
+    },
+    {
+      "text": "Now this term and this term, they both have a DX on the right.",
+      "start": 2610.25,
+      "end": 2614.01
+    },
+    {
+      "text": "So I can put that over the right and",
+      "start": 2617.64,
+      "end": 2620.44
+    },
+    {
+      "text": "I can put parentheses and I have two terms.",
+      "start": 2622.3,
+      "end": 2625.92
+    },
+    {
+      "text": "Well, actually, well, and both of them have an X transpose on the left.",
+      "start": 2626.88,
+      "end": 2631.36
+    },
+    {
+      "text": "And the first term, one of the terms has an A and the other term has an A transpose.",
+      "start": 2632.22,
+      "end": 2636.98
+    },
+    {
+      "text": "Right.",
+      "start": 2640.92,
+      "end": 2641.08
+    },
+    {
+      "text": "So that means this thing here",
+      "start": 2641.22,
+      "end": 2642.98
+    },
+    {
+      "text": "is our derivative of prime.",
+      "start": 2649.09,
+      "end": 2652.07
+    },
+    {
+      "text": "And again, don't get that confused with the differential.",
+      "start": 2652.07,
+      "end": 2656.21
+    },
+    {
+      "text": "f prime times dx is dx.",
+      "start": 2657.01,
+      "end": 2659.15
+    },
+    {
+      "text": "That's the change in the output.",
+      "start": 2659.41,
+      "end": 2660.29
+    },
+    {
+      "text": "That's a little change in the output.",
+      "start": 2660.55,
+      "end": 2661.75
+    },
+    {
+      "text": "f prime is the rate of change.",
+      "start": 2662.25,
+      "end": 2664.53
+    },
+    {
+      "text": "It's the thing you operate on dx.",
+      "start": 2664.83,
+      "end": 2666.89
+    },
+    {
+      "text": "This is a row vector.",
+      "start": 2668.19,
+      "end": 2669.71
+    },
+    {
+      "text": "Notice that this is a row vector.",
+      "start": 2670.43,
+      "end": 2671.83
+    },
+    {
+      "text": "Can I ask the class?",
+      "start": 2673.45,
+      "end": 2674.69
+    },
+    {
+      "text": "Then quickly tell me what is the gradient of extra, I suppose, again.",
+      "start": 2675.05,
+      "end": 2678.15
+    },
+    {
+      "text": "Okay.",
+      "start": 2678.15,
+      "end": 2679.07
+    },
+    {
+      "text": "Anybody want to shout it out.",
+      "start": 2679.65,
+      "end": 2681.45
+    },
+    {
+      "text": "Right, you want to say it and it's full glory.",
+      "start": 2689.82,
+      "end": 2693.14
+    },
+    {
+      "text": "Good yep a plus a transpose times access the gradient exactly.",
+      "start": 2697.48,
+      "end": 2700.24
+    },
+    {
+      "text": "Right, it's just the transpose of this thing.",
+      "start": 2705.64,
+      "end": 2707.48
+    },
+    {
+      "text": "So we transpose this thing.",
+      "start": 2707.84,
+      "end": 2710.0
+    },
+    {
+      "text": "The X goes over on the right.",
+      "start": 2710.2,
+      "end": 2711.32
+    },
+    {
+      "text": "This thing gets transposed, but this is symmetric, so it equals itself.",
+      "start": 2712.96,
+      "end": 2718.28
+    },
+    {
+      "text": "Stephen, on the clock here, we're already at 1256, so you might want to kind of.",
+      "start": 2719.02,
+      "end": 2723.7
+    },
+    {
+      "text": "Okay.",
+      "start": 2723.74,
+      "end": 2724.0
+    },
+    {
+      "text": "I'm to a conclusion.",
+      "start": 2724.42,
+      "end": 2725.14
+    },
+    {
+      "text": "So, yeah, so this is the, so this is just revisiting the notion of a gradient.",
+      "start": 2727.02,
+      "end": 2732.24
+    },
+    {
+      "text": "And so next time,",
+      "start": 2732.56,
+      "end": 2733.6
+    },
+    {
+      "text": "we're going to, we're going to continue so that next time basically we're going to do 1806.",
+      "start": 2735.2,
+      "end": 2740.04
+    },
+    {
+      "text": "a revisited part two,",
+      "start": 2741.66,
+      "end": 2746.42
+    },
+    {
+      "text": "and we're going to have f is now going to be a vector function that",
+      "start": 2749.32,
+      "end": 2758.1
+    },
+    {
+      "text": "takes a vector of outputs and",
+      "start": 2764.53,
+      "end": 2767.85
+    },
+    {
+      "text": "also takes a vector of inputs.",
+      "start": 2770.64,
+      "end": 2774.92
+    },
+    {
+      "text": "And so we have outputs in say rm and inputs in say rn.",
+      "start": 2777.17,
+      "end": 2786.97
+    },
+    {
+      "text": "I probably should have used n just to be consistent with orbit.",
+      "start": 2788.83,
+      "end": 2792.05
+    },
+    {
+      "text": "So and then what we're going to find is that then I",
+      "start": 2793.79,
+      "end": 2796.83
+    },
+    {
+      "text": "can almost do it right now.",
+      "start": 2799.29,
+      "end": 2800.49
+    },
+    {
+      "text": "df has to be a linear operator that",
+      "start": 2800.67,
+      "end": 2808.49
+    },
+    {
+      "text": "takes a small change in the input and gives you a small change in the output.",
+      "start": 2812.17,
+      "end": 2817.51
+    },
+    {
+      "text": "And so this has to have m outputs, m components here.",
+      "start": 2818.83,
+      "end": 2824.51
+    },
+    {
+      "text": "It has to have n components there.",
+      "start": 2824.83,
+      "end": 2826.71
+    },
+    {
+      "text": "The only way you can get a linear operator that takes n inputs and m outputs is that this has to be an m by n matrix.",
+      "start": 2827.05,
+      "end": 2836.11
+    },
+    {
+      "text": "It has to be expressible as an m by n matrix, but you don't have to write down the matrix.",
+      "start": 2840.3,
+      "end": 2844.64
+    },
+    {
+      "text": "Yes, that's right.",
+      "start": 2845.04,
+      "end": 2845.64
+    },
+    {
+      "text": "So this is our f prime, this is our f prime of f",
+      "start": 2845.64,
+      "end": 2851.44
+    },
+    {
+      "text": "prime of x linear operator.",
+      "start": 2854.26,
+      "end": 2855.54
+    },
+    {
+      "text": "And this is the, this is, if we write it down as a matrix we call the Jacobian.",
+      "start": 2856.76,
+      "end": 2862.58
+    },
+    {
+      "text": "I think what I'll do next time is show my favorite nonlinear operator on two dimensional space which is hyperbolic operators on corgis.",
+      "start": 2863.64,
+      "end": 2871.04
+    },
+    {
+      "text": "So you'll see hyperbolic corgis on Friday if you come.",
+      "start": 2872.2,
+      "end": 2874.78
+    },
+    {
+      "text": "So probably on Friday we'll maybe we'll switch and I'll start with the first half and then to continue to finish this up and then and then Alan can do the second house.",
+      "start": 2874.78,
+      "end": 2882.7
+    },
+    {
+      "text": "Okay, we could do it that way.",
+      "start": 2883.16,
+      "end": 2884.3
+    },
+    {
+      "text": "Okay.",
+      "start": 2885.0,
+      "end": 2885.42
+    },
+    {
+      "text": "Any questions at this point, but that's that's around you can ask even or, you know, let me let me stop the recording.",
+      "start": 2886.02,
+      "end": 2893.82
+    },
+    {
+      "text": "Okay, otherwise see you on Friday, same room 11, 11am.",
+      "start": 2896.73,
+      "end": 2902.15
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=5DUQ3-Y_gX4"
+}

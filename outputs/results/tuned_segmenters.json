@@ -1,0 +1,22 @@
+{
+  "texttiling": {
+    "params": {
+      "block_size": 6,
+      "cutoff": "hc",
+      "use_count_prior": true
+    },
+    "windowdiff": 0.4904473721276501,
+    "f1": 0.0813224396731902,
+    "trials": 12
+  },
+  "embedding": {
+    "params": {
+      "window": 5,
+      "cutoff": "hc",
+      "use_count_prior": true
+    },
+    "windowdiff": 0.48764615145170853,
+    "f1": 0.10336310089302679,
+    "trials": 12
+  }
+}

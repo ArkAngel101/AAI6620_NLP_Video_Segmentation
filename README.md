@@ -21,13 +21,12 @@ Pipeline: Whisper ASR → sentence splitting → **boundary classifier** (segmen
 | Segmentation baselines (fixed, TextTiling, embedding dips) + learned-model adapter | `src/lecture_navigator/segmentation/baselines/` | Abhishek |
 | BM25 + raw-transcript keyword search, TF-IDF titles | `retrieval/bm25.py`, `titling/tfidf.py` | Abhishek |
 | Evaluation framework (F1/Pk/WD, ROUGE/BERTScore, Hit@k/MRR, bootstrap, paired tests, κ, tables) | `src/lecture_navigator/evaluation/` | Abhishek |
-| Experiment runners, eval config | `scripts/{prepare_ytseg,eda_ytseg,eval_set,transcribe,evaluate_*,asr_noise,error_analysis,collect_results}.py`, `configs/eval.yaml` | Abhishek |
-| JavaScript plugin + user test | `plugin/`, `scripts/{serve_plugin,build_baseline_index,analyze_user_test}.py` | Abhishek |
+| Experiment runners, eval config | `scripts/run.py`, `configs/eval.yaml` | Abhishek |
+| JavaScript plugin + user test | `plugin/`, `scripts/serve_plugin.py` | Abhishek |
 
 Testing strategy and the first-real-run checklist: [`docs/TESTING.md`](docs/TESTING.md).
 Hand-over formats and the REST API: [`docs/interfaces.md`](docs/interfaces.md). Shared dataclasses:
-`src/lecture_navigator/schemas.py` (change by agreement only). Notes on shared code:
-[`docs/review_notes_for_bijay.md`](docs/review_notes_for_bijay.md).
+`src/lecture_navigator/schemas.py` (change by agreement only).
 
 ## Setup
 
@@ -42,35 +41,21 @@ On a free Colab T4: `bash scripts/colab_setup.sh`.
 
 ## Abhishek's workflow (proposal §7)
 
+Everything runs from one config and one command. Change **only** `configs/eval.yaml`:
+list the stages under `run:` and set each stage's section, then
+
 ```bash
-# Week 11 — data
-python scripts/prepare_ytseg.py --source hf                                  # -> data/processed/ (hand to Bijay)
-python scripts/prepare_ytseg.py --source hf --splits test --variants ref wt wl   # ASR variants
-python scripts/eda_ytseg.py                                                  # -> outputs/eda/
-
-# Weeks 11–12 — evaluation set (see docs/eval_set_guide.md; this part is manual)
-python scripts/eval_set.py init && $EDITOR data/eval/lectures.yaml
-python scripts/eval_set.py check-licenses
-python scripts/transcribe.py --model small                                   # GPU recommended
-python scripts/eval_set.py import-queries data/eval/queries.csv
-python scripts/eval_set.py validate && python scripts/eval_set.py split
-python scripts/eval_set.py peer-sheet      # ... classmate annotates ...
-python scripts/eval_set.py agreement data/eval/peer/peer_answers.csv
-
-# Weeks 12–14 — baselines + evaluation (tune on val/dev, then test ONCE)
-make seg-tune seg-test titles retrieval-dev        # then: make retrieval-test
-make asr-noise                                     # optional GPU extra: scripts/asr_noise.py retranscribe --model base
-python scripts/asr_noise.py ocw                    # needs reference_transcript per lecture
-
-# Week 14 — plugin + user test (plugin/USER_TEST.md)
-python scripts/build_baseline_index.py data/eval/transcripts/*.json   # or Bijay's build_index.py
-python scripts/serve.py &  python scripts/serve_plugin.py             # open http://localhost:8080/plugin/
-python scripts/analyze_user_test.py data/usertest/*.json --sus data/usertest/sus.csv
-
-# Week 15 — error analysis + report
-python scripts/error_analysis.py --split test
-python scripts/collect_results.py                  # -> docs/report/results_tables.md
+python scripts/run.py --config configs/eval.yaml       # or: make run
 ```
+
+| Week | `run:` stages | what to set in `configs/eval.yaml` |
+|---|---|---|
+| 11 | `prepare`, `eda` | `data.splits` (incl. `test: [ref, wt, wl]`), `data.source` |
+| 11–12 | `eval_set`, `transcribe` | `eval_set.steps` (`init`, `check-licenses`, `import-queries`, `validate`, `split`, `peer-sheet`, `agreement`, `context`), `transcribe.whisper` — manual parts: docs/eval_set_guide.md |
+| 12–14 | `segmentation`, `titles`, `retrieval`, `asr_noise` | `segmentation.tune_split`/`splits`, `titles.splits`/`bertscore`, `retrieval.split` (dev, then test once), `asr_noise.tasks` |
+| 14 | `baseline_index`, `user_test` | `baseline_index`, `paths.user_logs`; serve: `python scripts/serve.py` + `make serve-plugin` |
+| 15 | `error_analysis`, `collect` | `error_analysis.split` → `paths.report_tables` |
+
 When Bijay's checkpoints exist in `outputs/boundary/best` and `outputs/title/best`, the
 `learned` segmenter and `t5` titles are picked up automatically by every runner; until then they
 are skipped with a warning, so the baselines can be finished first.
@@ -89,7 +74,7 @@ curl -X POST localhost:8000/search -H 'content-type: application/json' \
 ## Methodological guard-rails built into the code
 
 - Baseline hyper-parameters come from the **train** split (EDA) or a small grid on **val**;
-  `--tune` refuses to run on test; the query split refuses to be regenerated.
+  tuning refuses the test split; the query split refuses to be regenerated.
 - Every test-split evaluation is appended to `outputs/results/test_ledger.jsonl`.
 - All metrics carry 95% bootstrap CIs; system comparisons use paired bootstrap + Holm correction.
 - Pk/WindowDiff are unit-tested against `segeval`, WER against `jiwer`, kappa against scikit-learn.
@@ -100,16 +85,15 @@ curl -X POST localhost:8000/search -H 'content-type: application/json' \
 
 ```
 configs/      boundary.yaml title.yaml pipeline.yaml (Bijay) · eval.yaml (Abhishek)
-scripts/      train_*, build_index, serve (Bijay) · prepare_ytseg, eda_ytseg, eval_set, transcribe,
-              evaluate_{segmentation,retrieval,titles}, asr_noise, error_analysis, collect_results,
-              build_baseline_index, serve_plugin, analyze_user_test, make_smoke_data (Abhishek)
+scripts/      train_*, build_index, serve (Bijay) · run (every experiment stage), serve_plugin,
+              make_smoke_data (Abhishek)
 src/lecture_navigator/
   schemas.py pipeline.py api/ segmentation/{model,dataset,train,predict}.py titling/{train,generate}.py
   retrieval/{base,dense,reranker,hybrid}.py                                        (Bijay)
   data/ asr/ evaluation/ segmentation/baselines/ retrieval/bm25.py titling/{tfidf,base}.py
   utils/{io,text,cli,compat}.py testing.py                                         (Abhishek)
 plugin/       lecture-navigator.{js,css}, index.html, USER_TEST.md (Abhishek)
-docs/         interfaces.md, eval_set_guide.md, review_notes_for_bijay.md, report/
+docs/         interfaces.md, eval_set_guide.md, report/
 data/         raw/ processed/ eval/ cache/   (git-ignored)
 tests/        unit tests + synthetic fixtures
 ```

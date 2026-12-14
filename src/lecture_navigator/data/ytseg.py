@@ -124,7 +124,8 @@ def labels_from_markers(sentences: list[str], target_text: str) -> list[int] | N
     """Derive start labels from a transcript annotated with ``[CSTART] title [CEND]`` markers.
 
     Alignment is done on whitespace-free character offsets, so it is robust to how the marked
-    text joins sentences. Returns None if the markers cannot be aligned to ``sentences``.
+    text joins sentences. Returns None unless the marked text equals ``sentences`` exactly
+    (ignoring whitespace) -- a partial match would shift every later boundary.
     """
     if not target_text or "[CSTART]" not in target_text:
         return None
@@ -141,8 +142,11 @@ def labels_from_markers(sentences: list[str], target_text: str) -> list[int] | N
         starts_off.append(total)
         total += len(_squash(s))
     body_total = sum(len(b) for b in bodies)
-    if body_total == 0 or abs(body_total - total) > max(5, 0.01 * total):
-        return None  # texts differ: markers belong to a different transcript
+    if body_total == 0 or body_total != total:
+        # Boundaries are placed by cumulative character offset, so ANY length difference would
+        # shift every later boundary. Require the marked text to equal the sentences exactly
+        # (whitespace aside); otherwise fall back to the binary targets.
+        return None
     labels = [0] * len(sentences)
     labels[0] = 1
     boundary_char = 0
@@ -222,7 +226,7 @@ def iter_raw_records(source: str | Path, split: str, streaming: bool = False) ->
         candidates = (
             sorted(p.glob(f"yt_seg.{short}.json"))
             + sorted(p.glob(f"yt_seg.{split_hf}.json"))
-            + sorted(p.glob(f"**/{split_hf}-*.parquet"))
+            + _one_parquet_config(sorted(p.glob(f"**/{split_hf}-*.parquet")))
             + sorted(p.glob(f"**/{split_hf}*.jsonl"))
             + sorted(p.glob(f"**/{short}*.jsonl"))
         )
@@ -233,6 +237,21 @@ def iter_raw_records(source: str | Path, split: str, streaming: bool = False) ->
         files = [p]
     for f in files:
         yield from _iter_file(f)
+
+
+def _one_parquet_config(files: list[Path]) -> list[Path]:
+    """A Hub snapshot holds one folder per dataset config (e.g. ``text/``, ``audio/``), each with
+    its own ``{split}-*.parquet`` shards. Read exactly one config -- ``text`` if present --
+    so a split is never read twice."""
+    groups: dict[Path, list[Path]] = {}
+    for f in files:
+        groups.setdefault(f.parent, []).append(f)
+    if len(groups) <= 1:
+        return files
+    text = [d for d in groups if "text" in d.parts]
+    if len(text) == 1:
+        return groups[text[0]]
+    raise ValueError(f"split shards found in several config folders {sorted(map(str, groups))}; point --source at one")
 
 
 def _iter_file(f: Path) -> Iterator[dict]:
@@ -277,7 +296,10 @@ def normalize_record(
             log.debug("skip %s: %d sentences vs %d targets", raw.get("video_id"), len(sentences), len(binary))
             return None
         if convention is None:
-            raise ValueError("label convention required when markers are unavailable")
+            raise ValueError(
+                f"video {raw.get('video_id')}: markers do not align and the binary-target convention "
+                "could not be determined; rerun with --label-convention start|end"
+            )
         full = binary_to_start_labels(binary, convention)
         # drop empty sentences, moving any boundary on a dropped sentence to the next kept one
         keep_set = set(keep)
@@ -312,8 +334,9 @@ def normalize_record(
 
 def resolve_convention(
     raws: list[dict], variant: str = "ref", requested: str = "auto"
-) -> tuple[Convention, dict]:
-    """Decide the binary-target convention, cross-checking against marker-derived labels."""
+) -> tuple[Convention | None, dict]:
+    """Decide the binary-target convention, cross-checking against marker-derived labels.
+    Returns None when it cannot be determined (see the report's ``note``)."""
     sent_field, bin_field = VARIANTS[variant]
     report: dict = {"requested": requested, "variant": variant}
     agree = {"start": 0, "end": 0}
@@ -335,7 +358,7 @@ def resolve_convention(
     report["marker_checked_videos"] = checked
     report["agreement"] = {k: (v / checked if checked else None) for k, v in agree.items()}
 
-    conv: Convention
+    conv: Convention | None
     if requested == "start":
         conv = "start"
     elif requested == "end":
@@ -349,14 +372,13 @@ def resolve_convention(
                 (len(r.get("chapter_titles") or []) or None for r in raws),
             )
         except ValueError:
-            # Only fatal if some video must actually fall back to the binary targets.
-            if raws and all(r.get("target_text_ref") for r in raws):
-                conv = "end"  # unused: every video gets marker-derived labels
-                report["note"] = "convention undetermined; all labels derived from markers"
-            else:
-                raise
+            # Not fatal yet: videos whose markers align never need the convention. Any video
+            # that must fall back to the binary targets will raise in ``normalize_record``.
+            conv = None
+            report["note"] = ("convention undetermined: only marker-aligned videos can be labelled; "
+                              "pass --label-convention start|end to label the rest")
     report["chosen"] = conv
-    if checked and report["agreement"][conv] is not None and report["agreement"][conv] < 0.9:
+    if conv is not None and checked and report["agreement"][conv] is not None and report["agreement"][conv] < 0.9:
         log.warning(
             "binary targets agree with marker labels on only %.0f%% of videos under the %r "
             "convention; marker-derived labels will be used where available",
@@ -396,18 +418,26 @@ def title_pairs(video: YTSegVideo, max_chars: int | None = None) -> list[dict]:
 def window_video(video: YTSegVideo, size: int, stride: int) -> list[dict]:
     """Overlapping sentence windows (interface: keep ``video_id`` + ``offset`` for stitching).
 
+    Use ``stride < size`` (e.g. size 128, stride 96): gap 0 of every window has no left context
+    and is not a training example, so with ``stride == size`` the true boundaries that fall on
+    window starts are never seen in training and are unrecoverable when stitching. Every window
+    has exactly ``size`` sentences: the last one is shifted back to end at the document end
+    rather than being a short tail.
+
     Note: Bijay's BoundaryDataset already builds local context windows per gap, so windowing is
-    only needed for whole-document models (e.g. a hierarchical encoder). Windowing a training
-    file duplicates gap examples inside overlaps; prefer stride == size for training.
+    only needed for whole-document models (e.g. a hierarchical encoder).
     """
     if size <= 0 or stride <= 0 or stride > size:
         raise ValueError("require 0 < stride <= size")
+    if stride == size:
+        log.warning("window stride == size: boundaries at window starts get no training example; use stride < size")
     n = len(video.sentences)
     if n <= size:
         return [{"video_id": video.video_id, "offset": 0, "sentences": video.sentences, "labels": video.labels}]
-    out, off = [], 0
-    while True:
-        end = min(off + size, n)
+    offsets = list(range(0, n - size, stride)) + [n - size]
+    out = []
+    for off in offsets:
+        end = off + size
         labels = list(video.labels[off:end])
         labels[0] = 1  # interface invariant; gap 0 of a window is never a training example
         out.append(
@@ -419,27 +449,33 @@ def window_video(video: YTSegVideo, size: int, stride: int) -> list[dict]:
                 "window_true_start": int(video.labels[off]),
             }
         )
-        if end == n:
-            break
-        off += stride
     return out
 
 
 def stitch_window_probs(windows: list[tuple[int, list[float]]], n: int) -> list[float]:
     """Average per-sentence boundary probabilities predicted on overlapping windows.
 
-    ``windows`` is a list of (offset, probs). Position 0 of every window except offset 0 is an
-    artefact of windowing and is ignored.
+    ``windows`` is a list of (offset, probs). Position 0 of a window with offset > 0 has no left
+    context, so it is used only for sentences that no other window covers (as with
+    ``stride == size``) rather than dropped, which would lose that boundary entirely.
     """
     acc, cnt = [0.0] * n, [0] * n
+    edge_acc, edge_cnt = [0.0] * n, [0] * n
     for off, probs in windows:
         for j, p in enumerate(probs):
             i = off + j
-            if i >= n or (j == 0 and off > 0):
+            if i >= n:
                 continue
-            acc[i] += float(p)
-            cnt[i] += 1
-    out = [a / c if c else 0.0 for a, c in zip(acc, cnt)]
+            if j == 0 and off > 0:
+                edge_acc[i] += float(p)
+                edge_cnt[i] += 1
+            else:
+                acc[i] += float(p)
+                cnt[i] += 1
+    out = [
+        a / c if c else (ea / ec if ec else 0.0)
+        for a, c, ea, ec in zip(acc, cnt, edge_acc, edge_cnt)
+    ]
     if n:
         out[0] = 1.0
     return out

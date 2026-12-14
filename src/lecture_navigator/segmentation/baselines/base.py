@@ -31,12 +31,17 @@ def normalize_starts(starts, n: int) -> list[int]:
 
 def smooth(x: np.ndarray, width: int) -> np.ndarray:
     """Centered moving average with edge-aware normalisation (width = half-window)."""
+    x = np.asarray(x, dtype=float)
     if width <= 0 or x.size == 0:
-        return x.astype(float)
-    k = np.ones(2 * width + 1)
-    num = np.convolve(x, k, mode="same")
-    den = np.convolve(np.ones_like(x, dtype=float), k, mode="same")
-    return num / den
+        return x
+    # windowed sums via cumulative sums: output length always equals input length (np.convolve
+    # with mode="same" returns max(len(x), kernel) values, which broke documents with fewer
+    # gaps than the kernel width)
+    n = x.size
+    c = np.r_[0.0, np.cumsum(x)]
+    lo = np.clip(np.arange(n) - width, 0, n)
+    hi = np.clip(np.arange(n) + width + 1, 0, n)
+    return (c[hi] - c[lo]) / (hi - lo)
 
 
 def depth_scores(sim: np.ndarray) -> np.ndarray:
@@ -83,7 +88,8 @@ def select_boundaries(
     if m <= 0:
         return [0]
     s = np.asarray(scores, dtype=float)
-    assert s.size == m, f"expected {m} gap scores, got {s.size}"
+    if s.size != m:  # a real check, not an assert: `python -O` would silently misalign gaps
+        raise ValueError(f"expected {m} gap scores, got {s.size}")
     left = np.r_[-np.inf, s[:-1]]
     right = np.r_[s[1:], -np.inf]
     cand = np.where((s >= left) & (s >= right) & (s > 0))[0]
@@ -101,6 +107,8 @@ def select_boundaries(
     order = cand[np.argsort(-s[cand], kind="stable")]
     chosen: list[int] = []
     limit = (n_segments - 1) if n_segments is not None else len(order)
+    if limit <= 0:  # one segment requested -> no boundaries
+        return [0]
     for g in order:
         b = int(g) + 1  # gap g sits before sentence g+1
         if b < min_len or n_sentences - b < min_len:

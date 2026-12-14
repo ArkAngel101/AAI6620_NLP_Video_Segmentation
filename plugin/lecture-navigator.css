@@ -67,3 +67,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .ln-result, .ln-chapter { transition: background-color .12s ease; }
 }
+
+/* user test: widgets locked between tasks (inert) are visibly disabled */
+[inert] :where(.ln-widget, .ln-timeline), :where(.ln-widget, .ln-timeline)[inert] { opacity: .45; }

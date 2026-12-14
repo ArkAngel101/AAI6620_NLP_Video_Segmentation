@@ -1,0 +1,660 @@
+{
+  "split": "dev",
+  "queries": 50,
+  "baseline": "keyword (raw transcript)",
+  "titles": "none",
+  "systems": {
+    "texttiling + bm25": {
+      "segmenter": "texttiling",
+      "retriever": "bm25",
+      "ceiling": 0.76,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.52,
+          "low": 0.38,
+          "high": 0.66,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.409,
+          "low": 0.29333333333333333,
+          "high": 0.528,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 0.06702099926769733,
+        "latency_ms_p95": 0.10085638787131754,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.14866666666666667,
+        "low": -0.316,
+        "high": 0.020683333333333102,
+        "p_value": 0.0842,
+        "n": 50,
+        "wins": 13,
+        "losses": 23,
+        "ties": 14,
+        "p_holm": 0.49560000000000004,
+        "significant": false
+      }
+    },
+    "texttiling + dense": {
+      "segmenter": "texttiling",
+      "retriever": "dense",
+      "ceiling": 0.76,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.32,
+          "low": 0.2,
+          "high": 0.46,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.48,
+          "low": 0.34,
+          "high": 0.62,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.52,
+          "low": 0.38,
+          "high": 0.66,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.40804761904761905,
+          "low": 0.2902369047619048,
+          "high": 0.5318583333333332,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 4.328750015702099,
+        "latency_ms_p95": 5.86633141792845,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.14961904761904762,
+        "low": -0.31014761904761895,
+        "high": 0.014430952380952341,
+        "p_value": 0.0708,
+        "n": 50,
+        "wins": 14,
+        "losses": 22,
+        "ties": 14,
+        "p_holm": 0.49560000000000004,
+        "significant": false
+      }
+    },
+    "texttiling + dense_rerank": {
+      "segmenter": "texttiling",
+      "retriever": "dense_rerank",
+      "ceiling": 0.76,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.42,
+          "low": 0.28,
+          "high": 0.56,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.54,
+          "low": 0.4,
+          "high": 0.68,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.3871666666666666,
+          "low": 0.2695,
+          "high": 0.5096666666666667,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 161.30685398820788,
+        "latency_ms_p95": 170.85214565158822,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.1705,
+        "low": -0.32899999999999996,
+        "high": -0.009995833333333395,
+        "p_value": 0.0346,
+        "n": 50,
+        "wins": 14,
+        "losses": 21,
+        "ties": 15,
+        "p_holm": 0.3648,
+        "significant": false
+      }
+    },
+    "texttiling + hybrid": {
+      "segmenter": "texttiling",
+      "retriever": "hybrid",
+      "ceiling": 0.76,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.4,
+          "low": 0.26,
+          "high": 0.54,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.54,
+          "low": 0.4,
+          "high": 0.68,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.3852222222222222,
+          "low": 0.268,
+          "high": 0.5074444444444444,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 160.29400049592368,
+        "latency_ms_p95": 161.5219668514328,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.17244444444444448,
+        "low": -0.33100277777777776,
+        "high": -0.012663888888888914,
+        "p_value": 0.0319,
+        "n": 50,
+        "wins": 13,
+        "losses": 21,
+        "ties": 16,
+        "p_holm": 0.3648,
+        "significant": false
+      }
+    },
+    "embedding + bm25": {
+      "segmenter": "embedding",
+      "retriever": "bm25",
+      "ceiling": 0.7,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.42,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.46,
+          "low": 0.32,
+          "high": 0.6,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.52,
+          "low": 0.38,
+          "high": 0.66,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.38319047619047614,
+          "low": 0.2680428571428572,
+          "high": 0.5033333333333333,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 0.060874997870996594,
+        "latency_ms_p95": 0.07689808553550391,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.1744761904761905,
+        "low": -0.33162023809523816,
+        "high": -0.01766666666666667,
+        "p_value": 0.0304,
+        "n": 50,
+        "wins": 11,
+        "losses": 24,
+        "ties": 15,
+        "p_holm": 0.3648,
+        "significant": false
+      }
+    },
+    "embedding + dense": {
+      "segmenter": "embedding",
+      "retriever": "dense",
+      "ceiling": 0.7,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.54,
+          "low": 0.4,
+          "high": 0.68,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.58,
+          "low": 0.44,
+          "high": 0.72,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.4251904761904762,
+          "low": 0.30918690476190475,
+          "high": 0.544,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 3.9972705126274377,
+        "latency_ms_p95": 4.745991865638643,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.13247619047619047,
+        "low": -0.27962261904761904,
+        "high": 0.009666666666666667,
+        "p_value": 0.0728,
+        "n": 50,
+        "wins": 13,
+        "losses": 22,
+        "ties": 15,
+        "p_holm": 0.49560000000000004,
+        "significant": false
+      }
+    },
+    "embedding + dense_rerank": {
+      "segmenter": "embedding",
+      "retriever": "dense_rerank",
+      "ceiling": 0.7,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.46,
+          "low": 0.32,
+          "high": 0.6,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.3963333333333333,
+          "low": 0.2803333333333333,
+          "high": 0.5153333333333333,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 157.83614598331042,
+        "latency_ms_p95": 160.9772649302613,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.16133333333333333,
+        "low": -0.31,
+        "high": -0.01566666666666666,
+        "p_value": 0.0316,
+        "n": 50,
+        "wins": 12,
+        "losses": 23,
+        "ties": 15,
+        "p_holm": 0.3648,
+        "significant": false
+      }
+    },
+    "embedding + hybrid": {
+      "segmenter": "embedding",
+      "retriever": "hybrid",
+      "ceiling": 0.7,
+      "segments_per_lecture": 28.625,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.3,
+          "low": 0.18,
+          "high": 0.44,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.44,
+          "low": 0.3,
+          "high": 0.58,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.39466666666666667,
+          "low": 0.27899999999999997,
+          "high": 0.514,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 158.47443748498335,
+        "latency_ms_p95": 164.2151205043774,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": -0.163,
+        "low": -0.31233333333333335,
+        "high": -0.016658333333333438,
+        "p_value": 0.0304,
+        "n": 50,
+        "wins": 12,
+        "losses": 23,
+        "ties": 15,
+        "p_holm": 0.3648,
+        "significant": false
+      }
+    },
+    "fixed_71s + bm25": {
+      "segmenter": "fixed_71s",
+      "retriever": "bm25",
+      "ceiling": 0.98,
+      "segments_per_lecture": 47.125,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.52,
+          "low": 0.38,
+          "high": 0.66,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.62,
+          "low": 0.48,
+          "high": 0.74,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.72,
+          "low": 0.6,
+          "high": 0.84,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.5995555555555555,
+          "low": 0.4755527777777778,
+          "high": 0.7194472222222221,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 0.06914601544849575,
+        "latency_ms_p95": 0.08295349834952502,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.0418888888888889,
+        "low": -0.07844722222222221,
+        "high": 0.16733333333333333,
+        "p_value": 0.5103,
+        "n": 50,
+        "wins": 14,
+        "losses": 13,
+        "ties": 23,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "fixed_71s + dense": {
+      "segmenter": "fixed_71s",
+      "retriever": "dense",
+      "ceiling": 0.98,
+      "segments_per_lecture": 47.125,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.48,
+          "low": 0.34,
+          "high": 0.62,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.6,
+          "low": 0.46,
+          "high": 0.74,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.68,
+          "low": 0.54,
+          "high": 0.8,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.5675793650793651,
+          "low": 0.4477037698412699,
+          "high": 0.6860047619047619,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 3.9958544657565653,
+        "latency_ms_p95": 6.353106244932859,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.009912698412698418,
+        "low": -0.11425535714285713,
+        "high": 0.13719126984126984,
+        "p_value": 0.8821,
+        "n": 50,
+        "wins": 15,
+        "losses": 13,
+        "ties": 22,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "fixed_71s + dense_rerank": {
+      "segmenter": "fixed_71s",
+      "retriever": "dense_rerank",
+      "ceiling": 0.98,
+      "segments_per_lecture": 47.125,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.5,
+          "low": 0.36,
+          "high": 0.64,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.66,
+          "low": 0.52,
+          "high": 0.78,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.76,
+          "low": 0.64,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.6112142857142857,
+          "low": 0.4959047619047619,
+          "high": 0.7259083333333332,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 100.38156199152581,
+        "latency_ms_p95": 116.90805230173281,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.053547619047619045,
+        "low": -0.0706690476190476,
+        "high": 0.18438154761904763,
+        "p_value": 0.4065,
+        "n": 50,
+        "wins": 16,
+        "losses": 14,
+        "ties": 20,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "fixed_71s + hybrid": {
+      "segmenter": "fixed_71s",
+      "retriever": "hybrid",
+      "ceiling": 0.98,
+      "segments_per_lecture": 47.125,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.5,
+          "low": 0.36,
+          "high": 0.64,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.66,
+          "low": 0.52,
+          "high": 0.78,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.76,
+          "low": 0.64,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.6140476190476191,
+          "low": 0.5002051587301587,
+          "high": 0.7274182539682539,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 100.11227047652937,
+        "latency_ms_p95": 115.26500814652536,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.056380952380952386,
+        "low": -0.06709523809523808,
+        "high": 0.1864464285714286,
+        "p_value": 0.3826,
+        "n": 50,
+        "wins": 17,
+        "losses": 14,
+        "ties": 19,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "keyword (raw transcript)": {
+      "segmenter": "–",
+      "retriever": "keyword",
+      "ceiling": null,
+      "segments_per_lecture": null,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.46,
+          "low": 0.32,
+          "high": 0.6,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.62,
+          "low": 0.48,
+          "high": 0.76,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.7,
+          "low": 0.56,
+          "high": 0.82,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.5576666666666666,
+          "low": 0.43665000000000015,
+          "high": 0.6770083333333332,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 0.41958349174819887,
+        "latency_ms_p95": 0.6162309320643543,
+        "queries": 50
+      },
+      "vs_baseline": {}
+    }
+  }
+}

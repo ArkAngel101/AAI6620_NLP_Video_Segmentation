@@ -42,6 +42,26 @@ class TfidfTitleGenerator:
         self._vec = self._vectorizer(len(corpus)).fit(corpus)
         return self
 
+    @classmethod
+    def from_train(cls, train_titles_jsonl, seed: int = 42, max_docs: int = 20000, **kw) -> TfidfTitleGenerator:
+        """The TF-IDF baseline as evaluated: IDF fit on a seeded sample of YTSeg *train* segment
+        texts (``ytseg_titles_train.jsonl``). Every script that produces "tfidf" titles uses this,
+        so the system scored by ROUGE is the one used in the retrieval ablation and the demo.
+        Falls back to per-call fitting (with a warning) when the train file is missing."""
+        import logging
+        import random
+        from pathlib import Path
+
+        from lecture_navigator.utils.io import read_jsonl
+
+        gen = cls(**kw)
+        path = Path(train_titles_jsonl)
+        if not path.exists():
+            logging.getLogger(__name__).warning("no %s: TF-IDF IDF will be fit on the texts being titled", path)
+            return gen
+        corpus = [r["text"] for r in read_jsonl(path)]
+        return gen.fit(random.Random(seed).sample(corpus, min(max_docs, len(corpus))))
+
     def generate(self, texts: list[str], **_) -> list[str]:
         if not texts:
             return []
@@ -64,8 +84,8 @@ class TfidfTitleGenerator:
             picked: list[str] = []
             for j in order:
                 term = vocab[j]
-                if any(term in p.split() or p in term.split() or term == p for p in picked):
-                    continue
+                # skip terms sharing a word with an already-picked term ("gradient" after
+                # "gradient descent", and vice versa)
                 if any(set(term.split()) & set(p.split()) for p in picked):
                     continue
                 picked.append(term)
