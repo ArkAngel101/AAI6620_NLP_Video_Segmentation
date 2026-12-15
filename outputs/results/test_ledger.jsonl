@@ -7,3 +7,5 @@
 {"time": "2026-12-13T23:18:28", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
 {"time": "2026-12-13T23:19:15", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml"], "config_sha1": "ce81342b527f", "git": "8c352a0", "note": ""}
 {"time": "2026-12-14T00:26:41", "experiment": "retrieval", "argv": ["scripts/run.py", "--config", "configs/eval.yaml", "--profile", "final_test"], "config_sha1": "12d55a05ca1b", "git": "fae1719", "note": ""}
+{"time": "2026-12-15T00:12:44", "experiment": "segmentation", "argv": ["scripts/run.py", "--config", "configs/eval.yaml", "--profile", "models_test"], "config_sha1": "3d6ff5adcb6c", "git": "ce47014", "note": ""}
+{"time": "2026-12-15T00:13:38", "experiment": "titles", "argv": ["scripts/run.py", "--config", "configs/eval.yaml", "--profile", "models_test"], "config_sha1": "3d6ff5adcb6c", "git": "ce47014", "note": ""}

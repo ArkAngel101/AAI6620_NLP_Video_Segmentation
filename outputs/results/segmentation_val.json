@@ -78,7 +78,7 @@
         },
         "hyp_segments_per_doc": 10.196666666666667,
         "ref_segments_per_doc": 9.346666666666666,
-        "seconds": 1.4
+        "seconds": 1.3
       },
       "params": {
         "block_size": 6,
