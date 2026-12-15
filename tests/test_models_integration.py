@@ -17,6 +17,7 @@ pytest.importorskip("transformers")
 pytest.importorskip("sentence_transformers")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("USE_HUB_KERNELS", "NO")  # transformers 5 would fetch hub kernels on GPU
 
 from lecture_navigator.data.ytseg import prepare_split  # noqa: E402
 from lecture_navigator.evaluation.factories import RetrieverBank  # noqa: E402

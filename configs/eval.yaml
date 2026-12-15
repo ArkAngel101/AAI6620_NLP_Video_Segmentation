@@ -26,6 +26,14 @@ profiles:
     eval_set: {steps: [agreement]}
   usertest:                    # after the plugin user-test logs are in data/usertest/
     run: [user_test, collect]
+  prepare:                     # YTSeg -> data/processed/*.jsonl only (needed before training)
+    run: [prepare]
+  seg_val:                     # tune + score segmenters on YTSeg val ONLY (never touches test / ledger)
+    run: [segmentation]
+    segmentation: {splits: {val: 300}}
+  titles_val:                  # T5 vs TF-IDF on YTSeg val ONLY (never touches test / ledger)
+    run: [titles]
+    titles: {splits: [val]}
   final_test:                  # ONCE at the end: retrieval on the 122 test queries (logged)
     run: [retrieval, collect]
     retrieval: {split: test}
@@ -91,7 +99,8 @@ segmentation:
   grid:
     texttiling: {block_size: [4, 6, 10], cutoff: [hc, lc], use_count_prior: [false, true]}
     embedding: {window: [2, 3, 5], cutoff: [hc, lc], use_count_prior: [false, true]}
-    learned: {threshold: [0.3, 0.4, 0.5, 0.6, 0.7]}
+    # median YTSeg segment = 11 sentences, p10 = 4, so min_len is tuned too (10 alone drops true boundaries)
+    learned: {threshold: [0.3, 0.4, 0.5, 0.6, 0.7], min_len: [3, 5, 8, 10]}
 
 # ---- titles (YTSeg[Titles]) ---------------------------------------------------------------
 titles:

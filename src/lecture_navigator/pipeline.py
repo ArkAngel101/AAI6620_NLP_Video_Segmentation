@@ -6,6 +6,7 @@ Online  (per query):         query -> retriever -> ranked segments with start ti
 
 from __future__ import annotations
 
+import copy
 import json
 import time
 from pathlib import Path
@@ -60,6 +61,12 @@ class LectureNavigator:
             self._dense = DenseRetriever(self.cfg["retrieval"]["embedding_model"])
         return self._dense
 
+    def _new_dense(self):
+        """Fresh DenseRetriever index that shares the already-loaded encoder (no model reload)."""
+        d = copy.copy(self._get_dense())
+        d.segments, d.emb = [], None
+        return d
+
     def _get_reranker(self):
         if self._reranker is None:
             from lecture_navigator.retrieval.reranker import CrossEncoderReranker
@@ -94,26 +101,20 @@ class LectureNavigator:
     def _build_retriever(self, method: str) -> Retriever:
         rc = self.cfg["retrieval"]
         if method == "dense":
-            from lecture_navigator.retrieval.dense import DenseRetriever
-
-            return DenseRetriever(rc["embedding_model"])  # new instance; shares nothing mutable
+            return self._new_dense()
         if method == "dense_rerank":
-            from lecture_navigator.retrieval.dense import DenseRetriever
             from lecture_navigator.retrieval.reranker import DenseRerankRetriever
 
-            return DenseRerankRetriever(
-                DenseRetriever(rc["embedding_model"]), self._get_reranker(), rc["recall_k"]
-            )
+            return DenseRerankRetriever(self._new_dense(), self._get_reranker(), rc["recall_k"])
         if method in ("bm25", "hybrid"):
             from lecture_navigator.retrieval.bm25 import BM25Retriever  # Abhishek's baseline
 
             if method == "bm25":
                 return BM25Retriever()
-            from lecture_navigator.retrieval.dense import DenseRetriever
             from lecture_navigator.retrieval.hybrid import HybridRetriever
 
             return HybridRetriever(
-                [BM25Retriever(), DenseRetriever(rc["embedding_model"])],
+                [BM25Retriever(), self._new_dense()],
                 reranker=self._get_reranker() if rc.get("hybrid_rerank", True) else None,
                 rrf_k=rc["rrf_k"],
                 recall_k=rc["recall_k"],
