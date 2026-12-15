@@ -153,6 +153,61 @@
         "losses": 258,
         "ties": 11
       }
+    },
+    "learned": {
+      "metrics": {
+        "docs": 300,
+        "precision": 0.5003385240352065,
+        "recall": 0.29512779552715657,
+        "f1": {
+          "estimate": 0.3712635016327556,
+          "low": 0.33457296960055494,
+          "high": 0.40864600679873236,
+          "n": 300,
+          "level": 0.95
+        },
+        "f1_tol2": {
+          "estimate": 0.4571715649334338,
+          "low": 0.4218937272845492,
+          "high": 0.49276901802713335,
+          "n": 300,
+          "level": 0.95
+        },
+        "pk": {
+          "estimate": 0.3309055534626102,
+          "low": 0.31464345027571483,
+          "high": 0.34705001182810763,
+          "n": 300,
+          "level": 0.95
+        },
+        "windowdiff": {
+          "estimate": 0.34839520698064674,
+          "low": 0.33040454959288357,
+          "high": 0.3662267299419556,
+          "n": 300,
+          "level": 0.95
+        },
+        "hyp_segments_per_doc": 5.923333333333333,
+        "ref_segments_per_doc": 9.346666666666666,
+        "seconds": 0.1
+      },
+      "params": {
+        "model_dir": "outputs/boundary/best",
+        "threshold": 0.9,
+        "min_len": 3,
+        "local_window": 5,
+        "boundary_config": "configs/boundary.yaml"
+      },
+      "vs_fixed_windowdiff": {
+        "mean_diff": -0.28619322397798624,
+        "low": -0.3101968503478818,
+        "high": -0.26255870533029635,
+        "p_value": 0.0001,
+        "n": 300,
+        "wins": 17,
+        "losses": 276,
+        "ties": 7
+      }
     }
   }
 }

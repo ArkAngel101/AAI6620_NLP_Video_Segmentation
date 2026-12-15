@@ -6,8 +6,8 @@ segmentation:
   left_context: 3
   right_context: 3
   max_length: 256
-  threshold: 0.5            # tune on YTSeg validation split
-  min_segment_sentences: 10
+  threshold: 0.9            # tuned on YTSeg val (300 videos) by WindowDiff: outputs/results/tuned_segmenters.json
+  min_segment_sentences: 3  # tuned with the threshold (grid 3/5/8)
   local_window: 5
 
 titling:
