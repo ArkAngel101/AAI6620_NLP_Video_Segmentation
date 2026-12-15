@@ -34,6 +34,8 @@ profiles:
   titles_val:                  # T5 vs TF-IDF on YTSeg val ONLY (never touches test / ledger)
     run: [titles]
     titles: {splits: [val]}
+  models_test:                 # ONCE, after val tuning: YTSeg test with the learned segmenter + T5 (seg/titles logged)
+    run: [segmentation, titles, asr_noise, collect]
   final_test:                  # ONCE at the end: retrieval on the 122 test queries (logged)
     run: [retrieval, collect]
     retrieval: {split: test}
@@ -127,6 +129,11 @@ retrieval:
   fixed_time_fallback_seconds: 180
   retrievers: [keyword, bm25, dense, dense_rerank, hybrid]
   baseline: keyword          # paired tests: every system vs this one
+  # learned segmenter operating point FOR SEARCH, tuned on the dev queries only
+  # (scripts/tune_learned_retrieval.py -> outputs/results/learned_retrieval_tuning_dev.md). The YTSeg-val
+  # WindowDiff optimum (threshold 0.9) gives ~7 chapters/lecture and a 0.26 hit ceiling: too coarse to seek.
+  segmenter_params:
+    learned: {threshold: 0.1, min_len: 3, local_window: 2}
   embedding_model: sentence-transformers/all-MiniLM-L6-v2
   reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
   recall_k: 20
@@ -177,7 +184,7 @@ transcribe:
             sentence_opts: {pause_split: 1.5, max_duration: 30.0, max_words: 60, min_words: 4}}
 
 # ---- demo index + user test ---------------------------------------------------------------
-baseline_index: {segmenter: texttiling, fixed_seconds: 180, titles: tfidf}
+baseline_index: {segmenter: learned, fixed_seconds: 180, titles: t5}   # demo index: Bijay's boundary classifier + T5 titles
 user_test: {time_cap_sec: 180, n_boot: 5000, min_pairs_for_test: 5}
 # `make serve-plugin` = the whole demo on one port: the page (static files with byte ranges) and the
 # search API mounted at api_prefix (plugin/*.json use "apiBase": "/api"). api: false -> page only.

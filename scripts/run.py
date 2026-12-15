@@ -381,7 +381,8 @@ def _segmentations(cfg, transcripts) -> dict[str, dict]:
     r, segs = cfg["retrieval"], {}
     for name in r["segmenters"]:
         if name != "fixed_time" and _usable(name, cfg):
-            seg = make_segmenter(name, cfg)
+            # retrieval may use its own operating point, tuned on the dev queries (segmenter_params)
+            seg = make_segmenter(name, cfg, **(r.get("segmenter_params") or {}).get(name, {}))
             segs[name] = {lid: segment_transcript(seg, t) for lid, t in transcripts.items()}
     if "fixed_time" in r["segmenters"]:
         sec = r["fixed_time_seconds"]
@@ -643,7 +644,8 @@ def baseline_index(cfg) -> int:
     from lecture_navigator.segmentation.baselines import FixedWindowSegmenter
 
     b = cfg["baseline_index"]
-    seg = FixedWindowSegmenter(seconds=b["fixed_seconds"]) if b["segmenter"] == "fixed" else make_segmenter(b["segmenter"], cfg)
+    seg_params = (cfg["retrieval"].get("segmenter_params") or {}).get(b["segmenter"], {})  # the demo is a search UI
+    seg = FixedWindowSegmenter(seconds=b["fixed_seconds"]) if b["segmenter"] == "fixed" else make_segmenter(b["segmenter"], cfg, **seg_params)
     segs = {lid: segment_transcript(seg, t) for lid, t in load_transcripts(cfg["paths"]["transcripts"]).items()}
     add_titles(segs, b["titles"], cfg)
     for lid, ss in segs.items():

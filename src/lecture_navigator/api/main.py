@@ -23,6 +23,8 @@ async def lifespan(app: FastAPI):
     index_path = nav.cfg.get("index_path")
     if index_path and os.path.exists(index_path):
         nav.load_index(index_path)
+        # build the default all-lectures index now, so the first query is not slowed by encoding
+        nav.search("warm-up", None, 1)
     state["nav"] = nav
     yield
     state.clear()

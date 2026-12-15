@@ -38,8 +38,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 0.0628755078651011,
-        "latency_ms_p95": 0.09697050845716144,
+        "latency_ms_p50": 0.09001750004244968,
+        "latency_ms_p95": 0.18858715229725925,
         "queries": 50
       },
       "vs_baseline": {
@@ -51,7 +51,7 @@
         "wins": 14,
         "losses": 22,
         "ties": 14,
-        "p_holm": 0.8365,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -89,8 +89,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 3.841188008664176,
-        "latency_ms_p95": 6.701906240778043,
+        "latency_ms_p50": 2.3124889994505793,
+        "latency_ms_p95": 6.6777378007827775,
         "queries": 50
       },
       "vs_baseline": {
@@ -102,7 +102,7 @@
         "wins": 15,
         "losses": 21,
         "ties": 14,
-        "p_holm": 0.8365,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -140,8 +140,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 157.63537547900341,
-        "latency_ms_p95": 171.9727037823759,
+        "latency_ms_p50": 58.81050349853467,
+        "latency_ms_p95": 66.42961954839848,
         "queries": 50
       },
       "vs_baseline": {
@@ -153,7 +153,7 @@
         "wins": 14,
         "losses": 20,
         "ties": 16,
-        "p_holm": 0.648,
+        "p_holm": 0.864,
         "significant": false
       }
     },
@@ -191,8 +191,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 157.4900624982547,
-        "latency_ms_p95": 158.58317676756997,
+        "latency_ms_p50": 59.376749999501044,
+        "latency_ms_p95": 66.67260115063982,
         "queries": 50
       },
       "vs_baseline": {
@@ -204,7 +204,7 @@
         "wins": 13,
         "losses": 20,
         "ties": 17,
-        "p_holm": 0.648,
+        "p_holm": 0.864,
         "significant": false
       }
     },
@@ -242,8 +242,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 0.059208483435213566,
-        "latency_ms_p95": 0.0729872059309855,
+        "latency_ms_p50": 0.07000350160524249,
+        "latency_ms_p95": 0.08994820163934492,
         "queries": 50
       },
       "vs_baseline": {
@@ -255,7 +255,7 @@
         "wins": 12,
         "losses": 23,
         "ties": 15,
-        "p_holm": 0.648,
+        "p_holm": 0.864,
         "significant": false
       }
     },
@@ -293,8 +293,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 3.8891040021553636,
-        "latency_ms_p95": 4.85990027373191,
+        "latency_ms_p50": 2.1743199995398754,
+        "latency_ms_p95": 4.897369749778586,
         "queries": 50
       },
       "vs_baseline": {
@@ -306,7 +306,7 @@
         "wins": 14,
         "losses": 22,
         "ties": 14,
-        "p_holm": 0.8365,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -344,8 +344,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 159.25418699043803,
-        "latency_ms_p95": 163.4129937418038,
+        "latency_ms_p50": 57.969635499830474,
+        "latency_ms_p95": 66.38330535024579,
         "queries": 50
       },
       "vs_baseline": {
@@ -357,7 +357,7 @@
         "wins": 13,
         "losses": 22,
         "ties": 15,
-        "p_holm": 0.648,
+        "p_holm": 0.864,
         "significant": false
       }
     },
@@ -395,8 +395,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 159.61156249977648,
-        "latency_ms_p95": 164.06844755401835,
+        "latency_ms_p50": 57.342392499776906,
+        "latency_ms_p95": 64.8006527506368,
         "queries": 50
       },
       "vs_baseline": {
@@ -408,7 +408,211 @@
         "wins": 13,
         "losses": 22,
         "ties": 15,
-        "p_holm": 0.648,
+        "p_holm": 0.864,
+        "significant": false
+      }
+    },
+    "learned + bm25": {
+      "segmenter": "learned",
+      "retriever": "bm25",
+      "ceiling": 0.98,
+      "segments_per_lecture": 80.75,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.72,
+          "low": 0.6,
+          "high": 0.84,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.78,
+          "low": 0.66,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.6573333333333333,
+          "low": 0.5453250000000001,
+          "high": 0.773,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 0.09798649807635229,
+        "latency_ms_p95": 0.1381278008921072,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.11966666666666667,
+        "low": -0.024333333333333335,
+        "high": 0.268,
+        "p_value": 0.1056,
+        "n": 50,
+        "wins": 20,
+        "losses": 8,
+        "ties": 22,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "learned + dense": {
+      "segmenter": "learned",
+      "retriever": "dense",
+      "ceiling": 0.98,
+      "segments_per_lecture": 80.75,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.44,
+          "low": 0.3,
+          "high": 0.58,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.7,
+          "low": 0.58,
+          "high": 0.82,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.8,
+          "low": 0.68,
+          "high": 0.9,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.5783571428571428,
+          "low": 0.46799999999999997,
+          "high": 0.6900279761904761,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 2.2149004998937016,
+        "latency_ms_p95": 3.3042836013919437,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.04069047619047619,
+        "low": -0.10414345238095239,
+        "high": 0.1834303571428571,
+        "p_value": 0.5815,
+        "n": 50,
+        "wins": 22,
+        "losses": 12,
+        "ties": 16,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "learned + dense_rerank": {
+      "segmenter": "learned",
+      "retriever": "dense_rerank",
+      "ceiling": 0.98,
+      "segments_per_lecture": 80.75,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.76,
+          "low": 0.64,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.78,
+          "low": 0.66,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.6550476190476191,
+          "low": 0.5435000000000002,
+          "high": 0.7705738095238096,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 38.672035498166224,
+        "latency_ms_p95": 55.53502415023103,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.11738095238095238,
+        "low": -0.03419761904761902,
+        "high": 0.27305595238095226,
+        "p_value": 0.1318,
+        "n": 50,
+        "wins": 21,
+        "losses": 10,
+        "ties": 19,
+        "p_holm": 1.0,
+        "significant": false
+      }
+    },
+    "learned + hybrid": {
+      "segmenter": "learned",
+      "retriever": "hybrid",
+      "ceiling": 0.98,
+      "segments_per_lecture": 80.75,
+      "metrics": {
+        "hit@1": {
+          "estimate": 0.56,
+          "low": 0.42,
+          "high": 0.7,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@3": {
+          "estimate": 0.74,
+          "low": 0.62,
+          "high": 0.86,
+          "n": 50,
+          "level": 0.95
+        },
+        "hit@5": {
+          "estimate": 0.76,
+          "low": 0.64,
+          "high": 0.88,
+          "n": 50,
+          "level": 0.95
+        },
+        "mrr": {
+          "estimate": 0.6527142857142857,
+          "low": 0.5395238095238095,
+          "high": 0.769047619047619,
+          "n": 50,
+          "level": 0.95
+        },
+        "latency_ms_p50": 41.9776915005059,
+        "latency_ms_p95": 60.0091069985865,
+        "queries": 50
+      },
+      "vs_baseline": {
+        "mean_diff": 0.11504761904761905,
+        "low": -0.03747619047619048,
+        "high": 0.2715238095238095,
+        "p_value": 0.1404,
+        "n": 50,
+        "wins": 21,
+        "losses": 10,
+        "ties": 19,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -446,8 +650,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 0.06929200026206672,
-        "latency_ms_p95": 0.08421237871516493,
+        "latency_ms_p50": 0.08158799937518779,
+        "latency_ms_p95": 0.11661070057016326,
         "queries": 50
       },
       "vs_baseline": {
@@ -459,7 +663,7 @@
         "wins": 15,
         "losses": 12,
         "ties": 23,
-        "p_holm": 0.982,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -497,8 +701,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 3.919687500456348,
-        "latency_ms_p95": 5.0016081222565845,
+        "latency_ms_p50": 2.305907000845764,
+        "latency_ms_p95": 5.181239249577629,
         "queries": 50
       },
       "vs_baseline": {
@@ -510,7 +714,7 @@
         "wins": 16,
         "losses": 12,
         "ties": 22,
-        "p_holm": 0.982,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -548,8 +752,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 100.67477100528777,
-        "latency_ms_p95": 115.0593663129257,
+        "latency_ms_p50": 38.653591998809134,
+        "latency_ms_p95": 46.73027699900558,
         "queries": 50
       },
       "vs_baseline": {
@@ -561,7 +765,7 @@
         "wins": 16,
         "losses": 13,
         "ties": 21,
-        "p_holm": 0.982,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -599,8 +803,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 103.34220799268223,
-        "latency_ms_p95": 121.1542893841397,
+        "latency_ms_p50": 37.96111950214254,
+        "latency_ms_p95": 46.571663850590994,
         "queries": 50
       },
       "vs_baseline": {
@@ -612,7 +816,7 @@
         "wins": 17,
         "losses": 13,
         "ties": 20,
-        "p_holm": 0.982,
+        "p_holm": 1.0,
         "significant": false
       }
     },
@@ -650,8 +854,8 @@
           "n": 50,
           "level": 0.95
         },
-        "latency_ms_p50": 0.3938120207749307,
-        "latency_ms_p95": 0.608652306254953,
+        "latency_ms_p50": 0.37732149939984083,
+        "latency_ms_p95": 0.5930139992415205,
         "queries": 50
       },
       "vs_baseline": {}
