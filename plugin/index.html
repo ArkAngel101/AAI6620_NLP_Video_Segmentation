@@ -178,8 +178,9 @@
   if (!cfg.lectures?.length) fail("The page config lists no lectures.");
   const mode = qs.get("mode") || "navigator";
   // "6.006 Introduction to Algorithms" -> code "6.006", name "Introduction to Algorithms"
-  const courseCode = (l) => (l.course || "").split(" ")[0];
-  const courseName = (l) => (l.course || "").split(" ").slice(1).join(" ") || l.course;
+  // "6.006 Introduction to Algorithms" -> code "6.006"; names without a course number (own videos) have no code
+  const courseCode = (l) => { const t = (l.course || "").split(" ")[0]; return /\d/.test(t) ? t : ""; };
+  const courseName = (l) => (courseCode(l) ? l.course.split(" ").slice(1).join(" ") : l.course) || l.course;
   const courseTerm = (l) => `${courseName(l)}${l.term ? ` (${l.term})` : ""}`;   // "Introduction to Algorithms (Fall 2011)"
   const wanted = qs.get("lecture");
   const lec = cfg.lectures.find((l) => l.lecture_id === wanted) || cfg.lectures[0];
@@ -285,7 +286,7 @@
     const byline = Object.assign(document.createElement("span"), { textContent: courseTerm(lec) });
     if (lec.lecturer) byline.append(" by ", Object.assign(document.createElement("strong"), { textContent: lec.lecturer }));
     meta.append(byline);
-    for (const part of [`MIT ${courseCode(lec)}`, lec.number].filter(Boolean)) meta.append(Object.assign(document.createElement("span"), { textContent: part }));
+    for (const part of [courseCode(lec) && `MIT ${courseCode(lec)}`, lec.number].filter(Boolean)) meta.append(Object.assign(document.createElement("span"), { textContent: part }));
     head.append(h, meta);
   }
 
@@ -305,7 +306,7 @@
   if (mode === "baseline" && !lec.transcript_url) fail(`Baseline mode needs transcript_url for lecture ${lec.lecture_id} in the config.`);
   const transcript = mode === "baseline" ? await getJson(lec.transcript_url, "the transcript") : null;
   document.getElementById("mode-note").textContent = mode === "baseline" ? "Control: find in transcript" : `Search: ${cfg.method || "server default"}`;
-  document.title = `${lec.title || lec.lecture_id}${lec.course ? ` · ${lec.course.split(" ")[0]}` : ""} · Lecture Navigator`;
+  document.title = `${lec.title || lec.lecture_id}${courseCode(lec) ? ` · ${courseCode(lec)}` : ""} · Lecture Navigator`;
   const nav = mountNavigator(document.getElementById("navigator"), {
     apiBase: cfg.apiBase, lectureId: lec.lecture_id, player, method: cfg.method, topK: cfg.topK || 5,
     timeline: mode === "navigator" ? document.getElementById("timeline") : null,

@@ -41,3 +41,7 @@ smoke/
 
 # local logs
 logs/
+
+# personal videos added with scripts/add_video.py
+data/my_videos/
+plugin/my-config.json
