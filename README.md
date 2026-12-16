@@ -6,6 +6,24 @@ Full proposal: [`docs/proposal.pdf`](docs/proposal.pdf).
 Pipeline: Whisper ASR → sentence splitting → **boundary classifier** (segmentation) →
 **T5-small title generation** → segment index → **retrieval** (BM25 / dense / dense + cross-encoder rerank / hybrid) → FastAPI → JS player plugin.
 
+## Final deliverables
+
+| Deliverable | File |
+|---|---|
+| Final report | [`docs/report/final_report.pdf`](docs/report/final_report.pdf) (source: `final_report.md`) |
+| Presentation | [`docs/report/final_presentation.pptx`](docs/report/final_presentation.pptx) |
+| Demo video | [`docs/report/demo.mp4`](docs/report/demo.mp4) |
+| All result tables | [`docs/report/results_tables.md`](docs/report/results_tables.md) |
+
+Headline results: segmentation WindowDiff **0.336** vs 0.479 for the best baseline (YTSeg test);
+T5 titles ROUGE-L **0.392** vs 0.161 for TF-IDF; on OCW test queries dense + rerank Hit@1 **0.648**
+vs 0.459 for keyword search.
+
+Reproduce the demo: `bash scripts/colab_setup.sh` or the setup below, put the trained checkpoints in
+`outputs/boundary/best` and `outputs/title/best`, download the lecture videos
+(`download_url` in `data/eval/lectures.yaml`) to `data/eval/media/<lecture_id>.mp4`, build the
+indexes with `python scripts/run.py --config configs/eval.yaml --profile dev`, then `make serve-plugin`.
+
 ## Ownership
 
 | Area | Path | Owner |
