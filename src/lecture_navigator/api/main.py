@@ -25,6 +25,9 @@ async def lifespan(app: FastAPI):
         nav.load_index(index_path)
         # build the default all-lectures index now, so the first query is not slowed by encoding
         nav.search("warm-up", None, 1)
+    chapters_path = nav.cfg.get("chapters_index_path")
+    if chapters_path and os.path.exists(chapters_path):
+        nav.load_chapters(chapters_path)
     state["nav"] = nav
     yield
     state.clear()
@@ -51,7 +54,9 @@ def index_lecture(transcript: Transcript, titles: bool = True):
 
 @app.get("/lectures/{lecture_id}/segments", response_model=list[Segment])
 def get_segments(lecture_id: str):
-    segs = state["nav"].segments.get(lecture_id)
+    """Chapters for display (coarse) when available; otherwise the search units."""
+    nav = state["nav"]
+    segs = nav.chapters.get(lecture_id) or nav.segments.get(lecture_id)
     if segs is None:
         raise HTTPException(404, f"lecture {lecture_id!r} not indexed")
     return segs

@@ -27,7 +27,8 @@ METHODS = ("bm25", "dense", "dense_rerank", "hybrid")
 class LectureNavigator:
     def __init__(self, cfg: dict):
         self.cfg = cfg
-        self.segments: dict[str, list[Segment]] = {}  # lecture_id -> segments
+        self.segments: dict[str, list[Segment]] = {}  # lecture_id -> search units
+        self.chapters: dict[str, list[Segment]] = {}  # lecture_id -> coarse chapters for display
         self._boundary: BoundaryPredictor | None = None
         self._titler: TitleGenerator | None = None
         self._dense = None
@@ -83,10 +84,19 @@ class LectureNavigator:
             probs, seg_cfg["threshold"], seg_cfg["min_segment_sentences"], seg_cfg["local_window"]
         )
         segs = sentences_to_segments(transcript.lecture_id, sents, starts)
+        # chapters: same boundary probabilities, coarser operating point (YTSeg-val WindowDiff optimum)
+        ch_cfg = seg_cfg.get("chapters")
+        chaps = []
+        if ch_cfg:
+            ch_starts = pick_boundaries(probs, ch_cfg["threshold"], ch_cfg["min_segment_sentences"], ch_cfg["local_window"])
+            chaps = sentences_to_segments(transcript.lecture_id, sents, ch_starts)
         if generate_titles:
-            for seg, title in zip(segs, self.titler.generate([s.text for s in segs])):
+            both = segs + chaps
+            for seg, title in zip(both, self.titler.generate([s.text for s in both])):
                 seg.title = title
         self.add_segments(transcript.lecture_id, segs)
+        if chaps:
+            self.chapters[transcript.lecture_id] = chaps
         return segs
 
     def add_segments(self, lecture_id: str, segments: list[Segment]) -> None:
@@ -159,3 +169,12 @@ class LectureNavigator:
         data = json.loads(Path(path).read_text())
         for lid, ss in data.items():
             self.add_segments(lid, [Segment(**s) for s in ss])
+
+    def save_chapters(self, path: str | Path) -> None:
+        data = {lid: [s.model_dump() for s in ss] for lid, ss in self.chapters.items()}
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(data))
+
+    def load_chapters(self, path: str | Path) -> None:
+        data = json.loads(Path(path).read_text())
+        self.chapters.update({lid: [Segment(**s) for s in ss] for lid, ss in data.items()})

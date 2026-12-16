@@ -17,6 +17,7 @@ if __name__ == "__main__":
     ap.add_argument("transcripts", nargs="+")
     ap.add_argument("--config", default="configs/pipeline.yaml")
     ap.add_argument("--out", default="outputs/index.json")
+    ap.add_argument("--chapters-out", default="outputs/chapters.json")
     ap.add_argument("--no-titles", action="store_true")
     a = ap.parse_args()
 
@@ -28,3 +29,6 @@ if __name__ == "__main__":
         print(f"{t.lecture_id}: {len(t.sentences)} sentences -> {len(segs)} segments")
     nav.save_index(a.out)
     print("saved", a.out)
+    if nav.chapters:
+        nav.save_chapters(a.chapters_out)
+        print("saved", a.chapters_out)

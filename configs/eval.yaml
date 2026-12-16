@@ -70,6 +70,7 @@ paths:
   user_logs: data/usertest/*.json         # glob of plugin user-test exports
   sus: data/usertest/sus.csv              # optional SUS questionnaire
   index: outputs/index.json               # API index written by baseline_index
+  chapters_index: outputs/chapters.json   # display chapters written by baseline_index (when search units differ)
   report_tables: docs/report/results_tables.md
 
 # ---- prepare / eda (YTSeg) ----------------------------------------------------------------

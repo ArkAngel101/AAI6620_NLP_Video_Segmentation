@@ -652,6 +652,12 @@ def baseline_index(cfg) -> int:
         print(f"{lid}: {len(ss)} segments ({b['segmenter']})")
     write_json(cfg["paths"]["index"], {lid: [s.model_dump() for s in ss] for lid, ss in segs.items()})
     print("index ->", cfg["paths"]["index"])
+    if seg_params and cfg["paths"].get("chapters_index"):  # search units differ from chapters: also write
+        chap_seg = make_segmenter(b["segmenter"], cfg)     # display chapters at the val-tuned operating point
+        chaps = {lid: segment_transcript(chap_seg, t) for lid, t in load_transcripts(cfg["paths"]["transcripts"]).items()}
+        add_titles(chaps, b["titles"], cfg)
+        write_json(cfg["paths"]["chapters_index"], {lid: [s.model_dump() for s in ss] for lid, ss in chaps.items()})
+        print("chapters ->", cfg["paths"]["chapters_index"], {lid: len(ss) for lid, ss in chaps.items()})
     return 0
 
 

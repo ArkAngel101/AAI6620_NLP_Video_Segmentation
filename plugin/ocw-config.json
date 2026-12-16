@@ -1,6 +1,6 @@
 {
   "apiBase": "/api",
-  "method": "bm25",
+  "method": "dense_rerank",
   "topK": 5,
   "lectures": [
     {

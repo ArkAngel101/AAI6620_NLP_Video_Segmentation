@@ -155,8 +155,10 @@ labelled answer range ±15 s (proposal Fig. 3).
 A FastAPI backend exposes `POST /lectures` (segment, title and index a transcript), `GET /lectures/{id}/segments`
 and `POST /search` (ranked segments with start times and latency). A single-page JavaScript widget
 sends the query, shows the ranked matches and the chapter list with tick marks on the timeline, and
-sets the player's `currentTime` to the top result. Titles are labelled "auto-generated". The page and
-API run on one port (`make serve-plugin`). One sentence encoder is shared by all per-lecture indexes,
+sets the player's `currentTime` to the top result. Titles are labelled "auto-generated". Boundary
+probabilities are computed once per lecture and used at two operating points (§5.3): coarse chapters
+(threshold 0.9) for the chapter list and timeline ticks, and fine units (threshold 0.1) for search.
+The page and API run on one port (`make serve-plugin`); a recorded walkthrough is in `docs/report/demo.mp4`. One sentence encoder is shared by all per-lecture indexes,
 and the default index is built at start-up.
 
 # 4. Evaluation protocol
