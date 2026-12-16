@@ -28,6 +28,7 @@ dependencies = [
 asr = ["faster-whisper>=1.0", "jiwer>=3.0"]
 eval = ["rouge-score", "bert-score", "segeval", "matplotlib", "tqdm"]
 tracking = ["wandb", "tensorboard"]
+web = ["yt-dlp"]          # Chrome extension: index videos from YouTube and other sites
 dev = ["pytest", "httpx", "ruff", "segeval", "jiwer", "rouge-score"]
 
 [tool.setuptools.packages.find]

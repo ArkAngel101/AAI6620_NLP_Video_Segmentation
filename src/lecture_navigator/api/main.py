@@ -10,11 +10,16 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from lecture_navigator.pipeline import LectureNavigator
 from lecture_navigator.schemas import SearchRequest, SearchResponse, Segment, Transcript
 
-state: dict[str, LectureNavigator] = {}
+state: dict = {}
+
+
+class VideoRequest(BaseModel):
+    url: str
 
 
 @asynccontextmanager
@@ -29,6 +34,9 @@ async def lifespan(app: FastAPI):
     if chapters_path and os.path.exists(chapters_path):
         nav.load_chapters(chapters_path)
     state["nav"] = nav
+    from lecture_navigator.web_video import VideoJobs
+
+    state["jobs"] = VideoJobs(nav)
     yield
     state.clear()
 
@@ -70,3 +78,21 @@ def search(req: SearchRequest):
         raise HTTPException(404, str(e)) from e
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
+
+
+# ---- any web video (used by the Chrome extension in extension/) ---------------------------------
+@app.post("/videos")
+def index_video(req: VideoRequest):
+    """Start indexing the video at a page URL (YouTube, Vimeo, ...); poll GET /videos/{key}."""
+    try:
+        return state["jobs"].start(req.url)
+    except Exception as e:  # unsupported site, private video, no network, ...
+        raise HTTPException(422, f"cannot read a video from this page: {str(e)[:200]}") from e
+
+
+@app.get("/videos/{key}")
+def video_status(key: str):
+    st = state["jobs"].status(key)
+    if st is None:
+        raise HTTPException(404, f"video {key!r} not indexed")
+    return st
