@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 os.environ.setdefault("USE_HUB_KERNELS", "NO")
@@ -47,9 +48,16 @@ def main() -> int:
     vid = a.id or re.sub(r"[^A-Za-z0-9._-]+", "-", src.stem).strip("-").lower()
     title = a.title or src.stem
     MY.mkdir(parents=True, exist_ok=True)
-    dst = MY / f"{vid}{src.suffix.lower()}"
-    if dst != src:
-        shutil.copy2(src, dst)
+    if src.suffix.lower() in (".mp4", ".webm", ".mp3", ".wav", ".m4a"):
+        dst = MY / f"{vid}{src.suffix.lower()}"
+        if dst != src:
+            shutil.copy2(src, dst)
+    else:  # browsers don't reliably play .mkv/.mov/.avi: repackage as .mp4 (no re-encoding, so it is fast and lossless)
+        dst = MY / f"{vid}.mp4"
+        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-map", "0:v:0", "-map", "0:a:0", "-c", "copy",
+               "-movflags", "+faststart", str(dst)]
+        if subprocess.run(cmd).returncode != 0:  # codec not allowed in mp4: re-encode instead
+            subprocess.run(cmd[:10] + ["-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-movflags", "+faststart", str(dst)], check=True)
     print(f"[1/4] video -> {dst.relative_to(ROOT)}")
 
     print(f"[2/4] transcribing with Whisper-{a.whisper} (a 1-hour video takes a few minutes on the GPU)...")
