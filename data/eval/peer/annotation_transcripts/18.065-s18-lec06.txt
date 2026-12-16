@@ -1,0 +1,597 @@
+18.065-s18-lec06  https://www.youtube.com/watch?v=rYz83XPxiZo
+
+[0:01] The following content is provided under a Creative Commons license.
+[0:05] Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.
+[0:11] To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.
+[0:23] So this is a big day, mathematically speaking, because we come to this key idea, which is a little But like eigenvalues, well, a lot like eigenvalues, but different because the matrix A now is usually rectangular.
+[0:44] So for a rectangular matrix, the whole idea of eigenvalues is shot because if I multiply A times a vector x in n dimensions, out will come something in m dimensions and it's not going to equal lambda x. So ax equal m to x is not even possible if a is rectangular.
+[1:08] And even if a is square, what are the problems?
+[1:12] Just thinking for a minute about eigenvalues.
+[1:16] The case I wrote up here is the great case where I have a symmetric matrix, and then it's got a full set of eigenvalues and eigenvectors.
+[1:28] And they're orthogonal, all good.
+[1:30] But for a general square matrix, either the eigenvectors are complex, eigenvalues are complex, or the eigenvectors are not orthogonal.
+[1:44] So we can't stay with eigenvalues forever, that's what I'm saying.
+[1:51] And this is the right thing to do.
+[1:54] So what are these pieces?
+[1:56] So these are the left
+[2:02] and these are the right singular vectors.
+[2:07] So the new word is singular.
+[2:16] And in between go the, not the eigenvalues, but the singular values.
+[2:23] So we've got the whole point now.
+[2:25] You've got to pick up on this.
+[2:27] There are two sets of singular vectors, not one.
+[2:31] For eigenvectors, we just had one set, the Q's.
+[2:38] Now we have, for a rectangular matrix, we've got one set of left eigenvectors in m dimensions.
+[2:47] And we've got another set of right eigenvectors in n dimensions.
+[2:52] And numbers in between are not eigenvalues, but singular values.
+[2:59] So these guys are,
+[3:03] let me write what that looks like.
+[3:05] This is, again, a diagonal matrix, sigma 2 to sigma r, let's say.
+[3:12] So it's, again, a diagonal matrix in the middle.
+[3:19] But the numbers on the diagonal are all positive, or 0.
+[3:26] And they're called singular values.
+[3:29] So it's just a different world.
+[3:30] OK.
+[3:31] So really the first step I have to do, the math step, is to show that any matrix can be factored into u times sigma times v transpose.
+[3:47] So that's the parallel to the spectral theorem that any symmetric matrix could be factored that way.
+[3:55] So you're good for that part.
+[3:56] We just have to do it to see what are u and sigma and v?
+[4:03] What are those vectors and those singular values?
+[4:07] OK, let's go.
+[4:09] So the key is that A transpose A is a great matrix.
+[4:16] So that's the key to the mass is A transpose A. So what are the properties of A transpose A?
+[4:26] This A is rectangular again.
+[4:29] So maybe m by n,
+[4:33] A transpose.
+[4:34] So this was m by n. And this was n by m. So we get a result that's n by n.
+[4:44] And what else can you tell me about A transpose A?
+[4:48] It's symmetric.
+[4:48] It's symmetric.
+[4:49] That's a big deal.
+[4:51] And it's square.
+[4:53] And well, yeah, you can tell me more now, Because we talked about something, a topic that's a little more than symmetric last time.
+[5:04] The matrix A transpose A will be positive definite.
+[5:09] Its eigenvalues are greater or equal to 0.
+[5:13] And that will mean that we can take their square roots.
+[5:18] And that's what we will do.
+[5:19] So A transpose A will have a factorization.
+[5:23] It's symmetric.
+[5:24] It'll have a, like a q lambda q transpose, but I'm going to call it v lambda, no, yeah, lambda, I'll still call it lambda, v transpose.
+[5:36] So these v's, what do we know about the eigenvectors?
+[5:39] So these v's are eigenvectors of this guy, square, symmetric, positive definite matrix.
+[5:46] So we're in good shape.
+[5:47] And what do we know about the eigenvalues of A transpose A?
+[5:52] they are all positive.
+[5:55] So the eigenvalues are well or equal to 0.
+[5:59] And these guys are orthogonal.
+[6:02] And these guys are greater or equal to n. OK.
+[6:06] So that's good.
+[6:09] That's one of our, we'll depend a lot on that.
+[6:14] But also, you've got to recognize that A A transpose is a different guy, A A transpose.
+[6:22] transpose.
+[6:24] So what's the shape of A transpose?
+[6:28] How big is that?
+[6:30] Now I've got, what do I have?
+[6:33] m by n times n by m. So this will be what size?
+[6:37] m by m, different shape.
+[6:41] But with the same eigenvalues.
+[6:43] The same eigenvalues.
+[6:45] So it's going to have some other eigenvectors.
+[6:47] Of course, I'm going to call them u, because I'm going to go in over there.
+[6:51] They'll be the same.
+[6:52] Well, the same, yeah, I have to say, when I say the same,
+[7:02] I can't quite literally mean the very same, because this has got n eigenvalues, and this has got m eigenvalues.
+[7:12] But the missing guys, the ones that are in one of them and not in the other, depending on the sizes, are zeros.
+[7:20] So really, the heart of the thing, the non -zero eigenvalues are the same.
+[7:26] Okay, now, well, actually, I've pretty much revealed what the SVD is going to use.
+[7:38] It's going to use the u's from here and the v's from here.
+[7:43] But that's the story, you've got to see that story.
+[7:46] OK, so fresh start on the singular value decomposition.
+[7:52] What are we looking for?
+[7:53] Well, as a factorization, so we're looking for,
+[8:03] we want a, we want vectors v, so that when I multiply by v, so if it was an eigenvector, it would be a v equal lambda v. But now for a, it's rectangular.
+[8:19] singular.
+[8:20] It's not, it hasn't got eigenfactors.
+[8:22] So A v is sigma, the new singular value times u. That's the first guy, and the second guy, and the rth guy.
+[8:38] I'll stop at r, the rank.
+[8:45] is that what I want?
+[8:51] Let me just see.
+[8:53] A v is sigma u. Yeah, that's good.
+[8:57] OK.
+[8:58] So this is what takes the place of A x equal lambda x. A times one set of singular vectors gives me a number times the other set of singular vectors.
+[9:09] And why did I stop at r, the rank?
+[9:12] think, because after that, the sigmas are 0.
+[9:15] So after that, I could have some more guys, but they'll be in the null space 0 on down to vn.
+[9:28] So these are the important ones.
+[9:32] So that's what I'm looking for.
+[9:35] Let me say it now in words.
+[9:38] I'm looking for a bunch of orthogonal vectors v, so that when I multiply them by a, I get a bunch of orthogonal vectors u. That is not so clearly possible, but it is possible, it does happen.
+[9:57] I'm looking for one set of orthogonal vectors v in the input space, you could say, so that that the AVs in the output space are also orthogonal.
+[10:08] In our picture of the fundamental, the big picture of linear algebra,
+[10:18] we have Vs in this space and then stuff in the null space.
+[10:27] And we have views over here in the column space space and some stuff in the null space over there.
+[10:37] And the idea is that I have orthogonal v's here.
+[10:42] And when I multiply by a, so multiply by a, then I get orthogonal u's over here.
+[10:52] Orthogonal to orthogonal.
+[10:54] That's what makes the v's and the u's special.
+[11:00] OK, that's the property.
+[11:03] And then when we write down, well, let me write down what that would mean.
+[11:07] So I've just drawn a picture to go with those equations.
+[11:13] That picture just goes with these equations.
+[11:16] And let me just write down what it means.
+[11:18] It means in matrix.
+[11:21] So I've written it here in vectors one at a time.
+[11:28] But of course, I'm going to put those vectors enters into the columns of a matrix.
+[11:33] So a times v1 up to, let's say, vr
+[11:40] will equal sigma times u's.
+[11:47] So this is what I'm after, is u1 up to ur multiplied by sigma 1 along to sigma r. What
+[12:01] I'm doing now is just to say I'm converting these individual singular vectors, each v going into a u, to putting them all together into a matrix.
+[12:16] And of course, what I've written here is A v equals u sigma.
+[12:21] A v equals u sigma.
+[12:28] That's what that amounts to.
+[12:30] And well, then I'm going to put a v transpose on this side, and I'm going to get to a equals u sigma v transpose.
+[12:44] Multiplying both sides there by v transpose.
+[12:48] I'm kind of writing the same thing in different forms.
+[12:51] Matrix form, vector at a time form,
+[12:57] and now we have to find them.
+[13:00] Now, I've used up boards saying what we're after, but now we've got to get there.
+[13:08] So what are the v's and what are the u's?
+[13:15] Well, the cool idea is to think of A transpose A. So you're with me what we're for.
+[13:23] And now think about A transpose A. So if this is what I'm hoping for, what will A transpose A turn out to be.
+[13:36] So big moment that's going to reveal what the V's are.
+[13:41] So if I form A transpose A,
+[13:46] so A transpose, so I've got to transpose this guy.
+[13:50] So A transpose is V sigma transpose U transpose, right?
+[13:57] And then comes A, which is this, U sigma V transpose.
+[14:03] So why did I do that?
+[14:07] Why is it that A transpose A is the cool thing to look at to make the problem simpler?
+[14:14] Well, what becomes simpler in that line just written?
+[14:19] U transpose U is the identity, because I'm looking for orthogonal, in fact, orthonormal U's.
+[14:29] So that's the identity.
+[14:31] So this is v sigma transpose sigma v transpose.
+[14:39] And I'll put parentheses around that, because that's a diagonal matrix.
+[14:44] OK, what does that tell me?
+[14:50] What does that tell all of us?
+[14:53] A transpose A has this form.
+[14:55] Now we've seen that form before.
+[14:57] We know that this is a symmetric matrix, symmetric and even positive definite.
+[15:02] So what are the V's?
+[15:06] The V's are the eigenvectors of A transpose A. This is the Q lambda Q transpose for that symmetric matrix.
+[15:20] So we know the V's are the eigenvectors of A transpose A. And
+[15:31] I guess we're also going to get the singular values.
+[15:35] So the sigma transpose sigma, which will be the sigma squareds, are the eigenvalues of
+[15:47] A transpose A. Good.
+[15:54] Sort of by looking for the correct thing, u sigma v transpose, and then just using the u transpose u equal identity, we got it back to something we perfectly recognize.
+[16:06] Nice.
+[16:07] A transpose A has that form.
+[16:09] So now we know what the V's are.
+[16:11] And if I do it the other way,
+[16:15] which what's the other way?
+[16:17] Instead of A transpose A, the other way is to A transpose.
+[16:21] Look at A transpose.
+[16:23] And if I write all that down, A is the U sigma V transpose.
+[16:30] And the A transpose is the V sigma transpose U transpose.
+[16:34] transpose.
+[16:35] And again, this stuff goes away and leaves me with u sigma sigma sigma transpose, u transpose.
+[16:45] So I know what the u's are, too.
+[16:47] They're the eigenvectors of
+[16:51] AA transpose.
+[17:00] Isn't that a beautiful symmetry?
+[17:03] You just A transpose A and AA transpose are two different guys now, so they have each has its own eigenvectors.
+[17:11] And we use both.
+[17:12] It's just right.
+[17:15] And I just have to take the final step, and we've established the SVD.
+[17:23] So the final step is to remember what I'm going for here.
+[17:29] A times a v is supposed to be sigma times a u.
+[17:35] See, what I have to deal with now is I haven't quite finished.
+[17:41] It's just perfect as far as it goes, but it hasn't gone to the end yet.
+[17:46] Because we could have double eigenvalues and triple eigenvalues and all those horrible possibilities.
+[17:56] And if I have triple eigenvalues or double eigenvalues, then what's the deal with eigenvectors if I have double eigenvalues?
+[18:06] Suppose a matrix has a symmetric matrix, has a double eigenvalue.
+[18:12] Let me just take an example.
+[18:14] So symmetric matrix like, say, 1, 1, 5, make it.
+[18:20] Why not?
+[18:23] What's the deal with eigenvectors for that matrix 1, 1, 5?
+[18:29] So 5 has got an eigenvector.
+[18:31] You can see what it is, 0, 0, 1.
+[18:35] What about the eigenvectors that go with lambda equal 1 for that matrix?
+[18:42] What's up?
+[18:43] what would be eigenvectors for lambda equal 1?
+[18:48] Unfortunately, there's a whole plane of them.
+[18:51] Any vector of the form x, y, 0, any vector in the x, y plane would produce x, y, 0.
+[19:04] So I have a whole plane of eigenvectors, and I've got a pic 2 that are orthogonal, which I can do.
+[19:10] And then they have to be in the SVD, those two orthogonal guys have to go to two orthogonal guys.
+[19:18] In other words, there's a little bit of detail here.
+[19:23] A little getting into this exactly what is, well, actually,
+[19:34] let me tell you the steps.
+[19:37] OK, so I use this to conclude that the v's, the singular vector should be eigenvalues.
+[19:46] I concluded those guys from this step.
+[19:49] Now, I'm not going to use this step so much.
+[19:52] Of course, it's in the back of my mind, but I'm not using it.
+[19:56] I'm going to get the u's from here.
+[20:00] So u1 is Av1 over sigma 1.
+[20:09] v u r is a v r over sigma r. You see what I'm doing here?
+[20:19] I'm picking in a possible plane of things, the one I want, the u's I want.
+[20:29] So I've chosen the v's.
+[20:31] I've chosen the sigmas.
+[20:33] They are fixed for a transpose a. The eigenvectors are v's, the things, the eigenvalues are sigma squareds, OK?
+[20:44] And now then this is the u I want.
+[20:48] Are you with me?
+[20:50] So I had to give a, I want to get these u's correct.
+[20:56] And if I have a whole plane of possibilities, I've got to pick the right one.
+[21:01] OK, and now finally I have to show that it's the right one.
+[21:04] So what is left to show?
+[21:08] I should show that these u's are eigenvectors of AA transpose.
+[21:16] And I should show that they're orthogonal, right?
+[21:21] That's the key, right?
+[21:22] I would like to show that these are orthogonal.
+[21:27] And that's what goes in this picture.
+[21:30] The v's, I've got orthogonal guys Because they're the eigenvectors of a symmetric matrix.
+[21:36] Pick them orthogonal.
+[21:37] But now I'm multiplying by a, so I'm getting the u, which is a v over sigma, for the basis vectors.
+[21:46] And I have to show they're orthogonal.
+[21:48] So this is like the final moment.
+[21:52] Does everything come together right?
+[21:57] If I've picked the v's as the eigenvectors of A transpose suppose A, and then I take these for the U's, are they orthogonal?
+[22:09] So I would like to think that we can check that fact and that it will come out.
+[22:15] Could you just help me through this one?
+[22:18] I'll never ask for anything again, just get the SVD.
+[22:31] So I would like to show that A,
+[22:36] that U1, so let me put up of what I'm doing.
+[22:40] I'm trying to show that u1 transpose u2 is 0.
+[22:47] They're orthogonal.
+[22:49] So u1 is A v1 over sigma 1.
+[22:57] That's transpose.
+[22:58] That's u1.
+[23:00] And u2 is A v2 over sigma 2.
+[23:05] And I want to get 0.
+[23:07] The whole conversation is ending right here.
+[23:13] Why is that thing 0?
+[23:17] The V's are orthogonal.
+[23:19] We know the V's are orthogonal.
+[23:21] They're orthogonal eigenvectors of A transpose A. Let me repeat that.
+[23:26] The V's are orthogonal eigenvectors of A transpose A,
+[23:36] which I know we can find them.
+[23:40] Then I chose the u's to be this, and I want to get the answer 0.
+[23:44] Are you ready to do it?
+[23:47] We want to compute that and get 0.
+[23:53] So what do I get?
+[23:56] We just have to do it.
+[23:57] So I can see that the denominator is that.
+[24:01] So is it v1 transpose a transpose, right, times a v2?
+[24:14] And I'm hoping to get 0.
+[24:17] Do I get 0 here?
+[24:21] You hope so.
+[24:23] v1 is orthogonal to v2.
+[24:25] But I've got a transpose a stuck in the middle there.
+[24:28] So what happens here?
+[24:33] How do I look at that?
+[24:36] V2 is an eigenvector of A transpose A. Terrific.
+[24:45] So this is V1 transpose.
+[24:50] And this is the matrix times V2.
+[24:54] So that's sigma 2 transpose V2, isn't it?
+[25:00] It's the eigenvector with eigenvalue sigma 2 squared squared times v2, yeah, divided by sigma 1, sigma 2.
+[25:15] So the a's are out of there now.
+[25:20] So I've just got these numbers, sigma 2 squared.
+[25:25] So that would be sigma 2 over sigma 1.
+[25:28] I've accounted for these numbers here times v1 transpose v2.
+[25:34] And now what's up?
+[25:40] They're orthonormal.
+[25:42] We got it.
+[25:44] That's 0.
+[25:45] That is 0 there.
+[25:47] Yeah.
+[25:48] So not only are the v's orthogonal to each other, but because they're eigenvectors of A transpose A, when I do this, I discover that the A v's are orthogonal to each other over in the column space.
+[26:05] space.
+[26:06] So orthogonal v's in the row space, orthogonal a v's over in the column space.
+[26:12] That was discovered much long after eigenvectors.
+[26:18] And it's an interesting history.
+[26:22] And it just comes out right.
+[26:26] And then it was discovered but not much used for, oh, 100 years probably.
+[26:31] and then people saw that it was exactly the right thing and data matrices became important which are large rectangular matrices and we have not oh I better say a word just a word here about actually computing the v's and the sigmas and the u's so how would you actually find them you what
+[27:02] I most want to say is you would not go this A transpose A.
+[27:13] Why is it like a big mistake if you have a matrix A, say 5,000 by 10,000?
+[27:23] Why is it a mistake to actually use A transpose A in the computation?
+[27:29] We used it heavily in the proof.
+[27:33] And we could find another proof that wouldn't use it so much, but why would I not multiply these two together?
+[27:45] It's very big, very expensive.
+[27:48] It adds in a whole lot of round off.
+[27:55] You have a matrix that's now, its vulnerability to round off errors is squared.
+[28:02] That's called its condition number, gets squared.
+[28:04] And you just don't go there.
+[28:07] So the actual computational methods are quite different, and we'll talk about those.
+[28:14] But the A transpose A, because it's symmetric positive definite, made the proof so nice.
+[28:23] You've seen the nicest proof, I'd say, of the.
+[28:30] And now I should think about the geometry.
+[28:32] So what does A equal U sigma?
+[28:38] Maybe I take another board, but it will fill
+[28:44] it.
+[28:45] But it's a good U sigma B transpose.
+[28:51] So it's got three factors there.
+[28:55] And I would like to, and each factor is kind of a special matrix.
+[28:59] U and V are orthogonal matrix.
+[29:01] So I think of those as rotations.
+[29:04] Sigma is a diagonal matrix.
+[29:07] I think of it as stretching.
+[29:09] So now I'm just going to draw the picture.
+[29:11] So here's unit vectors
+[29:16] and the first thing.
+[29:18] So if I multiply by x, this is the first thing that happens.
+[29:24] So that rotates.
+[29:26] Here's x's.
+[29:28] Then v transpose x is that that's still a circle.
+[29:34] Length didn't change for those when I multiply by an orthogonal matrix.
+[29:39] But the vectors turned.
+[29:44] It's a rotation.
+[29:46] Could be a reflection, but let's keep it as a rotation.
+[29:49] Now, what does sigma do?
+[29:52] So I have this unit circle.
+[29:55] I'm in 2D.
+[29:56] So I'm drawing a picture of the vectors.
+[30:03] These are the unit vectors in 2D, x, y. They got turned by the orthogonal matrix.
+[30:12] What does sigma do to that picture?
+[30:17] It stretches, because sigma multiplies by sigma 1 in the first component, sigma 2 in the second.
+[30:24] So it stretches these guys.
+[30:25] And let's suppose this is number one and this is number two.
+[30:29] This is number one and this is number two.
+[30:32] So sigma one, our convention is, sigma one, we always take sigma one greater equal, sigma two greater equal, whatever greater equal, sigma rank.
+[30:43] And they're all positive.
+[30:48] And the rest are zero.
+[30:51] So sigma one will be bigger than sigma two.
+[30:53] So I'm expecting this ellipse, It'll change.
+[30:56] Circle goes to an ellipse when you stretch the,
+[31:02] I didn't get it quite perfect, but not bad.
+[31:07] So this would be sigma 2 v2, sigma 1 v1.
+[31:15] And this would be sigma 2 v2.
+[31:17] And we now have an ellipse.
+[31:22] So we started with x's in a circle.
+[31:25] We rotated.
+[31:26] We stretched.
+[31:26] And now the final step is take these guys and multiply them by u. So this was the sigma, the transpose x. And now I'm ready for the u part, which comes last, because it's at the left.
+[31:44] And what happens, what's the picture now?
+[31:49] What does u do to the ellipse?
+[31:52] It rotates it.
+[31:54] It's another orthogonal matrix.
+[31:56] It rotates it somewhere, maybe there.
+[32:02] And now we see the u's, u2 and u1.
+[32:13] Do, ah, maybe, maybe there, there, maybe I,
+[32:20] well let me think about that.
+[32:23] Basically that's not, that's right.
+[32:28] So, so this SVD is telling us something quite remarkable.
+[32:33] variable, that every linear transformation, every matrix multiplication, factors into a rotation times a stretch times a different rotation, but possibly different.
+[32:50] Actually, when would the u be the same as the v?
+[32:54] Here's a good question.
+[32:56] When is u the same as v?
+[32:58] When are the two singular vectors just the same?
+[33:02] Because a would have to be square.
+[33:06] And we want this to be the same as q lambda q transpose, if they're the same.
+[33:15] So the u's would be the same as the v's when the matrix is symmetric.
+[33:22] And actually, we need it to be positive definite.
+[33:26] Why's that?
+[33:27] Because our convention is these guys are greater to be equal to 0.
+[33:31] These guys, if it's going to be the same, then so for a positive definite symmetric matrix,
+[33:43] the S that we started with is the same as the U as the A on the next line.
+[33:50] Yeah, the Q is the U. The Q transposes the V transpose.
+[33:55] The lambda is the sigma.
+[33:57] So those are the good matrices, And they're the ones that you can't improve, basically.
+[34:02] They're so good, you can't make a positive definite symmetric matrix better than it is.
+[34:07] Well, maybe diagonalize it or something, but OK.
+[34:14] Now, I think of one question here that helps me, anyway, to keep this figure straight.
+[34:26] how I want to count the parameters in this factorization.
+[34:38] So I'm 2 by 2.
+[34:40] I'm 2 by 2.
+[34:43] So A has four numbers, A, B, C, D.
+[34:52] Then I guess I feel that four numbers should appear here on the right -hand side.
+[34:59] Somehow, the u and the sigma and the v transpose should use up a total of four numbers.
+[35:05] So we have a nice counting match between the left side that's got four numbers a, b, c, d, and the right side that's got four numbers buried in there somewhere.
+[35:17] So can we dig them out?
+[35:21] How many numbers in sigma?
+[35:23] That's pretty clear.
+[35:24] two, sigma one and sigma two, the two eigenvalues.
+[35:34] How many numbers in this rotation?
+[35:39] So if I had a different color chalk, I would put two for the number of things accounted for by sigma.
+[35:47] How many parameters does a two by two rotation require?
+[35:53] One, and what's a good word for that one?
+[35:59] or that one parameter, it's like I have a cos theta, sine theta, minus sine theta, cos theta.
+[36:07] There's a number theta.
+[36:09] It's the angle that rotates.
+[36:12] So that's one guy to tell the rotation angle.
+[36:17] Two guys to tell the stretchings.
+[36:19] And one more to tell the rotation from you, adding up to four.
+[36:28] So those match up with the four numbers ABCD that we start with.
+[36:35] Of course it's a complicated relation between those four numbers and rotations and stretches, but it's four equals four anyway.
+[36:48] And I guess if you did three by threes, oh three by threes, what would happen then?
+[36:56] So let me Do you want to care for 3 by 3s?
+[37:00] Just it's sort of satisfying to get 4 equal 4.
+[37:04] But now, what do we get 3 by 3?
+[37:10] We've got how many numbers here?
+[37:13] 9.
+[37:16] So where are those 9 numbers?
+[37:23] How many here?
+[37:24] That's usually the easy.
+[37:26] 3.
+[37:28] So what's your guess for how many in a rotation?
+[37:32] In a 3D rotation, you take a sphere and you rotate it.
+[37:38] How many numbers to tell you what you did?
+[37:44] Three, we hope three.
+[37:45] Yeah, it's going to be three, three, and three for the
+[37:51] three -dimensional world that we live in.
+[37:53] So people who do rotations for a living understand that a rotation in 3D, but how do you see this?
+[38:02] Roll pitch and yaw.
+[38:04] Sorry?
+[38:04] Roll pitch and yaw.
+[38:05] Roll pitch and yaw.
+[38:06] That sounds good.
+[38:07] I mean, it's three words and we've got it, right?
+[38:11] Okay, yeah, roll pitch and yaw.
+[38:13] Yeah, I guess a pilot, hopefully, knows about those three.
+[38:19] Yeah, yeah.
+[38:20] Yeah, which is roll when you're sort of like forward and back?
+[38:26] Does anybody, anybody roll pitch and yaw?
+[38:32] Pitch is the up and down one, okay.
+[38:38] Roll is like a barrel hole.
+[38:40] Yes, sorry.
+[38:41] And yaw is here.
+[38:42] Oh yaw you're in a, you stay in a plane and you, okay, beautiful.
+[38:48] Right, right.
+[38:49] And that leads us to R4, four dimensions, what's your guess on 4d?
+[38:56] Well, we could do the count again.
+[38:59] If it was 4 by 4, we'd have 16 numbers there.
+[39:02] And in the middle, we always have an easy time with that.
+[39:05] That would be 4.
+[39:07] So we've got 12 left to share out.
+[39:10] So 6, somehow, 6 angles in four dimensions.
+[39:17] Well, we'll leave it there.
+[39:19] Yeah, yeah, yeah.
+[39:20] OK.
+[39:22] OK.
+[39:23] So there's the SVD, but without an example.
+[39:27] Examples, I would have to compute A transpose A and find it.
+[39:32] So the text will do that.
+[39:34] Does it for a particular matrix?
+[39:37] Oh.
+[39:39] Yeah, the text does it for a matrix 3405 that came out pretty well.
+[39:46] Well, a few facts we could learn, though.
+[39:50] So if I multiply all the eigenvalues together, then for a matrix A, what do I get?
+[39:57] I get the determinant.
+[39:59] What if I multiply the singular values together?
+[40:04] Well, again, I get the determinant.
+[40:06] You can see it right away from the big formula.
+[40:10] Take determinants.
+[40:13] Take determinants.
+[40:14] Well, assuming the matrix A is square, So it's got a determinant.
+[40:18] And I take determinants, the determinant of this product.
+[40:21] I can take the separate determinants.
+[40:24] That has determinant equal to 1.
+[40:29] An orthogonal matrix, the determinant is 1.
+[40:38] And similarly here, so the product of the sigmas is also the determinant.
+[40:45] Yeah, yeah.
+[40:46] So the product of the sigmas is also the determinant.
+[40:49] The product of the sigmas here will be 15.
+[40:52] But you'll find that sigma 1 is smaller than lambda 1.
+[40:59] So here are the eigenvalues.
+[41:02] Lambda 1 less than or equal to lambda 2, say.
+[41:05] But the singular values are
+[41:10] outside them.
+[41:11] Yeah, but they still multiply, sigma 1 times sigma 2 will still be 15.
+[41:19] And that's the same as lambda 1 times lambda 2.
+[41:26] But overall, computing the examples of the SVD take more time because, well, yeah, you just compute A transpose A, and you've got the V's and you're on your way.
+[41:42] And you have to take the square roots of the eigenvalues.
+[41:47] So that's the SVD as a piece of pure math.
+[41:54] But of course, what we'll do next time, starting right away, is use SVD.
+[42:00] And let me tell you even today the most important pieces of the SVD.
+[42:11] So what do I mean by pieces of the SVD?
+[42:14] I've got one more blackboard still to write on.
+[42:16] So here we go.
+[42:20] So let me write out A is the u's times the sigma's sigma's 1 to r times the v's, v transpose, v1 transpose down to vr transpose.
+[42:39] So those are across.
+[42:42] Yeah, actually, what I've written here,
+[42:52] so you could say there's a large, a big economy.
+[42:57] There's a smaller size SVD that has the real stuff that really counts.
+[43:02] And then there's a larger SVD that has a whole lot of zeros.
+[43:06] So this would be the smaller one, m by r. R, this would be r by r. And these would all be positive.
+[43:16] And this would be r by n.
+[43:24] So that's only using the r non -zeros.
+[43:29] All these guys are greater than 0.
+[43:33] Then the other one, we could fill out to get a square orthogonal matrix,
+[43:44] the sigma's, and square v's, v1 transpose to vn transpose.
+[43:51] So what are the shapes now?
+[43:53] This shape is m by m. It's a proper orthogonal matrix.
+[43:59] This one also, n by n. So this guy has to be, this is the sigma now.
+[44:04] So it has to be what size?
+[44:07] m by n, that's the remaining space.
+[44:10] So it starts with the sigmas.
+[44:12] this, and then it's all 0s, accounting for null space stuff.
+[44:23] Yeah, so you should really see that these two are possible.
+[44:29] That all these 0s, when you multiply out,
+[44:33] just give nothing.
+[44:35] So that really the only thing that non -0 is in these bits.
+[44:40] But there's a complete one.
+[44:42] So what are these extra u's there in the null space of A transpose or A transpose A?
+[44:51] Yeah, so two sizes, the large size and the small size.
+[44:57] But then the things that count are all in there.
+[45:03] OK.
+[45:05] So I was going to do one more thing.
+[45:08] And let me see what it was.
+[45:17] So this is section 1.8 of the notes.
+[45:20] And you'll see examples there.
+[45:25] And you'll see a second approach to the finding the u's and b's in sigmas.
+[45:36] I can tell you what that is.
+[45:38] But maybe with just to do something nice at the end, let me tell you about another factorization of A that's famous in engineering and it's famous in
+[46:03] geometry.
+[46:08] So this is NEA is a u sigma v transpose.
+[46:12] We've got that.
+[46:14] Now, the other one that I'm thinking of, I'll tell you its name.
+[46:18] It's called the polar decomposition of a matrix.
+[46:26] And all I want you to see is that it's virtually here.
+[46:31] So a polar means what's polar?
+[46:34] And for a complex number, what's polar form of a complex number.
+[46:42] It's e to the i theta times r, yeah.
+[46:45] A real guy, so the real guy r will translate into a symmetric guy and the e to the i theta will translate into,
+[46:57] so what does e, what kind of a matrix reminds you of e to the theta.
+[47:03] Orthogon.
+[47:03] Orthogon.
+[47:04] Size one.
+[47:06] So orthogonal.
+[47:10] So that's a very, very kind of nice.
+[47:14] Every matrix factors into a symmetric matrix times an orthogonal matrix.
+[47:20] And I, of course, describe these as the most important classes of matrices.
+[47:27] And here we're saying every matrix is a s times a q. And I'm also saying that I can get that quickly out of the SVD.
+[47:39] So I just want to do it.
+[47:43] So I want to find an s and find a q out of this.
+[47:47] So to get an s, so let me just start it.
+[47:50] u, sigma, but now I'm looking for an s. So what shall I take, put in now?
+[47:59] I put it better put in, if I've got u sigma something and I want it to be symmetric, I should put in u
+[48:10] transpose.
+[48:13] But then if I put in u transpose, I've got to put in u. So now I've got u sigma, u transpose u is the identity, and I've got to get v transpose.
+[48:26] And have I got what the polar decomposition is asking for in this line?
+[48:35] So yeah, I think, what have I got here?
+[48:38] Where's the S in this?
+[48:41] So you see, I took the SVD and I just put the identity in there.
+[48:46] Just shifted things a little.
+[48:48] And now where is the S that I can read off?
+[48:54] First three.
+[48:55] That's an S. That's a symmetric matrix.
+[49:01] And where's the Q?
+[49:02] Well, I guess we can see where the Q has to be.
+[49:05] It's here.
+[49:09] Yeah.
+[49:10] Yeah, so just by sticking U transpose U and putting the parentheses right, I recover that decomposition of a matrix, which in mechanical engineering languages, language tells me that any strain can be, you know, which is like stretching of an elastic thing, has a symmetric
+[49:43] kind of a stretch and an internal twist.
+[49:50] So that's good.
+[49:50] Well, this was three, six, nine boards filled with matrices.
+[49:59] Well, it is 18065, so maybe that's all right.
+[50:04] But the idea is to use them on a matrix of data.
+[50:12] And I'll just tell you the key fact.
+[50:16] The key fact.
+[50:17] If I have a big matrix of data,
+[50:22] A, and if I want to pull out of that matrix the important part.
+[50:32] So that's what data science has to be doing.
+[50:36] Out of a big matrix some of those some part of it is noise, some part of it is signal.
+[50:43] I'm looking for the most important part of the signal here.
+[50:46] So I'm looking for the most important part of the matrix.
+[50:52] In a way the biggest numbers but but that and of course I'm I don't look at at individual numbers.
+[51:00] So what's the biggest part of the matrix?
+[51:03] What are the principal components now we're really getting in?
+[51:09] If this could be data and we want to do statistics or we want to see what has high variance, what has low variance, we'll do these connections with statistics.
+[51:23] But what's the important part of the matrix?
+[51:26] Well, let me look at the u sigma v transpose.
+[51:33] Here, yeah, let me look at it.
+[51:37] So what's the one most important part of that matrix?
+[51:43] The rank 1, it's a rank 1 piece.
+[51:46] So when I say a part, of course, it's going to be a matrix part.
+[51:50] So the simple matrix building block is like a rank one matrix, a something -something transpose.
+[51:57] And what should I pull out of that as being the most important rank one matrix that's in that product?
+[52:06] So I'll erase 1.8 while you think, what do I do to pick out the big deal, the thing that the data is telling me first?
+[52:19] Well, these are orthonormal.
+[52:23] No one is bigger than another one.
+[52:26] These are orthonormal.
+[52:27] No one is bigger than another one.
+[52:29] But here I look here, which is the most important number?
+[52:34] Sigma 1.
+[52:36] Sigma 1.
+[52:37] So the part I pick out is this biggest number times its row times its column.
+[52:44] So it's u1 sigma 1 v1 transpose those is the top principle part of the matrix A. It's the leading part of the matrix A. The biggest rank one part of the matrix is there.
+[53:04] So computing those three guys is the first step to understanding the data.
+[53:10] So that's what's coming next is, and I guess tomorrow since they moved to MIT, declared Tuesday to be Monday.
+[53:23] They didn't change Wednesday, so I'll see you tomorrow for the principal components.

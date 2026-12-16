@@ -1,0 +1,66 @@
+[
+ {
+  "task_id": "A1",
+  "lecture_id": "6.006-s20-lec21",
+  "prompt": "Find where the lecture answers: Why can an arbitrarily complicated grid maze be folded with only a constant scale factor?",
+  "answer_start": 606.0,
+  "answer_end": 660.0,
+  "source_query": "Q027"
+ },
+ {
+  "task_id": "A2",
+  "lecture_id": "6.006-s20-lec21",
+  "prompt": "Find where the lecture answers: What does the Origamizer software do and how efficient is its crease pattern?",
+  "answer_start": 492.0,
+  "answer_end": 526.0,
+  "source_query": "Q026"
+ },
+ {
+  "task_id": "A3",
+  "lecture_id": "6.006-s20-lec21",
+  "prompt": "Find where the lecture answers: How can engineered DNA pieces with sticky ends attach to each other and compute something?",
+  "answer_start": 863.0,
+  "answer_end": 986.0,
+  "source_query": "Q030"
+ },
+ {
+  "task_id": "A4",
+  "lecture_id": "6.006-s20-lec21",
+  "prompt": "Find where the lecture answers: How can you prove that any shape can be folded from a big enough square of paper?",
+  "answer_start": 408.0,
+  "answer_end": 474.0,
+  "source_query": "Q025"
+ },
+ {
+  "task_id": "B1",
+  "lecture_id": "6.0002-f16-lec11",
+  "prompt": "Find where the lecture answers: Is it better to just remember lots of facts or figure out new things from old ones?",
+  "answer_start": 595.0,
+  "answer_end": 685.0,
+  "source_query": "Q070"
+ },
+ {
+  "task_id": "B2",
+  "lecture_id": "6.0002-f16-lec11",
+  "prompt": "Find where the lecture answers: How is the Minkowski metric defined and how do Manhattan and Euclidean distance differ?",
+  "answer_start": 2065.0,
+  "answer_end": 2178.0,
+  "source_query": "Q081"
+ },
+ {
+  "task_id": "B3",
+  "lecture_id": "6.0002-f16-lec11",
+  "prompt": "Find where the lecture answers: What goes wrong if a classifier just says yes to everything so it catches every true case?",
+  "answer_start": 2993.0,
+  "answer_end": 3073.0,
+  "source_query": "Q088"
+ },
+ {
+  "task_id": "B4",
+  "lecture_id": "6.0002-f16-lec11",
+  "prompt": "Find where the lecture answers: How could a player's size be used to guess what position a new draft pick should play?",
+  "answer_start": 757.0,
+  "answer_end": 833.0,
+  "source_query": "Q071"
+ }
+]

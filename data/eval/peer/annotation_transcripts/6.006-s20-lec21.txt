@@ -1,0 +1,569 @@
+6.006-s20-lec21  https://www.youtube.com/watch?v=4nXw-f6NJ9s
+
+[0:18] Hi, everybody.
+[0:19] Welcome to the last lecture of 6.006.
+[0:22] Last lecture, we talked about summing up this class and talking about future courses in the department that use this material.
+[0:33] Just as a pointer to some of those classes, I have a little slide here I didn't get to at the last lecture, talking about kind of what I was talking about at the end of last lecture about different models, different specialized classes on different aspects of 006 material.
+[0:51] For example, more graph stuff, different models of computation, randomness, complexity, all of these things have their own specialized classes in the department, as well as a lot of applications for this material in subjects like biology, cryptography, and in particular for your instructors, the realm of graphics and geometry, OK?
+[1:17] So all of your instructors this term happen to be geometers and be interested in geometry related problems.
+[1:25] Me in particular, I didn't start out in computer science.
+[1:29] I started out in mechanical engineering.
+[1:32] And the thing that was my passion coming into MIT was origami.
+[1:38] And so here's a couple of pieces that I designed, origami pieces, one square sheet of paper without cutting.
+[1:47] Here's a lobster, and here's a copyrighted dinosaur from a particular movie of the year that I designed it.
+[2:01] When I was young in high school, I started designing my own origami models.
+[2:06] And what I didn't realize was the procedures that I went about designing these models was actually algorithms, right?
+[2:14] I just didn't have the mathematical language to understand exactly what I was doing, but I could gain some intuition as an origami artist and design these things by using some of those algorithmic techniques.
+[2:28] It wasn't until grad school as a mechanical engineer that I started talking with our other instructor here, Professor Domain, about using algorithms in computer science to design not just origami, which we both do, but also folded structures that can be used for mechanical applications like space flight, deployable bridges
+[2:58] in times when you need a temporary bridge or shelter or something like that, deployable structures where you might need to make folding structures, transformable structures that can have different applications
+[3:16] for different purposes need to reconfigure.
+[3:19] The dream being that we have these powerful devices in our pockets right now, cell phones, which are really powerful because we can reconfigure the bits in them to make software of all different kinds.
+[3:33] There's an exponential number of different programs that we can write, and that's part of why you're here is to write the next best one.
+[3:41] So that's how to make kind of a universal device at the electronic level.
+[3:49] What if we could do that from a material standpoint?
+[3:53] What if I could reprogram the matter in my phone so that not only could I reprogram the app that's on your phone, but instead of having the, say, the iPhone X or whatever that you have and you want to go buy the iPhone 11, instead you download a software app that then reconfigures the matter in your phone.
+[4:15] It folds or reconfigures into the next generation iPhone.
+[4:20] You don't have to throw away that old one.
+[4:23] You can essentially recycle the material that you have to potentially save material, save cost, and be better for the environment potentially.
+[4:32] So, I started moving into computer science because I found that it was a really good way to model the world and solve some really interesting problems about folding that I really enjoyed.
+[4:46] So, the three of us today are going to spend some time talking a little bit about how we can use algorithms, 6006 material and beyond, in our own research, and we're going to and start off with Professor DeMaine and then Professor Salomon.
+[5:07] Sweet.
+[5:08] So what if I just jump into computational bargaining and geometric folding algorithms is sort of a broader umbrella for folding related things, which is encapsulated by this class 6.849, which is happening next fall.
+[5:23] So you should all take it.
+[5:25] 006 should be a reasonable background.
+[5:29] and in general we're interested in two kinds of problems one the big one is origami design or in general folding design where you have some specifications of what you'd like to build in this case I wanted to make a logo for 6849 and I imagined extruding that text into third third dimension and then I wanted an algorithm
+[5:51] to figure tell me how to fold that structure and so there is an algorithm which I'll talk about in a moment that gives you a crease pattern, and then currently you fold it by hand.
+[6:00] The dream is we'll eventually have folding machines that do it all for us.
+[6:04] And so that's the origami design, where you go from the target shape back to the crease pattern.
+[6:13] The reverse direction is sort of foldability.
+[6:15] If I gave you a structure like this, and I wanted to know, does it fold?
+[6:20] That's a problem we call foldability in general, class of problems.
+[6:25] And sadly, most of those problems are NP -hard.
+[6:27] Jason and I proved that foldability is hard for general, given a crease pattern like that, telling you whether it folds into anything.
+[6:35] It turns out to be NP -hard, so that's bad news.
+[6:38] So we focus a lot on the design problem because that actually tends to be easier.
+[6:43] We can solve it with algorithms like that one you're seeing.
+[6:48] And so a long time ago, we proved that you can fold everything.
+[6:52] If I give you a square piece of paper and you take any polygon you want to make or maybe the paper is white on one side, black on the other, you want to fold some two -color pattern like a zebra, or in general some three -dimensional surface like these guys, there is a way to fold it from
+[7:08] a large enough square paper.
+[7:10] And it's actually really easy to prove that with an algorithm.
+[7:13] I have the sketch of the two pages of proof that we go over in 6849, but I'll just hand -wave a little bit.
+[7:20] If you take a piece of paper, like my lecture notes here, the first thing you do is fold it down into a very long, narrow strip, much longer and narrower than this one, wasting most of the material, and then you take your strip and you just figure out how to turn it in some general way, and then
+[7:38] you just sort of zigzag back and forth along the surface.
+[7:40] So it's very cool in that you can prove with an algorithm and a very short amount of time to someone you can actually fold everything.
+[7:47] Of course, it's a terrible folding, because in the very first step we throw away all but epsilon of the material.
+[7:53] But it's a starting point.
+[7:55] And then that was back in the 90s, late 90s, one of the first results in computational origami.
+[8:00] And in modern times, we look for better algorithms that are more efficient, that try to minimize the scale factor from how big of a piece of paper do I start from to how big of a model do I get.
+[8:12] And one of the cool ways these days are just invented by Tomohiro Atachi and then analyzed by the two of us.
+[8:19] It's called Origamizer.
+[8:20] It's free software.
+[8:21] where you take a 3D model and you can, it makes it into a crease pattern that you fold from a square.
+[8:27] In this case, it uses 22 % of the area, which is pretty good, similar to these guys in terms of efficiency, but very different kind of folding than what you would get from more traditional origami design, which uses different algorithms, which I'm not gonna talk about, but you should take the class.
+[8:46] Jason gives a lecture in the class that you can learn from him.
+[8:50] But, you know, the vision is we can take any sheet of material that can hold a crease, like this sheet of steel that Tomohiro is folding, cut by a big laser cutter at MIT, and this is him in the Stata Center several years ago, folding it into a steel bunny.
+[9:08] And so this is like a totally new way to manufacture 3D objects, and you can make particularly interesting objects that either collapse flat for transportation or transform like Jason was talking about.
+[9:23] But I'm just giving you a flavor.
+[9:25] I think the first paper we wrote together was on maze folding.
+[9:30] So this is an example of folding a maze from a rectangle of paper and you can all try this out.
+[9:38] You just Google for our maze folder, you can generate a random maze and this 3D structure can be folded from this crease pattern.
+[9:49] That's a really hard one, so maybe try something smaller.
+[9:52] You can also write your favorite message and fold this maze extruded graph from this crease pattern.
+[10:02] You might want to start with something smaller, but that's the general idea.
+[10:06] And it's actually quite easy to prove this algorithmically if you have a really good origabist like Jason on your team.
+[10:12] What you do is design how to fold each type of vertex.
+[10:16] This is just a graph on a grid.
+[10:19] So there are some constant number of different ways that each vertex could look.
+[10:23] It could be degree four, it could be degree three as a T, it could be degree two either as a turn or a straight.
+[10:29] And you design little gadgets, little crease patterns that fold into each of those little structures.
+[10:34] And if you can do it in a way that these boundaries are compatible, then to fold the whole thing, you just sort of glue together those crease patterns, and that's how that software works.
+[10:44] And so that was, this is particularly interesting because you can fold an arbitrarily complicated graph, arbitrarily complicated maze, m by n, with a constant scale factor.
+[10:54] As long as the height that you're extruding that maze is constant, then this is one family of shapes we know how to fold really well.
+[11:00] In general, we're trying to understand, you know, what makes this lobster a nice shape and that it can be represented with a not too large piece of paper.
+[11:09] And we don't have general answers to that problem.
+[11:13] I think that was a whirlwind tour of computational origami.
+[11:17] I also play a lot in the, in algorithmic sculpture.
+[11:21] One of the leading edges in origami, in origami math is understanding how curved creases work.
+[11:27] work.
+[11:28] And one of our favorite models is this one where you fold concentric circles, alternating mountain and valley, cut a circular hole out, and it folds into this kind of Pringle shape as a nice physics equilibrium thing.
+[11:42] And then you can turn it into fun sculptures like this.
+[11:46] These are done with my dad, Martin Domain, who's also here at MIT, or this guy.
+[11:51] This paper has been printed with a pattern according to getting burned by glass, And then it gets folded, and then put inside glass also, made here at MIT.
+[12:02] And so we use sculpture to try to explore and understand intuitively how curve creases work, and then we get better and better understanding of the mathematics of even we don't even know whether this surface exists, whether it's possible to fold in this way, although getting close to proving it.
+[12:19] So that was sort of in the top level of this hierarchy.
+[12:26] computational geometry is a bigger umbrella which is represented by another class 6,850 that's being taught this term and then I talked about geometric folding within that branch.
+[12:37] Let me briefly tell you about another world of geometry very different in terms of model of computation.
+[12:42] Oh, I jumped ahead a little bit.
+[12:45] Rewind.
+[12:46] Let me show you one more fun demo which if I find my my scissors.
+[12:53] So if I take a rectangle of paper and I fold it flat and make one straight cut, what shapes can I get?
+[13:03] This is called the folding cut problem.
+[13:05] This is hundreds of years old.
+[13:09] Here, for example, I get a swan.
+[13:15] Here I get one
+[13:25] straight cut.
+[13:26] I unfold and get Angelfish.
+[13:31] Tough audience today.
+[13:34] I keep seeing all these before.
+[13:36] This one is a particularly difficult one to fold.
+[13:40] Only fold and a cut, yeah.
+[13:45] This is the MIT logo,
+[14:00] yeah, go MIT.
+[14:02] All right, so that's actually the first problem I worked on in computational origami.
+[14:07] It's a lot of fun, and there's a really interesting algorithm here also for computing the crease pattern, how to fold your piece of paper to align.
+[14:14] In fact, any graph you draw on a piece of paper, you can align all those edges and nothing else.
+[14:20] So you cut along the line, you get exactly what you want.
+[14:23] Cool, all right, now I want to talk about something completely different which is self -assembly.
+[14:28] A fun thing you can do with DNA, which we all have, just pick out some cool DNA strands and design them in a clever way so they fit together to form a kind of square with dangling ends, which I'll call glues, and each of those dangling ends can have a very particular pattern and only identical or complementary
+[14:48] patterns will attach to each other.
+[14:51] And so you can use this to design your own self -assembling system, like biology does, but engineered, for example, to build a computer.
+[14:59] This is an example of taking a bunch of these square tiles and building a binary counter.
+[15:05] This thing is roughly counting in binary along the diagonal.
+[15:08] It's a little skewed, so it's hard to see.
+[15:09] But the general model is you have squares.
+[15:19] This is sort of the computational model with four different glues.
+[15:24] And you can build any square you want, but you don't have very many of these different glues, ideally.
+[15:29] And then if you have two tiles with complementary glues, they'll want to match together.
+[15:37] But it depends how strong this glue is, how much affinity there is for how long those DNA dangling ends are, and also the temperature of your system.
+[15:46] If you have really high temperature, nothing will stick together.
+[15:48] Low temperature things will stick together even if they're not supposed to.
+[15:51] And so you can, if you tune your system really well, you can design a system so that maybe these glue's are really strong, and so let's, I don't know, write E here, Eric, and so these tiles will always glue together.
+[16:09] But only when all three of these are glued together can this tile, which has C compliment and F compliment, then it will, if you set the temperatures just right, only because both of these edges match will this tile be able to come in.
+[16:23] And that's the basis for building that binary counter.
+[16:27] And so this is a very different model of computation from what we're used to in this class, where you think of instructions and they run one at a time.
+[16:34] Here, the model of computation is geometric.
+[16:37] It's these squares that are just floating around and gluing together.
+[16:40] And so your program at any moment is some conglomerate of squares.
+[16:46] And so I just wanted to mention it because it's a really fun model.
+[16:48] You can prove cool things in this model like how to build any shape by a sequence of pores and mixings between tiles that you can execute in parallel.
+[16:58] And so it only takes log n time in parallel steps, a linear number of different mix operations to make an arbitrary shape, even using a constant number of different glues, which is cool and maybe practical.
+[17:13] You can also use it to build a replicator where you're given an object like this that you don't know the shape of, like we don't know whether this exists, and we can't model it mathematically very well, and you would stick it in a vat and all these tiles would attach and basically build a mold and then start
+[17:29] photocopying in 3D that mold.
+[17:32] And you can build that with a system with only two steps, I believe, and a constant number of tile types, and it does all of that in this model in constant time.
+[17:42] In reality, you'd have to feed this machine and wait for it to print out all these things, and these experiments take hours, if not days, to run.
+[17:50] But in theory, it's really cool, and you get some really fun models and very general results.
+[17:54] You can also use it to build a miniaturizer or a magnifier and other fun stuff.
+[18:00] OK, so that was a brief tour of computational geometry.
+[18:04] I work mostly in four different areas of algorithms.
+[18:07] Geometry, data structures, graph algorithms, and what I call recreational algorithms.
+[18:11] I think I made up that term.
+[18:14] And let's go into data structures, which is represented by this class 6851.
+[18:20] All of the classes I mentioned have online video lectures, So especially for those watching at home on OpenCourseWare, most of these classes are on OpenCourseWare, and if not, they're on my web page.
+[18:33] So 6851, Advanced Data Structures is an extension of the sorts of data structures you've seen here in 006 and the ones you will see in 6046.
+[18:42] I thought I'd give you a flavor of one such result,
+[18:47] which is a problem we've seen in this class, done better.
+[18:59] So suppose you want to store a dynamic ordered set.
+[19:07] So this is the set interface, dynamic in the sense that I have insert and delete,
+[19:17] and ordered in the sense that I want to support find next and finds previous.
+[19:26] So exactly which subset of the set interface you choose influences what data structure you've seen.
+[19:33] We've seen for dynamic sets, you want to use hashing.
+[19:36] If you don't care about find next, if you just care about find, then hashing Everything is great, constant expected.
+[19:41] You can prove stronger things about hashing than we do in that class.
+[19:45] But if you want dynamic and ordered, you cannot do constant time for operation.
+[19:52] You can prove that, which is cool.
+[19:55] So what data structure have we seen that solves this problem pretty well?
+[19:59] Set AVL trees, which solve everything in log n. that.
+[20:03] So log n is one competitor.
+[20:14] I'm interested in this in the WordRAM model,
+[20:20] which is the only model we see in this class.
+[20:22] This happens to work in a stronger model.
+[20:25] And we can do better than log n in the following.
+[20:31] It'll take me a while before I get better.
+[20:34] But here's at least a different bound we can get, log w.
+[20:39] This is via a structure called van Emde Boas,
+[20:43] who's a person.
+[20:45] AVL is two people, van Emde Boas I've actually met.
+[20:49] So log w, remember w is our word size.
+[20:52] So this is a bit of a weird running time.
+[20:54] It's great if w is like log n, then this is log log n. And we know w is at least log n, but it could be bigger.
+[21:01] We don't really have a sense of how big w could get.
+[21:04] Maybe it's even n. Maybe it's big and then these are the same.
+[21:07] Maybe it's bigger than n and then this is maybe worse But for most W's this is actually pretty good and indeed optimal
+[21:16] But it's not strictly better in any sense yet on the other hand there's another data structure Which runs in log n divided by log W?
+[21:27] This is called fusion trees This was invented around the time that cold fusion was in the news.
+[21:33] And so they wanted data structures to represent.
+[21:39] And so we can achieve this bound, or we can achieve this bound.
+[21:43] And this bound is good if w is large.
+[21:46] This bound is good if w is small.
+[21:48] And so you can always take the min of the two, whatever's better.
+[21:52] And in particular, the min
+[21:57] of those two things is at most, I think it's square root log n over log log n. If you want to bound just in terms of n, then the crossover point between these two is this place.
+[22:17] And so you're always at most this, which is quite a bit better than the log n of a v l. We've got a square root, and we've got a slight thing in the denominator, pretty tiny.
+[22:26] But the big thing is the square root.
+[22:27] And that's kind of cool.
+[22:29] And it turns out that's pretty much optimal.
+[22:31] In terms of an n bound, this is optimal.
+[22:33] The min of these two, in general, is roughly optimal up to log log terms.
+[22:38] For fun, I threw up the actual formula for the right bound, which is tight up to constant factors.
+[22:46] There's matching upper and lower bounds, which we talk about.
+[22:49] It's min of three things, four things, including log of w over a divided by log of log w over a over log of log n over a. So that's the last term that I just read.
+[23:01] It's messy.
+[23:03] Surprisingly, that is the right answer for this very particular problem, very natural problem.
+[23:09] A is the log of the space you're using.
+[23:12] So it's the address size.
+[23:14] Good question.
+[23:16] So if you have a polynomial space data structure, then basically these are optimal.
+[23:23] And this is generalizing to beyond that.
+[23:26] Maybe you have a little bit more than polynomial space.
+[23:30] Cool.
+[23:31] So that's data structures.
+[23:33] I'm going to jump ahead to graph algorithms,
+[23:38] which if you want to take this class I recommend a time travel device go back to fall 2011 it may never get taught again but it has videos so you can watch instead of time traveling if you don't want to watch it live you can just watch the recorded version it was taught by a bunch of postdocs
+[23:54] that were here and bit myself and so what I like to do with graphs is the world of planar graphs or near planar graphs.
+[24:08] So we've talked a lot about this class for algorithms that work for arbitrary graphs.
+[24:12] And the algorithms we've seen in this class are pretty much the best we know for a lot of problems for arbitrary graphs.
+[24:19] But if your graph has some structure, like it's a road network and there aren't too many overpasses, you can usually draw these graphs in the plane without crossings.
+[24:27] That's the meaning of planar.
+[24:28] Maybe not exactly.
+[24:29] Maybe just a few crossings.
+[24:30] There's a generalization of this which I won't go into.
+[24:32] to, but let's just think about planar graphs.
+[24:35] Planar graphs have some nice features, like they always have a linear number of edges.
+[24:40] They're always sparse.
+[24:43] So you can immediately plug that into our existing bounds.
+[24:46] But even so, Dijkstra,
+[24:49] in such a graph, would take v log v time.
+[24:53] For planar graphs, you can do the equivalent of Dijkstra, meaning I can compute single source shortest paths with on negative edge weights in linear time.
+[25:07] No log.
+[25:09] Not that impressive, but remove a log.
+[25:12] More impressive is we can do the equivalent of Bellman -Ford,
+[25:16] which is single source shortest paths with arbitrary edge weights in a planar graph in some time.
+[25:25] Almost linear time.
+[25:30] v log squared v over log log v. So there's a couple of log factors here.
+[25:37] But for the almost linear time, whereas Bellman -Ford would take v squared time.
+[25:40] So this is a huge improvement over what we've seen in the class.
+[25:44] These are quite complicated algorithms, but they're covered in that class if you're interested in them.
+[25:49] Then the area I work in a lot is approximation algorithms for planar graphs.
+[25:56] And let me just give you a fun flavor using something we know, which is breadth -first search.
+[26:05] So breadth -first search you can think of as building these sort of rings around a single root node.
+[26:13] And there's this general approach as introduced by Baker in 1994.
+[26:17] We've used for lots of different problems.
+[26:19] You want to solve some NP -hard problem on a graph.
+[26:22] So just run breadth -first search from an arbitrary vertex and decompose your graph into these layers.
+[26:29] You could number them, you know, zero, one, two, three, these are the levels.
+[26:35] And let's just, like, delete some of those layers.
+[26:38] Let's say let's delete every fourth layer.
+[26:41] So maybe I delete this one.
+[26:43] I delete all the vertices in that layer.
+[26:44] And then I delete all the things in layer 8 and layer 12 and so on.
+[26:51] I don't know which one to start with, but I'll just try them all and then I delete every fourth layer after that.
+[26:58] So I've deleted on average about a quarter of the graph and it turns out for a lot of problems that you care about, like choosing where to place fire stations in this graph to minimize travel time for if there's a fire somewhere in the graph, this happens, fires in graphs.
+[27:16] Then this will only hurt your solution by a factor of 1 plus a quarter.
+[27:26] So you'll get a solution that's within 25 % of the optimal for a lot of problems.
+[27:36] And that works for any value of 4.
+[27:38] So I could do it for 10.
+[27:39] And then I'd get within 10 % of the optimal solution.
+[27:43] OK, but how do I actually solve the problem Once I delete every fourth layer, well then your graph has this extra special structure, which is a constant number of layers, let's say, a constant number of breadth -first search layers.
+[27:54] If you just look at this portion, this connected component, or this connected component in here, you can, your graph is almost like a cycle.
+[28:03] It's like four cycles kind of stacked up together with some connections between them.
+[28:07] And it turns out that's something you can solve with very fancy dynamic programming, like the stuff we've seen in this class, which focuses on just a single path or a single cycle, if you just have a constant number of cycles with more work, you can still do everything in polynomial time.
+[28:22] And so this is a very general approach for getting arbitrarily good approximation algorithms.
+[28:27] We call these 1 plus epsilon approximation for any epsilon.
+[28:31] But the larger the epsilon, the more time you take.
+[28:34] It's something like 2 to the order 1 over epsilon times polynomial on n. So as long as epsilon's constant, this is polynomial time.
+[28:44] It's called a p -task.
+[28:48] Anyway, those graph algorithms.
+[28:51] Last topic is recreational algorithms, which is maybe best encompassed by this class, 6, 8, 9, 2, is its latest name.
+[28:58] It changes names every once in a while.
+[29:00] And I mentioned it in the hardness complexity lecture because this class is all about hardness proofs, analyzing fun games and puzzles.
+[29:08] we saw the Tetris NP -hardness in that lecture, but you can also prove Super Mario Bros.
+[29:14] is hard, or Portal is hard, or Mario Kart is hard, or The Witness, some modern video game is hard, or one of our latest results is that Recurst, that game in the top right, is undecidable.
+[29:26] There's no algorithm to play that game perfectly.
+[29:31] So, and you can even download the level and an example of the level and play it if you You dare.
+[29:40] So that's a lot of, we have a lot of fun in that world of hardness of different games and puzzles.
+[29:47] I want to go next.
+[29:50] OK, next topic is balloon twisting, totally different.
+[29:53] This is recreational, but not about hardness.
+[29:55] So this is an octahedron twisted from one balloon.
+[30:01] I made another one on a stick.
+[30:03] And so each of these is made from one balloon.
+[30:05] What graphs can you make for one balloon?
+[30:08] Well, but you should read our paper and you can characterize how many balloons you need to make each each polyhedron and Some of these problems are NP hard and it's a lot of fun
+[30:21] Cool, I think that's the end of those slides the last thing I wanted to show you is a
+[30:30] A puzzle slash magic trick comes from the puzzle world called the picture hanging problem.
+[30:36] So imagine you have a picture.
+[30:37] You want to hang it on a wall, so you invest it in some nice rope, and you hang it.
+[30:42] And then on a nail, if the nail falls out, the picture falls and you're sad.
+[30:47] So you invest in two nails, like I have here, and maybe you hang your picture on both those nails.
+[30:53] Now, if one of the nails falls out, you still have a crookedly hung picture.
+[30:58] The other nail falls out.
+[31:00] Okay, it's gone.
+[31:01] I wanna hang a picture on two nails such that if I remove either nail, the picture falls.
+[31:08] So, Jason pick a nail left or right.
+[31:10] Left, we remove, make sure this doesn't fall off and boom, the picture falls.
+[31:16] Same wrapping, you can rewind the video, make sure I did the same wrapping.
+[31:21] Take out the right one, good choice.
+[31:24] Then also the picture falls.
+[31:28] And so this is a classic puzzle, but you can generalize it.
+[31:31] So let me do it for three nails, which is all I have here.
+[31:36] This nail's sagging a little bit.
+[31:39] Y, X, Y inverse, X inverse.
+[31:42] OK, I think that's right.
+[31:43] So this is one way to hang a picture on three nails, such that if I remove any of the nails, picture falls.
+[31:49] Justin, one, two, or three?
+[31:52] Two.
+[31:53] Two.
+[31:54] Okay.
+[31:55] Yeah, I want to get out of the way and make sure I don't go over the edge here.
+[32:04] Yeah, it's a lot easier to make this one work, but you can see, boom, picture falls there and of course imagine infinite gravity and a picture falls, ta -da.
+[32:16] And so you can generalize this to do essentially any, it's called a monotone Boolean function on any set of nails.
+[32:23] I mean, you can make any subset of the nails cause the picture to fall, and any collection of subsets of nails to make it fall.
+[32:28] Of course, if you remove more nails, it's still gonna fall.
+[32:31] That's the monotone sense, but otherwise you can do an arbitrary pattern, which is fun.
+[32:36] That's actually a result with Ron Revest and a bunch of other people.
+[32:41] Well, I think I'm approximately on time.
+[32:46] So that was a quick tour and there are obviously various classes here.
+[32:50] You can take 6892, the hardness class was just offered last semester.
+[32:55] So probably won't be for a while.
+[32:56] All these classes are online.
+[32:58] Watch the videos.
+[32:58] Feel free to ask me questions.
+[33:01] And now we have Justin.
+[33:03] I left you space here for your outline.
+[33:05] time.
+[33:07] You don't have to.
+[33:11] But I'll put your name up.
+[33:17] So Justin is also a geometer.
+[33:20] Yeah, we've got a lot of geometry people in 006 this semester.
+[33:24] Thank you.
+[33:25] Okay, you know, it's like, I can't help but share that on our instructor chat Eric was texting that he was going to be, he was somehow nervous that the applied guy I would have all the cool stuff to show off, and now I feel totally boring.
+[33:40] Right.
+[33:42] Yeah, so yeah, we have three different geometry instructors in this class, I think.
+[33:49] We have many different flavors of geometry that are kind of represented in this room here, from mechanical engineering to theory, plus lots of other cool stuff, to whatever it is that I do.
+[33:59] So I'm a professor also in PCL and lead a group that studies slightly more applied geometry problems in some sense here in CSAIL.
+[34:10] We kind of cross a lot of boundaries actually closer to the math department than to the theory group in computer science, which I would argue is largely a historical artifact rather than anything interesting about computer science or math.
+[34:24] So continuing in our whirlwind tour of interesting geometry classes here at MIT, I have some more fun things to add to the list, and we'll introduce some of the ideas in the next couple slides here.
+[34:37] So normally every fall, I teach 6837, which is the Introduction to Computer Graphics course.
+[34:43] In fact, my background was working in an animation studio for a little bit of time, and got one movie credit out of it until they changed the standards for movie credits and then that stopped happening.
+[34:54] But in any event, if you watch what's that movie up with the old man if you hit pause at just the right moment, you can find me right above the list of babies that were born during production.
+[35:05] But in any event, although computer graphics might not sound like an algorithmic discipline, I'll try to convince you guys that, in some sense, you could take just about anybody in our department, have them teach 6.006 and give a similar talk that the material that you've encountered in this course is going to be relevant to your life.
+[35:22] The other course that I teach that might be of interest and actually is a little more theoretically flavored that I teach as a 6 -8 -3 -8.
+[35:31] So since Eric so kindly put my name on the board here, I guess I can draw a picture.
+[35:35] So the main object of interest in 6 -8 -3 -8 is a particular thing called the synclitional complex.
+[35:47] So usually in 6 -006, we spend a lot of time thinking about graphs.
+[35:51] So let me draw you a graph.
+[35:53] So I'm going to take a square and subdivide it.
+[35:57] And now, let's say I put edges diagonally, like that.
+[36:05] Now, let's say the function nodes can connect to my edges.
+[36:10] In fact, if I took this edge and I moved it down or something, it would be the same graph.
+[36:14] But of course, in a lot of computer graphics applications, this thing also looks an awful lot like a square.
+[36:20] And the reason is that, of course, the graph here contains triangles inside of it.
+[36:24] And so for instance, maybe I think of my graph as a collection of vertices, collection of edges.
+[36:31] This is a sort of notation we've seen before.
+[36:33] And then I add a third thing to my description, which is a set of triplets.
+[36:39] That's a set of triangles here.
+[36:41] And we can take a lot of the algorithms that we've talked about in this class and extend it to this case.
+[36:45] So for example, here's a deceptively annoying one.
+[36:50] Let's say that I want the shortest path between two vertices of my graph.
+[36:54] Yeah, so we certainly have learned Dijkstra's algorithm as one technique to do that.
+[36:59] And indeed, common practice in computer graphics, which is shameful, is on your triangle mesh if you want the shortest path between two vertices, you run Dijkstra's algorithm on the edges.
+[37:10] And let's see if that works really quick.
+[37:12] So let's say that I want the shortest path between, and by the way, I'm going to assume the lengths of my edges are like the lengths as I've drawn them on the board here.
+[37:19] So it's like one, one, square root of two.
+[37:22] Okay.
+[37:22] So let's say I want the shortest path between the bottom left and the upper right.
+[37:26] If I run Dexter's algorithm, we're in good shape.
+[37:28] We get a, I'll let you do the computations at home.
+[37:31] You'll get the path that is these two edges.
+[37:35] But here's a really annoying thing.
+[37:37] Let's say instead I wanted the shortest path from the upper left to the lower right.
+[37:44] If I run Dexter's algorithm on this triangulated square, what's gonna be the shortest path?
+[37:50] path.
+[37:51] Yeah, in fact, there's a bunch of them.
+[37:53] One of them might go all the way down and then all the way to the right.
+[37:57] What's the length of this path?
+[37:58] One, two, three, four.
+[38:00] Is that the length of the shortest path?
+[38:02] Well, probably not.
+[38:04] Well, we'd like our shortest path to do something like that, but graphs don't know how to talk to triangles, and this is going to be a problem.
+[38:13] In fact, it wasn't until fair history terms that we were We're able to kind of work out the correct algorithm for a shortness on a triangulated domain like this.
+[38:23] That's the runtime that we would expect.
+[38:24] This is called MMP.
+[38:27] I'm guessing Eric and Jason could do a better job describing it than I can.
+[38:31] But the basic idea of the MMP algorithm actually is it really happens to be a nice extension of the way that we taught Dexter's algorithm in 6.006, because they really do keep track of these sort of level sets of the distance function.
+[38:43] But now the level sets have to like, oops, I have to window an edge like that when I compute shortest path, which is a giant headache This is one of these algorithms that was known in theory about 10 years before Anybody bothered to implement it in a way that they could give them themselves really ran in and
+[38:59] log n time And nowadays is a cottage industry in computer graphics research papers to implement this and then speed it up in different ways And sadly the reality is that a different level we cover in 6838 called fast marching Which doesn't actually give you the shortest path, but some approximation thereof is faster, easier to use, and basically
+[39:18] indistinguishable.
+[39:20] So in any event, we kind of have an interesting durable mindset.
+[39:27] In the one hand, we'll talk about a lot of algorithms that look like what we've done in whatever this class is, 6,006.
+[39:35] But at the same time, start to have a more geometric flavor.
+[39:37] And we don't worry quite as much about integers.
+[39:41] So in our computation model, oftentimes we're kind of OK with real numbers, because that's not where the headache is.
+[39:46] And of course, when you write your code in this class, you use double precision floating point.
+[39:49] If you're more responsible, like in Jason's previous lecture, you should probably keep track of the number of operations to make sure that your error is bounded.
+[39:56] But I'm not sure that we really bother with that.
+[40:00] In any event, this allows us to kind of have two different mindsets, right?
+[40:04] There's one mindset, which is discrete.
+[40:06] There's another mindset, which is smooth, right?
+[40:09] So we think about understanding geometry, like these triangulated domains, is as an approximation of a smooth surface.
+[40:15] And then we might want to do stuff like compute curvature and so on, which is really associated with computing derivatives, which of course we don't have on these kind of complicit objects.
+[40:23] And that leads to this really fun area of math, computer science, whatever, called discrete differential geometry, which sounds like a contradiction in terms.
+[40:32] And it's something that we covered quite so in detail in this course.
+[40:35] So we build up all of calculus if the only calculations you're allowed to do are on the vertices and triangles of a triangle mesh.
+[40:43] And you're pretty far, including some constructions of topology, like the Diron complex and so on.
+[40:49] I would argue, actually, if you take our course and then the differential geometric course is in that department, somehow some of the indices and headaches that you often encounter in that world are much more concrete when you try to make them work on the mesh.
+[41:02] In any event, I think I've already spent all of my time.
+[41:04] I can tell you a little bit about research in our group.
+[41:07] group.
+[41:08] So I believe kind of a weird, extremely blown group where some of our students are essentially theory students who put your keyboard.
+[41:17] I'm sorry, it was a refund.
+[41:19] But it was fast.
+[41:20] Right, so we have some students whose background is in math, other ones that like we're in autonomous driving industry and decided to come back and work in research.
+[41:30] And so because of that we have this extremely broad set of research problems.
+[41:34] Everything thing from the sort of classic machine learning problems you might encounter in a geometry world, like if I have a self -driving car and I want to identify pedestrians and other cars on the road in an efficient and accurate fashion, by the way, part of that is machine learning in deep whatever.
+[41:52] But there's another part which is algorithms, because actually what comes into your LiDAR scanner is on the order of like a fraction of time and time complexity of your learning algorithm actually it's really critical to get right and something that there are a lot of open problems right now because it's really not compatible with the hardware architecture
+[42:11] that these cards often use.
+[42:14] We also look at more geometric problems like if I give you data can I find a geometric structure so it's a classic example of natural language processing where we use words like near and far you know in terms of semantics and meaning on the time.
+[42:29] And the question is, can we actually find an embedding of our word data into a geometric space to facilitate the statistical algorithms that we care about?
+[42:39] And of course, we apply it to lots of practical problems.
+[42:42] Everything from meshing and scientific computing, which I think is a classic one.
+[42:47] In fact, I think we're the first group that enumerated all the cool things that may happen to hexahedral meshes, which is the bottom figure here.
+[42:55] I should share this with you because it's to look at it.
+[42:59] To other practical problems, like taking Eric took the zebra and told him that we can take the zebra and move its texture onto a cat or a pig, or actually get off the side of the screen.
+[43:09] But if we don't move the paper, we did also have a 3D scan of one of my gratitude.
+[43:14] So in any event, in my five minutes remaining here, I thought I'd dig into a little bit of detail of two or maybe one application, depending on when Jason in an etiquette board.
+[43:27] And essentially, my message for you guys is, of course, it's a book.
+[43:31] I'm not really a central CS theory group member here at MIT.
+[43:36] But unfortunately, for you guys, 6006 is unavoidable.
+[43:39] Even if you want to go into deep learning, statistics, whatever data science, you're going to encounter the material that you see in this course.
+[43:46] And in fact, it's really the bread and butter of just about everything everybody does here in this data center.
+[43:52] So I thought I'd give you two quick examples, one of which looked different from my teaching, one from my research.
+[43:58] So if you continue with me next fall, we'll teach 6837, which is the Intro to Computer Graphics course.
+[44:05] One thing that's always amazing to students is these algorithms that produce these beautiful images can fit in about 10, 20 lines of code.
+[44:13] So really, this is totally facetious, because if you want those beautiful images and you use those 20 lines of code, you'll be waiting until the universe to actually compute these things but in any event one nice one for rendering so drawing a bunch of shapes and something called ray casting or it's better known cousin ray tracing typically
+[44:33] the difference is whether your rays can bounce off of the surface and have a secondary thing right so here's the ray casting algorithm let's say I have a scene built out of spheres and cubes I'm gonna have a for loop over every pixel on the computer screen for every pixel I got to discover what color that should
+[44:50] be.
+[44:50] So I shoot a ray from my eyeball through that pixel and find the first object that it runs into.
+[44:57] It's not so hard to intersect a line in a sphere or a line in a cube.
+[45:00] So what is that algorithm?
+[45:02] Well I've given it to you on the screen here, not too bad to think about.
+[45:05] And I think you guys are all extremely well equipped to analyze the runtime of this, which is roughly the number of pixels times the number of objects, right?
+[45:14] Because for every pixel I gotta decide what object the ray out of my eyeball hits first, so I need a for loop over every object.
+[45:21] Make sense?
+[45:23] Cool, so let's look at sort of a basic rendering problem.
+[45:27] In fact, Eric already secretly stuck this one in here.
+[45:31] So there's a very famous 3D model called the Stanford Bunny.
+[45:34] The Stanford Bunny is actually a great example of a simplistic complex.
+[45:38] It is, in fact, a manifold one triangulated surface.
+[45:42] Actually, I'm not sure it's manifold in its original form, but usually it is.
+[45:46] And this innocent -looking, extremely famous 3D model is actually quite pernicious.
+[45:52] It's composed of 69,000 triangles, and if I want a 1080p, like, you know, a high -def rendering of my triangle, then of course there's 2 million pixels on the screen.
+[46:04] So if we look at our big O expression, roughly our computation times scales like the product of those two big numbers.
+[46:10] So just to render this ugly gray Bonnie takes me a pretty large amount of time.
+[46:15] Yeah, and in fact the reality by the way the bunny is like this famous test case computer graphics So if you take my class, you'll be rendering bunnies all day You know the reality is we don't want just like great flat -shaded bunnies We want bunnies that are Transparent and reflecting stuff and you know I shoot my
+[46:31] bunny with a bullet and it shatters into a million pieces and all these cool things So of course that ray -casting algorithm in each one of these new graphics features I add Only adds the time complexity of the techniques that I implement So pretty quickly, and indeed if you write your own ray tracer at home, which I
+[46:48] strongly encourage you to do, what you'll discover is that it's hella slow.
+[46:52] It would be the technical phrase.
+[46:54] So what is our way out of this?
+[46:56] Well, if you take A3 -7, you'll see that our way out of these problems in graphics is data structures and algorithms.
+[47:03] It's completely unavoidable.
+[47:04] So for instance, obviously we spent quite a bit of time in this course talking about ADL trees.
+[47:10] In 837, we'll spend a big chunk of our course talking about space partitioning trees.
+[47:16] So here, I actually forgot what kind of tree this is.
+[47:20] I think it's a KG tree.
+[47:22] Doesn't matter.
+[47:24] In any event, one thing I could do is take all the triangles of my bunny and I could put the entire bunny in a giant cube.
+[47:32] Right then with the property that the cube is outside the bunny.
+[47:35] Let's say I cast a ray and the ray doesn't touch the cube.
+[47:39] Can the ray touch the bunny?
+[47:41] No, right?
+[47:42] Zing's very passive, right?
+[47:44] So suddenly I just saved myself a lot of computation time, right?
+[47:46] I don't have to iterate over all the triangles inside of the bunny to see whether they hit the ray or not, because I already convinced myself by this conservative test that I didn't hit even the bounding box of the whole bunny.
+[47:58] Yeah?
+[47:59] Well, that's sort of a nice order -one speed -up, but depending on how big the bunny is relative to the size of my rendered image, that might not be a super useful efficiency test, but of course, what could I do?
+[48:10] I could take the box containing the bunny, I could slice it in half, and I would say, does my ray hit the front or the back of the bunny?
+[48:17] Or maybe both, that's where you gotta, that's where things get in the way.
+[48:21] And so on.
+[48:22] So now you have this nice recursive tree structure where I keep taking the box containing my bunny and chopping it in half, and placing, in some sense, usually the triangles, maybe not the leaves of my tree, but abstractly that was probably good enough.
+[48:36] You get a structure like what you see on the screen here.
+[48:39] And why should you do that?
+[48:41] Well remember it takes sort of pn time to render my image of my bunny normally.
+[48:45] Well now the picture is actually misleadingly suggestive, but you might think that maybe it takes roughly, remember n is the number of objects in my scene, p log n time to render my bunny now because I can kind of traverse this tree of objects in my scene.
+[49:02] Of course, notice I put a question mark here, and the devils in the details here.
+[49:08] In fact, I think computer graphics people often believe that their rendering algorithm takes key log n time.
+[49:13] That's often not possible, although kind of an interesting question, which is that the heuristics they use for building these sorts of trees often do on average give them log n time.
+[49:23] And so there's something about their data that's making this problem easier than it might seem.
+[49:28] So we'll dig into that a little bit in the graphics class.
+[49:30] Of course, we're not going to prove as many bounds as we might in a theory course.
+[49:34] But we're certainly building on the intuition that you've seen in this class to build up practical data structures.
+[49:40] And these data structures appear everywhere in computer graphics.
+[49:42] So for instance, directed asyclic graphs appear all over the place in computer graphics literature to describe three you've seen.
+[49:52] So for example, this classroom is a stark reminder of why we need DAGs in computer because we have all of these empty seats here, and they're all copies of one another.
+[50:02] So would it make sense for me to store however many, like, 100 3D models of the same chair?
+[50:08] Probably not.
+[50:10] So instead, what do I do?
+[50:12] I store one instance of a chair and then some instructions on how to tile it into my entire scene.
+[50:18] So one way that I can do that is to think of there being a node in a graph which knows how to draw one chair.
+[50:25] And now I can have a bunch of different nodes in my scene for all the instances of the chair that store like a different transformation for each one.
+[50:31] So what if you think about the graph structure here, usually those nodes are going to point into the same 3D model of the chair for rendering, and that makes a directed acyclic graph structure called a scene graph, which will spend quite a bit of time talking about in AG7 how to traverse, instruct all that good stuff.
+[50:49] And there are lots of different models of computation in that universe as well, your graphics card is a very specific kind of parallel processor that's kind of like Lucille Ball on the conveyor belt, you know, hammering the same object over and over again, but if you ask it to do anything other than one thing it knows how
+[51:07] to do to bunch of data at a time, then all of your computation is going to be a halt.
+[51:11] This is called single instruction multiple data parallelism, SIMD.
+[51:16] Numerical algorithms matter a lot for things like fluid simulation.
+[51:20] And approximation algorithms are quite critical too.
+[51:24] In computer graphics the complexity is kind of interesting because of course your eyeball is sensitive to about 29.97 frames per second worth of material.
+[51:35] You can choose that time to do like really well rendering one object but then you take out of the time rendering something else.
+[51:42] So there's kind of an interesting conservation law that you have to balance when you solve these kinds of problems, which is an interesting balance now between complexity and runtime of your algorithm and perception, like what things can you get away with when you draw a scene, and maybe I can do tons of extra computation to get that
+[52:00] extra shout out, but it's just not worth it.
+[52:03] So I'll quickly sketch out another completely different application of the material that we've covered in 6.006 from my own research.
+[52:12] Again, just like Eric, I guess in a funny where both of our groups, I think, are kind of raw in terms of subject material rather than some of our colleagues have really laser -focused on one topic or another.
+[52:23] Another research area that I sort of backed into is the area of political redistricting.
+[52:29] This is relevant in the United States.
+[52:31] Recently, I've raised great proposals about other countries which is really interesting how they do this stuff.
+[52:36] So in the US, when we vote for people in Congress, by the way, not necessarily for presidents, It's a common misconception, but certainly for Congress, your state gets divided into little regions, each of which elects one member of the House.
+[52:54] And there's sort of a subtle problem, if you're not used to thinking about it, or one that's like staring you in the face and screaming, depending on how often you read the news and politics.
+[53:03] There's an issue called gerrymandering, where your legislature draws the lines for what area on the map elects a member of Congress.
+[53:11] And depending on how you draw the lines, you can engineer different results for who's likely to get elected.
+[53:17] So for instance, maybe there's some minority, I can cluster them all together into one voting district, then they'll only get the opportunity to elect one person, but maybe if I divide the space where they live into two, I could manage to engineer two districts with a high probability of electing somebody with their political interests in mind.
+[53:35] So, it turns out that flitocopy districting in a broad sense is a great problem computationally, even if you're a totally heartless theorist, there's some really fun problems here.
+[53:45] So for example, the state of Iowa, we all pick on Iowa because it has a unique law, which is that your districts have to be built out of counties, which are much larger than the typical census unit, so computationally it's easier.
+[53:56] But even in Iowa, which is a giant grid with the exception of one ship in the middle, which is fascinating to me.
+[54:04] I know I'm blowing up time.
+[54:05] This is a fun fact, like, literally people were making the map of Iowa, and they worked from the bottom up and the top down, and it means from the middle that their grids were shifted, and now we're stuck with that.
+[54:14] And it has an interesting effect on the topology of the graph, because it looks like squares, but though there's trends in the middle.
+[54:20] But in any event, even though there's only 99 counties in four districts, there's approximately quintillions of possible ways you could divide that state into four contiguous districts that satisfy the rules, as they were, at least if you read them now, literally, in the law.
+[54:38] So it seems like computers are useful, but unfortunately it's a little subtle help, right?
+[54:42] So for instance, there's no single best districting plan out there.
+[54:46] I can't think of a single state of the law that gives you an objective function, you know, similar to, you know, whatever cute, you know, characters that we've had in 6706, you know, they often have very clear objectives in life, but unfortunately redistricting, That's very rarely the case, you know, you have to balance coneguity, population balance, compactness,
+[55:04] all these different things.
+[55:06] Reality check number two is that even if somebody did give you an objective function, for just about any interesting objective function, it's very obvious that generating the best possible districting plan is NP -hard.
+[55:20] And by the way, it doesn't even matter because the law doesn't say that computers have to draw the best district, right?
+[55:25] So even if P equals NP, you really could extract the best possible districting plan using an algorithm.
+[55:32] It doesn't mean you have to use it, at least in a lot of things now.
+[55:36] Interestingly, this is not true in certain parts of Mexico, where they actually make you compare your districting plan against the computer -generated one, which is philosophically really interesting, although in practice, it doesn't work very well.
+[55:47] Right, so our research has studied analysis of districting plans instead of writing a piece of software that takes in your state, it draws your districts and then you're done.
+[55:57] Instead, we ask statistical questions about, I propose a district team plan and what does it look like relative to the states of the possibilities.
+[56:07] So that, of course, begs the question of, what are the possibilities?
+[56:10] So these are like connected graph partitions.
+[56:12] Meaning you have a graph and now you take the vertices and you cluster them together in a way where they're connected to one another.
+[56:19] The one thing that we all agree on, actually philosophically, it's a question of a why, is that you should be able to start at any point in your district and walk to any other one without leaving.
+[56:29] These days, if the internet is not clear, that's actually the best criterion, but that's a law that I think is never going to get passed in your future.
+[56:39] So anyway, I think I'm out of time, so I don't think I'll walk you guys through the theory here.
+[56:44] If maybe I'll leave it in the slides, there's a very simple proof that can show that at least the very simplest thing you might think of for analyzing your districting plan, which is to say, you propose a plan, and now I want your plan to be at least as good under some access as to randomly draw on
+[57:01] one from the space of all possible connected partitions, all possible ways I could draw the lines.
+[57:06] Well then it might be useful to have a piece of software that could just randomly draw such a thing.
+[57:11] So in other words, to draw something where the probability of any one partition There's one over the number of partitions.
+[57:18] This seems as if, in fact, actually, there's a number of papers that claim to do things like this.
+[57:22] But it turns out that it's computationally difficult, assuming that you believe that p doesn't equal np.
+[57:30] So I'll maybe leave some suggestive pictures in the slides so that we can, if you guys text me or if we have a professor student chat, I'm happy to sketch it out to you then.
+[57:40] There's a very nice, easy proof that reduces the Hamiltonian cycle and shows you that maybe you shouldn't trust these tools as much as they're argued about literally in the Supreme Court a couple months ago.
+[57:52] By the way, it was pretty fun.
+[57:53] Our expert report was referenced in the dissent of the case last summer.
+[57:58] When you read the discussion, you can see the judges trying to talk their way around complexity.
+[58:03] It's interesting if it's somewhat dry to read.
+[58:07] So in any event, that's just the starting point for our research, which says that of course these sampling problems are really hard, and the question is what can you do, like you fill the baby out with bath water or not.
+[58:17] But the real message here is, of course, that this course is unavoidable, even in these extremely applied problems showing up in court cases or on your graphics card, you still complexity and algorithms and data shifting are going to come back to play.
+[58:33] So with that, I'll invite our other two instructors up here for our final farewell, suitably distance circles.
+[58:40] So, algorithms are everywhere.
+[58:42] I hope you enjoyed this class.
+[58:44] It's been a lot of fun teaching you and having you as students.
+[58:47] Even though you're not here physically in the room, we still feel your presence.
+[58:50] And I look forward to seeing you all soon.
+[58:53] Thanks for being a part of this fun thing.
+[58:56] I want to thank our two code instructors for an awesome time this semester.
+[59:03] It's been a lot of fun teaching to you guys.
+[59:06] Thanks for spending 006 with us this term.
+[59:09] Yeah, thank you and hopefully we'll see you again soon.
+[59:11] Bye.
+[59:11] Bye.

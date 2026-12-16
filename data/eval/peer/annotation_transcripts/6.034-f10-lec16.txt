@@ -1,0 +1,488 @@
+6.034-f10-lec16  https://www.youtube.com/watch?v=_PwhiWxHK8o
+
+[0:09] So, where are we?
+[0:10] We started off with simple methods for learning stuff.
+[0:14] Then we talked a little bit about learning, a purchase of learning that we're vaguely inspired by the fact that our heads are stuffed with neurons that we seem to evolve from primates.
+[0:31] Then we talked about looking at the problem and addressed the issue of phonology and how what's possible to learn concepts.
+[0:40] But now we're coming full circle back to the beginning and thinking about how to divide up a space with decision boundaries.
+[0:49] But whereas you do it with a neural net or a nearest neighbors or an ID tree, those are very simple ideas that work very often.
+[1:02] Today we're going to talk about a very sophisticated idea that still has a simple implementation.
+[1:09] So this needs to be in the tool bag of every civilized person.
+[1:15] This is about support vector machines, an idea that was developed.
+[1:20] Well, I want to talk to you today about how ideas develop, actually, because you look at stuff like this in a book and you think, well, Vladimir Vapnik, just to figure this out one Saturday afternoon when it was, the weather was too bad to go outside.
+[1:36] And that's not how it happens.
+[1:37] It happens very differently.
+[1:38] I want to talk to you a little bit about that.
+[1:41] The nice thing about great things that were done by people are still alive, is you can ask them how they did it.
+[1:50] You can't do that with Fourier.
+[1:52] You can't say to Fourier, how did you do it?
+[1:54] Did you dream it up on a Saturday afternoon?
+[1:57] But you can call VapNic on the phone and ask them questions.
+[2:00] That's the stuff I'm going to talk about toward the end of the hour.
+[2:04] Well, it's all about decision boundaries, and now we have several techniques that we can use to draw some decision boundaries, and here's the same problem, and if we drew decision boundaries in here, we might get something that would look like maybe this if we were doing a nearest neighbor approach, and if we're doing ID trees, we'd just
+[2:29] draw in a line like that.
+[2:31] And if we're doing neural nets, well, you know, you can put in a lot of straight lines wherever you like with a neural net, depending on how it's trained up.
+[2:39] Or if you just simply go in there and design it so you could do that if you wanted.
+[2:45] And you would think that after people have been working on this sort of stuff for 50 or 75 years that there wouldn't be any tricks in the bag left.
+[2:54] And that's when everybody got surprised, because around around the early 90s, Vladimir Vapnik introduced the ideas I'm about to talk to you about.
+[3:05] So what Vapnik says is something like this.
+[3:11] Here you have a space, and you have some negative examples, and you have some positive examples.
+[3:20] How do you divide the positive examples from the negative examples?
+[3:24] And what he says we want to do is we want to draw a straight line.
+[3:29] But which straight line is the question?
+[3:32] Well, we want to draw a straight line.
+[3:35] Well, would this be a good straight line?
+[3:38] When it went up like that, probably not so hot.
+[3:42] How about one that's just right here?
+[3:45] Well, that might separate them, but it seems awfully close to the negative examples.
+[3:52] So maybe what we ought to do is we ought to draw our straight line in here, sort of like this.
+[4:00] And that line is drawn with a view toward putting in the widest street that separates the positive samples from the negative samples.
+[4:14] That's why I call it the widest street approach.
+[4:17] So that makes way of putting in the decision boundary is to put it in a straight line, but in contrast with the the way ID tree puts in a straight line, it tries to put the line in in such a way as the separation between the positive and negative examples.
+[4:34] That street is as wide as possible.
+[4:39] So you might think to do that in a UROP project and then let it go with that.
+[4:43] What's the big deal?
+[4:45] So what we've got to do is we're going to kind of go through why it's a big deal.
+[4:49] So first of all, we kind of like to think about how you would make a decision rule that would use that decision boundary.
+[4:59] So what I'm going to ask you to imagine is that we've got a vector of any length you like constrained to be perpendicular to the median.
+[5:12] Or if you like perpendicular to the gutters, it's perpendicular to the median line of the street.
+[5:18] It's drawn in such a way that that's true.
+[5:20] We don't know anything about its length yet.
+[5:22] it.
+[5:24] Then we also have some unknown, say, right here.
+[5:30] And we have a vector that points to it, like so.
+[5:35] So now what we're really interested in is whether or not that unknown is on the right side of the street or on the left side of the street.
+[5:45] So what we want to do is we want to project that vector u down on the one that's perpendicular to the street.
+[5:52] Because then we'll have the distance in this direction, or a number that's proportional to the distance in this direction.
+[5:58] And the further out we go, the closer we'll get to being on the right side of the street.
+[6:04] Where the right side of the street is not the correct side, but actually the right side of the street.
+[6:09] So what we can do is we can say, let's take w and dot it with u and measure whether or not that number is equal to a greater than some constant c.
+[6:23] So remember that the dot product is taking the projection onto w. And the bigger that projection is, the further out along this line, the projection will lie.
+[6:34] And eventually, it would be so big that that projection crosses the median line of the street.
+[6:39] And we'll say it must be a positive sample.
+[6:46] Or we could say, without loss of generality, that the dot product plus some constant b is equal to or greater than 0.
+[6:56] If that's true, then it's a positive sample.
+[7:03] So that's our decision rule.
+[7:12] And this is the first in several elements that we're going to have to line up to understand what this idea calls support vector machines.
+[7:23] So that's the decision rule.
+[7:25] And the trouble is we don't know what constant to use.
+[7:29] And we don't know which w to use either.
+[7:32] We know that w has to be perpendicular to the median line of the street.
+[7:37] But there are lots of w's that are perpendicular to the median line of the street because it can be of any length.
+[7:42] So we don't have enough constraint here to fix a particular b or a particular w. Are you with me so far?
+[7:52] All right, so what we're going to do next,
+[7:57] and this minus b.
+[8:02] What we're going to do next is we're going to lay on some additional constraints, whether you're toward putting enough constraint on the situation that we can actually calculate a b and a w.
+[8:16] So what we're going to say is this.
+[8:20] If we look at this quantity, then we're checking out to be greater than or less than 0 to make our decision.
+[8:27] Then what we're going to do is we're going to say that If we take that vector w, and we take the dot product of that with some x plus, some positive sample now.
+[8:39] This is not an unknown.
+[8:40] This is a positive sample.
+[8:42] If we take the dot product of those two vectors, and we add b, just like in our decision rule, we're going to want that to be equal to or greater than 1.
+[8:54] So in other words,
+[8:57] you can be an unknown anywhere in this street and be just a little bit greater or just a a little bit less than 0.
+[9:03] But if you're a positive sample, we're going to insist that this decision function gives a value of 1 or greater.
+[9:13] Likewise, if w dotted with some negative sample
+[9:19] is provided to us, then we're going to say that that has to be equal to or less than minus 1.
+[9:29] So if you're a minus sample, like one of these two guys or any minus sample that may lie down here, this function that gives us the decision rule must return minus 1 or less.
+[9:42] So there's a separation of distance here of minus 1 to plus 1 for all of the samples.
+[9:51] So that's cool.
+[9:52] But we're not quite done because I don't know.
+[9:57] This is carrying around two equations like this.
+[10:00] It's kind of a pain.
+[10:01] So what we're going to do is we're going to introduce use another variable to make life a little easier,
+[10:11] like many things we do, and when we develop this kind of stuff, introducing this variable is not something that God says has to be done.
+[10:21] It's just a, we introduce this additional stuff to do what?
+[10:29] To make the mathematics more convenient.
+[10:33] It's a mathematical convenience.
+[10:35] So what we're going to do is we're going to introduce a variable y sub i, such that y
+[10:48] sub i is equal to plus 1 for plus samples,
+[10:58] and minus 1 for
+[11:08] negative samples.
+[11:10] So for each sample, we're going to have a value for this new quantity we've introduced y. And the value of y is going to be determined by whether it's a positive sample or a negative sample.
+[11:22] If it's a positive sample, it's going to be plus 1 for this situation up here.
+[11:28] And it's going to be minus 1 for this situation down here.
+[11:31] So what we're going to do with this first equation is we're going to multiply it by y sub i.
+[11:39] And that is now x sub i plus b is equal to or greater than 1.
+[11:46] And then you know what we're going to do?
+[11:48] We're going to multiply the left side of this equation by, we're going to multiply the left side of this equation by y sub i as well.
+[11:55] So the second equation becomes y sub i times x sub i plus b. And now what does that do over here?
+[12:06] We multiply this guy times minus 1.
+[12:10] So it used to be the case that that was less than minus 1, so if we multiply it by minus 1, then it has to be greater than plus 1.
+[12:18] Oops, the two equations are the same because of that.
+[12:22] Introduce this little mathematical convenience.
+[12:26] So now we can say that y sub i times x sub i plus b.
+[12:38] Well, what we're going to do,
+[12:42] right?
+[12:44] Oh, did I leave out a w?
+[12:45] I'm sorry.
+[12:46] Thank you.
+[12:48] Yeah, I wouldn't have gotten very far with that.
+[12:51] So that's dotted with w, dotted with w. Thank you very much.
+[12:55] Those are all vectors.
+[12:57] I'll pretty soon forget to put the little vector marks on there, but you know what I mean.
+[13:01] So that's w plus b.
+[13:05] And now let me bring that 1 over to the left side.
+[13:09] And that's equal to or greater than 0.
+[13:13] All right?
+[13:14] With Brett's correction, I think everything's OK.
+[13:17] But we're going to take one more step And we're going to say that y sub i times x sub i times w plus b minus 1.
+[13:34] It's always going to be equal to a greater than 0.
+[13:36] But what I'm going to say is for x
+[13:42] sub i in a gutter.
+[13:49] So they're always going to be greater than 0.
+[13:51] But we're going to add the additional constraint that it's going to be exactly 0 for all of the samples that end up in the gutters here on the street.
+[14:00] So the value of that expression is going to be exactly zero for that sample.
+[14:05] Exactly, sorry, zero for this sample and this sample, not zero for that sample.
+[14:10] It's going to be greater than one.
+[14:12] All right?
+[14:15] So that's step number two.
+[14:25] This is step number one.
+[14:31] OK, so now we've just got some expressions that talk about some constraints.
+[14:36] Now what are we trying to do here?
+[14:38] I forgot.
+[14:40] I remember now, we're trying to figure out how to arrange for the line to be such that the street separating the pluses from the minuses is as wide as possible.
+[14:51] So maybe we better figure out how we can express the distance between the two gutters.
+[15:03] Let's just repeat our drawing.
+[15:06] We've got some minuses here, pluses out here.
+[15:10] here.
+[15:11] And we got gutters that are going down here.
+[15:17] And now we've got a vector here to a minus.
+[15:21] And we've got a vector here to a plus.
+[15:27] So that's, we'll call that x plus and this x minus.
+[15:33] So what's the width of the street?
+[15:36] I don't know yet.
+[15:38] But what we can do is we can take the difference of those two vectors.
+[15:42] And that will be a vector that looks like this, right?
+[15:46] So that's x plus minus x minus.
+[15:52] So now, if I only had a unit normal that's normal to the media line of the street, if it's a unit normal, then I could just take the dot product of that unit normal and this difference vector.
+[16:03] And that would be the width of the street, right?
+[16:06] So in other words, if I had a unit vector in that direction, then I could just dot the two together, and that would be the width of the street.
+[16:18] So let me write that down before I forget.
+[16:21] So the width is
+[16:25] equal to x plus minus x minus.
+[16:34] That's the difference vector.
+[16:35] And now I've got to multiply it by a unit vector.
+[16:37] But wait a minute.
+[16:38] I said that that w is a normal, right?
+[16:42] W is a normal.
+[16:44] So what I can do is I can multiply this times w, and then we'll divide by the magnitude of w, and that will make it a unit vector.
+[16:56] So that dot product, not a product, that dot product is, in fact, a scalar and it's the width of the street.
+[17:11] Doesn't do us much good because it doesn't look like we get much out of it.
+[17:17] Oh, but I don't know.
+[17:18] Let's see.
+[17:19] What can we get out of it?
+[17:21] Oh, T, you know, we've got this equation over here, this equation that constrains the samples that lie in the gutter.
+[17:31] So if we have a positive sample, for example, then And this is plus 1, and we have this equation.
+[17:41] So it says that x plus times
+[17:47] w is equal to 1 minus b.
+[17:58] See, I'm just taking this part here, this vector here, and I'm dotting it with x plus.
+[18:05] So that's this piece right here.
+[18:09] y is 1 for this kind of sample.
+[18:11] So I'll just take the 1 and the b back over to the other side and I've got 1 minus b. Well,
+[18:19] we can do the same trick with x minus.
+[18:22] If we've got a negative sample,
+[18:25] then y sub i is negative.
+[18:28] That gives us our negative w times dotted with x of i. And now we take this stuff back over to the right side And we get 1 plus b.
+[18:44] So that all licensed us to rewrite this thing as 2 over the magnitude of w.
+[18:53] How did I get there?
+[18:54] Well, I decided I was going to enforce this constraint.
+[18:59] I noted that the width of the street has got to be this difference vector times the unit vector.
+[19:06] Then I use the constraint to plug back some values here, and it discovered to my delight and amazement that the width of the street is 2 over the magnitude of w.
+[19:18] Yes, Brett?
+[19:25] Yeah?
+[19:27] Let's see, if I've got a minus here, then that makes that minus, then the b is minus, and when I take the b over the other side, it becomes plus.
+[19:41] No, sorry, this expression here is 1 plus b.
+[19:47] Trust me, it works.
+[19:49] I haven't got my legs all tangled up like last Friday.
+[19:51] Quite not yet, anyway.
+[19:53] It's possible.
+[19:55] There's going to be a lot of algebra here, eventually.
+[19:59] So this quantity here, this is miracle number three.
+[20:04] This quantity here is the width of the street.
+[20:09] And what we're trying to do is we're trying to maximize that, right?
+[20:14] So we want to maximize 2 over the
+[20:24] magnitude of w if we're to get the widest street under the constraints that we've decided that we're going to work with.
+[20:32] So that means that it's OK to maximize 1 over w instead.
+[20:46] We just dropped the constant.
+[20:47] And that means that it's OK to minimize the magnitude of w.
+[20:56] And that means that it's OK to minimize 1
+[21:07] half times the magnitude of w squared.
+[21:12] Right, Brett?
+[21:13] Why did I do that?
+[21:16] Why did I multiply it by half and square it?
+[21:20] Oh, it's mathematically convenient.
+[21:21] Thank you.
+[21:23] So this is point number three in the development.
+[21:27] So where do we go?
+[21:29] We decided that was going to be our decision rule.
+[21:31] We're going to see which side of the line we're on.
+[21:33] We decided to constrain the situation so that the value of the decision rule is plus 1 in the gutters for the positive samples and minus 1 in the gutters for the negative samples.
+[21:44] And then we discovered that maximizing the width of the street led us to an expression like that, which wish we wished to maximize.
+[21:56] Should we take a break?
+[21:58] Should we get coffee?
+[21:59] Too bad we can't do that in this kind of situation, but we would if we could.
+[22:04] And I'm sure when Vapnik got to this point, he went out for coffee.
+[22:10] So now we back up and we say, well, let's let these expressions start developing into a song.
+[22:17] Not like that.
+[22:18] That's vapid speaking of Bepnik.
+[22:29] What song is it going to sing?
+[22:32] We've got an expression here that we'd like to find the minimum of, the extremum of, and we've got some constraints here that we would like to honor.
+[22:44] What are we going to do?
+[22:47] Let me put what we're going to do to you in the form of a puzzle.
+[22:52] Is it got something to do with the genre?
+[22:58] Is it got something to do with Laplace?
+[23:04] Or does it have something to do with Lagrange?
+[23:07] She says Lagrange.
+[23:09] Actually all three were said to be on Fourier's doctoral defense committee.
+[23:14] It must have been quite an exam.
+[23:15] But we want to talk about Lagrange because we got a situation here.
+[23:20] This is 1801, 1802, 1802.
+[23:24] We learned in 1802 that if we're going to find the extremum of a function with constraints, then we're going to have to use the Lagrange multipliers.
+[23:36] That will give us a new expression, which we can maximize or minimize without thinking about the constraints anymore.
+[23:45] That's how Lagrange multipliers work.
+[23:47] So this brings us to miracle number four,
+[23:51] developmental piece number four, and it sort of works like this.
+[23:56] We're going to say that L, the thing we're going to try to maximize in order to maximize the width of the street, is equal to 1 half times the magnitude of that vector w squared minus,
+[24:12] and now we've got to have a summation over all the constraints.
+[24:19] And each of those constraints is going to have a multiplier, alpha sub i. And then we write down a constraint.
+[24:26] And when we write down a constraint, there it is up there.
+[24:29] But I've got to be hyper careful here because otherwise I'll get lost in the algebra.
+[24:34] So the constraint is y sub i times vector w dotted Added with vector x sub i plus b. And now I've got a closing parenthesis, a minus 1.
+[24:52] That's the end of my constraint, like so.
+[25:00] I sure hope I've got that right, because I'll be in deep trouble if that's wrong.
+[25:04] Is anybody seeing bugs in that?
+[25:06] That looks right, doesn't it?
+[25:07] We've got the original thing we're trying to work with.
+[25:10] Now we've got the Lagrange multipliers, all multiplied with respect to that constraint up there where each constraint is constrained to be zero.
+[25:20] Well, there's a little bit of mathematical slight of hand here because in the end the ones that are going to be zero, the Lagrange multipliers here, the ones that are going to be non -zero are going to be the ones connected with vectors that lie on the gutter.
+[25:36] The rest are going to be zero.
+[25:40] But in any event, we can pretend that this is what we're doing.
+[25:44] And then we've got to find a maximum.
+[25:46] I don't care whether it's a maximum or minimum.
+[25:48] I've lost track, but what we're going to do is we're going to try to find an extreme of that.
+[25:52] So what do we do?
+[25:53] What is 1801 teaches us about finding the maximum?
+[25:59] Well, we've got to find the derivatives and set them to zero.
+[26:04] And then after we've done a little bit of that manipulation, we're going to see a wonderful song start to emerge.
+[26:11] So let's see if we can do it.
+[26:12] But let's take the partial of L, the Lagrangian, with respect to the vector w. Oh my God, how do you differentiate with respect to a vector?
+[26:25] Turns out that it has a form that looks exactly like differentiating with respect to a scalar.
+[26:30] And the way you prove that to yourself is you just expand everything in terms of all the vectors' components.
+[26:35] You differentiate those with respect to what you're differentiating with respect to, and everything turns out the same.
+[26:42] So what you get when you differentiate this with respect to the vector w is 2 comes down, and we have just the magnitude of w. Is it the magnitude of w?
+[26:56] Yeah, like so.
+[27:01] Is it the magnitude of w?
+[27:03] Well, I think that we've got to, it's not the magnitude of w, it's just w. Like so.
+[27:10] No magnitude involved.
+[27:12] Then we've got a w over here that we got to, we So we've got to differentiate this part over with respect to w as well, but that part's a lot easier because all we have there is w. There's no magnitude.
+[27:22] It's not raised to any power.
+[27:24] So what's w multiplied by?
+[27:26] Well, it's multiplied by x and y sub i and alpha sub i. So that means that this expression, this derivative of the Lagrangian with respect to w is going to be equal to w minus the sum of alpha sub i y sub i x sub i. And that's got to be set to 0.
+[27:54] And that implies that w is equal to the sum of some alpha i, some scalars, times this minus 1 or plus 1 variable table times x of i over i. And now the math is beginning to sing, because it tells us that the vector w is a linear sum of the samples.
+[28:21] All the samples are some of the samples.
+[28:24] It didn't have to be that way.
+[28:27] It could have been raised to a power.
+[28:29] There could have been a logarithm.
+[28:31] All sorts of horrible things could have happened when we did this.
+[28:34] But when we did this, we discovered that w is going to be equal to a linear sum of these vectors here, sum of the vectors in the sample set.
+[28:48] And I say sum because for some alpha will be 0.
+[28:55] So this is something that we want to take note of as something important.
+[29:05] Now, of course, we've got to differentiate L with respect to anything else that might vary.
+[29:12] So we've got to differentiate L with respect to B as well.
+[29:18] So what's that going to be equal to?
+[29:21] Well, there's no B in here, so that makes no contribution.
+[29:26] This part here doesn't have a B in it, so that makes no contribution.
+[29:29] There's no B over here, so that makes no contribution.
+[29:32] So we get alpha i times y sub i times b. That has a contribution.
+[29:39] So that's going to be the sum of alpha i times y sub i. And then we're differentiating with respect to b. So that disappears.
+[29:50] There's a minus sign here, and that's equal to 0.
+[29:54] Or that implies that the sum of the alpha i times y sub i is equal to 0.
+[30:03] That looks like that might be helpful somewhere.
+[30:10] Now it's time for more coffee.
+[30:13] By the way, these coffee periods take months.
+[30:15] You stare at it, you work on something else.
+[30:19] You've got to worry about your finals.
+[30:21] You think about it some more, and eventually you come back from coffee and do the next thing.
+[30:29] What is the next thing?
+[30:32] Well, we still got this expression that we're trying to find the minimum for.
+[30:40] And you know, you say to yourself, this is really a job for the numerical analysts.
+[30:44] Those guys know about this sort of stuff.
+[30:47] Because of that little power in there, that square, this is a so -called quadratic optimization problem.
+[30:54] So at this point, you would be inclined to hand this problem over to a numerical analyst.
+[30:59] They'll come back in a few weeks with an algorithm.
+[31:01] them, you implement the algorithm, and maybe things work, maybe they don't converge, but in any case, you don't worry about it.
+[31:08] But we're not going to do that because we want to do a little bit more math because we're interested in stuff like this.
+[31:14] We're interested in the fact that the decision vector is a linear sum of the samples.
+[31:21] So we're going to work a little harder on this stuff.
+[31:24] And in particular, now that we've got an expression for w, this one right here, we're going to plug it back in there, and we're going to plug it back in here and see what happens to that thing we're trying to find the extremum up.
+[31:47] Is it very kind of relaxed, taken deep breath?
+[31:51] This isn't actually, this is the easiest part.
+[31:52] This is just doing a little bit of the algebra.
+[31:56] So the thing we're trying to maximize or minimize is equal to 1 half.
+[32:02] And now, we've got to have the magnitude of those, the magnitude, we've got to have this vector here in there twice, right, because we're multiplying it together.
+[32:21] So let's see, we've got, from that expression up there, one of those W's will just be the sum of the alpha i times y sub i times the vector x sub i. And then we've got the other one, too.
+[32:38] So that's just going to be the sum of alpha.
+[32:42] Now, I want to keep things.
+[32:43] I'm going to actually eventually squish those two sums together into a double summation.
+[32:47] So I have to keep the indexes straight.
+[32:50] So I'm just going to write that as alpha sub j, y sub j, x sub j. So those are my two vectors, and I'm going to take the dot product for those.
+[33:01] That's the first piece, right?
+[33:04] Boy, this is not, this is hard.
+[33:07] So minus.
+[33:09] And now the next term looks like alpha i, y sub i, x sub i times w. So we've got a whole bunch of these.
+[33:19] means we've got a sum of alpha i times y sub i times x sub i. And then that gets multiplied times w. So we'll put this like this.
+[33:32] I have a sum of alpha j, y sub j, x sub j, and there like that.
+[33:41] And then that's a dot product of that.
+[33:44] That wasn't as bad as I thought.
+[33:50] Now I've got to deal with the next term, the alpha i times y sub i times b.
+[33:59] So that's a minus sum of alpha i times y sub i times b. And then to finish it off, we have plus the sum of alpha sub i. That's that minus 1 up there, minus 1 in front of the summation, such as the sum of the alphas.
+[34:20] Are you with me so far?
+[34:21] Just a little algebra.
+[34:24] It looks good.
+[34:25] I think I haven't left it yet.
+[34:29] Let's see.
+[34:31] Alpha i times y sub i times b. b is a constant.
+[34:34] So we'll pull that out there, and then I just got the sum of alpha sub i times y sub i.
+[34:41] Oh, that's good.
+[34:42] That's zero.
+[34:48] And now, so for every one of these terms, we dot it with this whole expression.
+[34:55] So that's just like taking this thing here and dotting those two things together, right?
+[35:02] Oh, but that's just the same thing we've got here, right?
+[35:07] So now what we can do is we can say that we can rewrite this Lagrangian as we got that sum of alpha i, that's the positive element.
+[35:22] And then we got one of these and a half of these.
+[35:25] So that's minus 1 half.
+[35:28] And now I'll just convert that whole works into a double sum over both i and j of alpha i times alpha
+[35:40] j times y sub i times y sub j times x sub i dotted with x sub j.
+[35:52] We sure went through a lot of trouble to get there, but now we've got it.
+[35:56] And we know that what we're trying to do is we're trying to find a maximum of that expression.
+[36:07] And that's the one we're going to hand off to the numerical analysts.
+[36:11] So if we're going to hand this off to the numerical analysts anyway, why do they go to all this trouble?
+[36:16] Good question.
+[36:19] Wanda, do you have any idea why I went to all this trouble?
+[36:22] Because I wanted to find out the dependence of this expression, as Wanda is telling me as I'm translating as I go.
+[36:29] She's telling me in Romanian.
+[36:30] I want to find what this maximization depends on with respect to these vectors, the sample vectors.
+[36:41] And what I've discovered is that the optimization depends only on the dot product of pairs of samples.
+[36:54] And that's something we want to keep in mind.
+[36:55] That's why I put it in royal purple.
+[36:59] Now, up here, so let's see, let's, what do we call that one up there, that's two, I guess this, we'll call this piece here, three, this piece here is four, and now there's one more piece because I want to take that w and not only stick it back into that Lagrangian, I want to stick it back into
+[37:22] the decision rule.
+[37:23] So now my decision rule with this expression for w is going to be w plugged into that thing.
+[37:31] So the decision rule is going to look like the sum of alpha i times y sub i times x sub i dotted with the unknown vector like so.
+[37:48] And we're going to subtract, I guess, ad b. And we're going to say, if that's greater than or equal to 0, then plus.
+[38:01] So you see why the math is beginning to sing to us now?
+[38:04] Because now we discover that the decision rule also depends only on the dot product of those sample vectors and the unknown.
+[38:15] So there's a total dependence of all of the math on the dot products.
+[38:21] right?
+[38:24] And now I hear a whisper.
+[38:27] Someone is saying, I don't believe the mathematicians can do it.
+[38:31] I don't think those numerical analysts can find the optimization.
+[38:37] I want to be sure of it.
+[38:39] Give me ocular proof.
+[38:40] So I'd like to run a demonstration of it.
+[38:56] Okay, there's our sample problem, the one I started the hour out with.
+[39:00] Now, if the optimization optimization algorithm.
+[39:04] It doesn't get stuck in a local maximum or something.
+[39:06] It should find a nice straight line separating those two guys, defining the widest street between the minuses and the pluses.
+[39:14] So, in just a couple of steps, you can see down there at step 11, it's decided that it's done as much as it can on the optimization.
+[39:22] And it's got three alphas.
+[39:25] And you can see that the two negative samples both figure into the solution, the weights on the Lagrangian multipliers are given by those little yellow bars.
+[39:36] So the two negatives participate in the solution as does one of the positives, but the other positive doesn't so it has a zero weight.
+[39:45] So everything worked out well.
+[39:47] Now, I said as long as it doesn't get stuck in a local maximum, guess what?
+[39:52] Those mathematical friends of ours can tell us and prove to us that this thing is a convex space.
+[40:00] that means it can never get stuck in a local maximum.
+[40:04] So in contrast with things like neural nets where you have a plague of local maximum, this guy never gets stuck in a local maximum.
+[40:12] Let's try some other examples.
+[40:15] There's two vertical points.
+[40:17] No surprises there, right?
+[40:29] You say, well thing here?
+[40:32] Yeah, it only needed two of the points since any two of those pluses, any two, a plus or minus, will define the street.
+[40:41] Let's try this guy.
+[40:44] Oh, what do you think will happen here?
+[40:50] Well, we're screwed, right?
+[40:51] Because it's linearly unseparable.
+[40:57] Bad news.
+[41:00] So in situations where it's linearly unseparable, the mechanism struggles and eventually we'll just slow down and you truncate it because it's not making any progress and you see the red dots there are ones that have got wrong.
+[41:15] So you say, well, too bad for our side.
+[41:17] Doesn't look like it's all that good anyway.
+[41:19] But then a powerful idea comes to the rescue.
+[41:25] When stuck, switch to another perspective.
+[41:29] So if we don't like the space that we're in because it gives us samples that are not linearly separable, then We can say, shoot, here's our space.
+[41:42] Here are two points.
+[41:49] Here are two other points.
+[41:53] We can't separate them.
+[41:54] But if we could somehow get them into another space, maybe we can separate them because they look like this in
+[42:06] the other space, and they're easy to separate.
+[42:09] So what we need, then, is a transformation that will take us from the space we're in into a space where things are more convenient.
+[42:16] So we're going to call that transformation
+[42:19] phi of the vector x. That's the transformation.
+[42:24] And now here's the reason for all the magic.
+[42:29] I said that the maximization only depends on dot products.
+[42:35] So all I need to do the maximization is the transformation of one vector dotted with the transformation of another vector, like so.
+[42:46] Well, that's what I need to maximize, or to find the maximum one.
+[42:53] Then in order to recognize where to go underneath the chalkboard.
+[43:05] Oh yes, here it is.
+[43:07] To recognize, all I need is dot products, too.
+[43:09] So for that one, I need phi of x dotted with phi of u. And just to make this a little bit more consistent in notation, I'll call it xj and this x of i. And that's x of i. Those are the quantities I need in order to do it.
+[43:27] So that means that if I have a function, let's call it k of x of i and x of j, that's equal to phi of x sub i dotted with phi of x of j, then I'm done.
+[43:50] This is what I need.
+[43:52] I don't actually need this.
+[43:57] All I need is that function k, which happens to be called a kernel function, which provides me with the dot product of those two vectors in another space.
+[44:08] I don't have to know the transformation into the other space.
+[44:11] And that's the reason that this stuff is a miracle.
+[44:14] So what are some of the kernels that are popular?
+[44:19] One is the linear kernel that says that u dotted with v plus 1 to the nth is such a kernel, because it's got u in it and v in it, the two vectors.
+[44:35] And this is what the dot product is in the other space.
+[44:38] So that's one choice.
+[44:40] Another choice is a kernel that looks like this.
+[44:44] e to the minus, let's take the dot product, the difference of those two guys,
+[44:54] let's take the magnitude of that and divide it by some sigma.
+[44:57] That's a second kind of kernel that we can use.
+[45:01] So let's go back and see if we can solve this problem by transforming it into another space where we have another perspective.
+[45:13] So that's it.
+[45:14] it.
+[45:15] That's another kernel.
+[45:18] And so sure we can.
+[45:19] And that's the answer when transformed back into the original space.
+[45:23] We can also try doing that with a so -called radial basis kernel.
+[45:26] That's the one with the exponential in it.
+[45:28] We can learn on that one.
+[45:29] Boom.
+[45:30] No problem.
+[45:33] So we've got a general method that's convex and guaranteed to produce a global solution.
+[45:38] We've got a mechanism that easily allows us to transform this into another space.
+[45:45] So it works like a charm.
+[45:47] Of course, it doesn't remove all possible problems.
+[45:50] Look at that exponential thing here.
+[45:53] If we choose a sigma that is small enough, then those sigmas are essentially shrunk right around the sample points and we can get overfitting.
+[46:06] So it doesn't immunize us against overfitting, but it does immunize us against local maxima and doesn't provide us with a general mechanism for doing a transformation into another space with a better perspective.
+[46:19] Now the history lesson.
+[46:20] All this stuff feels fairly new.
+[46:22] It feels like it's younger than you are.
+[46:26] Here's the history of it.
+[46:28] Bapmic emigrated from the Soviet Union to the United States in about 1991.
+[46:33] No one ever heard of this stuff before he emigrated.
+[46:36] He actually had done this work on the basic support vector idea in his PhD thesis at Moscow University in the early 60s.
+[46:46] But it wasn't possible for him to do anything with it because he didn't have any computers that he could try anything out with.
+[46:53] So he spent the next 25 years at some oncology institute in the Soviet Union doing applications.
+[47:00] Somebody from Bell Labs discovers him, invites him over to the United States where he subsequently decides to emigrate.
+[47:07] In 1992 or thereabouts, Vapnik submits three papers to NIPS, the Neural Information Processing Systems Journal.
+[47:17] All of them were rejected.
+[47:19] He's still sore about it, but it's motivating.
+[47:23] So around 1992, 1993, Bell Labs was interested in handwritten character recognition and in neural nets.
+[47:30] Vapnik thinks that neural nets, what would be a good word to use?
+[47:36] I can think of the vernacular, but he thinks that they're not very good.
+[47:40] So he bets a colleague a good dinner that support vector machines will eventually do better handwriting recognition than neural nets.
+[47:50] And it's a dinner bet, right?
+[47:51] It's not that big a deal.
+[47:52] But as Napoleon said, it's amazing what a soldier will do for a bit of ribbon.
+[47:57] So, Vapnik's colleague, who's working on this problem of handwritten recognition, decides to try a support vector machine with a kernel in which n equals 2, just slightly nonlinear.
+[48:14] Works like a charm.
+[48:17] Was this the first time anybody tried a kernel?
+[48:19] Vapnik actually had the idea in his thesis, but never thought it was very important.
+[48:25] As soon as it was shown to work in the early 90s on the problem of handwriting recognition Vapnik resuscitated the idea of the kernel, began to develop it and became an essential part of the whole approach of using support vector machines.
+[48:40] So the main point about this is that it was 30 years in between the concept and anybody ever hearing about it, it was 30 years between Vapnik's understanding of kernels and is appreciation of their importance, and that's the way things often go.
+[48:58] Great ideas followed by long periods of nothing happening, followed by an epiphanous moment when the original idea is seen to have great power with just a little bit of a twist, and then the world never looks back and Vapnik, who nobody ever heard of until the early 90s, becomes famous for something that everybody knows about today who
+[49:18] does machine learning.

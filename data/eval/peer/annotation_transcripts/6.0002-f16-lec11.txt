@@ -1,0 +1,730 @@
+6.0002-f16-lec11  https://www.youtube.com/watch?v=h0e2HAPTGF4
+
+[0:00] The following content is provided under a Creative Commons license.
+[0:04] Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.
+[0:10] To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.
+[0:31] OK, welcome back.
+[0:34] You know, it's that time of term when we're all kind of doing this.
+[0:38] So let me see if I can get a few smiles by simply noting to you that two weeks from today is the last class.
+[0:45] Should be worth at least a little bit of a smile, right?
+[0:48] Professor Goodtag is smiling, he likes that idea.
+[0:50] You're almost there.
+[0:53] What are we doing for the last couple of lectures?
+[0:56] We're talking about linear regression.
+[0:58] And I just want to remind you, this was the idea of I have some experimental data, case of a spring, where I put different weights on, measured displacements.
+[1:06] And regression was giving us a way of deducing a model to fit that data.
+[1:13] In some cases, it was easy.
+[1:15] We knew, for example, it was going to be a linear model.
+[1:17] We found the best line that would fit that data.
+[1:19] In some cases, we said we could use validation to actually let us explore to find the best model that would fit it, whether it's a linear or a quadratic, a cubic, some higher order thing.
+[1:31] So we'd be using that to deduce something about a model.
+[1:36] That's a nice segue into the topic for the next three lectures, the last big topic of the class, which is machine learning.
+[1:44] And I'm going to argue, you can debate whether that's actually an example of learning, but it has many of the elements that we want to talk about when we talk about machine learning.
+[1:52] So as always, there's a reading assignment.
+[1:55] Chapter 22 of the book gives you a good start on this and it will follow up with other pieces.
+[1:59] And I want to start by basically outlining what we're going to do.
+[2:03] And I'm going to begin by saying, as I'm sure you're aware, this is a huge topic.
+[2:08] I've listed just five subjects in course six that all focus on machine learning.
+[2:14] And that doesn't include other subjects where learning is the central part.
+[2:18] So natural language processing, computational biology, computer vision, robotics all rely today heavily on machine learning.
+[2:27] And you'll see those in those subjects as well.
+[2:29] So we're not going to compress five subjects into three lectures.
+[2:33] But what we are going to do is give you the introduction.
+[2:36] We're going to start by talking about the basic concepts of machine learning, the idea of having examples and how do you talk about features representing those examples, how do you measure distances between them, and use the notion of distance to try and group similar things together as a way of doing machine learning.
+[2:53] And we're going to look, as a consequence, at two different standard ways of doing learning.
+[2:59] One we call classification methods.
+[3:01] Example, we're going to see there's something called K nearest neighbor.
+[3:04] In the second class, called clustering methods.
+[3:08] Classification works well when I have what we would call labeled data.
+[3:12] I know labels on my examples, and I'm going to use that to try and define classes that I can learn.
+[3:18] And clustering working well when I don't have labeled data.
+[3:20] And we'll see what that means in a couple of minutes.
+[3:22] But we're going to give you an early view of this.
+[3:27] Unless Professor Guttag changes his mind, We're probably not going to show you the current really sophisticated machine learning methods, like convolutional neural nets or deep learning, things you'll read about in the news.
+[3:37] But you're going to get a sense of what's behind those by looking at what we do when we talk about learning algorithms.
+[3:43] Before I do it, I want to point out to you just how prevalent this is.
+[3:47] And I'm going to admit with my gray hair, I started working in AI in 1975 when machine learning was a pretty simple thing to do.
+[3:55] And it's been fascinating to watch over 40 years the change.
+[3:58] And if you think about it, just think about where you see it.
+[4:01] AlphaGo, machine learning based system from Google that beat a world class level Go player.
+[4:08] Chess has already been conquered by computers for a while.
+[4:11] Go now belongs to computers.
+[4:14] Best Go players in the world are computers.
+[4:16] I'm sure many of you use Netflix, any recommendation system.
+[4:20] Netflix, Amazon, pick your favorite.
+[4:21] Uses a machine learning algorithm to suggest things for you.
+[4:25] In fact, you've probably seen it on Google, right?
+[4:27] The ads that pop up on Google are coming from a machine learning algorithm that's looking at your preferences.
+[4:33] Scary thought.
+[4:34] Drug discovery, character recognition.
+[4:37] The post office does character recognition of hand -written characters using a machine learning algorithm and a computer vision system behind it.
+[4:45] You probably don't know this company.
+[4:48] It's actually an MIT spinoff called Two Sigma.
+[4:50] It's a hedge fund in New York.
+[4:51] They heavily use AI and machine learning techniques.
+[4:54] And two years ago, their fund returned a 56 % return.
+[5:01] I wish I'd invested in the fund.
+[5:03] I don't have the kinds of millions you need.
+[5:04] But that's an impressive return.
+[5:06] 56 % return on your money in one year.
+[5:09] Last year, they didn't do quite as well.
+[5:11] But they do extremely well using machine learning techniques.
+[5:15] Siri, another great MIT company called Mobileye that does computer vision systems with a heavy machine learning component that is used in assistive driving and will be used in completely autonomous driving.
+[5:26] It will do things like kick in your brakes if you're closing too fast on the car in front of you, which is going to be really bad for me because I drive like a Bostonian and it would be kicking in constantly.
+[5:38] Face recognition, Facebook uses this, many other systems do to recognize, both detect and recognize faces.
+[5:45] IBM, Watson, cancer diagnosis.
+[5:48] These are all just examples of machine learning being used everywhere, and it really is.
+[5:53] I've only picked 9.
+[5:56] So what is it?
+[6:00] I'm going to make an obnoxious statement.
+[6:02] You're now used to that.
+[6:03] I'm going to claim that you could argue that almost every computer program learns something.
+[6:09] But the level of learning really varies a lot.
+[6:11] So if you think back to the first lecture in 6.001, we showed you Newton's method for computing square roots.
+[6:18] And you could argue, you'd have to stretch it, but you could argue that that method learned something about how to compute square roots.
+[6:25] In fact, you could generalize it to roots of any order power.
+[6:29] But it really didn't learn.
+[6:31] I really had to program it.
+[6:33] I think about last week, when we talked about linear regression, that starts to feel a little bit more like a learning algorithm.
+[6:40] Because what did we do?
+[6:41] We gave you a set of data points, mass displacement data points.
+[6:46] And then we showed you how the computer could essentially fit a curve to that data point.
+[6:51] And it was in some sense learning a model for that data that it could then use to predict behavior in other situations.
+[7:00] And that's getting closer to what we would like when we think about a machine learning algorithm.
+[7:04] We'd like to have a program that can learn from experience, something that it can then use to deduce new facts.
+[7:14] Now, it's been a problem in AI for a very long time.
+[7:16] And I love this quote.
+[7:18] It's from a gentleman named Art Samuel.
+[7:21] 1959 is the quote in which he says, his definition of machine learning is the field of study that gives computers the ability to learn without being explicitly programmed.
+[7:32] And I think many people would argue he wrote the first such program.
+[7:36] It learned from experience.
+[7:38] In his case, it played checkers.
+[7:40] Kind of shows you how the field has progressed.
+[7:42] We started with checkers.
+[7:43] We got to chess.
+[7:44] We now do go.
+[7:45] But it played checkers.
+[7:46] it beat national level players.
+[7:48] Most importantly, it learned to improve its methods by watching how it did in games and then inferring something to change what it thought about as it did that.
+[7:58] Samuel did a bunch of other things.
+[7:59] I've just highlighted one.
+[8:00] You may see in a follow -on course.
+[8:02] He invented what's called alpha -beta pruning, which is a really useful technique for doing search.
+[8:07] The idea is how can we have the computer learn without being explicitly programmed?
+[8:13] And one way to think about this is to think about the difference between how we would normally program and what we would like from a machine learning algorithm.
+[8:21] Normal programming, I know you're not convinced there's such a thing as normal programming, but if you think of traditional programming, what's the process?
+[8:29] I write a program that I input to the computer so that it can then take data and produce some appropriate output.
+[8:38] And the square root finder really sits there, right?
+[8:40] I wrote code for using Newton method to find a square root And then it gave me the process of giving any number, I'll give you the square root.
+[8:50] But if you think about what we did last time, it was a little different.
+[8:53] And in fact, in a machine learning approach, the idea is that I'm going to give the computer output.
+[9:01] I'm going to give it examples of what I want the program to do.
+[9:05] Labels on data, characterizations of different classes of things.
+[9:10] And what I want the computer to do is, given that characterization of output and data, I wanted that machine learning algorithm to actually produce for me a program.
+[9:20] A program that I can then use to infer new information about things.
+[9:25] And that creates, if you like, a really nice loop, where I can have the machine learning algorithm learn the program which I can then use to solve some other problem.
+[9:36] That would be really great if we could do it.
+[9:38] And as I suggested, that curve fitting algorithm is a simple version of that.
+[9:41] It learned a model for the data, which I could then use to label any other instances of the data or predict what I would see in terms of spring displacement as I changed the masses.
+[9:51] So that's the kind of idea we're going to explore.
+[9:55] If we want to learn things, we could also ask, so how do you learn?
+[9:58] And how should a computer learn?
+[10:02] Well, for you as a human, there are a couple of possibilities.
+[10:05] This is the boring one.
+[10:06] This is the old style way of doing it, right?
+[10:09] Memorize facts.
+[10:10] Memorize as many facts as you can and hope that we ask you on the final exam instances of those facts as opposed to some other facts you haven't memorized.
+[10:19] This is, if you think way back to the first lecture, an example of declarative knowledge.
+[10:25] Statements of truth.
+[10:26] Memorize as many as you can.
+[10:28] Have Wikipedia in your back pocket.
+[10:31] Better way to learn is to be able to infer, to deduce new information from old.
+[10:37] And if you think about this, this gets closer to what we called imperative knowledge.
+[10:42] Ways to deduce new things.
+[10:46] Now, in the first cases, we built that in when we wrote that program to do square roots.
+[10:51] But what we'd like in a learning algorithm is to have much more like that generalization idea.
+[10:56] We're interested in extending our capabilities to write programs that can infer useful information from implicit patterns in the data.
+[11:06] So not something explicitly built in like that comparison of weights and displacements, but actually implicit patterns in the data and have the algorithm figure out what those patterns are and use those to generate a program you can use to infer new data about objects, about spring displacements, whatever it is you're trying to do.
+[11:27] OK, so the idea then, the basic paradigm that we're going to see is we're going to give the system some training data, some observations.
+[11:36] We did that last time with just the spring displacements.
+[11:40] We're going to then try and have a way to figure out how do we write code?
+[11:44] How do we write a program, a system that will infer something about the process that generated the data?
+[11:50] And then from that, we want to be able to use that to make predictions about things we haven't seen before.
+[11:57] So again, I want to drive home this point.
+[11:59] If you think about it, the spring example fit that model.
+[12:04] I gave you a set of data, spatial deviations relative to mass displacements.
+[12:09] For different masses, how far did the spring move?
+[12:12] I then inferred something about the underlying process.
+[12:16] In the first case, I said, I know it's linear, but let me figure out what the actual linear equation is, what's the spring constant associated with it.
+[12:24] And based on that result, I got a piece of code I could use to predict new displacements.
+[12:29] So it's got all of those elements.
+[12:31] training data, inference engine, and then the ability to use that to make new predictions.
+[12:37] But that's a very simple kind of learning setting.
+[12:40] So the more common one is what I'm going to use as an example, which is when I give you a set of examples.
+[12:47] Those examples have some data associated with them, some features, and some labels.
+[12:52] For each example, I might say, this is a particular kind of thing.
+[12:55] This other one's another kind of thing.
+[12:57] And what I want to do is figure out how to do inference on labeling new things.
+[13:01] So it's not just what's the displacement of the masses, it's actually a label.
+[13:05] And I'm going to use one of my favorite examples.
+[13:07] I'm a big New England Patriots fan, if you're not, my apologies.
+[13:11] But I'm going to use football players.
+[13:13] So I'm going to show you in a second.
+[13:14] I'm going to give you a set of examples of football players.
+[13:17] The label is the position they play.
+[13:20] And the data, well, it could be lots of things.
+[13:22] We're going to use height and weight.
+[13:23] But what we want to do is then see if how would we come up with a way of characterizing the implicit pattern of how does weight and height predict the kind of position this player could play and then come up with an algorithm that will predict the position of new players.
+[13:38] We do the draft for next year.
+[13:39] Where do we want them to play?
+[13:42] That's the paradigm.
+[13:44] Set of observations, potentially label, potentially not.
+[13:48] Think about how do we do inference to find a model and then how do we use that model to make predictions.
+[13:54] What we're going to see, and we're going to see multiple examples today, is that that learning can be done in one of two very broad ways.
+[14:02] The first one's called supervised learning.
+[14:05] And in that case, for every new example I give you as part of the training data, I have a label on it.
+[14:11] I know the kind of thing it is.
+[14:13] And what I'm going to do is look for how do I find a rule that would predict the label associated with unseen input based on those examples.
+[14:21] It's supervised because I know what the labeling is.
+[14:24] Second kind, if this is supervised, the obvious other one is called unsupervised.
+[14:28] In that case, I'm just going to give you a bunch of examples.
+[14:31] But I don't know the labels associated with them.
+[14:34] I'm going to just try and find what are the natural ways to group those examples together into different models.
+[14:41] And in some cases, I may know how many models are there.
+[14:44] In some cases, I may want to just say, what's the best grouping I can find?
+[14:50] Okay.
+[14:50] What I'm going to do today is not a lot of code.
+[14:53] I was expecting cheers for that, John, but I didn't get them.
+[14:55] Not a lot of code.
+[14:57] What I'm going to do is show you basically the intuitions behind doing this learning.
+[15:01] And I'm going to start with my New England Patriots example.
+[15:03] So here are some data points about current Patriots players.
+[15:06] And I've got two kinds, sorry, positions.
+[15:09] I've got receivers and I have linemen.
+[15:12] And each one is just labeled by the name, the height, in inches and the weight in pounds,
+[15:17] five of each.
+[15:20] If I plot those on a two -dimensional plot, this is what I get.
+[15:25] OK, no big deal.
+[15:28] What am I trying to do?
+[15:30] I'm trying to learn are there characteristics that distinguish the two classes from one another?
+[15:35] And in the unlabeled case, all I have are just a set of examples.
+[15:39] So what I want to do is decide what makes two players similar?
+[15:44] With the goal of seeing, can I separate this distribution into two or more natural groups?
+[15:52] Similar is a distance measure.
+[15:54] It says, how do I take two examples with values or features associated and decide how far apart are they?
+[15:59] And in the unlabeled case, the simple way to do it is to say, if I know that there are at least k groups there.
+[16:06] In this case, I'm going to tell you there are two different groups there.
+[16:09] How could I decide how best to cluster things together, so that all the examples in one group are close to each other, all the examples in the other group are close to each other, and they're reasonably far apart.
+[16:21] There are many ways to do it.
+[16:23] I'm going to show you one.
+[16:25] It's a very standard way, and it works basically as follows.
+[16:29] If all I know is that there are two groups there, I'm going to start by just picking two examples as my exemplars.
+[16:37] Pick them at random.
+[16:38] Actually, at random, it's not great.
+[16:39] I don't want to pick too close to each other.
+[16:40] I'm going to try and pick them far apart.
+[16:41] But I picked two examples as my exemplars.
+[16:45] And for all the other examples in the training data, I say which one is it closest to?
+[16:50] What I'm going to try and do is create clusters with the property that the distances between all of the examples in that cluster are small.
+[16:57] The average distance is small.
+[16:59] And see if I can find clusters that gets the average distance for both clusters as small as possible.
+[17:05] This algorithm works by picking two examples, clustering all the other examples by simply saying, put it in the group to which it's closest to that example.
+[17:15] Once I've got those clusters, I'm going to find the median element of that group.
+[17:20] Not mean but median.
+[17:21] What's the one closest to the center?
+[17:23] And treat those as my exemplars and repeat the process.
+[17:28] And I'll just do it either some number of times or until I don't get any change in the process.
+[17:33] So it's clustering based on distance.
+[17:35] And we'll come back to distance in a second.
+[17:38] So here's what would happen with my football players.
+[17:40] If I just did this based on weight, there's the natural dividing line.
+[17:45] And it kind of makes sense, right?
+[17:47] These three are obviously clustered.
+[17:49] And again, it's just on this axis.
+[17:50] They're all down here.
+[17:51] These seven are at a different place.
+[17:53] There's a natural dividing line there.
+[17:56] If I were to do it based on height, not as clean.
+[18:01] This is what my algorithm came up with as the best dividing line here, meaning that these four, again, just based on this axis, are close together.
+[18:10] These six are close together.
+[18:12] But it's not nearly as clean.
+[18:14] And that's part of the issue we'll look at is, how do I find the best clusters?
+[18:18] If I use both height and weight, I get that, which is actually kind of nice, right?
+[18:25] Those three cluster together, they're near each other in terms of just distance in the plane.
+[18:30] Those seven are near each other.
+[18:32] There's a nice natural dividing line through here.
+[18:36] And in fact, that gives me a classifier.
+[18:40] This line is the equidistant line between the centers of those two clusters, meaning any point along this line is the same distance to the center of that group as it is to that group.
+[18:51] And so any new example, if it's above the line, I would say it gets that label.
+[18:54] If it's below the line, it gets that label.
+[18:58] In a second, we'll come back to look at how do we measure the distances.
+[19:00] But the idea here is pretty simple.
+[19:02] I want to find groupings near each other and far apart from the other group.
+[19:09] Now, suppose I actually knew the labels on these players.
+[19:13] I shouldn't call them objects, they're people, these players.
+[19:16] These are the receivers, those are the linemen.
+[19:21] And for those of you who are football fans, you can figure out right.
+[19:23] Those are the two tight ends, they're much bigger.
+[19:26] I think that's Bennett and that's Gronk if you're really a big Patriots fan.
+[19:29] But those are tight ends, those are wide receivers.
+[19:31] And it's going to come back in a second.
+[19:32] But there are the labels.
+[19:34] Now what I want to do is say, if I could take advantage of knowing the labels, how would I divide these groups up?
+[19:40] And that's kind of easy to see.
+[19:42] Basic idea in this case is, if I've got labeled groups in that feature space, what I want to do is find a subsurface that naturally divides that space.
+[19:52] Now subsurface is a fancy word.
+[19:53] It says, in the two -dimensional case, I don't want to know what's the best line.
+[19:58] If I can find a single line that separates all the examples with one label from all the examples of the second label.
+[20:04] We'll see that if the examples are well separated, this is easy to do, and it's great.
+[20:09] But in some cases, it's going to be more complicated, because some of the examples may be very close to one another.
+[20:15] And that's going to raise a problem that you saw last lecture.
+[20:18] I want to avoid overfitting.
+[20:20] I don't want to create a really complicated surface to separate things.
+[20:24] And so we may have to tolerate a few incorrectly labeled things if we can't pull it out.
+[20:30] And as you already figured out, in this case, with the labeled data, there's the best fitting line right there.
+[20:36] Anybody over 280 pounds is going to be a great lineman.
+[20:40] Anybody under 280 pounds is more likely to be a receiver.
+[20:45] OK, so I've got two different ways of trying to think about doing this labeling.
+[20:48] I'm going to come back to both of them in a second.
+[20:51] Now, suppose I add in some new data.
+[20:55] I want to label new instances.
+[20:58] Now these are actually players of a different position.
+[21:00] These are running backs.
+[21:01] But I say all I know about is receivers and linemen.
+[21:04] I get these two new data points.
+[21:06] I'd like to know, are they more likely to be a receiver or a lineman?
+[21:11] And there's the data for these two gentlemen.
+[21:13] So if I go back to now plotting them, oh, you notice one of the issues.
+[21:19] So there are my linemen.
+[21:20] The red ones are my receivers.
+[21:21] Whereas the two black dots are the two running backs.
+[21:26] Notice right here, it's going to be really hard to separate those two examples from one another.
+[21:32] They are so close to each other.
+[21:34] And that's going to be one of the things we have to trade off.
+[21:36] But if I think about using what I learned as a classifier with unlabeled data, there were my two clusters.
+[21:45] And now you see, oh, I've got an interesting example.
+[21:48] This new example, I would say, is clearly more like a receiver than a lineman.
+[21:53] But that one there, unclear.
+[21:57] Almost exactly lies along that dividing line between those two clusters.
+[22:02] And that would either say, I want to rethink the clustering, or I want to say, you know what?
+[22:06] As I know, maybe there aren't two clusters here, maybe there are three.
+[22:10] And I want to classify them a little differently.
+[22:13] So I'll come back to that.
+[22:15] On the other hand, if I'd used the labeled data, there was my dividing line.
+[22:20] This is really easy.
+[22:21] Both of those new examples are clearly below the dividing line.
+[22:25] They are clearly examples that I would categorize as being more like receivers than they are like linemen.
+[22:32] And I know it's a football example.
+[22:33] If you don't like football, pick another example.
+[22:35] But you get the sense of why I can use the data in the labeled case in the unlabeled case to come up with different ways of building the clusters.
+[22:45] So what we're going to do over the next two and a half lectures is look at how can we write code to learn that way of separating things out.
+[22:54] We're going to learn models based on unlabeled data.
+[22:57] That's the case where I don't know what the labels are by simply trying to find ways to cluster things together nearby and then use the clusters to assign labels to new data.
+[23:06] And we're going to learn models by looking at labeled data and seeing how do we best come up with a way of separating with a line or a plane or a collection of lines, examples from one group, from examples of the other group.
+[23:20] With the acknowledgement that we want to avoid overfitting, we don't want to create a really complicated system.
+[23:25] And as a consequence, we're going to have to make some trade -offs between what we call false positives and false negatives.
+[23:32] But the resulting classifier can then label any new data by just deciding where you are with respect to that separating line.
+[23:39] So, here's what you're going to see over the next two and a half lectures.
+[23:44] Every machine learning method has five essential components.
+[23:49] We need to decide what's the training data and how are we going to evaluate the success of that system.
+[23:54] I've already seen some examples of that.
+[23:56] We need to decide how are we going to represent each instance that we're giving it.
+[24:02] I happen to choose height and weight for football players, but I might have been better off to pick average speed or, I don't know, arm length, something else.
+[24:10] How do I figure out what are the right features?
+[24:12] And associated with that, how do I measure distances between those features?
+[24:17] How do I decide what's close and what's not close?
+[24:20] Maybe it should be different in terms of weight versus height, for example.
+[24:23] I need to make that decision.
+[24:25] And those are the two things we're going to show you examples of today, how to go through that.
+[24:30] Starting next week, Professor Gutteig is going to show you how you take those and actually start building more detailed versions of measuring clustering, measuring similarities, to find an objective function that you want to minimize to decide what is the best cluster to use and then what is the best optimization method you want to use to learn that
+[24:48] model.
+[24:50] So let's start talking about features.
+[24:53] I've got a set of examples labeled or not.
+[24:56] I need to decide what is it about those examples that's useful to use when I want to decide what's close to another thing or not.
+[25:04] And one of the problems is if it was really easy, it would be really easy.
+[25:09] Features don't always capture what you want.
+[25:12] I'm going to belabor that football analogy.
+[25:14] But why did I pick height and weight?
+[25:15] Because it was easy to find.
+[25:17] But what is, if you work for the New England Patriots, what is the thing that you really look for when you're asking what's the right feature?
+[25:23] It's probably some other combination thing.
+[25:25] So you, as a designer, have to say, what are the features I want to use?
+[25:30] A quote, by the way, is from one of the great statisticians of the 20th century, which I think captures it well.
+[25:36] So feature engineering, as you as a programmer, comes down to deciding both what are the features I want to measure in that vector that I'm going to put together, and how do I decide relative ways to weight it?
+[25:49] So John and Anna and I could have made our chore this wrong term, John, our job this term really easy.
+[25:57] If we had sat down at the beginning of the term and said, you know, we've taught this course many times, Sometimes we've got data from, I don't know, John thousands of students, probably over this time.
+[26:05] Let's just build a little learning algorithm.
+[26:07] It takes a set of data and predicts your final grade.
+[26:11] You don't have to come to class.
+[26:12] You don't have to go through all the problems, that's, we'll just predict your final grade.
+[26:15] Wouldn't that be nice?
+[26:16] Make our job a little easier and you may or may not like that idea.
+[26:20] But I could think about predicting that grade.
+[26:23] Now, why am I telling you this example?
+[26:24] I was trying to see if I could get a few smiles.
+[26:26] I saw a couple of them there.
+[26:28] But think about the features.
+[26:29] years.
+[26:30] What would I measure?
+[26:32] Actually, I'll put this on John because it's his idea.
+[26:34] What would he measure?
+[26:35] Well, GPA is probably not a bad predictor performance.
+[26:40] You do well in other classes, you're likely to do well in this class.
+[26:44] I'm going to use this one very carefully.
+[26:47] Prior programming experience is at least a predictor, but it is not a perfect predictor.
+[26:53] Those of you who haven't programmed before in this class, you can still do really well in this class.
+[26:57] But it's an indication that you've seen in other programming languages.
+[27:01] On the other hand, I don't believe in astrology.
+[27:04] So I don't think the month in which you're born, the astrological sign under which you were born, it has probably anything to do with how well you'd program.
+[27:12] I doubt that iColor has anything to do with how well you'd program.
+[27:15] You get the idea.
+[27:16] Some features matter, others don't.
+[27:19] Now, I could just throw all the features in and hope that the machine learning algorithm sorts out those it wants to keep from those it doesn't.
+[27:27] But I remind you that idea of overfitting.
+[27:30] If I do that, there is the danger that it will find some correlation between birth month, eye color, and GPA.
+[27:38] And that's going to lead to a conclusion that we really don't like.
+[27:43] By the way, in case you're worried, I can assure you that Stouche -Millen, the Dean of Admissions Department, does not use machine learning to pick you.
+[27:50] He actually looks at a whole bunch of things because does, it's not easy to replace him with a machine yet.
+[27:57] So what this says is we need to think about how do we pick the features.
+[28:01] And mostly what we're trying to do is to maximize something called the signal -to -noise ratio.
+[28:06] Maximize those features that carry the most information and remove the ones that don't.
+[28:12] So I want to show you an example of how you might think about this.
+[28:17] I want to label reptiles.
+[28:19] I want to come up with a way of labeling animals as are they a reptile or not.
+[28:24] And I give you a single example.
+[28:26] Well, with a single example, you can't really do much, but from this example, I know that a cobra, it lays eggs, it has scales, it's poisonous, it's cold -blooded, it has no legs, and it's a reptile.
+[28:37] So I could say my model of a reptile is, well, I'm not certain, I don't have enough data yet, but if I give you a second example, and it also happens to be egg laying, have scales, poisonous, cold -blooded node legs, there's my model, right?
+[28:51] Perfectly reasonable model, whether I design it or a machine learning algorithm would do it, says if all of these are true, label it as a reptile, OK?
+[29:01] And now I give you a boa constrictor.
+[29:05] Ah, it's a reptile, but it doesn't fit the model.
+[29:10] And in particular, it's not egg laying, and it's not poisonous.
+[29:16] So I've got to refine the model, or the algorithm's got to refine the model.
+[29:20] And this, I want to remind you, is looking at the features.
+[29:21] So I started out with five features.
+[29:23] This doesn't fit.
+[29:25] So probably what I should do is reduce it.
+[29:28] I'm going to look at scales, I'm going to look at cold blooded, I'm going to look at legs.
+[29:32] That captures all three examples.
+[29:34] Again, if you think about this in terms of clustering, all three of them would fit with that.
+[29:39] OK, now I give you another example.
+[29:42] Chicken.
+[29:43] I don't think it's a reptile.
+[29:46] In fact, I'm pretty sure it's not a reptile.
+[29:48] And it nicely still fits this model.
+[29:53] Because while it has scales, which you may or not realize, it's not cold -blooded and it has legs.
+[29:58] So it is a negative example that reinforces the model.
+[30:02] Sounds good?
+[30:04] And now I give you an alligator.
+[30:07] It's a reptile, you know, fudge, right?
+[30:11] It doesn't satisfy the model.
+[30:14] Because, well, it does have scales, and it is cold -blooded.
+[30:19] It has legs.
+[30:21] I'm almost done with the example, but you see the point.
+[30:23] Again, I've got to think about how do I refine this?
+[30:25] And I could by saying, all right, let's make it a little more complicated.
+[30:30] Has scales, cold -blooded, zero or four legs?
+[30:32] I'm going to say it's a reptile.
+[30:34] Now, I'll give you the dart frog, not a reptile, it's an amphibian, and that's nice because it still satisfies it.
+[30:43] So it's an example outside of the cluster that says, no scales, not cold -blooded, but happens to have four legs, it's not a reptile, that's good.
+[30:53] And then I give you, I have to get Python, right, I mean there has to be a Python in here.
+[30:58] Oh, come on, at least groan at me when I say that, there has to be a Python here, and I give you that in a salmon.
+[31:05] And now I am in trouble because look at scales, look at cold -blooded, look at legs.
+[31:14] I can't separate them.
+[31:16] On those features, there's no way to come up with a way that will correctly say that the Python is a reptile and the salmon is not.
+[31:24] And so there's no easy way to add in that rule.
+[31:28] And probably my best thing is to simply go back to just two features, scales and cold -blooded.
+[31:34] And basically say, if something has scales and it's cold blooded, I'm going to call it a reptile.
+[31:38] If it doesn't have both of those, I'm going to say it's not a reptile.
+[31:42] It won't be perfect.
+[31:43] It's going to incorrectly label the salmon.
+[31:45] But I've made a design choice here that's important.
+[31:49] And the design choice is that I will have no false negatives.
+[31:54] What that means is there's not going to be any instance of something that's not a reptile that I'm going to call a reptile.
+[32:01] I may have some false positives.
+[32:04] So I did the wrong way.
+[32:05] False negative says everything that's not a reptile, I'm going to say, I'm going to categorize that direction.
+[32:09] I may have some false positives in that I may have a few things that I will incorrectly label as a reptile.
+[32:15] And in particular, oops, sorry, salmon is going to be an instance of that.
+[32:19] This trade off of false positives and false negatives is something that we worry about as we think about it, because there's no perfect way, in many cases, separate out of the data.
+[32:28] And if you think back to my example of the New England Patriots, that running back in that wide receiver were so close together in height and weight, there was no way I'm going to be able to separate them apart.
+[32:38] And I just have to be willing to decide how many false positive or false negatives do I want to tolerate.
+[32:45] Once I've figured out what features to use, which is good, then I have to decide about distance.
+[32:52] How do I compare two feature vectors?
+[32:53] I'm going to say vector because there'd be multiple dimensions to it.
+[32:56] How do I decide how to compare them?
+[32:58] Because I want to use the distances to figure out either how to group things together or how to find a dividing line that separates things apart.
+[33:05] So one of the things I have to decide is which features.
+[33:09] I also have to decide the distance.
+[33:10] And finally, I may want to decide how to weigh relative importance of different dimensions in the feature vector.
+[33:17] Some may be more valuable than others in making that decision.
+[33:21] And I want to show you an example of that.
+[33:24] So let's go back to my animals.
+[33:27] I've got, I started off with a feature vector that actually had five dimensions to it.
+[33:31] It was what, egg laying, cold -blooded, house scales.
+[33:36] I forget what the other one was, a number of legs.
+[33:39] So one of the ways I could think about this is saying I've got four binary features and one integer feature associated with each animal.
+[33:48] And one way to learn to separate out reptiles from non -reptiles is to measure the distance between pairs of examples, and use that distance to decide what's near each other and what's not.
+[34:00] And as we've said before, it'd either be used to cluster things or to find a classifier surface that separates them.
+[34:06] So here's a simple way to do it.
+[34:08] For each of these examples, I'm going to just let true be one, false be zero.
+[34:13] So the first four are either zeros or ones.
+[34:15] And the last one's the number of legs.
+[34:17] And now I could say, all right, how do I measure distances between animals or anything else, but these kinds of feature vectors.
+[34:25] Here we're going to use something called the Minkowski metric, or the Minkowski difference.
+[34:30] Given two vectors and a power p, we basically take the absolute value of the difference between each of the components of the vector, raise it to the p -th power, take the sum, and take the p -th root of that.
+[34:46] So let's do the two obvious examples.
+[34:48] If p is equal to 1, I just measure the absolute distance between each component, add them up, and that's my distance.
+[34:56] It's called the Manhattan metric.
+[34:58] The one you've seen more, the one we saw last time, if p is equal to 2, this is Euclidean distance, right?
+[35:03] It's the sum of the squares of the differences of the components, take the square root.
+[35:08] Take the square root because it makes it have certain properties of a distance.
+[35:12] Sorry, that's the Euclidean distance.
+[35:16] So now, if I want to measure difference between these two.
+[35:19] Here's the question.
+[35:22] Is this circle closer to the star or closer to the cross?
+[35:27] Unfortunately I put the answer up here.
+[35:30] But it differs depending on the metric I use.
+[35:33] Right, Euclidean distance, well that's square root of 2 times 2, so it's about 2.8.
+[35:38] And that's 3.
+[35:39] So in terms of just standard distance in the plane, we would say that these two closer than those two are.
+[35:46] Manhattan distance.
+[35:47] Why is it called that?
+[35:48] Because you can only walk along the avenues and the streets.
+[35:51] Manhattan distance would basically say this is one, two, three, four units away.
+[35:56] This is one, two, three units away.
+[35:59] And under Manhattan distance, this is closer.
+[36:02] This pairing is closer than that pairing is.
+[36:05] Now, you're used to thinking Euclidean.
+[36:07] We're going to use that.
+[36:08] But this is going to be important when we think about how How are we comparing distances between these different pieces?
+[36:15] So typically we'll use Euclidean, we're going to see Manhattan actually have some value.
+[36:19] So if I go back to my three examples, boy, that's a gross slide, isn't it?
+[36:21] But there we go.
+[36:22] Rattlesnake, boa constrictor and dart frog.
+[36:25] There's the representation.
+[36:26] I can ask what's the distance between them?
+[36:29] In the handout for today, we're giving you a little piece of code that would do that.
+[36:32] And if I actually run through it, I get actually a nice little result.
+[36:37] Here are the distances between those vectors using Euclidean metric.
+[36:43] I'm going to come back to them, but you can see the two snakes nicely are reasonably close to each other, whereas the dart frog is a fair distance away from that.
+[36:53] Nice, right?
+[36:54] That's a nice separation that says there's a difference between these two.
+[36:58] OK.
+[36:59] Now I throw in the alligator.
+[37:02] Sounds like a Dungeons and Dragons game.
+[37:04] I throw in the alligator, and I want to do the same comparison.
+[37:09] And I don't get nearly as nice a result.
+[37:12] Because now it says, as before, the two snakes are close to each other.
+[37:19] But it says that the dart frog and the alligator are much closer under this measurement than either of them is to the other.
+[37:27] And to remind you, the alligator and the two snakes, I would like to be close to one another and a distance away from the frog, because I'm trying to classify reptiles versus not.
+[37:38] So what happened here?
+[37:40] Well, this is a place where the feature engineering is going to be important, because in fact, the alligator differs from the frog in three features,
+[37:50] but and only in two features from, say, the boa constrictor.
+[37:55] But one of those features is the number of legs.
+[37:57] And there, while on the binary axes, the difference differences between a 0 and 1, here it can be between 0 and 4.
+[38:05] So that is weighing the distance a lot more than we would like.
+[38:09] The legs dimension is too large, if you like.
+[38:13] How would I fix this?
+[38:15] This is actually, I would argue, a natural place to use Manhattan distance.
+[38:20] Why should I think that the difference in the number of legs, or the number of legs difference is more important than whether it has scales or not.
+[38:30] Why should I think that measuring that distance euclidean -wise makes sense?
+[38:34] They are really completely different measurements.
+[38:36] And in fact, I'm not going to do it, but if I ran Manhattan metric on this, it would get the alligator much closer to the snakes, exactly because it differs only in two features, not three.
+[38:47] The other way I could fix it would be to say, I'm letting too much weight be associated with the difference in the number of legs.
+[38:54] So let's just make it a binary feature.
+[38:56] Either it doesn't have legs, or it does have legs.
+[39:00] Run the same classification, and now you see the snakes and the alligator are all close to each other.
+[39:09] Whereas the dart frog, not as far away as it was before, but there's a pretty natural separation, especially using that number between them.
+[39:18] What's my point?
+[39:20] Choice of features matters.
+[39:22] Throwing too many features in may in fact give us It's some overfitting.
+[39:27] And in particular, deciding the weights that I want on those features has a real impact.
+[39:32] And you as a designer or a programmer have a lot of influence on how you think about using those.
+[39:37] So feature engineering really matters.
+[39:38] How you've picked the features, what you use is going to be important.
+[39:43] OK.
+[39:44] The last piece of this, then, is we're going to look at some examples where we give you data, got features associated with them.
+[39:53] We're going to, in some cases, have them labeled.
+[39:55] In other cases, not.
+[39:55] And we know how now to think about how do we measure distances between them.
+[39:59] John?
+[40:00] You probably didn't intend to say weights of features.
+[40:03] You didn't intend to say other scales.
+[40:04] Sorry, the scales are not though.
+[40:05] Thank you, John.
+[40:06] No, I did.
+[40:06] I take that back.
+[40:07] I did not mean to say weights of features.
+[40:09] I meant to say the scale of the dimension is going to be important here.
+[40:12] Thank you for the amplification and correction.
+[40:15] You're absolutely right.
+[40:19] And we're going to see next time why we're going to use weights of different weights.
+[40:21] So rephrase it.
+[40:22] Block that out of your mind.
+[40:23] We're going to talk about scales and the scale on the axes as being important here.
+[40:27] And we already said we're going to look at two different kinds of learning, labeled and unlabeled, clustering and classifying.
+[40:34] And I want to just finish up by showing you two examples of that, how we would think about them algorithmically, and we'll look at them in more detail next time.
+[40:43] As we look at it, I want to remind you the things that are going to be important to you.
+[40:48] How do I measure distance between examples?
+[40:50] What's the right way to design that?
+[40:52] What is the right set of features to use?
+[40:55] in that vector.
+[40:56] And then what constraints do I want to put on the model?
+[41:01] In the case of unlabeled data, how do I decide how many clusters I want to have?
+[41:06] Because I can give you a really easy way to do clustering.
+[41:08] If I give you 100 examples, I say, build 100 clusters.
+[41:12] Every example is this own cluster.
+[41:14] Distance is really good.
+[41:15] It's really close to itself.
+[41:16] But it does a lousy job of labeling things on it.
+[41:19] So I have to think about how do I decide how many clusters?
+[41:22] What's the complexity of that separating service?
+[41:24] How do I basically avoid the overfitting problem, which I don't want to have?
+[41:31] So just remind you, we've already seen a little version of this, the clustering method.
+[41:35] This is a standard way to do it, simply repeating what we had on an earlier slide.
+[41:40] If I want to cluster it into groups, I start by saying, how many clusters am I looking for?
+[41:45] Pick an example.
+[41:46] I take as my early representation.
+[41:48] For every other example in the training data, put it to the closest cluster.
+[41:52] Once I've got those, find the median, repeat the process.
+[41:56] And that led to that separation.
+[42:01] Now, once I've got it, I like to validate it.
+[42:03] And in fact, I should have said this better.
+[42:05] Those two clusters came without looking at the two black dots.
+[42:09] Once I put the black dots in, I'd like to validate, how well does this really work?
+[42:14] And that example there is really not very encouraging.
+[42:17] It's too close.
+[42:18] So that's a natural place to say, OK, what if I did this with three clusters?
+[42:25] That's what I get.
+[42:27] I like that.
+[42:29] That has a really nice cluster up here.
+[42:33] The fact that the algorithm didn't know the labeling is irrelevant.
+[42:36] There's a nice grouping of five.
+[42:37] There's a nice grouping of four.
+[42:39] And there's a nice grouping of three in between.
+[42:42] And in fact, if I looked at the distance, the average distance between examples in each of these clusters, it It is much tighter than in that example.
+[42:52] And so that, oops, sorry, that leads to then the question of, should I look for four clusters?
+[42:57] Question, please.
+[43:01] The question is, is the overlap between the two clusters a problem?
+[43:05] No.
+[43:05] I just drew it here so I could let you see where those pieces are.
+[43:09] But in fact, if you like, the boundary is that the center is there.
+[43:12] Those three points are all closer to that center than they are to that center.
+[43:16] So the fact that they overlap is a good question.
+[43:18] It's just the way I happen to draw them.
+[43:19] I should really draw these not as circles, but as some little bit more convoluted surface.
+[43:25] Having done three, I could say, should I look for four?
+[43:29] Well, those points down there, as I've already said, are an example where it's going to be hard to separate them out.
+[43:34] And I don't want to overfit, because the only way to separate those out is going to be to come up with a really convoluted cluster, which I don't like.
+[43:42] Let me finish with showing you one other example from the other direction.
+[43:47] Which is, suppose I give you labeled examples.
+[43:51] So again, the goal is I've got features associated with each example that are going to have multiple dimensions on it.
+[43:56] But I also know the label associated with them.
+[43:59] And I want to learn, what is the best way to come up with the rule that will let me take new examples and assign them to the right group?
+[44:07] Number of ways to do this.
+[44:08] You can simply say, I'm looking for the simplest surface that will separate those examples.
+[44:14] In my football case that we're in the plane, what's the best line that separates them, which turns out to be easy.
+[44:19] I might look for a more complicated surface.
+[44:22] And we're going to see an example in a second where maybe it's a sequence of line segments that separates them out, because there's not just one line that does the separation.
+[44:30] As before, I want to be careful.
+[44:32] If I make it too complicated, I may get a really good separator, but I overfit to the data.
+[44:38] And you're going to see next time, I'm going to highlight it here.
+[44:40] There's a third wave, which will lead to almost the same kind of result called k nearest neighbors.
+[44:46] And the idea here is I've got a set of labeled data.
+[44:49] And what I'm going to do is, for every new example, say, find the k, say the five closest labeled examples, and take a vote.
+[44:58] If three out of five, or four out of five, or five out of five of those labels are the same, I'm going to say it's part of that group.
+[45:04] And if I have less than that, I'm going to leave it as unclassified.
+[45:07] And that's a nice way of actually thinking about how to learn them.
+[45:10] And let me just finish by showing you an example.
+[45:12] And I won't use football players on this one, I'll use a different example.
+[45:17] I'm going to give you some voting data.
+[45:19] I think this is actually simulated data, but these are a set of voters in the United States with their preference.
+[45:26] They tend to vote Republican, they tend to vote Democrat.
+[45:29] And the two categories are their age and how far away they live from Boston.
+[45:34] Whether those are relevant or not, I don't know, but they're just two things we're going to use to classify them.
+[45:38] And I'd like to say, how would I fit a curve to separate those two classes?
+[45:45] I'm going to keep half the data to test.
+[45:48] I'm going to use half the data to train.
+[45:50] So if this is my training data, I can say what's the best line that separates these?
+[45:56] I don't know about best, but here are two examples.
+[46:00] This solid line has the property that all the Democrats are on one side.
+[46:05] Everything on the other side is a Republican, but But there are some Republicans on this side of the line.
+[46:09] I can't find a line that completely separates these as I did with the football players.
+[46:14] But there's a decent line to separate them.
+[46:17] Here's another candidate, that dash line has the property that on the right side, you've got, boy, I don't think this is deliberate, John, right?
+[46:25] But on the right side, you've got almost all Republicans.
+[46:28] Seems perfectly appropriate.
+[46:30] One Democrat, but there's a pretty good separation there.
+[46:34] And on the left side, you've got a mix of things, but most of the Democrats are on the left side of that line.
+[46:40] The fact that left and right correlates with distance from Boston is completely irrelevant here, but it has a nice punch to it.
+[46:47] But not accidental, thank you.
+[46:50] So now the question is, how would I evaluate these?
+[46:53] How do I decide which one's better?
+[46:55] And I'm simply going to show you very quickly some examples.
+[46:58] First one is to look at what's called the confusion matrix.
+[47:02] What does that mean?
+[47:03] It says for one of these classifiers, For example, the solid line.
+[47:07] Here are the predictions based on the solid line of whether they would be more likely to be Democrat or Republican.
+[47:13] And here's the actual label.
+[47:16] Same thing for the dash line.
+[47:17] And that diagonal is important, because those are the correctly labeled results.
+[47:24] It correctly, in the dash line case, solid line case gets all of the correct labelings of the Democrats.
+[47:30] It gets half of the Republicans right.
+[47:32] But it has some where it's actually Republican, but it labels it as a Democrat.
+[47:37] That we'd like to be really large.
+[47:40] And in fact, it leads to a natural measure called the accuracy, which is, just to go back to that, we say that these are true positives, meaning I labeled it as being an instance, and it really is.
+[47:51] These are true negatives.
+[47:53] I labeled it as not being an instance, and it really isn't.
+[47:56] And then these are the false positives.
+[47:59] I labeled it as being an instance and not, and these are the false negatives.
+[48:02] I label it as not being an instance, and it is.
+[48:05] And an easy way to measure it is to look at the correct labels over all of the labels.
+[48:11] The true positives and the true negatives.
+[48:13] The ones I got right.
+[48:14] And in that case, both models come up with a value of 0.7.
+[48:19] So which one's better?
+[48:20] Well, I should validate that, and I'm going to do that in a second by looking at other data.
+[48:25] We could also ask, could we find something with less training error?
+[48:28] This is only getting 70 % right.
+[48:30] great.
+[48:31] Not great.
+[48:32] Well, here's a more complicated model.
+[48:35] And this is where you start getting worried about overfitting.
+[48:38] Now what I've done is I've come up with a sequence of lines that separate them.
+[48:42] So everything above this line, I'm going to say is a Republican.
+[48:46] Everything below this line, I'm going to say is a Democrat.
+[48:49] So I'm avoiding that one.
+[48:50] I'm avoiding that one.
+[48:51] I'm still capturing many of the same things.
+[48:53] And in this case, I get 12 true positives, 13 true negatives, and only five false positives.
+[49:01] And that's kind of nice.
+[49:02] You can see the five.
+[49:03] It's those five red ones down there.
+[49:06] Its accuracy is 0.833.
+[49:08] And now if I apply that to the test data, I get an okay result.
+[49:15] Has an accuracy of about 0.6.
+[49:19] I could use this idea to try and generalize and say, could I come up with a better model, and you're going to see that next time.
+[49:25] There could be other ways in which I measure this, and I want to use this as the last example.
+[49:29] Another good measure we use is called PPV, positive predictive value, which is how many true positives do I come up with out of all the things I labeled positively.
+[49:42] And in the solid model, in the dash line, I get values about 0.57, the complex model on the training data is better in the testing data is even stronger.
+[49:53] And finally, two other examples are called sensitivity and specificity.
+[49:59] Sensitivity basically tells you what percentage did I correctly find?
+[50:03] And specificity said what percentage did I correctly reject?
+[50:07] And I show you this because this is where the trade -off comes in.
+[50:11] I could make sense that sensitivity is how many did I correctly label out of those that I both correctly labeled and incorrectly labeled as being negative.
+[50:20] How many of them did I correctly label as being the kind that I want?
+[50:23] I can make sensitivity one.
+[50:27] Label everything is the thing I'm looking for.
+[50:29] Great, everything's correct.
+[50:31] But the specificity will be zero because I'll have a bunch of things incorrectly labeled.
+[50:38] I could make the specificity one.
+[50:42] Reject everything.
+[50:43] Say nothing is an instance.
+[50:45] True negatives goes to 0, but the sensitivity, sorry, true negatives goes to 1, and I'm in a great place there, but my sensitivity goes to 0.
+[50:54] I've got a trade -off.
+[50:56] As I think about the machine learning algorithm I'm using, and my choice of that classifier, I'm going to see a trade -off where I can increase specificity at the cost of sensitivity or vice versa.
+[51:07] And you'll see a nice technique called ROC, or receiver operator curve, that gives you a sense of how you want to deal with that.
+[51:15] And with that, we'll see you next time.
+[51:16] We'll take your question offline, if you don't mind, because I've run over time.
+[51:18] But we'll see you next time where Professor Guttec will show you examples of this.
+[51:21] Thank you.

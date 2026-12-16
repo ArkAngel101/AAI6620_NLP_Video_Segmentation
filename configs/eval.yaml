@@ -34,6 +34,12 @@ profiles:
   titles_val:                  # T5 vs TF-IDF on YTSeg val ONLY (never touches test / ledger)
     run: [titles]
     titles: {splits: [val]}
+  rating_sheet:                # blinded 30-title manual-rating sheet (T5 / TF-IDF / creator, shuffled; key kept apart)
+    run: [titles]
+    titles: {rating_sheet: true}
+  rating_score:                # score filled-in rater sheets against the key
+    run: [titles, collect]
+    titles: {rating_files: [data/eval/title_rating/rater_bijay.csv]}
   models_test:                 # ONCE, after val tuning: YTSeg test with the learned segmenter + T5 (seg/titles logged)
     run: [segmentation, titles, asr_noise, collect]
   final_test:                  # ONCE at the end: retrieval on the 122 test queries (logged)

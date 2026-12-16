@@ -1,0 +1,513 @@
+6.006-f11-lec16  https://www.youtube.com/watch?v=2E7MmKv0Y24
+
+[0:00] The following content is provided under a Creative Commons license.
+[0:03] Your support will help MIT OpenCourseWare continue to offer high quality educational resources for free.
+[0:10] To make a donation or view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.
+[0:22] Good morning, everyone.
+[0:24] Get started on lecture number two and four lecture sequence of shortest paths.
+[0:29] So last time we talked about a general structure for a shortest path algorithm.
+[0:36] Today we'll actually look at a concrete algorithm that's due to Dijkstra.
+[0:43] And before we get to that, I want to do a little bit of a review of the concepts that we covered in the lecture last week.
+[0:53] In particular, we talked about this notion of relaxation, which is a fundamental operation in all shortest path algorithms.
+[1:01] And I want to go over that again.
+[1:03] We look at a couple of special cases today with respect to algorithms for shortest paths.
+[1:10] We look at a directed acyclic graph when your graph has no cycles in it, regardless of whether you have negative of edges or not, there's a straightforward algorithm that we look at to find shortest paths in DAGs.
+[1:28] And then we'll focus in on the case where there are no negative edges and talk about Dijkstra's algorithm.
+[1:35] So start with the review.
+[1:42] Here's really a trivial example of a graph that we want to compute shortest paths on.
+[1:50] And the numbers that are inside these vertices are our priority values.
+[1:58] So we think of d of v as the length
+[2:06] of the current shortest path from the source s to v. And given the source s,
+[2:21] the length to the source is 0.
+[2:22] So d of s is 0.
+[2:24] It starts at 0 and ends at 0.
+[2:25] And the other ones are initialized to infinity.
+[2:29] And through this process that we call relaxation,
+[2:34] we continually reduce these d values that are the lengths of the current shortest paths down to what we call the delta values,
+[2:49] which is the length of a shortest path.
+[2:53] That may be unique, may not be unique, but you have to get the minimum value.
+[3:02] And when all of the vertices have convergent values of D that converge to delta, then your algorithm is done.
+[3:14] And one last thing that is important to reconstruct the path is the notion of a predecessor.
+[3:21] And pi v is
+[3:27] the predecessor of v in
+[3:34] the shortest path from s to v.
+[3:39] And you can follow this predecessor chain to reconstruct the shortest path once you've converged.
+[3:50] And all of the values are down to the delta s comma v. So in this trivial example, you start with d of s being 0, d of a, a and d of b being infinity,
+[4:03] let's put down a
+[4:07] few weights here.
+[4:10] And what you do is potentially relax the edges that go out of s. And this notion of relaxation that I'll write out formally in a minute, we looked at it last time, is a process of following this edge and updating the d of a value.
+[4:26] And this infinity becomes 1.
+[4:28] Because you say, well, if I start here with 0 and add 1 to it.
+[4:32] I get 1 here.
+[4:33] Similarly, this infinity becomes 3.
+[4:35] And at this point, you've relaxed the edges that go out of S to these other two nodes, A and B. You're not quite done yet.
+[4:45] At this point, you can imagine that you've found, at least in this example, you found the shortest path to the vertex A. But there's, in fact, a path of length 2 to vertex B. Right now, we think that the shortest path, the current shortest a spat to be after the first step of relaxing the edges from s
+[5:05] happens to be 3.
+[5:06] But if you go like so, then you end up with 2.
+[5:13] And at this point, you're done.
+[5:15] Now, we have to prove that any particular algorithm we put up is going to converge to the delta values.
+[5:23] And the algorithm will terminate.
+[5:25] And then we have to worry about the asymptotic complexity of the algorithm.
+[5:28] But that's the general overall flow.
+[5:30] And we look at, as I said, two algorithms today, both special cases, one for DAGs and one for non -negative edges.
+[5:38] And we'll go through and maybe not do a formal proof, but suddenly give you strong intuition as to why these algorithms work.
+[5:46] Any questions about this material?
+[5:52] OK.
+[5:55] So what I want to do is give you a sense for why this relaxation step is useful, but also importantly, safe or correct.
+[6:08] And recall that our basic relaxation operation, which we kind of did over here, as we updated the infinity value to 1 and the 3 value to 2, et cetera, looks like this, which says if d of v is greater than d of u plus w u v, then I'm going to update d of v to be d
+[6:37] of u plus w u v. You found a better way of reaching vertex v a shorter way.
+[6:48] And this way happens to be going through the vertex u. So you update not only the priority value, you, but also the predecessor relationship.
+[6:57] That's the relaxation step.
+[6:59] Now, I want to be able to show that relaxation is safe.
+[7:09] What do I mean by that?
+[7:11] Well, I want to make sure that I never relax an edge and somehow do something wrong, which gets me a value that's less than delta Sv.
+[7:23] I want to be able to converge from the top.
+[7:25] I want to be able to start with these infinity values because I don't have a path to this particular vertex and continually reduce the values of the priorities and then get down to delta, the correct values, and don't go, I don't want to go any further, all right, because if I get below then you know you're talking
+[7:43] about, potentially you may be able to get back up but that is not the kind of algorithm that we want, at least algorithms we look at right here, and it's dangerous.
+[7:53] So we want relaxation to be safe, and we can fairly easily prove a simple lemma using induction
+[8:04] that says that the
+[8:09] relaxation operation, and it doesn't matter what sequence you relax things.
+[8:15] This is a fairly powerful lemma that says that if you have an algorithm that that uses relaxation, and that's the only way of updating these d values, then it's safe.
+[8:27] You're not going to get a wrong shortest path value either at the end of the algorithm or any time during the running or the execution of this algorithm.
+[8:36] So the relaxation operation algorithm maintains the
+[8:44] invariant that d of v v is greater than or equal to delta Sv for
+[8:59] all vertices.
+[9:02] So that's a powerful lemma.
+[9:05] It's a fairly straightforward lemma to prove, but it's an important lemma.
+[9:09] It tells us that we can create the generic structure of the shortest path algorithm that I talked about last week.
+[9:16] It says, pick an edge, relax it, pick another edge, relax it, and hopefully everything will work out and you'll get your delta values.
+[9:25] And what this lemma says is that you'll never get something in the middle that is less than your shortest path value.
+[9:32] And if you keep running over for long enough time, depending on the particular heuristic that you use for selecting the edges, your algorithm will eventually terminate.
+[9:41] And hopefully, it'll run in a polynomial time.
+[9:47] So how do we prove this?
+[9:50] I'm going to do about half of it and try and get you to finish it.
+[9:55] So it's by induction on the number of steps in the sense that we are going to essentially assume that d
+[10:14] of u is greater than or equal to delta
+[10:21] su.
+[10:22] you, and we're going to do this relaxation operation.
+[10:28] So it's like a base case is that this is correct.
+[10:36] And now we want to show that that relaxation operation doesn't make d of v incorrect.
+[10:46] And so that's the inductive hypothesis.
+[10:52] Now, we can say by the triangle inequality
+[11:00] that I talked about late in last week's lecture, you have delta Sv less than or equal to delta S comma u plus delta u comma v. And what is that?
+[11:17] Well, that just says if I have
+[11:24] something like this, where I have s,
+[11:30] let's call this u and v. This is not an edge between s and v. It's a path.
+[11:38] It could be a single edge.
+[11:40] But we think of this as a path between s and v. This is a path between s and u. This is a path between u and v. And in particular,
+[11:53] if there's a way of getting from S to U and U to V that happens to be shorter than the best way of getting from S to V, well, that's a contradiction.
+[12:14] definition, because this is the shortest way of getting from s to v, and it has no constraints over the number of edges that it incorporates.
+[12:26] And so by definition, the shortest way of getting to s to v is either some direct way, maybe there's a single edge, or it may go through this vertex u. So that's the triangle inequality.
+[12:39] Notice that what I have here here is something where going from S to A to B is actually shorter than going from S to B. But these are single edges we're talking about.
+[12:54] These are weights we're talking about.
+[12:56] And there's no contradiction here.
+[12:57] Because all this says is that what I want to see here is delta S comma B is going to be 2.
+[13:08] Initially, I may be starting out with infinity and 3 for the D values, but the delta value, which is the shortest way of getting to B, happens to go through A. And so if you use that, then the triangle inequality makes sense.
+[13:20] So don't get confused when you see pictures like this, where the weights don't match or don't obey the triangle inequality.
+[13:29] The triangle inequality has to do with the shortest paths, not the single edge weights.
+[13:34] OK?
+[13:37] So OK, so that's half the proof here.
+[13:41] What I've done is assume that du is correct.
+[13:46] And I've used the triangle inequality, or I just written this down.
+[13:51] Now, someone do the last step or the second to last step of this proof.
+[13:59] Anybody?
+[14:02] What can I say now, given that what I have here, Look at these two values.
+[14:08] And what can I say about these values?
+[14:12] How can I prove what I want to prove, which is basically delta of s comma v should be less than or equal to d of v. That's what I want to show.
+[14:24] I've just written it the other way here.
+[14:26] How do I do that?
+[14:31] Anyone?
+[14:36] What can I substitute for?
+[14:39] Or remember, there's a less than operator,
+[14:45] which means that I could replace things over here.
+[14:49] d of u over
+[14:52] here.
+[14:52] Ah, excellent.
+[14:54] So the first thing is I could put d of u over here, right?
+[14:58] Sorry, less than or equal to d of u. And the reason I can do that is because d of u is greater than delta s comma u. So that's cool, right?
+[15:12] Sorry, delta.
+[15:13] Thank you.
+[15:14] Delta s comma u. Thank you.
+[15:16] And so that's what I got here.
+[15:18] What else?
+[15:20] Yeah?
+[15:23] I could replace delta uv with w uv.
+[15:26] Exactly right.
+[15:28] Exactly right.
+[15:29] Great.
+[15:30] That deserves a cushion.
+[15:31] I think you already have one.
+[15:33] Yeah.
+[15:35] Oh, man, I should have not.
+[15:36] So you get that because I messed up since we need to get.
+[15:40] Whoa.
+[15:40] OK, you get one.
+[15:42] You get one because I hit you on the head.
+[15:44] And this time, I'll be safe.
+[15:46] I'm running out of cushions here.
+[15:48] I got some in my office.
+[15:49] But all right, so that's it.
+[15:53] That's the proof, OK?
+[15:56] Fairly straightforward, you get to the point where once you apply the triangle inequality, you simply look at each of these terms terms, and by induction, the hypothesis, you could put du here.
+[16:16] And I just talked about the weights and so on and so forth.
+[16:20] And you know that w, u, v, which is a direct way, a single edge way of getting to a node, has to be greater than the shortest path.
+[16:33] Like here, this three value is a direct way of getting from s to b. And in this case, it's greater than the shortest path, which is of length 2.
+[16:42] But it can never be smaller than the shortest path.
+[16:45] And so once we have that here, we can essentially say we know that delta sv is less than or equal to du plus dv, which implies, of course, this is simply, once we are done with the relaxation step, that equals dv.
+[17:01] This part here equals dv.
+[17:05] OK?
+[17:07] That's how that works.
+[17:08] So that's good news.
+[17:10] We have a relaxation algorithm that is safe.
+[17:15] We can now arbitrarily, and we'll do this for all of the algorithms we look at, really, in at least in 006 for shortest paths, which is apply some sequence of relaxations.
+[17:27] And depending on the special case of the problem, we're going to apply these things in different ways to get sort of the most efficient algorithm.
+[17:36] So we can now do algorithms.
+[17:40] Let's look at DAGs first.
+[17:53] So DAG stands for directed acyclic graphs.
+[17:58] So that means we can't have
+[18:04] negative cycles, or we can't have cycles, so we can't have negative cycles.
+[18:10] So that's why this is an interesting special case.
+[18:13] It makes things a little bit easier for us, because we don't have to worry about negative cycles.
+[18:18] We're actually going to look at DAGs that have negative edges in them.
+[18:22] So we're allowed to have negative edges in these DAGs, but we don't have negative cycles.
+[18:27] And as I said last time, it's not the negative edges that cause a problem.
+[18:30] If you only go through a negative edge once, you can just subtract that value and it's cool.
+[18:36] It's only when you get into a situation where you're going through a negative edge, negative cycle, and you can just sort of iterate through them to get to minus infinity that you have an indeterminate shortest path value.
+[18:51] So the way this is going to work, whenever you have a DAG, by the way, the first thing you want to try, and this is certainly true in your problem set, when there's a question, try to topologically sort it.
+[19:02] It's a fine hammer to use when you have a DAG.
+[19:05] And it's not an exception here.
+[19:09] here, to do shortest paths, we're going to topologically sort the bag.
+[19:18] And the path from
+[19:22] u to v implies that
+[19:31] u is before v
+[19:36] in the ordering.
+[19:41] And once you do that, you have this linear.
+[19:43] And I'll show you an example.
+[19:44] You have this linear ordering.
+[19:46] And we're just going to go through in order from left to right, relaxing these edges.
+[19:51] And we're going to get our shortest paths that's for all the vertices.
+[19:55] So the second and last step is one pass left to right
+[20:02] over the vertices in topologically sorted order.
+[20:16] And we're going to relax each edge that leaves the particular vertex we are trying to process right now.
+[20:32] And so topological sorting is order v plus e includes depth for search.
+[20:38] And this pass over the vertices, you're touching each vertex, and you're touching every edge a constant number of times, in this case, once.
+[20:45] So this is our first special case, shortest path algorithm, and that takes order of v plus e time.
+[20:56] Why does this work?
+[20:58] And there's just one little
+[21:03] interesting aspect to this, which is related to a DAG, And the relationship between the DAG and the particular starting vertex that we're going to be looking at.
+[21:17] So this is an example.
+[21:20] Suppose I have a DAG like this.
+[21:23] And I mark this vertex as S. And I want to find the shortest path from S to these other nodes that are A and B. Well, they don't exist.
+[21:35] So in this case, I'm going to have shortest path to a being infinity and shortest path to b being infinity.
+[21:43] And this is a trivial example.
+[21:46] So this algorithm is general.
+[21:48] It doesn't say anything about what the starting vertex is.
+[21:51] It should work for any choice of starting vertex.
+[21:55] The nice thing is that you can do the topological sort And then you can commit to what the starting vertex is.
+[22:05] And you can go off and you can say, from this starting vertex, I'm going to go and compute the shortest patch to the other vertices that I can actually reach.
+[22:15] So let's say that you had a DAG that looks like this.
+[22:19] Once you've topologically sorted it, you can always draw a DAG in linear form.
+[22:26] That's a nice thing.
+[22:27] And so I'm going to put the edge weights down in a minute.
+[22:48] So that's my dag.
+[22:52] Let's see, 5, 3, 2, 6, 7, 4, 2, minus 1, minus 2.
+[23:05] All right?
+[23:07] So that's my dag.
+[23:09] And I've drawn it in topologically sorted form.
+[23:12] And I go left to right.
+[23:13] Now, let's say that, at this point, I get to step two, and I want to find shortest paths.
+[23:20] Now I had to say, what is my source?
+[23:24] And if I just happen to have this as my source, well, there's nothing to do here.
+[23:30] There's no edges that go out of this.
+[23:33] And so that means that everything to the left of me is infinity.
+[23:36] infinity.
+[23:38] So the first thing that you do is you say, find the source that corresponds to the starting vertex.
+[23:46] And let's say this is the starting vertex in this case, which I'll mark in bold.
+[23:53] So that's my starting vertex.
+[23:55] So I'll take a non -trivial case.
+[23:57] Everything to the left is going to get marked with infinity.
+[24:02] And now I've got to do some work on relaxation.
+[24:06] And I'm not going to get the shortest path instantly for a particular vertex once I get to it, because there may be better ways of getting there.
+[24:16] And especially if I have negative edges, then that's certainly possible that a longer length path is going to be the shortest path.
+[24:24] But what I'll do is take s, and I'm going to relax edges that are emanate from s. And so, the step one, all of these are going to be infinity to start with.
+[24:34] So everything is infinity.
+[24:35] The ones to the left stay infinity.
+[24:37] The ones to the right are going to be reachable, and you're going to update those values.
+[24:46] And so, when you go like so, this becomes two, this becomes six, as I follow that.
+[24:53] that.
+[24:54] And I'm done with this vertex s. And this is what I have, 2 and 6.
+[25:01] So the next step is to get to this vertex.
+[25:04] Let's call that the vertex a. And I'm going to relax the edges going out of a. And when I go out of a, I get 2 plus 7 is 9, which is greater than 6, so there's no reason to update that.
+[25:19] 2 plus 4 is less than infinity.
+[25:22] And so that's 6.
+[25:26] 2 plus 2 gives me 4 here, and so on and so forth.
+[25:32] So now I'm done with vertex A. If this vertex is B, then I have a value of 6 for this.
+[25:38] And 6 minus 1 is less than 6, so this becomes 5.
+[25:45] And 5 minus 2, well, that's the next step after that.
+[25:47] But once I'm done relaxing this, oh, I haven't put, this is a 1.
+[25:52] And so 6 plus 1 is 7, but that's greater than 4.
+[25:56] So don't have to do anything there.
+[25:58] So the final values that I end up getting are 3 for this one.
+[26:05] So this is the final value.
+[26:07] 5 is the final value here.
+[26:09] 6 is the final value here.
+[26:11] 2 is the final value here, and that one is 0.
+[26:15] And this stays infinity.
+[26:18] So fairly straightforward.
+[26:20] I do a topological sort, find the starting point, and then run all the way to the right.
+[26:26] Interestingly, this is actually a really simple example of dynamic programming, which we'll talk about in gory detail later in November.
+[26:35] here.
+[26:36] But what I have here is the simplest case, really, the simplest special case of a graph that has an order v e plus e shortest path algorithm.
+[26:49] And the reason for that is we don't have cycles.
+[26:52] All right?
+[26:52] Any questions about this?
+[26:54] People buy this?
+[26:57] It works?
+[26:58] OK.
+[26:59] So we've got one algorithm under our belt.
+[27:02] And we look at, really, a more interesting case, because most graphs are going to have cycles in them, but we will stay with the special case of no negative edges now.
+[27:13] So Dijkstra's algorithm doesn't work for negative edges.
+[27:18] So it's different.
+[27:20] This algorithm is not subsumed by Dijkstra.
+[27:22] That's important to understand.
+[27:25] So Dijkstra's algorithm works for graphs with cycles, but all of the edge weights have to be either zero or positive.
+[27:32] This algorithm works for DAGs that can have negative edges, but you can't have cycles.
+[27:37] So both of these algorithms have their place under the sun.
+[27:43] So let's take a look at Dijkstra's algorithm.
+[27:46] Actually, I guess I have a demo.
+[27:48] So the one demo we have in 6.006.
+[27:57] So it turns out Dijkstra is a very straightforward algorithm.
+[28:00] It's not trivial to prove its correctness, but from a standpoint of coding, from a standpoint of understanding depending the flow, it's a very straightforward algorithm.
+[28:11] One of the reasons why that's the case is because it's a greedy algorithm.
+[28:16] It does things incrementally, sort of maximizing the benefit as you will, and iteratively builds the shortest paths, and it goes vertex by vertex.
+[28:28] So here's a demo of Dijkstra, which the reason I want to show you this is because it'll give you some intuition as to why Dijkstra works.
+[28:36] notes.
+[28:36] Now, some points of note, I can't tilt this more than about this much because then these balls will fall off.
+[28:45] So, camera man, can you get this?
+[28:48] All right, for posterity.
+[28:51] So I got an undirected graph here, right?
+[28:55] And each of these things are nodes, the balls are the nodes of the vertices.
+[29:01] And I drawn the picture over there, and G stands for green and y stands for yellow, et cetera.
+[29:06] So this graph is essentially what I have out there.
+[29:09] And I've put strings connecting these balls associated with the lengths of the weights that you see up there.
+[29:21] So if I got this right, the string that's connecting the green ball to the yellow ball up on top is 19 centimeters and so on and so forth for these other ones.
+[29:34] All right?
+[29:35] So that's Dykstrup.
+[29:38] And what do you think I have to do to compute shortest paths mechanically speaking?
+[29:46] What do you think I have to do?
+[29:50] Yeah, someone?
+[29:54] Yeah, pick up the ball and lift it up.
+[29:56] That's right, good.
+[29:57] Worth a cushion.
+[29:59] All right, so let's hope this works.
+[30:03] I wrote the, so first make sure you buy those values that I have there, if the green ball is the starting vertex, then the shortest path to the purple vertex P is 7, and then that's the closest node to G, and then the next closest node is the blue one, which which is B, which is 12, 7
+[30:30] plus 5, and so on and so forth.
+[30:33] And so if this all works, and I haven't tried this out, because this is a one -use demo.
+[30:37] Once I put this up, the strings get so tangled up, it doesn't work anymore.
+[30:43] So that's why I had to do all of this and lug these over.
+[30:46] So this is not a computer reversible kind of thing.
+[30:49] So if you want to code Dijkstra up.
+[30:51] So if I just lift it up, and I do that, and if I tilt it in the right direction, yeah, I want to do that.
+[30:57] So you can see that there's a little bit of fudging going on here with respect to getting this right But you see green is up on top and what is the next one you see purple?
+[31:05] That's good.
+[31:05] What's the next one you see blue?
+[31:07] That's good.
+[31:08] What?
+[31:10] Why and then are and and the strings that are taught that have tension in them are the predecessor vertices Okay, that's the pie.
+[31:19] All right.
+[31:20] So here you go.
+[31:20] I computed the shortest paths mechanically.
+[31:24] And if I could have a way of measuring the tension on the strings, I have my pi, my predecessor relationship as well.
+[31:31] Now let's see if this works.
+[31:33] This works, right?
+[31:35] So if the second thing doesn't work, don't hold it against me.
+[31:40] But let's say if I take r and I lift it up like that,
+[31:44] yikes.
+[31:45] So r followed by y, followed by b, followed followed by P, followed by G. Hey, come on.
+[31:53] All right?
+[31:55] This works.
+[31:55] Thank you, thank you.
+[31:57] All right?
+[31:59] So there's actually, you know, a reason why I did that demo.
+[32:07] There's a greedy algorithm here, you know, and I guess greedy is gravity, right?
+[32:11] Gravity is greedy, yeah.
+[32:13] So obviously, the reason why those balls are hanging is because they have weight and they have gravity.
+[32:19] And you can imagine that you could now, the people in physics, I don't know, anybody majoring in physics.
+[32:23] Anyone double majoring in physics or something here?
+[32:26] All right.
+[32:27] So you know you're Newton's laws of mechanics, and you know about gravity and all of that.
+[32:31] So you can imagine that you said, the heck with all this priority Q stuff in the problem set and the algorithm that we're going to be talking about for Dijkstra, I'm going to do a kinetic simulation of shortest paths in order to get the actual values of these shortest paths.
+[32:48] Now, that would be cool, but it would be horribly slow.
+[32:51] And so the Dijkstra algorithm we're going to be talking about is going to just compute the steady state corresponding to the closest vertex that is closest to g. So Dijkstra, the algorithm, the intuition behind it is that it's going to greedily construct shortest paths and it's going to be starting with g, which is your source vertex.
+[33:14] And then the first thing that it's going to process s and find the shortest path to is going to be the purple vertex, and then the blue, and then the yellow, and then the red.
+[33:22] So it actually mimics, to some extent, this demo.
+[33:29] So let's take a look at the pseudocode for Dijkstra.
+[34:00] So g is your graph.
+[34:01] w are the weights.
+[34:02] Small s is the starting vertex.
+[34:06] We're going to initialize g
+[34:12] and s, which means we just mark s as a starting vertex.
+[34:17] x, and we're going to also have this capital S that I'll use these little bars to differentiate from small s. So this is a set.
+[34:28] Capital S is a set.
+[34:30] And we're going to initialize that to null.
+[34:33] And there's another set called q, which is initialized to the entire set of vertices.
+[34:40] And all this means is that initially we haven't done any processing, and we don't know the shortest paths to any vertex because this set of vertices is null, and Q is the set of vertices that need to be processed.
+[34:56] And as we start processing vertices from Q, we're going to move them to capital S, and they're going to contain the set of vertices that we know the shortest paths to already.
+[35:08] And that's the invariant in this algorithm.
+[35:10] s is going to contain the set of vertices that we know the shortest paths to.
+[35:17] And so dikstra is a little while loop that says while there are vertices that need to be processed,
+[35:28] then I'm going to take u and I'm going to extract bin from
+[35:38] q. u, and this is going to delete
+[35:49] u from q. And this initialization of, and this is a small s here, is going to set d of s to be 0.
+[36:04] That's all this initialization does, because that's all we know.
+[36:08] We have a starting vertex, and we know that the shortest path to the starting vertex from the starting vertex is 0.
+[36:14] So all that means is that all of the other ones have infinity values.
+[36:19] So at this very first step, it makes sense that extract min q is going to pull the starting vertex small s out and is going to assign it to this u value.
+[36:31] And we're going to set s to be capital s union u. u.
+[36:43] And then all we have to do is relax the edges from the vertex that we just added.
+[36:50] So for each vertex,
+[36:53] v belonging to adjacent u so that you can reach from u, we relax u
+[37:04] v w. That's it.
+[37:09] That's the extra.
+[37:14] It's a greedy algorithm,
+[37:17] it's iterative, and the reason it's greedy is because of this step here, it's just picking the min priority from the unprocessed vertices Q and essentially claiming that this min value is something that you've already computed the shortest for.
+[37:39] So when you're putting something into S, you're saying, I'm done.
+[37:45] I know the shortest path to this particular vertex and I need to now process it in the sense that I have to relax the edges that are coming out of this vertex and update the priority values because relax is going to go change the d values as we know corresponding to the vertex v, it might change the
+[38:06] value.
+[38:07] It might not, but there's a possibility that it would.
+[38:10] And you're going to do this for all of the edges that are emanating out of the vertex u. And so you may be changing a bunch of different priority values.
+[38:18] So the next time around, you will get a different minimum priority vertex.
+[38:26] And for two reasons.
+[38:27] One is that you've extracted out the minimum priority vertex.
+[38:31] You've deleted it from q. value, and the second reason is that these priority values change as you go through the loop, all right?
+[38:39] And so in our demo, essentially what happened was the first time, you know, the process of lifting the green vertex, corresponded to choosing it as a starting vertex, and you know, the first thing that was closest to it, which had the taught string hanging from it, has the min priority value, and you pull that out, and then
+[38:58] so on and so forth as you go down.
+[39:01] And I'm not going to go through a proof of this, but it's certainly something that is worth reading.
+[39:06] It's half a page proof, maybe a page in CLRS.
+[39:10] And you should read the formal proof for Dijkstra, which essentially does all the accounting and gets things right, and uses the lemma that we have with respect to the relaxation operation being safe.
+[39:24] Any questions about Dijkstra or about the pseudocode in particular?
+[39:29] I guess you guys are going to code this at some point.
+[39:31] Yeah?
+[39:31] How are the vertices comparable to your wave?
+[39:34] Oh, so that's a good question, and I should have made that clearer.
+[39:38] The extract min is a priority.
+[39:40] So q is a priority q. And the priorities of the vertices are the d values.
+[39:48] And so initially, q is, so this s being null is clear, I hope.
+[39:55] That's clear.
+[39:56] And then q being the set of vertices are clear as well.
+[39:59] Now, q is a priority q,
+[40:03] and we talk about how we'd implement this priority q and the complexity of Dijkstra before we're done here.
+[40:09] But as an ADT, as an abstract data type, think of q as being a priority q. And there's priorities associated with each vertex that's in q. And these priorities change, and they're the d values.
+[40:21] So the priorities.
+[40:22] So initially, a d of s, small s, is 0.
+[40:34] And all of the other ones are infinity.
+[40:37] So it's clear that the very first time, you're going to set u to be small s, which is a starting vertex.
+[40:42] And then you relax the edges coming out of s, potentially change some of these other infinity values of the vertices that you can reach from s to be less than infinity.
+[40:52] And you're going to essentially change the values use of the priority queue and go around and then select the min value the next time and so on and so forth.
+[41:03] Thanks for the question.
+[41:04] Any other questions?
+[41:09] OK.
+[41:10] So let's just go through a couple of steps in an example.
+[41:19] I'm not going to go through the whole thing,
+[41:22] but you'll see an execution of Dijkstra in the notes.
+[41:27] So I think it's worth spending just a couple of minutes going through the first few steps of a Dijkstra execution, just so how this priority queue works is clear.
+[41:42] And let's take a look at a directed graph that has five vertices.
+[42:02] So that's seven.
+[42:14] So we start with A being the starting vertex.
+[42:17] x. And so d of a is 0, and d of b through e are all infinity.
+[42:26] Your q, your s is null to begin with, and q has all of the five vertices in it.
+[42:39] So extract min is going to select a. That's the only one that is a 0, because you've got 0, infinity, infinity, infinity, infinity.
+[42:51] And so you select that, and you set S to be A.
+[42:55] And once you set S to be A, you relax the edges coming out of A. And there's two of them.
+[43:00] So you end up with 0, 10, 3, infinity, infinity.
+[43:06] And the next extract, men, is going to select 3.
+[43:10] And you're going to set S to be A comma C. And so you're essentially doing kind of a breadth -first search, but But you're being greedy.
+[43:20] It's sort of a mixed breadth -first, depth -first search.
+[43:23] You do a breadth -first search when you're given a particular vertex, and you look at all of the vertices that you can reach from that vertex.
+[43:29] And then you say, I'm a greedy algorithm.
+[43:31] I'm going to pick the vertex in this frontier that I've just created that is the shortest distance away from me that has the lowest priority value.
+[43:40] And in this case, it would be c, because this other one is 10, and this is shorter.
+[43:44] So that's why we pick c over here.
+[43:46] And one last one, once you process C, you're going to end up processing this edge going out here, that edge going out there, this edge going out this way.
+[43:57] And you're going to end up with 0, 7, 3, 11, 5.
+[44:04] And you've processed a bunch of edges coming out of C. And at this point, 0 is gone and 3 is gone.
+[44:11] I'm just writing the values here just so you know what they are.
+[44:14] But these are out of the picture because they're in S. Those values should never change.
+[44:18] Dijkstra essentially guarantees.
+[44:21] And that's the proof of correctness that takes a bit of doing is that this value is never going to reduce anymore.
+[44:29] The three value is never going to reduce.
+[44:31] And it's been put into S. But what's remaining now is 5.
+[44:35] And that corresponds to the E vertex.
+[44:38] So S becomes A, C, E.
+[44:45] The five gets stuck in there.
+[44:46] And so on and so forth.
+[44:49] So that's Dijkstra.
+[44:51] And now let's talk complexity.
+[44:55] So we have the code for Dijkstra on the left.
+[44:58] We have an ADT associated with the priority queue.
+[45:03] And now we're back to talking like we did early on in the term, where we compared linked lists and arrays and heaps and trees and said, for a particular set
+[45:20] of operations, which one is going to be the best?
+[45:24] So if you analyze Dijkstra, and you look at the pseudocode first,
+[45:30] and you say, what are the operations that I'm performing?
+[45:34] thing.
+[45:37] I got an operation here corresponding to theta v inserts into the priority queue.
+[45:53] And that's inserting things into queue.
+[45:57] I got theta v
+[46:00] extract min operations.
+[46:08] I'm only going to delete a vertex once, process a vertex once.
+[46:11] And that's why I have theta v extract operations.
+[46:14] operations, and I have theta e,
+[46:21] what decrease key or update key operations.
+[46:26] Because when I do a relax here, I'm decreasing the key.
+[46:34] It's in particular, it's not an update key.
+[46:36] It happens to be a decrease key, which is not a big deal.
+[46:39] We don't need to get into that.
+[46:40] But you are reducing the d value.
+[46:42] So it's a decrease key operation.
+[46:44] And again, it's theta e, because you're only going to process each edge in a directed graph.
+[46:51] we are only going to process each edge that's coming out of a vertex once, since you're processing each vertex once and you're looking at all of the outgoing edges from that vertex.
+[47:02] So that's what you can get looking at the pseudocode.
+[47:06] And now you're a data structure designer and you've got some choices here with respect to actually implementing the priority queue.
+[47:14] And let's look at the complexity of Dijkstra
+[47:19] for arrays.
+[47:20] case.
+[47:20] So suppose I ended up using an array structure for the priority queue, then what do I have?
+[47:32] I have, if I look at this, my extractment, what is the complexity of extractment in an array?
+[47:41] Theta v. And what's the complexity of a decrease key in an array?
+[47:47] I just go access that element and I change it, it's theta 1.
+[47:52] So I have theta v for extract min, I just call it ex min, theta 1 for decrease key.
+[48:06] And if I go to the multiplication, I get theta v times v plus e times 1, or the constant, which is theta v squared.
+[48:18] square, because I know that E is order v square.
+[48:23] If I have a simple graph, it may be a complete graph.
+[48:27] But we talked about this last time.
+[48:29] E is at most v square.
+[48:31] So I can just call this theta v square.
+[48:35] So we have a theta v square dikstra implementation
+[48:39] that uses an array structure.
+[48:41] But do we want to use an array structure?
+[48:43] What data structure should we use?
+[48:48] Yeah.
+[48:50] You could use a min heap.
+[48:52] Exactly right.
+[48:53] So if you use a binary min heap,
+[49:01] then my extract min
+[49:13] is finding the min is constant because you just pick it up from the top.
+[49:18] But we know that if you want to update the heap and delete it, then it's going to take theta log log v.
+[49:27] And decrease key is the same thing, theta log v.
+[49:33] So that's worse than an array.
+[49:37] And if I go do the multiplication again, I get v log v plus e log v.
+[49:45] And this is not quite the complexity that I put up, as some of you may remember last time.
+[49:53] This is not the optimum complexity of Dijkstra, or an optimal complexity of Dijkstra.
+[50:01] You can actually take this out by using a data structure that we won't talk about in 006.
+[50:08] But you can read about it's not 6006 level material.
+[50:15] You're not responsible for this in 006, but it's called a Fibonacci heap.
+[50:19] And you might learn about it in 6046.
+[50:22] The Fibonacci heap is an amortized data structure that has theta log v for extract men
+[50:31] and theta 1 amortized time
+[50:37] for decreased key.
+[50:42] And what's nice about it is that once you do that, you end up with theta v log v plus e time.
+[50:51] time, and that's the complexity I put up way back, I guess, last Thursday.
+[50:59] So that's the story with respect to two special cases.
+[51:03] We have the DAGs, which are linear time, essentially, and Dijkstra with amortized and the appropriate data structure, also, essentially, linear time.
+[51:16] Next time, we'll look at the general case where we have potentially negative cycles, and we end up with algorithms that have greater complexity.
+[51:24] See you next time.

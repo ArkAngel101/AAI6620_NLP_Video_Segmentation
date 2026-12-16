@@ -1,0 +1,1 @@
+Rate each candidate title for the segment excerpt: 3 = accurate and readable (a student would know what the segment covers); 2 = partially accurate or awkward; 1 = wrong, misleading or unreadable. Judge each candidate independently; you do not know which system produced it.

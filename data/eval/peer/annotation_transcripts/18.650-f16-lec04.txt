@@ -1,0 +1,816 @@
+18.650-f16-lec04  https://www.youtube.com/watch?v=rLlZpnT02ZU
+
+[0:00] The following content is provided under a Creative Commons license.
+[0:03] Your support will help MIT OpenCourseWare continue to offer high -quality educational resources for free.
+[0:09] To make a donation or to view additional materials from hundreds of MIT courses, visit MIT OpenCourseWare at ocw.mit.edu.
+[0:20] 124, if I were to repeat this a thousand times.
+[0:24] So every one of those thousand times, I collect 124 data points, and then I do it again and do it again and again, then, in average, the number I should get should be close to the true parameter that I'm looking for.
+[0:37] The fluctuations that are due to the fact that I get different samples every time should somewhat vanish.
+[0:42] And so what I want is to have a small bias, hopefully a zero bias.
+[0:46] If this thing is zero, then we say that the estimator is unbiased,
+[1:04] OK?
+[1:06] So this is definitely a property that we're going to be looking for in an estimator, trying to find them to be unbiased.
+[1:11] But we'll see that it's actually maybe not enough.
+[1:13] So unbiasedness should not be something you lose your sleep over.
+[1:18] Something that's slightly better is the risk.
+[1:21] So really the quadratic risk,
+[1:29] which is expectation of, so if I have an estimator theta hat, I'm going to look at the expectation of theta hat n minus theta squared.
+[1:41] And what we showed last time is that we can actually, by inserting in there, are adding and removing the expectation of theta hat.
+[1:48] We actually get something where this thing can be decomposed as the square of the bias
+[1:57] plus the variance, which is just the expectation of theta hat minus its expectation squared.
+[2:06] And that came from the fact that when I added and removed the expectation of theta hat in there, the cross terms canceled.
+[2:13] So that was the bias squared.
+[2:18] And this is the variance,
+[2:23] OK?
+[2:25] And so for example, if the quadratic risk goes to 0, then that means that theta hat converges to theta in the L2 sense.
+[2:35] And here we know that if we want this to go to 0, since this is the sum of two positive terms, we need to have both the bias that goes to 0 and the variance that goes to 0.
+[2:44] So we need to control both of those things.
+[2:46] And so there is usually an inherent trade it off between getting a small bias and getting a small variance.
+[2:53] If you reduce one too much, then the other one is going to increase or the opposite.
+[2:59] That happens a lot, but not so much actually in this class.
+[3:03] So let's just look at a couple of examples, right?
+[3:07] So I'm planning on, yeah, so
+[3:15] examples.
+[3:18] So if I do, for example, x1, xn that are iid, Bernoulli, and I'm going to write it theta so that we keep the same notation, then theta hat, what is the theta hat that we propose many times?
+[3:33] It's just x bar, right?
+[3:35] xn bar, the average of the xi's.
+[3:38] So what is the bias of this guy?
+[3:40] Well, to know the bias, I just have to remove theta from the expectation.
+[3:45] What is the expectation of xn of xn bar?
+[3:49] Well, by linearity of the expectation, it's just the average of the expectations.
+[3:57] But since all my xi's are burnally with the same theta, then each of this guy is actually equal to theta.
+[4:03] So this thing is actually theta, which means that this is unbiased, right?
+[4:12] OK?
+[4:14] Now, what is the variance of this guy?
+[4:22] OK, so if you forgot the properties of the variance for some of independent random variables.
+[4:29] Now it's time to wake up.
+[4:30] So we have the variance of something that looks like 1 over n sum from i equal 1 to n of xi, right?
+[4:41] So it's of the form, variance of a constant times a random variable.
+[4:46] So the first thing I'm going to do is pull out the constant.
+[4:49] But we know that the variance lives on the square scale.
+[4:51] So when I pull out a constant outside of the variance, it comes out with a square, right?
+[4:56] The variance of a times x is a squared times the variance of x. So this is equal to 1 over n squared times the variance of the sum.
+[5:10] So now we want to always do what we want to do.
+[5:13] So we have the variance of the sum.
+[5:15] We would like somehow to see that this is the sum of the variances.
+[5:19] And in general, we are not allowed to say that, but we are because my xi's are actually independent.
+[5:26] So this is actually equal to 1 over n squared squared sum from i equal 1 to n of the variance of each of the xi.
+[5:36] And that's by independence.
+[5:39] So this is basic probability.
+[5:42] And now, what is the variance of xi?
+[5:44] Where, again, they're all the same distribution.
+[5:46] So the variance of xi is the same as the variance of x1.
+[5:49] And so each of those guys as variance what?
+[5:51] What is the variance of a Bernoulli?
+[5:52] We've said it once.
+[5:54] It's theta times 1 minus theta.
+[5:55] OK?
+[5:59] And so now I'm going to have a sum of n times a constant.
+[6:03] So I get n times the constant divided by n square.
+[6:05] So one of the n is going to cancel.
+[6:07] And so the whole thing here is actually equal to theta 1 minus theta divided by n.
+[6:18] So if I'm interested in the quadratic risk,
+[6:27] and again, I should just say risk because this is the only risk we're going to be actually looking at, yeah, this parenthesis should really stop here.
+[6:34] I really wanted to put quadratic in parenthesis.
+[6:41] So the risk of this guy is what well is the expectation of x bar n minus theta squared.
+[6:50] And we know it's the square of the variance.
+[6:54] So it's the square of the bias, which we know is 0.
+[6:57] So it's 0 squared plus the variance, which is theta 1 plus theta 1 minus theta divided by n.
+[7:06] So it's just theta 1 minus theta divided by n.
+[7:14] So this is just summarizing the performance of an estimator, which is a random variable.
+[7:18] I mean, it's complicated.
+[7:19] If I really wanted to describe it, I would just tell you the entire distribution of this random variable.
+[7:27] But now what I'm doing is I'm saying, well, Well, let's just take this random variable, remove theta from it, and see how small the fluctuations around theta in squared, the squared fluctuations around theta are in expectation.
+[7:40] So that's what the quadratic risk is doing.
+[7:43] And in a way, this decomposition is the sum of the bias square and the variance is really telling you that it is really accounting for the bias, which is, well, even if I had an infinite amount of observation, is this thing doing the right thing?
+[7:54] And the other thing is actually the variance.
+[7:55] And so for a finite number of observations, what are the fluctuations?
+[7:59] And you can see that those things, bias and variance, are actually very different.
+[8:03] So I don't have any colors here, so you're going to have to really follow the order in which I draw those curves.
+[8:14] So let's find, I'm going to give you three candidate estimators.
+[8:29] So estimators for theta.
+[8:35] So the first one is definitely xn -bar.
+[8:38] That will be a good candidate estimator.
+[8:40] The second one is going to be 0.5, because after all, why should I bother if it's actually going to be right?
+[8:47] So for example, if I ask you to predict the score of some candidate in some election, then since you know it's going to be very close to 0.5, you might as well just throw out 0.5, and you're not going to be very far from reality, and it's actually going to cost you zero time and zero
+[9:02] dollars to come up with this.
+[9:03] So sometimes, maybe just a good old guess is actually doing the job for you.
+[9:08] Of course, for presidential elections or something like this, it's not very helpful if your prediction is telling you this, but if it was something different, that would be a good way to generate some close to one half.
+[9:20] For a coin, for example, right?
+[9:22] If I give you a coin, you never know.
+[9:24] Maybe it's slightly biased, but the good guess, just looking at it, inspecting it, maybe there's something crazy happening with the structure of it, you're gonna guess that it's 0.5 without trying to collect information.
+[9:34] And let's find another one which is, well, I have a lot of observations, but I'm recording this couple's kissing, but I have them on a budget.
+[9:43] I don't have time to travel all around the world and collect some people.
+[9:47] So really, I'm just going to look at the first couple and go home.
+[9:49] So my other estimator is just going to be x1.
+[9:53] I just take the first observation, 0, 1, and that's it.
+[9:57] So now I want to actually understand and what the behavior of those guys is.
+[10:02] So we know that for this guy, the bias is 0, and the variance is equal to theta 1 minus theta divided by n. What is the bias of this guy?
+[10:22] 0.5, 0.5 minus theta, right?
+[10:35] So the bias 0.5 minus theta, what is the variance of this guy?
+[10:44] What is the variance of 0.5?
+[10:47] 0, right?
+[10:49] Just a deterministic number, so there's no fluctuations for this guy.
+[10:53] What is the bias?
+[10:54] Well, x1 is actually, just for simplicity, I can think of it as being x1 bar, the average of itself.
+[11:00] So that wherever I saw an n for this guy, I can replace it by 1, and that will give me my formula.
+[11:05] So the bias is still going to be 0, and the variance is going to be equal to theta 1 minus theta.
+[11:12] OK?
+[11:13] So now I have those three estimators.
+[11:15] Well, if I compare x1 and xn bar, then clearly I have 0 bias in both cases.
+[11:22] That's good.
+[11:23] And I have the variance that's actually n times smaller in the when I use my n observations than when I don't.
+[11:29] So those two guys, on these two fronts, you can actually look at the two numbers and say, well, the first number is the same.
+[11:35] And the second number is better for the other guy.
+[11:37] So I will definitely go for this guy compared to this guy.
+[11:40] So this guy is gone.
+[11:42] But not this guy.
+[11:43] Well, if I look at the bias, the variance is 0.
+[11:47] It's always beating the variance of this guy.
+[11:49] And if I look at the bias, it's actually really not that bad.
+[11:52] That's 0.5 minus theta.
+[11:53] In particular, if theta is 0.5, then this guy is strictly better.
+[11:57] And so you can actually now look at what the quadratic risk looks like.
+[12:05] So here what I'm going to do is I'm going to take my true theta.
+[12:07] So it's going to range between 0 and 1.
+[12:09] And we know that those two things are functions of theta.
+[12:11] So I can only understand them if I plot them as functions of theta.
+[12:16] And so now I'm going to actually plot the y -axis is going to be the risk.
+[12:22] OK?
+[12:23] So what is the risk of the estimator 0.5?
+[12:26] This one is easy.
+[12:27] Well, it's 0 plus the square of 0.5 minus theta.
+[12:32] So we know that that theta is actually going to be 0.
+[12:37] And then it's going to be a square.
+[12:39] So it's 0 is going to be 0.25.
+[12:44] And at 1, it's going to be 0.25 as well.
+[12:49] So it looks like this.
+[12:49] Well, actually, let me put the 0.5 where it should be.
+[12:56] OK, so this here is the risk of 0.5.
+[13:03] I'll write it like this, OK?
+[13:06] So when theta is very close to 0.5, I'm very happy.
+[13:09] When theta gets lower farther, it's a little bit annoying.
+[13:12] And then here, I want to plot the risk of this guy.
+[13:16] So another thing with the risk of this guy is that it will depend on n. So I will just pick some n that I'm happy with just so that I can actually draw a line or a curve.
+[13:26] Otherwise, I'm going to have to plot one curve for value of n. So let's just say, for example, that n is equal to 10.
+[13:31] And so now I need to plot the function theta 1 minus theta divided by 10.
+[13:37] We know that theta 1 minus theta is a curve that goes like this.
+[13:40] It takes value at 1 half.
+[13:42] It takes value 1 quarter.
+[13:43] That's the maximum, and then it's 0 at the end.
+[13:46] So really, if n is equal to 1,
+[13:52] this is what the variance looks like, right?
+[13:54] The bias doesn't count in the risk.
+[13:55] Yeah, sure, can you move here?
+[14:02] All right, are you guys good?
+[14:08] All right, so now I have this picture, and I know I'm going up to 25, and there's a place where those curves cross.
+[14:15] So if you're sure, let's say you're talking about presidential election, you know that those things are going to be really close.
+[14:20] Maybe you're actually better by predicting 0.5 if you know it's not going to go too far.
+[14:25] But that's for one observation.
+[14:28] So that's the risk of x1.
+[14:32] But if I look at the risk of xn, all I'm doing is just crushing this curve down to 0.
+[14:38] So as n increases, it's going to look more and more like this.
+[14:42] It's the same curve divided by n.
+[14:47] And so now I can just start to understand that for different values of thetas, now I'm going to have to be very close to theta is equal to 1 half.
+[14:56] If I want to start saying that xn bar is worse, than the naive estimator is 0.5.
+[15:03] Yeah?
+[15:14] So either you can, well, when you have an unbiased estimator, it's simple.
+[15:19] It's just telling you it's the variance, right?
+[15:20] Because the theta that you have over there is really, right?
+[15:23] So in the definition of the risk, the theta that you have here, if you're unbiased, is really the expectation of theta hat, right?
+[15:31] So that's really just the variance.
+[15:33] So the risk is really telling you how much fluctuations I have around my expectation if I'm in bias, but actually here it's telling you how much fluctuations I have in average around theta.
+[15:44] So if you understand the notion of variance as being, what?
+[15:48] It's like variance on average.
+[15:49] No, it's just like variance.
+[15:51] So when you, I mean if you claim you understand what variance says, it's telling you what is the expected squared fluctuation around the expectation of my random variable, right?
+[16:01] It's just telling you in average how far I'm gonna be And you take the square because you want to cancel the signs.
+[16:06] Otherwise, you're going to get 0.
+[16:07] And here it's saying, well, I really don't care what the expectation of theta hat is.
+[16:10] What I want to get to is theta.
+[16:12] So I'm looking at the expectation of the squared fluctuations around theta itself.
+[16:16] If I'm unbiased, they coincide with the variance.
+[16:19] But if I'm biased, then I have to account for the fact that I'm really not computing the.
+[16:24] OK.
+[16:27] All right.
+[16:28] Are there any questions?
+[16:29] So here, what I really want to illustrate is that the risk itself is a function of theta in most of the times.
+[16:34] And so for different data, some of the matters are going to be better than others.
+[16:37] But there's also the entire range of estimators, those that are really biased.
+[16:42] But the bias can completely vanish.
+[16:44] And so here you see you have no bias, but the variance can be large.
+[16:48] Or you have a bias, but the variance is 0.
+[16:52] You can actually have this trade off, and you can find things that are in the entire range in general.
+[16:59] OK, so those things are actually those trade -offs between bias and variance are usually much better illustrated if we're talking about multivariate parameters.
+[17:12] If I actually look at a parameter, which is the mean of some multivariate Gaussian, so an entire vector, then the bias is going to, I can make the bias bigger by making, for example, forcing all the coordinates of my estimator to be the same.
+[17:26] So here I'm going to get some bias, But the variance is actually getting much better because I get to average all the coordinates for this guy And so really the bias variance straight off is when you have us multiple parameters to estimate say a vector of parameters a Multivariate parameter is the bias increases when you're trying to
+[17:44] pull more information across the different components At the to actually have a lower variance Okay, so the more you average the lower the variance, right?
+[17:53] That's exactly what we've illustrated.
+[17:54] As n increases, the variance decreases, like 1 over n, or theta 1 minus theta over n. And so this is how it happens in general.
+[18:01] In this class, it's mostly one -dimensional parameter estimation, so it's going to be a little harder to illustrate that.
+[18:06] But if you do, for example, non -parametric estimation, that's all you do.
+[18:10] There's just bias variance straight -offs all the time.
+[18:14] And in between, when you have high -dimensional parametric estimation, that happens a lot as well.
+[18:20] OK.
+[18:21] So I'm just going to go quickly through those two remaining slides because we've actually seen them, but I just wanted you to have somewhere a formal definition of what a confidence interval is.
+[18:32] And so we fixed a statistical model for n observations, x1 to xn.
+[18:38] The parameter theta here is one -dimensional.
+[18:41] Theta is a subset of the real line, and that's why I talk about intervals, right?
+[18:46] An interval is a subset of the line.
+[18:48] If I had a subset of R2, for example, that would no longer be called an interval but a region, just because we could say a set, but a confidence set, but people like to say confidence region.
+[19:01] So an interval is just a one -dimensional confidence region, and it has to be an interval as well.
+[19:07] So a confidence interval of level 1 minus alpha.
+[19:11] So we refer to the quality of a confidence interval is actually called its level.
+[19:18] It takes value 1 minus alpha for some positive alpha.
+[19:20] And so the confidence level, the level of the confidence interval is between 0 and 1.
+[19:26] The closer to 1 it is, the better the confidence interval, the closer to 0 the worse it is.
+[19:31] Okay, and so for any random interval, so a confidence interval is a random interval.
+[19:37] The bounds of this interval depends on random data.
+[19:40] All right, just like we had x bar plus minus 1 over square root of n, for example, or 2 over square root of n. This X bar was the random thing that would make fluctuate those guys All right And so now I have an interval and now I have its boundaries But now the boundaries are not allowed
+[19:57] to depend on my unknown parameter Otherwise, it's not a confidence interval just like an estimator that depends on the unknown parameter is not an estimator All right, the confidence interval has to be something that I can compute once I collect data
+[20:09] And so what I want is that so there's this weird notation The fact that I write theta, that i contains theta, that's the probability that i contains theta.
+[20:19] You're used to seeing theta belongs to i, but here I really want to emphasize that the randomness is in i. And so the way you actually say it when you read this formula is the probability that i contains theta is at least 1 minus alpha.
+[20:36] Alright, so it better be close to 1,
+[20:41] right?
+[20:41] Because it's really telling you that whatever random variable I'm giving you, my error bars are actually covering the right theta.
+[20:48] And I want this to be true.
+[20:50] But I want this since I don't know what my confidence, my parameter theta is, I want this to hold true for all possible values of the parameters that nature may have come up with from it.
+[21:02] So I want this so there's theta that changes here, so the distribution of the interval is actually changing with theta, hopefully, and theta is changing with this guy.
+[21:10] So regardless of the value of theta that I'm getting, I want that the probability that it contains the theta is actually larger than 1 minus alpha.
+[21:20] OK, so I'll come back to it in a second.
+[21:21] I just want to say that here we can talk about asymptotic level.
+[21:25] And that's typically when you use central limit theorem to compute this guy.
+[21:29] Then you're not guaranteed that the value is at least 1 minus alpha for every n, but it's actually in the limit larger than 1 minus alpha.
+[21:40] So maybe for each fixed n, it's going to be not true, but as n goes to infinity, it's actually going to become true.
+[21:46] If you want this to hold for every n, you actually need to use things such as half -things inequality that we described at some point, that hold for every n. So as a rule of thumb, once you, if you use the central limit theorem, you're dealing with a confidence interval with a syntactic level 1 minus alpha, and
+[22:04] the reason is because you actually want to get the quintiles of the Gaussian distribution that comes from the central limit here.
+[22:13] And if you want to use Huffding, for example, you might actually get away with a confidence interval that's actually true, even non -synthetically, just the regular confidence interval.
+[22:24] So this is the formal definition.
+[22:26] It's a bit of a mouthful.
+[22:28] But the best way to understand them is to build them.
+[22:31] Now, at some point I said, and I I think it was part of the homework.
+[22:38] So here, I really say the probability that the true parameter belongs to the confidence interval is actually 1 minus alpha.
+[22:44] And so that's because here, this confidence interval is still a random variable.
+[22:48] Now, if I start plugging in numbers instead of the random variables x1 to xn, I start putting 1, 0, 0, 1, 0, 0, 0, 1, like I did for the case example.
+[22:57] Then in this case, the random interval is actually going to be 0.420.65.
+[23:02] 5, and this guy, the probability that theta belongs to it is not 1 minus alpha.
+[23:08] Either 0 if it's not in there, or it's 1 if it's in there.
+[23:16] So here is the example that we had.
+[23:19] So just let's look back at our favorite example, which is the average of Bernoulli random variables.
+[23:26] So we studied that maybe that's the third time already.
+[23:29] So the sample average, xn bar, is a strongly consistent estimator of p. That was one of the properties that we wanted.
+[23:37] Strongly consistent means that as n goes to infinity, it converges almost surely to the true parameter.
+[23:42] That's the strong law of large number.
+[23:44] It is consistent also because it's strongly consistent.
+[23:47] So it also converges in probability, which makes it consistent.
+[23:51] It's unbiased.
+[23:53] We've seen that.
+[23:53] We've actually computed its quadratic risk.
+[23:57] And now what I have is that if I look at thanks to the central limit theorem, we actually did this.
+[24:02] We built a confidence interval at level 1 minus alpha, asymptotic level, sorry, asymptotic level 1 minus alpha.
+[24:11] And so here, this is how we did it.
+[24:15] Let me just go through it again.
+[24:17] So we know from the central limit theorem,
+[24:28] so the central limit theorem tells us that xn bar minus p divided by square root of p1 minus p, square root of n converges in distribution as n goes to infinity to some standard normal distribution.
+[24:46] So what it means is that if I look at the probability under the true p, that square root of n xn bar minus p divided by a square root of p1 minus p is
+[25:03] less than q alpha over 2, where this is the definition of the quintile.
+[25:07] Then this guy, and I'm actually going to use the same notation, limit as n goes to infinity.
+[25:15] This is the same thing.
+[25:16] So this is actually going to be equal to 1 minus alpha.
+[25:22] That's exactly what I did last time.
+[25:24] This is by definition of the quintile of a standard Gaussian and of a limit in distribution.
+[25:32] So the probability is computed on this guy.
+[25:35] As in the limit converges to the probability computed on this guy, and we know that this is just the probability that the absolute value of sum n01 is less than q alpha over 2.
+[25:45] OK?
+[25:47] And so in particular, if it's equal, then I can put some larger than or equal to, u, which guarantees my asymptotic confidence level.
+[25:57] And now you just solve for p. So this is equivalent to the limit as n goes to infinity of the probability that theta is between xn bar minus q alpha over 2 1 divided by time square root of p1 minus p divided by square root of n, xn bar plus
+[26:28] q alpha over 2 square root of p1 minus p divided by square root of n is larger than or equal to 1 minus alpha.
+[26:38] And so there you go.
+[26:39] I have my confidence interval,
+[26:43] except that's not, right?
+[26:45] We just said that the bounds of a confidence interval may not depend on the unknown parameter, and here they do.
+[26:52] And so we actually came up with two ways of getting rid of this.
+[26:55] Since we only need this thing, so this thing, as we said, is really equal, every time I'm going to make this guy smaller and this guy larger, I'm only going to increase the probability.
+[27:05] And so what we do is we actually just take the largest possible value for p1 minus p, which makes the interval as large as possible.
+[27:12] OK, and so now I have this.
+[27:15] I just do one of the two tricks.
+[27:17] I replace p1 minus p by their upper bound, which is one quarter.
+[27:24] OK, as we said, p1 minus p, the function looks like this.
+[27:28] So I just take the value here at 1 half.
+[27:31] Or I can use Slutsky and say that if I replace p by x xn bar, that it's the same as just replacing p by xn bar here.
+[27:45] And by Slutsky, we know that this is actually converging also to some standard Gaussian.
+[27:59] We've seen that when we saw Slutsky as an example.
+[28:03] And so those two things, actually, just because I'm taking the limit and I'm only caring about the asymptotic confidence level, I can actually just plug in consistent quantities in there, such as xn bar where I don't have a p, and that gives me another confidence interval.
+[28:19] All right, so this by now, hopefully, after doing it three times, you should really, really be comfortable with just creating this confidence interval, right?
+[28:29] We did it three times in class.
+[28:31] I think you probably did it another couple of times in your homework.
+[28:34] So just make sure you're comfortable with this.
+[28:36] All right, that's one of the basic things you would wanna know.
+[28:39] Are there any questions?
+[28:41] So we're, yes.
+[28:52] So that's not Slutsky, right?
+[28:53] OK?
+[29:01] So Slutsky tells you that if you, Slutsky is about combining two types of convergence, right?
+[29:06] So Slutsky tells you that if you actually have one xn that converges to x in distribution and yn that converges to y in probability, then you can actually multiply xn and yn and get that the limit in distribution is the product of x and y, where where x is now a constant, okay?
+[29:28] And here we have the constant which is one, okay?
+[29:31] So, but I did that already, right?
+[29:34] Using Slutsky to replace it for the, to replace pn, p by xn bar, we've done that last time.
+[29:42] Maybe a couple of times ago actually.
+[29:44] Yeah, that's correct.
+[29:57] So of course the answer, the short answer is no.
+[30:03] For, so here's how I would, you would go about thinking about which method that it better, right?
+[30:08] So there's always the more conservative method.
+[30:10] The first one, the only thing you're losing is the rate of convergence of the central limit theorem, right?
+[30:16] So it's the central limit, if n is large enough so that the central limit theorem approximation is very good, then that's all you're gonna be losing, right?
+[30:24] Of course, the price to pay is that your confidence interval is wider than it would be if you were to use slatsky for this particular problem, right, so typically wider.
+[30:32] Actually, it is always wider, all right?
+[30:34] And so because XN bar, one minus XN bar is always less than one quarter as well.
+[30:40] And so that's the first thing.
+[30:45] So Slutsky basically adds your relying on the central limit, your relying on the asymptotics again.
+[30:53] Now of course, you don't want to be conservative because you actually want to squeeze as much from your data as you can, right?
+[30:59] So it depends on how comfortable and how critical it is for you to put valid error bars, right?
+[31:06] If they're valid in the asymptotics, then maybe you're actually gonna go with Fletzky, so it actually gives you slightly narrow or confidence intervals, and so you feel like you're a little more, you have a more precise answer.
+[31:17] Now if you really need to be super conservative, then you're actually gonna go with P1 minus P. Actually, if you need to be even more conservative, you are gonna go with Huffding, so you don't even have to rely on the asymptotic level at all, but then your confidence interval becomes twice as wide and twice as wide and
+[31:35] it becomes wider and wider as you go, right?
+[31:37] So, depends on, I mean there's a lot of that in statistics which is gauging how critical it is for you to output valid error bounds or if they're really just here to be indicative of the precision of the estimator that you gave from a more qualitative perspective.
+[31:58] Yeah, so here there's basically a bunch of errors.
+[32:00] There's one that's so there's a theorem called various and that qualifies how far this probability is from 1 minus alpha, but the constants are terrible, so it's not very helpful, but it tells you as n grows how small this thing is grows, it becomes smaller.
+[32:18] And then for Slutsky, again, you're multiplying something that converges by something that fluctuates around 1, so you need to understand how this thing fluctuates.
+[32:25] It's now, there's something that shows up is basically, what is the slope of the function 1 over square root of x1 minus x around the value you're interested in?
+[32:37] And so if this function is super sharp, then small fluctuations of xn bar around its expectation are going to lead to really high fluctuations of the function itself, right?
+[32:47] So if you're looking at, if you have f of xn bar and f around, say, the true p, if f is really sharp like that, then if you move a little bit here, then you're going to move really a lot on the y -axis.
+[33:03] So that's what the function here, the function you're interested in is 1 over square root of x1 minus x, right?
+[33:09] So what does this function look like around the point where you think p is the true parameter?
+[33:16] It's derivative, really, is what matters.
+[33:19] OK?
+[33:21] Any other question?
+[33:24] OK, so it's important because now we're to the real, you know, let's do some hardcore computation type of things.
+[33:31] All right, so in this chapter, we're going to talk about maximum likelihood estimation.
+[33:43] Who has already seen maximum likelihood estimation,
+[33:49] OK?
+[33:49] And who knows what a convex function is,
+[33:55] OK?
+[33:56] So we'll do a little bit of a reminders on those things.
+[34:00] So those things are, when we do maximum likelihood estimation, and likelihood is a function, So we need to maximize a function.
+[34:07] That's basically what we need to do.
+[34:09] And if I give you a function, you need to know how to maximize this function.
+[34:12] Sometimes you have closed form solutions.
+[34:14] You can take the derivative and put set a equal to 0 and solve it.
+[34:17] But sometimes you actually need to resort to algorithms to do that.
+[34:21] And there's an entire industry doing that.
+[34:24] And we'll briefly touch upon it, but this is definitely not the focus of this class.
+[34:30] OK, so before diving directly into the definition of the likelihood and what is the definition of the maximum likelihood estimator, what I'm going to try to do is to give you an insight for what we're actually doing when we do maximum likelihood estimation.
+[34:48] So remember, we have a model on the sample space E and some candidate distributions p theta.
+[34:57] And really, your goal is to estimate a true theta star, the one that generated some data x1 to xn in an IID fashion.
+[35:06] But this theta star is really a proxy for us to know that we actually understand the distribution itself.
+[35:11] The goal of knowing theta star is so that you can actually know what p theta star is.
+[35:17] Otherwise it has, well, sometimes we said it has some meaning itself, but really you want to know what the distribution is.
+[35:23] And so your goal is to actually come up with a distribution, hopefully that comes from the family p theta that's close to p theta star.
+[35:34] So in a way, what does it mean to have two distributions that are close?
+[35:39] It means that when you compute probabilities on one distributions, you should have the same probability on the other distribution, pretty much.
+[35:46] So what we can do is say, well, now I have two candidate distributions.
+[35:58] So theta hat leads to a candidate distribution p theta hat.
+[36:03] And this is the true theta star that leads to the true distribution p theta star according to which my data was drawn.
+[36:11] That's my candidate.
+[36:15] As a statistician, I'm supposed to come up with a good candidate.
+[36:19] And this is the truth.
+[36:23] And what I want is that if you actually give me the distribution,
+[36:29] then I want when I'm computing probabilities for this guy, I know what the probabilities for the other guys are.
+[36:33] And so really what I want is that if I compute, say, probability under theta hat of some interval AB,
+[36:44] it should be pretty close to the probability under theta star of AB.
+[36:51] And more generally, if I want to take the union of two intervals, I want this to be true.
+[36:55] If I take just half lines, I want this to be true from 0 to infinity, for example, things like this.
+[37:00] I want this to be true for all of them at once.
+[37:02] And so what I do is that I write a for a probability event.
+[37:07] And I want that p hat of a is close to p star of a for any event a in the sample space.
+[37:15] Does that sound like a reasonable goal for a statistician?
+[37:18] OK, so in particular, if I want those to be close, I want the absolute value of their difference to be close to 0.
+[37:25] And this turns out to be, if I want this to hold for all possible a's, I have all possible events.
+[37:33] So I'm going to actually maximize over these events.
+[37:35] And I'm going to look at the worst possible event on which theta hat can depart from theta star.
+[37:41] And so rather than defining it specifically for theta hat and theta star, I'm just going to say, well, if you give me two probability measures, p theta and p theta prime, I want to know how close they are.
+[37:53] Well, if I want to measure how close they are by how they can defer when I measure the probability of some event.
+[38:01] I'm just looking at the absolute value of the difference of the probabilities and I'm just maximizing over the worst possible event that might actually make them defer.
+[38:11] Agreed?
+[38:12] That's a pretty strong notion.
+[38:14] So if the total variation between theta and theta prime is small, then it means that for all possible a's that you give me, then And p theta of a is going to be close to p theta prime of a.
+[38:29] So because, let's say, I just found a bound on the total variation distance, which is 0.01.
+[38:42] So that means that this is going to be larger than the max over a of p theta minus p theta prime of a,
+[39:00] which means that for any a,
+[39:04] Actually, let me write p theta hat and p theta star, like we said, theta hat and theta star.
+[39:10] And so if I have a boundary on the total variation, which is 0.01, that means that p theta hat,
+[39:18] every time I compute a probability on p theta hat, it's basically in the interval p theta star of A, the one that I really wanted to compute, plus or minus 0.01.
+[39:32] 1.
+[39:34] This has nothing to do with confidence interval.
+[39:36] It's just telling me how far I am from the value I'm actually trying to compute.
+[39:40] And that's true for all a. And that's key.
+[39:44] That's where this max comes into play.
+[39:47] It just says, I want this bound to hold for all possible a's at once.
+[39:54] So this is actually a very well -known distance between probability measures.
+[39:59] It's the total variation distance.
+[40:00] It's extremely central into probabilistic analysis.
+[40:04] And it essentially tells you that every time, if two probability distributions are closed, then it means that every time a computer probability under p theta, but I really actually have data from p theta prime, then the error is no larger than the total variation.
+[40:21] OK.
+[40:24] So this is maybe not the most convenient way of defining a distance.
+[40:30] I mean, how are you going to, in reality, how are you going to compute this maximum of all possible events?
+[40:35] I mean, it's just crazy, right?
+[40:36] There's an infinite number of them.
+[40:38] It's much larger than the number of intervals, for example.
+[40:41] So it's a bit annoying.
+[40:42] And so there's actually a way to compress it by just looking at the basically function distance or vector distance between probability mass functions or probability density functions.
+[40:55] OK, so I'm going to start with the discrete version of the total variation.
+[40:58] So throughout this chapter, I will make the difference between discrete random variables and continuous random variables.
+[41:07] It really doesn't matter.
+[41:08] All it means is that when I talk about discrete, I will talk about probability mass functions.
+[41:12] And when I talk about continuous, I will talk about probability density functions.
+[41:16] When I talk about probability mass functions, I talk about sums.
+[41:21] And when I talk about probability density functions, I talk about integrals.
+[41:26] But they're all the same thing, really.
+[41:29] OK?
+[41:29] So let's start with the probability mass function, right?
+[41:32] Everybody remembers what the probability mass function of a discrete random variable is.
+[41:37] This is the function that tells me for each possible value that it can take, the probability that it takes this value.
+[41:45] All right, so the probability mass function,
+[41:49] PMF is just the function for all x in the sample space This tells me the probability that my random variable is equal to this little value.
+[42:03] And I will denote it by p sub theta of x. So what I want is, of course, that the sum of the probabilities is 1.
+[42:17] And I want them to be non -negative.
+[42:20] Actually, typically, we will assume that they're positive.
+[42:22] Otherwise, we can just remove this x from the sample space.
+[42:26] And so then I have the tool variation distance.
+[42:31] I mean, it's supposed to be the maximum overall sets of subsets of E, such that the probability of theta minus of A minus probability of theta prime of A, it's complicated.
+[42:43] But really, there's this beautiful formula that tells me that if I look at the total variation between p theta and p theta prime, it's actually equal to just 1 half of the sum for all x in E of the absolute difference between
+[43:02] p theta x and p theta prime of x. OK?
+[43:11] So that's something you can compute.
+[43:13] If I give you two probability mass functions, you can compute this immediately.
+[43:19] But if I give you just the densities and the original distribution, the original definition where you have to max over all possible events, it's not clear you're going to be able to do that very quickly.
+[43:30] all right so this is really the the one you can work with but the other one is really telling you what it's doing for you it's controlling the difference of probabilities you can compute on any event but here is just telling you well if you do it for each simple event it's act little acts it's actually simple
+[43:46] now if we have continuous random variables right so by the way I didn't mention but discrete means a Bernoulli binomial but not only those that have finite support, like Bernoulli's support of size 2, binomial NP as support of size n. And there's n possible values it can take, but also Poisson.
+[44:08] Poisson distribution can take an infinite number of values, all the positive integers, non -negative integers.
+[44:15] And so now we have also the continuous ones, such as Gaussian, exponential, and what characterizes those guys is that they have a probability density.
+[44:23] So the density, remember, the way I use my density is when I want to compute the probability of belonging to some event a, the probability that x fall into some subset of the real line a, is simply the integral of the density on this set.
+[44:40] That's the famous area under the curve thing.
+[44:44] So since for each possible value, the probability that x, so I hope you remember that stuff, That's just probably something that you must remember from probability.
+[44:59] But essentially, we know that the probability that x is equal to little x is 0 for a continuous random variable for all possible x's.
+[45:06] There's just none of them that actually gets weight.
+[45:08] So what we have to do is to describe the fact that it's in some little region.
+[45:12] So the probability that it's in some interval, say AB, b,
+[45:18] this is the integral between a and b of f theta of x dx.
+[45:25] So I have this density such as the Gaussian one and the probability that I belong to the interval a, b is just the area under the curve between a and b.
+[45:36] If you don't remember that, please take immediate remedy.
+[45:44] So this function f, just like p, is non -negative.
+[45:48] And rather than summing to one, it integrates to one when I integrate it over the entire sample space E. And now the tool variation, well, it takes basically the same form.
+[45:58] I said that you essentially replace sums by integrals when you're dealing with densities.
+[46:03] And here it's just saying, rather than having half of the sum of the absolute values, you have half of the integral of the absolute value of the difference.
+[46:11] Again, if I give you two densities, and if you're not too bad at calculus, this, which you will often be because there's lots of them you can actually not compute.
+[46:21] But if I give you, for example, two Gaussian densities, exponential minus x square, blah, blah, blah, and I say, just compute the total variation distance, you could actually write it as an integral.
+[46:30] Now, whether you can actually reduce this integral to some particular number is another story, but you could technically do it, right?
+[46:38] And so now, so you have actually a handle on this thing, you could technically ask Mathematica, whereas asking Mathematica to take the max overall possible events is going to be difficult.
+[46:49] So the total variation has some properties.
+[46:55] Just so let's keep on the board the definition that involves, say, the densities.
+[47:05] So think Gaussian in your mind.
+[47:06] And you have two Gaussians, one with mean theta and one with mean theta prime.
+[47:10] I'm looking at a total variation between those two guys.
+[47:14] So if I look at Tv between p theta and p theta prime, this is equal to 1 half of the integral between f theta, f theta prime.
+[47:31] And when I don't write it, so I don't write x dx, but it's there, and then I integrate over e. So what is this thing doing for me?
+[47:39] It's just saying, well, if I have, so think of two Gaussians.
+[47:42] For example, I have one that's here and one that's here.
+[47:47] So this is, let's say, f theta, f theta prime.
+[47:51] This guy is doing what?
+[47:52] It's computing the absolute value of the difference between f theta and f theta prime.
+[47:57] So you can check for yourself that graphically, this I can represent as an area not under the curve, but
+[48:08] between the curves.
+[48:10] So this is this guy.
+[48:17] This guy is really the integral of the absolute value.
+[48:19] So this thing here, this area, this is two times the total variation.
+[48:27] The scaling, one half really doesn't matter.
+[48:29] It's just if I want to have an actual correspondence between the maximum and the other guy, I have to do this.
+[48:37] OK?
+[48:39] So this is what it looks like.
+[48:41] So we have this definition.
+[48:44] And so we have a couple of properties that come into this.
+[48:47] The first one is that it's symmetric.
+[48:49] TV of p theta and p theta prime is the same as the TV between p theta prime and p theta.
+[48:55] Well, that's pretty obvious from this definition, right?
+[48:59] I just flip those two.
+[49:00] I get the same number.
+[49:02] It's actually also true if I take the maximum.
+[49:05] Those things are completely symmetric in theta and theta prime.
+[49:08] You can just flip them.
+[49:10] It's non -negative.
+[49:11] Is that clear to everyone that this thing is non -negative?
+[49:15] I integrate an absolute value.
+[49:19] So this thing is going to give me some non -negative number.
+[49:22] And so if I integrate this non -negative number, it's going to be a non -negative number.
+[49:26] The fact also that it's an area tells me that it's going to be non -negative.
+[49:32] The nice thing is that if TV is equal to 0, then the two distribution, the two probabilities are the same.
+[49:42] That means that for every a, p theta of a is equal to p theta prime of a. Now there's two ways to see that.
+[49:50] The first one is to say that if this integral is equal to 0, that means that for almost all x, f theta is equal to f theta prime.
+[49:58] The only way I can integrate a non -negative function and get 0 is that it fits 0 pretty much everywhere.
+[50:05] And so what it means is that the two densities have to be the same pretty much everywhere, which which means that the distributions are the same.
+[50:11] But this is not really the way you want to do this because you have to understand what pretty much everywhere means, which I should really say almost everywhere.
+[50:18] That's the formal way of saying it.
+[50:20] But let's go to this definition, which is gone.
+[50:25] OK.
+[50:26] Yeah, that's the one here.
+[50:28] The max of those two guys, if this maximum is equal to 0, I have a maximum of non -negative numbers.
+[50:37] They're absolute values, right?
+[50:38] Their maximum is equal to 0.
+[50:41] Well, they better be all equal to 0, because if 1 is not equal to 0, then the maximum is not equal to 0.
+[50:47] So those two guys, for the maximum to be equal to 0, then each of the individual absolute values have to be equal to 0, which means that the probability here is equal to this probability here for every event a.
+[51:03] So those two things, this is nice.
+[51:05] That's called definiteness.
+[51:07] The tau variation equal to 0 implies that p theta is equal to p theta prime.
+[51:12] So that's really some notion of distance, right?
+[51:14] That's what we want.
+[51:15] If this thing's being small, implied that p theta could be all over the place compared to p theta prime, that would not help very much.
+[51:24] Now, there's also the triangle inequality that follows immediately from the triangle inequality inside this guy, right?
+[51:32] If I squeeze in some f theta prime prime in there, I'm going to use the triangle inequality and get the triangle inequality for the whole thing.
+[51:40] OK?
+[51:41] Yeah.
+[51:49] I'll do it for you now.
+[51:51] OK?
+[51:54] So let's just prove that those two things are actually giving me the same definition.
+[52:01] All right?
+[52:01] So what I'm going to do is I'm actually going to start with the second one.
+[52:04] And I'm going to start with the density version.
+[52:06] But as an exercise, you can do it for the PMF version if you prefer.
+[52:11] So I'm going to start with the fact that f,
+[52:19] OK?
+[52:20] So I'm going to write f of g, so I don't have to write f and g. So think of this as being f sub theta.
+[52:26] And think of this guy as being f sub theta prime.
+[52:29] I just don't want to have to write indices all the time.
+[52:32] So I'm going to start with this thing, the integral of f of x minus g of x dx.
+[52:38] The first thing I'm going to do is this is an absolute value.
+[52:41] So either the number in the absolute value is positive and I actually kept it like that, or it's negative and I flipped it sine.
+[52:48] OK, so let's just split between those two cases.
+[52:51] So this thing is equal to 1 half.
+[52:53] The integral of, so let me actually write the set A star as being the set of x's such that f of x
+[53:05] is larger than g of x.
+[53:09] So that's the set on which the difference is going to be positive or the difference is going to be negative.
+[53:13] Right?
+[53:14] So this, again, is equivalent to f of x minus g of x is positive.
+[53:21] All right?
+[53:23] OK, everybody agrees.
+[53:24] So this is the set I'm interested in.
+[53:28] So now I'm going to split my integral into two parts, in A star.
+[53:34] So on A star, f is larger than g. So the absolute value is just the difference itself.
+[53:45] So here I put parenthesis rather than absolute value.
+[53:47] And then I have plus 1 half of the integral on the complement.
+[53:54] What are you guys used to to write the complement?
+[53:56] To the c or the bar?
+[54:00] To the c?
+[54:04] OK, and so here on the complement, then f is less than g. So this is actually really g of x minus f of x dx.
+[54:17] OK, everybody's with me here?
+[54:19] So I just said, I mean, those are just just rewriting what the definition of the absolute value is.
+[54:33] OK, so now there's nice things that I know about f and g. And the two nice things is that the integral of f is equal to 1, and the integral of g is equal to 1.
+[54:45] This implies that the integral of f minus g is equal to what?
+[54:53] Zero.
+[54:55] And so now that means that if I I want to just go from the integral here on a complement to the integral on a, or on a star complement to the integral on a star.
+[55:08] I just have to flip the sign.
+[55:11] So that implies that an integral on a star complement of g of x minus f of x dx, this is simply equal to the integral on a star of f of x minus g of x dx,
+[55:33] OK?
+[55:40] All right, so now this guy becomes this guy over there.
+[55:45] So I have 1 half of this plus 1 half of the same guy.
+[55:49] So that means that 1 half of the integral between f minus g absolute value, so that was my original definition.
+[55:59] This thing is actually equal to the integral on a star
+[56:04] of f of x minus g of x dx, OK?
+[56:13] And this is simply equal to p of a star.
+[56:21] So say pf of a star minus pg of a star,
+[56:29] OK?
+[56:34] Which one is larger than the other one?
+[56:43] It is.
+[56:43] just look at this board what the
+[56:49] first one has to be larger because this thing is actually equal to a non -negative number okay
+[56:57] so now I have this absolute value of two things and so I'm closer to the actual definition but I still need to show you that this thing is the maximum value right so this is is definitely, at most,
+[57:13] the maximum over A of pf of A minus pg of A. That's certainly true,
+[57:24] right?
+[57:24] We agree with this?
+[57:27] Because this is just for one specific A, and I'm bounding it by the maximum over all possible A's.
+[57:34] So that's clearly true.
+[57:36] So now I have to go the other way around.
+[57:38] I have to show you that the max is actually this guy, a star.
+[57:44] So why would that be true?
+[57:45] Well, let's just inspect this thing over there.
+[57:48] So we want to show that if I take any other a in this integral, then this guy, a star, it's actually going to decrease its value.
+[57:56] So we have this function.
+[57:57] I'm going to call this function delta.
+[58:02] And what we have is, so let's say this function looks like this.
+[58:04] Now it's the difference between two densities.
+[58:06] It doesn't have to integrate.
+[58:08] It doesn't have to be non -negative, but it certainly has to integrate to 0.
+[58:15] And so now I take this thing.
+[58:18] And the A star, what is the set A star here?
+[58:22] The set A star is the set over which the function delta is non -negative, right?
+[58:36] So that's just the definition.
+[58:37] A star was the set over which f minus g was positive, and f minus g was just called delta.
+[58:44] So what it means is that what I'm really integrating is delta on this set.
+[58:50] So it's this area under the curve, just on the positive things.
+[58:55] Agreed?
+[58:57] So now let's just make some tiny variations around this guy.
+[59:03] If I take A to be larger than A star,
+[59:07] right?
+[59:08] So let me add, for example, this part here.
+[59:12] That means that when I compute my integral, I'm removing this area under the curve, right?
+[59:18] It's negative.
+[59:18] The integral here is negative.
+[59:20] So if I start adding something to a, the value goes lower.
+[59:25] If I start removing something from a, like, say, this guy, I'm actually removing this value from the integral.
+[59:32] So there's no way I'm actually stuck.
+[59:34] This a star is the one that actually maximizes the integral of this function.
+[59:39] All right, so we use the fact fact that for any function,
+[59:49] say, delta, the integral over A of delta is
+[59:59] less than the integral over the set of x's such that delta of x is non -negative of delta of x dx.
+[1:00:09] And that's an obvious fact, just by picture, say.
+[1:00:14] And that's true for all A.
+[1:00:34] It's actually equal.
+[1:00:36] We know that the integral of f minus g, the integral of delta is 0, so there's actually exactly the same area above and below.
+[1:00:47] But yeah, you're right, you could go to the extreme cases, you're right.
+[1:00:57] No, it's actually still be true, even if this was a constant, that would still be true.
+[1:01:02] Here I never use the fact that the integral is equal to 0,
+[1:01:09] okay?
+[1:01:11] I could shift this function by 1 so that the integral of delta is equal to 1 and it would still be true that it's maximized when I take a to be the set where it's positive.
+[1:01:25] Just need to make sure that there's some place where it is but that's about it.
+[1:01:30] Okay, of course we used this before when we made this thing but just the last argument this last fact does not require that.
+[1:01:41] Okay, all right so now we have this notion of okay
+[1:01:52] so we have this notion of distance between probably measures right I mean these things are exactly what's if I were to be in a formal math class and I said here are the axioms that a distance should satisfy those are exactly these things if it's not satisfying this thing it's called pseudo distance or quasi distance or just
+[1:02:13] metric or nothing at all honestly okay so it's a distance it's symmetric non -negative have equal to 0 if and only if the two arguments are equal, and it satisfies the triangle inequality, all right?
+[1:02:25] And so that means that we have this actual total variation distance between probability distributions.
+[1:02:31] And here is now a statistical strategy to implement our goal.
+[1:02:36] Remember, our goal was to spit out a theta hat which was closed such that p theta hat was close to p theta star.
+[1:02:45] So hopefully, we're trying to minimize the total variation distance between p theta hat and p theta star.
+[1:02:51] Now, we cannot do that because just by this slide, if we wanted to do that directly, we would just take, well, let's take theta hat equals theta star, and that will give me the value zero, and that's the minimum possible value it can take.
+[1:03:03] The problem is that we don't know what the total variation is to something that we don't know.
+[1:03:07] We know how to compute total variations if I give you the two arguments.
+[1:03:10] But here, one of the arguments is not known.
+[1:03:12] p theta star is not known to us.
+[1:03:14] So we need to estimate it.
+[1:03:16] And so here's the strategy.
+[1:03:18] Just build an estimator of the total variation distance between p theta and p theta star for all candidate theta, all possible theta and capital theta.
+[1:03:28] Now, if this is a good estimate, then when I minimize it, I should get something that's close to p theta star.
+[1:03:36] So here's the strategy.
+[1:03:38] This is my function that maps theta to the tool variation between ptheta and ptheta star.
+[1:03:44] I know it's minimized at theta star, right?
+[1:03:46] That's definitely pthetv of ptheta, and the value here, the y -axis, should say 0.
+[1:03:53] And so I don't know this guy, so I'm going to estimate it by some estimator that comes from my data.
+[1:03:57] Hopefully, the more data I have, the better this estimator is, and I'm going to try to minimize this estimator now.
+[1:04:03] And if the two things are closed, then the minima should be closed, right?
+[1:04:07] That's a pretty good estimation strategy.
+[1:04:08] The problem is that it's very unclear how you would build this estimator of the total variation.
+[1:04:18] Right, so building estimators, as I said, typically consist in replacing expectations by averages, but there's no simple way of expressing the total variation distance as the expectations with respect to theta star of anything.
+[1:04:33] So what we're gonna do is we're gonna move from total variation distance to another notion of distance that sort of has the same properties and the same feeling and the same motivations as the total variation distance.
+[1:04:47] But for this guy, we will be able to build an estimate for it because it's actually going to be of the form expectation of something.
+[1:04:54] And we're going to be able to replace the expectation by an average and then minimize this average.
+[1:05:00] So this surrogates for total variation distance is actually called the Kolbeck -Liebler divergence.
+[1:05:07] And why we call it divergence is because it's actually not a distance.
+[1:05:11] It's not going to be symmetric to start with.
+[1:05:14] OK, so this Kolbeck -Liebler, or even KL divergence, I will just refer to it as KL,
+[1:05:20] is actually just more convenient.
+[1:05:22] But it has some roots coming from information theory, which I will not delve into.
+[1:05:29] But if any of you is actually a course 6 students, And I'm sure you've seen that in some course on that has any content on information theory.
+[1:05:39] So the KL divergence between two probability measures, p theta and p theta prime.
+[1:05:43] And here, as I said, it's not going to be the symmetric.
+[1:05:47] So it's very important for you to specify which order you say.
+[1:05:50] It's between p theta and p theta prime.
+[1:05:52] And it's different from saying between p theta prime and p theta.
+[1:05:56] And so we denote it by KL.
+[1:05:57] Well, and it's, so remember, before we had either the sum or the integral of 1 half of the distance, absolute value of the distance between the PMFs and 1 half of the absolute values of the distances between the, the, the, the, uh, prevalent density functions.
+[1:06:17] And now we replace this absolute value of the distance divided by two by this weird function, right?
+[1:06:24] This function is p theta log p theta divided by p theta prime.
+[1:06:30] That's the function.
+[1:06:31] That's a weird function.
+[1:06:34] OK, so this was what we had.
+[1:06:40] That's the td.
+[1:06:44] And the kl, if I use the same notation, f and g is integral of f of x log of f of x over g of x dx.
+[1:07:00] OK, it's a bit different.
+[1:07:04] And I go from discrete to continuous using an interval.
+[1:07:08] Everybody can read this.
+[1:07:10] Everybody's fine with this.
+[1:07:11] Is there any uncertainty about the actual definition here?
+[1:07:15] So here I go straight to the definition, which is just plug in the functions into some integral and compute.
+[1:07:21] So I don't bother with maxima or anything.
+[1:07:24] There is something like that, but it's certainly not as natural as the tool variation.
+[1:07:38] Yeah, it's just because it's hard to build anything from tool variation because I don't know it, right?
+[1:07:43] So it's very difficult, but if you can actually, and even computing it between two Gaussians, just try it for yourself.
+[1:07:49] And please stop doing it after most six minutes because you won't be able to do it.
+[1:07:54] And so it's just very hard to manipulate.
+[1:07:56] Like this integral of absolute values of differences between probability density functions, at least for the probability density functions we're used to manipulate is actually a nightmare.
+[1:08:04] layer.
+[1:08:04] And so people prefer KL because for the Gaussian, this is going to be theta minus theta prime squared.
+[1:08:10] And then we're going to be happy.
+[1:08:12] Okay, and so those things are much easier to manipulate.
+[1:08:15] But it's really, the total variation is telling you how far, in the worst case, the two probabilities can be.
+[1:08:21] This is really the intrinsic notion of closeness between probabilities.
+[1:08:25] So that's really the one, if we could, that's the one we would go after.
+[1:08:30] Sometimes people will compute them numerically so that They can say, oh, here's the tool variation distance I have between those two things, and then you actually know that that means they're close.
+[1:08:39] Because the absolute value, if I tell you the tool variation is 0.01 like we did here, it has a very specific meaning.
+[1:08:46] If I tell you the KL divergence is 0.01, it's not clear what it means.
+[1:08:52] All right?
+[1:08:54] OK.
+[1:08:55] So what are the properties?
+[1:08:58] The KL divergence between p theta and p theta prime is different from the KL divergence between p theta prime and p theta in general.
+[1:09:05] Of course in general because if theta is equal to theta prime then this certainly is true.
+[1:09:10] Okay so there's cases when it's not true.
+[1:09:13] Okay the KL divergence is non -negative.
+[1:09:16] Who knows the Jensen's inequality here?
+[1:09:19] That should be a subset of the people who raised their hand when they asked, when asked what a convex function is.
+[1:09:24] Alright so you know what Jensen's inequality is?
+[1:09:27] This is Jensen's, The proof is just one step, Jensen's inequality, which we will not go into details.
+[1:09:33] But that's basically an inequality involving expectation of a convex function of a random variable compared to the convex function of the expectation of a random variable.
+[1:09:43] All right?
+[1:09:45] You can, if you know Jensen, have fun and prove it.
+[1:09:48] What's really nice is that if the kl is equal to 0, then the two distributions are the same.
+[1:09:54] And that's something we're looking for.
+[1:09:56] everything else we're happy to throw out and actually if you pay attention we're actually really throwing out everything else so they're not symmetric it does not try to satisfy the triangle inequality in general but it's non -negative and it's zero if and only if the two distributions are the same and that's all we care about and that's
+[1:10:15] what we call a divergence rather than a distance because and divergence is will be enough for our purposes okay and actually this asymmetry the fact that it's not flipping right the first The first time I saw it, I was just annoyed.
+[1:10:27] I was like, can we just take the average of the KL between p theta and p theta prime, and p theta prime and p theta, you would think maybe you could do this.
+[1:10:36] You just symmetrize it by just taking the average of the two possible values it can take.
+[1:10:41] The problem is that this will still not satisfy the triangle inequality.
+[1:10:45] And there's no way, basically, to turn it into something that is a distance.
+[1:10:49] But the divergence is doing a pretty good thing for us.
+[1:10:52] And this is what will allow us to estimate it and basically overcome what we could not do with the tool variation.
+[1:11:03] So the first thing that you want to notice is that the tool variation distance, the KL divergence, sorry, is actually an expectation of something.
+[1:11:12] Look at what it is here.
+[1:11:15] It's the integral of some function against a density.
+[1:11:19] That's exactly the definition of an expectation, right?
+[1:11:25] So this is the expectation of this particular function
+[1:11:29] with respect to this density F. So in particular, if I call this density F, if I say I want the true distribution to be the first argument, this is an expectation with respect to the true distribution from which my data is actually drawn of the log of this ratio.
+[1:11:45] So ha -ha, I'm a statistician.
+[1:11:47] Now I have an expectation.
+[1:11:48] I can replace it by an average because I have data from this distribution and I could actually replace the expectation by an average and try to minimize here.
+[1:11:56] The problem is that actually the star here should be in front of the theta, not of the P, right?
+[1:12:01] That's P theta star, not P star theta.
+[1:12:04] But here I still cannot compute it because I have this P theta, this P theta star that shows up, I don't know what it is.
+[1:12:09] And that's now where the log plays a role.
+[1:12:13] If you actually pay attention, I said you can use Jensen to prove all this stuff.
+[1:12:16] You could actually replace the log by any concave function.
+[1:12:20] That would be a f divergence that's called an f divergence.
+[1:12:23] But the log itself is a very, very specific property which allows us to say that the log of the ratio is the ratio of the logs.
+[1:12:33] Now, this thing here does not depend on theta.
+[1:12:38] If I think of this KL divergence as a function of theta, then the first part is actually a constant.
+[1:12:45] If I change theta, this thing is never going to change.
+[1:12:47] It depends only on theta star.
+[1:12:49] So if I look at this function, kL,
+[1:13:03] so if I look at the function theta maps to kL p theta star p theta, it's of the form expectation with respect to theta star log of p theta star of x.
+[1:13:23] And then I have minus expectation with respect theta star of log of p theta of x.
+[1:13:33] Now, as I said, this thing here, this second expectation, is a function of theta.
+[1:13:39] When theta changes, this thing is going to change.
+[1:13:42] And that's a good thing.
+[1:13:43] We want something that reflects how closed theta and theta star are.
+[1:13:46] But this thing is not going to change.
+[1:13:47] This is a fixed value.
+[1:13:49] It's actually the negative entropy of p theta star.
+[1:13:53] And if you've heard of KL, you've probably hard of entropy.
+[1:13:55] And that's what the, it's basically minus the entropy.
+[1:13:58] And that's a quantity that just depends on theta star, but it's just a number, right?
+[1:14:03] I could compute this number if I told you this is n theta star 1, you could compute this.
+[1:14:09] So now I'm going to try to minimize the estimate of this function.
+[1:14:14] And minimizing a function or a function plus a constant is the same thing, right?
+[1:14:18] I'm just shifting the function here or here, but it's the same minimizer.
+[1:14:23] OK, so the function that maps kL to theta to kL of p theta star p theta is of the form constant minus this expectation of a log of p theta.
+[1:14:35] Everybody agrees?
+[1:14:37] Are there any questions about this?
+[1:14:40] Are there any remarks, including I have no idea what's happening right now?
+[1:14:45] OK, are you good?
+[1:14:47] Yeah?
+[1:14:53] So this is not a method just yet, right?
+[1:14:55] I'm just describing to you what the kL divergence between two distributions is.
+[1:14:58] And if you really wanted to compute it, you would need to know what p theta star is and what p theta star is.
+[1:15:03] And so here I'm just saying at some point we still, so here you see, so now let's move on to one step.
+[1:15:09] I don't know expectation of theta star.
+[1:15:12] But I have data that comes from distribution p theta star.
+[1:15:15] So the expectation by the law of large number should be close to the average.
+[1:15:19] And so what I'm doing is I'm replacing any, I can actually, this is a very standard estimation method.
+[1:15:27] You write something as an expectation with respect to the data generating process of some function and then you replace this by the average of this function.
+[1:15:37] And the lower third number tells me that those two quantities should actually be close.
+[1:15:41] Now it doesn't mean that's gonna be the end of the day, right?
+[1:15:44] When we did the xn bar, that was the end of the day.
+[1:15:46] We had an expectation, we replaced it by an average and then we were gone.
+[1:15:51] But here we still have to do something because this is not telling me what data is.
+[1:15:55] Now I still have to minimize this average.
+[1:15:57] OK, so this is now my candidate estimator for KL, KL hat.
+[1:16:04] And that's the one where I said, well, it's going to be of the former constant.
+[1:16:07] And this constant, I don't know.
+[1:16:09] You're right.
+[1:16:09] I have no idea what this constant is.
+[1:16:11] It depends on p theta star.
+[1:16:13] But then I have minus something that I can completely compute.
+[1:16:16] If you give me data and theta, I can compute this entire thing.
+[1:16:20] And now what I claim is that the minimizer of f or f of x or f of x plus 4 are the same thing, right?
+[1:16:28] Or, say, 4 plus f of x. I'm just shifting the plot of my function up and down, but the minimizer stays exactly where it is.
+[1:16:37] If I have a function,
+[1:16:43] so now I have a function of theta.
+[1:16:51] This is kl hat of p theta star p theta.
+[1:16:55] And it's of the form.
+[1:16:57] It's a function like this.
+[1:16:58] I don't know where this function is.
+[1:17:00] It might very well be this function or this function.
+[1:17:06] Every time it's a translation on the y -axis of all these guys, and the value that I translated by depends on theta star.
+[1:17:14] I don't know what it is.
+[1:17:15] But what I claim is that the minimizer is always this guy, regardless of what the value is.
+[1:17:22] OK?
+[1:17:25] So when I say constant, it's a constant with respect to theta.
+[1:17:28] It's an unknown constant, but it's with respect to theta.
+[1:17:30] So without loss of generality, I can assume that this constant is 0 for my purposes, or 25 if you prefer.
+[1:17:40] All right, so we'll just keep going on this property next time, and we'll see how from here we can move on to the likelihood it's actually going to come out of this formula.
+[1:17:52] Thanks.
+[1:17:52] Thanks.

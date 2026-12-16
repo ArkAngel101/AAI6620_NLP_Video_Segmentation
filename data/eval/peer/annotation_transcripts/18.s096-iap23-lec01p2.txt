@@ -1,0 +1,433 @@
+18.s096-iap23-lec01p2  https://www.youtube.com/watch?v=5DUQ3-Y_gX4
+
+[0:10] So I want to revisit the things that that Alan talked about, but just, you know, a little bit more slowly and more.
+[0:20] Just try and lay out the rules for you as clearly as I can.
+[0:23] And what we're going to try and do is, again, just revisit the notion of a derivative to try and write it in a way that we can generalize to other kinds of objects.
+[0:34] And so I'm going to start with H01 and then go to 1802 and so forth.
+[0:39] So as Alan said, you know, the, the key notion of a derivative, which is, I think it's, it's easy to get so good at taking derivatives, like, you know, knowing the rule for the derivative of sine or cosine or x squared, you're so good at doing them that you forget what they are.
+[0:55] Right.
+[0:56] And so the very first thing you learn about a derivative is that it's the slope of the tangent.
+[1:02] But what that really is, is linearization right so you have some arbitrary maybe nonlinear function f of x, and you're at a point x.
+[1:16] And near that point you're going to approximate the function with the straight line.
+[1:22] That's the tangent.
+[1:23] So it's really the linear approximation of f. And then if you move a little bit away from X, so let me call that delta X, so not D. Delta is going to be a finite change.
+[1:37] E is going to be infinitesimal pretty soon.
+[1:40] But if you move just a finite amount, a little finite amount delta X away, of course the function value changes.
+[1:46] values.
+[1:46] But in the linear approximation, the new function value is the red dot here.
+[1:53] So that linear approximation is, if you're taking the function f of x at x plus delta x,
+[2:03] the new value is f of x.
+[2:08] And then this linear thing is just the slope, which we call f prime of x times delta x, right?
+[2:13] It's just the definition of the slope.
+[2:15] it's the little change in y for a little change in x. And of course, these two terms are not exact.
+[2:23] This red dot doesn't exactly match where you are in the real function, so there are also corrections, but the corrections are higher order.
+[2:32] They're terms that look like delta x squared, delta x cubed.
+[2:34] Maybe if the function is not higher, it doesn't have higher derivatives, it might have square root of delta x. So delta x to the 1.1.
+[2:43] But these are all terms that are like going to be like higher powers of delta x terms that if delta x is sufficiently small these terms will become more and more negligible compared to this linear term.
+[2:57] And there's a nice notation for this from that's used a lot in computer science less so in outside of that but it is used in calculus as well maybe not in 1801 is this asymptotic notation.
+[3:11] In computer science you probably, many of you have seen big O notation, here I'm going to use a variant called little o notation.
+[3:19] So this is not a capital O, this is lower case O. So these terms we call little o of delta x. That's a little o of delta x. It denotes any function that decays, that goes to zero faster than linear, faster than, you know, than delta x. So delta x squared goes to zero faster than delta x
+[3:41] as delta x goes to zero, right, as I should say as, as delta x goes to zero.
+[3:49] Right.
+[3:50] And so you, you look at this thing.
+[3:54] And this probably looks a lot like a Taylor series right you do a Taylor expansion of f of x plus delta x around f of x is the first term.
+[4:03] This is the second term, the third term remember is like one half f double prime delta x squared or something like that.
+[4:11] Right.
+[4:12] But that's the wrong way to look at this a Taylor series is a much more advanced concept it's something you get to much later in calculus and for good reason because not not every function even has a Taylor series that converges.
+[4:26] This is more basic.
+[4:28] This is really the definition of a derivative.
+[4:30] The derivative is the linearization.
+[4:35] If you make a small change in delta x, the change in f is a linear term plus smaller stuff.
+[4:43] And that smaller stuff only gives you a Taylor series if it's basically a polynomial, right?
+[4:50] If it might be smaller stuff like delta X to the 1.1 in which case it doesn't have a Taylor series, but this is always true.
+[4:57] This is just, this is what it means to be the slope of a tangent, right?
+[5:01] And so the nice thing about this is Alan says is this notion, if we keep the delta X on the right, This is going to be much easier to to to to generalize to other kinds of X's that are vectors or matrices or even other functions other other kinds of things.
+[5:21] Right.
+[5:22] So, so that so this is the, the linearization upset.
+[5:31] Right.
+[5:32] So, we're going to have a delta F,
+[5:38] which is which I'm going to define.
+[5:44] define as f of x plus delta x. And again, the delta with the Greek letter delta is not infinitesimal.
+[5:53] It's just a small number.
+[5:55] It's just a number, right?
+[6:01] This is that thing, right?
+[6:03] But I'm going to drop terms,
+[6:11] higher order terms.
+[6:12] So there'll be an error there.
+[6:14] So this is, well, yeah, actually let me put this in that way.
+[6:19] So this is, it's going to be approximately f prime of x delta x plus higher order terms.
+[6:33] This is the higher order.
+[6:35] right?
+[6:40] So this is the small change
+[6:44] change in the input of
+[6:51] the function.
+[6:55] And this is the resulting small change in the output.
+[7:08] And this, this is going to be the definition of the derivative that the derivative is whatever you do to delta x to give you the first order to give you the linear a change in the output for a small change in the input.
+[7:26] It's a little annoying, though, to keep these O's right around.
+[7:32] So we keep always having this, whenever we have a finite change in the input and a finite change in the output, this is never exact.
+[7:39] This is an approximate relationship.
+[7:43] And we have to keep saying plus high rotor terms, plus high rotor terms, plus little o delta x, and it's annoying.
+[7:50] So it's easier to switch to differential notation.
+[8:07] So I'm just gonna change my delta to D.
+[8:13] So Df is gonna be f of x plus DX minus f of x
+[8:27] And we're going to, and this is going to be f primed of x dx, where this is, I'm just going to write equal, right, so we can think of this, this is this differentiable, this differential in dx is being arbitrarily small.
+[8:50] So it's really a limit, some kind of limit, of course.
+[8:57] Right.
+[8:58] And so you can also think of it as really it's just this, but I'm just implicitly going to drop any higher order terms.
+[9:06] That's how I like to think of it.
+[9:08] Right.
+[9:09] Yeah, so we don't have to get too fancy with defining differentials.
+[9:13] I mean, this is a definition right to do.
+[9:15] This, this is just shorthand for this, where I don't have to write plus a little over deltax all the time.
+[9:26] See.
+[9:40] Right.
+[9:42] And so it's important to keep in.
+[9:44] So this f prime to deltax this is is the derivative here.
+[9:51] DF is the differential.
+[9:55] So if I ask you for the derivative I'm asking for f prime I'm not asking for DF of course they're related.
+[10:14] So what I want to do is basically use this as the definition of a derivative, a more general definition of the derivatives that this is the linear algebra notion is that is that we have a what's called a linear operator so this is so
+[10:37] that the basically the change in the output,
+[10:44] df is going to be a linear operator.
+[10:55] Let me write that as times
+[11:06] which I mean, I'm going to call f prime of x times the change in the input.
+[11:21] This is our section and then but my input is in red, right, it's my color code.
+[11:27] My color scheme is input is red and output is blue.
+[11:34] So this is our dx, right?
+[11:38] So I'm going to interpret this more generally if x is going to be some kind of vector or matrix or whatever, this is just going to be a linear operation on this.
+[11:48] And of course for numbers, a linear operation, this is just a number.
+[11:53] If dx is number, the only linear operation you can do is multiply by a number.
+[11:57] So let me just remind you of,
+[12:01] you know, if you haven't taken Linear Algebra for a while, a review.
+[12:17] Let me call them, talk about what a linear operator is.
+[12:23] So suppose we have some, You know, given, you know, vectors, you know, V in some vector space,
+[12:41] capital V, right.
+[12:43] And remember a vector space is anything where you can basically add multiply and add subtract and multiply by scalars as sort of the informally.
+[12:54] We have a plus or minus and times the scalar operations that stay in our vector space.
+[13:07] That's what the informal definition of a vector space is.
+[13:09] You can write out axioms and so forth, but that's basically what it means.
+[13:14] A linear operator, this is what we're going to mean by linearization in the derivative.
+[13:22] of it.
+[13:22] It has to be linear.
+[13:24] What does it mean to be linear in general, right?
+[13:26] So we're going to call this, I'm going to denote this by let's just say l of, let me denote it by square brackets,
+[13:42] right?
+[13:43] Or just by lv.
+[13:47] When it's clear enough, I'll just write it as if it were a multiplication.
+[13:51] Sometimes often that'll be clear enough, right?
+[13:54] This is really acting on, when I write L, V, it's not necessarily an ordinary like multiplication.
+[14:01] This is just going to be acting on V. So a linear operator is a rule that basically takes a vector and gives you a vector out, maybe in a different vector space, right?
+[14:16] So this is l takes a
+[14:21] vector in, v in, and it gives you a vector,
+[14:33] you know, l, that's a terrible l, l, lv out,
+[14:41] maybe in a different vector space.
+[14:44] And linearity means means what you think it means, right?
+[14:52] It means if you take, for example, L of V1 plus V2, right, if you take the sum of the inputs, that's the same thing as L of V1 plus L of V2.
+[15:15] So if you add inputs, that's the same thing as adding the outputs.
+[15:18] Or if you multiply by a scalar.
+[15:22] So as usual in linear algebra, Greek letters are going to denote scalars.
+[15:30] So that's equal to, you can pull out the scalar, right?
+[15:42] And so the nice thing about linear operators is we can define them on lots of kinds of vector spaces, right?
+[15:48] So let's just do a couple of examples just to make sure.
+[15:52] We're on the same page here.
+[15:58] So if, for example, you could just have L is multiplication by scalar.
+[16:12] So you can have just L of V is just alpha V.
+[16:23] That's a perfectly good linear operation.
+[16:25] And if your vector space, if your Vs are scalars, This is the only option.
+[16:32] These are say real numbers, right?
+[16:47] That's a perfectly good vector space.
+[16:49] Another one that you're very familiar with is if L is a multiplication by a matrix, right?
+[16:57] Stephen, maybe I'll just point out sometimes people like to ask me, wait, I thought that there's the linear operators on scalars or like, you know, like I think in high school notation like y equals mx plus b right it's scalar times yeah yeah plus plus an offset that may not be zero so what's going on here is
+[17:18] that linear or not linear yeah what about so what about um yes let's do that let
+[17:31] me let me call it a different thing.
+[17:34] What's, what letter should I use?
+[17:37] Oh, let's use O.
+[17:41] O V equals two, two, two V plus one, right for, for, for V is, you know, V is the real numbers, right?
+[17:57] Is that linear or not linear?
+[17:58] That is the question.
+[18:01] The graph is a line.
+[18:04] So we all think of it is linear, but good.
+[18:07] Yeah, is it so does it satisfy the rules?
+[18:12] That's the question.
+[18:12] So if I multiply the input by two, does it multiply the output by two?
+[18:17] No.
+[18:18] Right.
+[18:19] So, because, you know, So if we do O of 2, let's do 3, 3V,
+[18:31] that's 6V plus 1.
+[18:41] And that's very much not equal to 3O of V,
+[18:50] which is that would be 6V plus, plus three.
+[19:02] So, so this is the, so this, this one, it does have a name.
+[19:07] It's related.
+[19:07] These, these are sometimes called affine,
+[19:16] affine, but not linear, even if the graph is demonstrably aligned.
+[19:21] Yeah.
+[19:22] They're not linear in the sense of linear algebra.
+[19:29] Right.
+[19:30] So, so another, another one is clearly multiplication by, by, by a matrix.
+[19:36] Right.
+[19:37] That's why we do matrices and linear algebra, because there are a nice way of writing down a linear operation, you know, if, if you're a visa column vectors, they're not the only way of writing that linear operation some.
+[19:48] So, for example, if you take a column vector and multiply by three that you could write that down as a matrix with all three is among the diagonal, but it's a lot easier to write that down as three.
+[19:58] And say that as a scalar than to write it down as a matrix.
+[20:04] So, you know, another example just to be more,
+[20:12] so another vector space, if you take 1806, you learn that we can have a, I forget my code scheme, yes, my vectors, vectors are read.
+[20:26] Suppose the vector space v is the set of functions f
+[20:34] of x for real numbers in and give you real numbers out.
+[20:42] Those are perfectly good vector space.
+[20:44] I can take two functions, I can add them or subtract them, get another function.
+[20:48] I can take a function multiply by two, get another function.
+[20:51] How do we get sine plus cosine?
+[20:54] I get sine x plus cosine x. That's some other function.
+[21:05] If you take sine plus cosine x, that's the function f of x equals sine x plus cosine x. It's another rule that gives you, takes real numbers to real numbers.
+[21:17] And so what would be a linear operators on this?
+[21:25] Well, multiplication by scalar.
+[21:27] That, that of course works so L, L, let's think of L on a function f of x is just to f of x that's that takes a function in function out that's linear.
+[21:43] Right.
+[21:44] What about a linear operator on a function of f of x that gives you the derivative.
+[21:52] derivative.
+[21:59] There's the ordinary 1801 derivative.
+[22:03] This is the 1801 derivative.
+[22:07] Obviously, that only works if the function is differentiable.
+[22:11] Maybe we can subspace this to look at the subspace of differentiable functions.
+[22:21] That's also a vector space because if I take two differential functions and add or subtract or multiply by constants are still differentiable.
+[22:29] I could also do integration, right?
+[22:34] So if I have f of x, that takes a function f of x in and gives you the integral from, I don't know, zero to x of f prime, f of x primed dx prime, if they're integrable.
+[22:50] Again, we need to restrict what functions are allowed if we were taking derivatives or integrals, so things where these exist.
+[22:58] But this is perfectly linear.
+[23:00] Why?
+[23:01] Because if I take the function and I double it, if I double the integrand, it doubles the integrals.
+[23:06] If I add two integrands, you add the integrals.
+[23:11] Integration is a linear operation.
+[23:18] Derivative L and f of x and we the output is the function f of x squared.
+[23:37] So this doesn't look linear.
+[23:40] I have a square there.
+[23:41] right?
+[23:43] But why is this linear?
+[23:47] Why?
+[23:47] Because if I take, if I take, let's see, if I take l of
+[23:57] two functions, if f of x plus g of x, right, that should be f of x squared plus g of x squared, right?
+[24:10] I'm squaring the input, not the output.
+[24:12] So that's equal to L of f plus L of g. So I'll just comment to leave it to mathematicians to take what most people would think of as just a column of numbers and abstract it out and say that, you know, this finite dimensional, column of numbers is somehow the same as continuous functions or differentiable functions satisfies
+[24:42] the same axioms.
+[24:44] So we'll call it a vector space as well.
+[24:47] But it's incredibly useful though because very often, especially with physical scientists, you have something where conceptually you're solving for functions.
+[24:59] So you're solving for like the fluid flow or something around an airplane wing, right?
+[25:04] And what you want is that then take that fluid flow and compute the drag, right, on the airplane wing.
+[25:11] And then in order to optimize it, you want the derivative of the drag with respect to that flow field with respect to the function or with respect to the shape of the airplane, which is a function.
+[25:23] So it's very, very nice to be able to take derivatives with respect to functions and work with vector functions as vector spaces.
+[25:31] And we're very soon, we're gonna be able to do that with this notion of a derivative because we can define,
+[25:39] we're gonna be able to define linear operators, functions that act on functions and linear operators or functions.
+[25:45] But that's getting a bit too far ahead of ourselves.
+[25:48] So, okay, so the point is that the 18 and one, so far we haven't done any derivatives more than 18 and one, at least in my half, then Allen went a bit further, right?
+[25:58] But already we can start to see how hopefully how this is gonna generalize.
+[26:03] So if you take a, if you have a function f of x, and you make a small change in the input, delta x, and you ask for the change, small change in the output to first order, which we can denote with this d notation, the derivative is the linear operator that gives us that, the linearization of that
+[26:22] function for a small change in the input.
+[26:25] And that is exactly equivalent to what you learned in 1801.
+[26:30] But it's going to be easier now to generalize this to other kinds of inputs and other kinds of outputs.
+[26:38] In 1801, we sort of move this to the other side where we take df dx, we kind of divide them for numbers that's fine for other kinds of things that becomes a little bit weird to talk about.
+[26:50] Of course, you can define it as notation.
+[26:53] But I think it's a lot clearer if you think of it in this sense once you start generalizing other kinds of objects.
+[27:00] So with that said, let's do that.
+[27:03] Let's revisit 1802.
+[27:09] 1802.
+[27:11] And then we do it in two parts.
+[27:15] So part one is going to be functions.
+[27:20] The first thing you usually do in 1802, which functions to take a vector in or multiple variables in, but we'll think it as a vector in and a scalar out.
+[27:30] So we're going to have a scalar, my output is blue, right?
+[27:36] So yes, I'm going to keep the same color scheme good.
+[27:40] So we're going to have a scalar function
+[27:48] f of a vector input x. So I'll put a little vector sign above it, I won't always do that.
+[28:02] But it's nice to be clear sometimes which is a vector which is a k. So x is going to live in Rm.
+[28:10] So this is going to be an m component column vector.
+[28:22] And what we want to do is imagine what happens to the output right?
+[28:32] When you change the input by a little bit, right?
+[28:37] So we're going to take f of x plus
+[28:47] dx.
+[28:48] So this is, I think if this isn't really a small change, we're just going to, it's infinitesimal, we're going to drop anything that goes like dx squared or anything like that, any higher returns, minus
+[29:02] f of x. And we're going to define this as
+[29:15] f prime of x, okay, dx, right?
+[29:23] So what we want to know, we have an arbitrary change in the inputs.
+[29:27] dx is an arbitrary very, very small vector.
+[29:31] And we want to ask what's the change in the output differential of the f?
+[29:36] And the answer is going to be that this is going to be, for a very small dx, we can approximate this by a linear operator on dx.
+[29:46] So this is going to be a linear operator.
+[29:54] It's always going to be a linear operator.
+[29:57] And what does that linear operator do?
+[30:00] This one takes a vector in and gives you a scalar.
+[30:05] right?
+[30:06] So this has to equal as df is a scalar,
+[30:12] but dx is a vector.
+[30:14] So what this has to be is it has to be kind of a row vector.
+[30:19] You can think of it as a one row matrix or
+[30:31] there's fancier names for this like covector or dual vector.
+[30:37] We won't really use that.
+[30:43] I just So if you want to take it a vector in and take a vector out, you need to multiply by row vector.
+[30:52] Another way of thinking about it is you need to take the vector in scalar, sorry.
+[30:57] You need to multiply by one row thing.
+[31:00] Another way of thinking about it is that if you have a linear operation that takes a vector in and gives you a scalar out, product.
+[31:12] The only type of thing that does that is a dot product.
+[31:21] And if you take a dot product of the vector, you get a scalar, and that's the only linear operation that gives you a scalar from a vector.
+[31:30] In some sense.
+[31:30] And so this is a dot product of some vector.
+[31:33] That vector must be pretty special.
+[31:37] And we'll give it a name, and we'll call that the gradient.
+[31:43] So this is going to be the gradient of f and this is the thing we take the dot product with
+[31:59] to get our scalar df.
+[32:03] Right?
+[32:04] So you can think of this in linear algebra terms.
+[32:09] So this This adopt product is the same thing as multiplying by the transpose.
+[32:18] So this is the same thing as this is saying that f prime is
+[32:29] really grad f transpose or equivalently f prime dx is the operation of adopt product with a gradient.
+[32:36] This is going to be really powerful pretty soon because it's going to allow also allow to generalize as gradients to other kinds of vector spaces as long as we have a dot product and a scalar function, you'll be able to find a gradient.
+[32:49] So if you have a scalar function of this and then it takes a matrix in and a scalar out like a determinant, pretty soon we're going to be able to take a gradient of a determinant and we'll be able to define what that means.
+[33:01] Just to be clear, what is on the other side of that equal sign that you just wrote?
+[33:08] So, the, sorry, yes, the F, I should write that, that's the F prime.
+[33:13] So, yeah, so this is, yeah, I need, I need to, my, my equals, let's see, the gradient of F is the thing we take a dot product.
+[33:24] And here it's, it's F prime of X is this.
+[33:30] Exactly, it's F prime of X and it's not the F. Yeah, it's not knowing with no DX just the f prime by itself is the is a row vector that's the transpose of the gradient right so that's going to be that's so now that's the definition of the gradient it's only defined for the only something we're usually
+[33:48] to define for scalar functions of vectors and pretty soon be able to generalize it to other kinds of vectors, but will still be a scalar.
+[33:56] And it's the thing you take the dot product with of dx of the differential, the change in the input with to get the change in the output.
+[34:06] Okay.
+[34:08] So, you know, so, yeah, so that's, that's, yeah, so, so we did the, you know, Alan did the example of X transpose X, let's, let's do another example just for fun.
+[34:30] So suppose f of x,
+[34:38] x is going to be a vector.
+[34:42] Suppose that's X transpose AX where so this is X here is going to have m components.
+[34:56] And so we're going to let a be an m by m matrix.
+[35:01] And are you assuming a symmetric or no, I'm not.
+[35:05] I won't make it symmetric.
+[35:07] Just just for general.
+[35:09] Okay.
+[35:11] So, and so this is going to be a, a, a, a, a, a, a not a is not going to be an input.
+[35:18] This is just going to be a constant matrix.
+[35:22] So when I do my D's and I change X, a does not change.
+[35:27] Right.
+[35:27] So.
+[35:28] Okay.
+[35:29] Okay, so let me do it the long way first and then we'll then then we'll try and derive some rules.
+[35:38] Right, so let's do the the long way,
+[35:42] where long way, but still faster than doing a component by component
+[35:49] faster than the 1802 component by component.
+[36:05] Because I could take the derivative with respect to x1, with respect to x2, with respect to all the components, and then build up the gradient that starts to become really awkward really quickly.
+[36:16] I know it can be tempting when you're faced with new problems to sort of fall back on what you know.
+[36:22] And that's not a bad strategy, but we really want to encourage you to look to even though you know calculus really, really well.
+[36:29] You know how to take derivative is really, really well, 1802 and 1801 style.
+[36:34] We're going to try and learn something new here, a new way that's can be really a lot more powerful.
+[36:39] It's not I call it the way for big boys and big girls.
+[36:42] Yes, for big kids, a big kid way.
+[36:46] OK, so, um, so D F, let's just do it slowly.
+[36:51] OK, so what we want to do is when we take F, we're going to take I'm going to draw my vector symbols here.
+[36:56] Yeah, I guess I'll put them here, but I get tired of writing them all the time, right?
+[37:01] But all my, all my x's and therefore my d x's are vectors, right?
+[37:05] So as I think of it as an arbitrary small change in an arbitrary direction, we want it to be any l the handle, anything like that.
+[37:12] And in case it wasn't already obvious to everybody, what is, what is the output of f?
+[37:18] Is it a scalar, a vector, a matrix?
+[37:22] It's a scalar, exactly.
+[37:24] Just want to make sure everybody I realized that this is a scalar function of a vector.
+[37:29] Yes, this is, you could also write this as X dot product with AX.
+[37:44] So I'm just gonna do this out.
+[37:46] I think it's still a little bit laboriously, but we'll have a better rule for, you know, we'll do the product rule in a minute, but let's do it without the benefit of that.
+[37:55] I guess you're effectively deriving the product rule and what's about to come.
+[37:59] Exactly, yes.
+[38:00] So what do we do?
+[38:02] So I'm gonna plug, I'm gonna take f of x plus dx, I'm gonna subtract fx and I'm gonna drop, because it's d's, I'm gonna drop anything that looks like a d squared, right, dx squared.
+[38:11] Something that's faster than, goes to zero faster than dx.
+[38:14] So what's f of x plus dx?
+[38:16] Well, I take x, I add dx and I plug it into f. So there's a transpose there.
+[38:25] There's an A, there's an X plus DX there,
+[38:32] and then let's subtract X transpose AX.
+[38:39] And I can just multiply everything out.
+[38:41] Just think of DX as a really small vector and just use your ordinary rules for linear algebra, right?
+[38:52] So I just, I just, this is, I can just use the distributed, you know, whatever, whatever we call it, distributive rule, right?
+[38:58] I just have to make sure I don't change the orders of anything, but since these are vectors and matrices.
+[39:03] So I can multiply, there's this term times this term times this term, that's the first term.
+[39:08] So there's an X, X transpose AX, right?
+[39:16] There's also this term times this term times this term.
+[39:21] So that's a dx transpose
+[39:27] a x. So dx is just a little vector.
+[39:31] It's perfectly fine to transpose it, right?
+[39:34] And then I also have of this term times this term times this term.
+[39:39] So that's, that's a X transpose A DX.
+[39:52] And then I have this term times this term times this term, but that has a DX squared.
+[40:02] So that, that, I'm gonna just,
+[40:07] let's see.
+[40:08] Well, actually here.
+[40:10] So that term is your dx transpose a dx.
+[40:19] This term is gone.
+[40:21] This is higher order,
+[40:26] right?
+[40:26] So within, in the limit, as dx gets smaller and smaller and smaller, this term is negligible compared to these terms.
+[40:35] And then I have, still have this term over here, can't forget that otherwise these terms are negligible compared to this right but it's okay because I'm going to subtract that and
+[40:54] that term cancels right and what's left is these two terms and this is a pretty perfectly good linear operation on dx but it's not in a written in a a very nice form, right?
+[41:11] So the trick is to, since these are numbers, I can transpose them.
+[41:20] So this is, and this is something, I feel like in 1806, people get very confused by for some, that normally you're not allowed to change the order of anything, right?
+[41:34] And normally a matrix is not equal to its transpose, but a number is also always equal to its transpose.
+[41:40] So this is since, since, you know, so let me do a note over here,
+[41:52] since, you know, dx transpose ax is a scalar,
+[42:03] a scalar is always equal to its transpose, right.
+[42:08] So then we can take this and set it equal to its own transpose,
+[42:22] which is the same thing as X transpose A transpose DX.
+[42:29] And again, this this this is a make sure you understand that this sense of somehow as a source of endless confusion.
+[42:35] All right, Alan already talked about it when he said, for example, dx transpose x equals x transpose dx.
+[42:44] That's a little easier to understand because it's just a, you know, a dot product, you can swap things, right, a scalar product.
+[42:51] So this is also an instance of the same rule, but, you know, it's a little bit more complicated looking.
+[42:55] It's the same idea.
+[42:57] This is because this is a number, I can transpose it and that swaps everything around.
+[43:03] And the transpose of a product, hopefully remember when you're algebraed that the transpose of a product is the product of the transposer in reverse order.
+[43:13] So this term here
+[43:16] equals this whole term equals X transpose A transpose DX.
+[43:25] And what that allows me to do is it allows me to combine the two terms.
+[43:30] Now this term and this term, they both have a DX on the right.
+[43:37] So I can put that over the right and
+[43:42] I can put parentheses and I have two terms.
+[43:46] Well, actually, well, and both of them have an X transpose on the left.
+[43:52] And the first term, one of the terms has an A and the other term has an A transpose.
+[44:00] Right.
+[44:01] So that means this thing here
+[44:09] is our derivative of prime.
+[44:12] And again, don't get that confused with the differential.
+[44:17] f prime times dx is dx.
+[44:19] That's the change in the output.
+[44:20] That's a little change in the output.
+[44:22] f prime is the rate of change.
+[44:24] It's the thing you operate on dx.
+[44:28] This is a row vector.
+[44:30] Notice that this is a row vector.
+[44:33] Can I ask the class?
+[44:35] Then quickly tell me what is the gradient of extra, I suppose, again.
+[44:38] Okay.
+[44:39] Anybody want to shout it out.
+[44:49] Right, you want to say it and it's full glory.
+[44:57] Good yep a plus a transpose times access the gradient exactly.
+[45:05] Right, it's just the transpose of this thing.
+[45:07] So we transpose this thing.
+[45:10] The X goes over on the right.
+[45:12] This thing gets transposed, but this is symmetric, so it equals itself.
+[45:19] Stephen, on the clock here, we're already at 1256, so you might want to kind of.
+[45:23] Okay.
+[45:24] I'm to a conclusion.
+[45:27] So, yeah, so this is the, so this is just revisiting the notion of a gradient.
+[45:32] And so next time,
+[45:35] we're going to, we're going to continue so that next time basically we're going to do 1806.
+[45:41] a revisited part two,
+[45:49] and we're going to have f is now going to be a vector function that
+[46:04] takes a vector of outputs and
+[46:10] also takes a vector of inputs.
+[46:17] And so we have outputs in say rm and inputs in say rn.
+[46:28] I probably should have used n just to be consistent with orbit.
+[46:33] So and then what we're going to find is that then I
+[46:39] can almost do it right now.
+[46:40] df has to be a linear operator that
+[46:52] takes a small change in the input and gives you a small change in the output.
+[46:58] And so this has to have m outputs, m components here.
+[47:04] It has to have n components there.
+[47:07] The only way you can get a linear operator that takes n inputs and m outputs is that this has to be an m by n matrix.
+[47:20] It has to be expressible as an m by n matrix, but you don't have to write down the matrix.
+[47:25] Yes, that's right.
+[47:25] So this is our f prime, this is our f prime of f
+[47:34] prime of x linear operator.
+[47:36] And this is the, this is, if we write it down as a matrix we call the Jacobian.
+[47:43] I think what I'll do next time is show my favorite nonlinear operator on two dimensional space which is hyperbolic operators on corgis.
+[47:52] So you'll see hyperbolic corgis on Friday if you come.
+[47:54] So probably on Friday we'll maybe we'll switch and I'll start with the first half and then to continue to finish this up and then and then Alan can do the second house.
+[48:03] Okay, we could do it that way.
+[48:05] Okay.
+[48:06] Any questions at this point, but that's that's around you can ask even or, you know, let me let me stop the recording.
+[48:16] Okay, otherwise see you on Friday, same room 11, 11am.
