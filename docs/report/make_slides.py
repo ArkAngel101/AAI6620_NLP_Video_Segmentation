@@ -143,6 +143,14 @@ text(s, 0.6, 1.9, 12, 4, ["- Type a question → ranked matches with start times
                           "- Query: \"what is the singular value decomposition\" → 7:46 \"Singular Value Decomposition\"",
                           "- Query: \"how do we build a confidence interval\" → 19:07 \"confidence interval of level 1 minus alpha\""], 20)
 
+# 10b chrome extension
+s = slide("Chrome extension · search inside any online video", "extension/ · YouTube and other yt-dlp sites")
+text(s, 0.6, 1.9, 12, 4.5, ["- Floating 🔎 panel on the video page; first use transcribes the audio in the background (~1 min for a 50-min lecture), then cached",
+                          "- Same backend: Whisper → boundary classifier → T5 titles → dense + rerank; seeks the page's own video",
+                          "- MIT SVM lecture on YouTube: \"how do kernels work\" → 44:16 \"Popular kernels\" (≈100 ms per query)",
+                          "- Local recordings: scripts/add_video.py adds any video file in one command",
+                          "- Not supported: login-gated, DRM-protected or live videos"], 20)
+
 # 11 ethics / limitations
 s = slide("Ethics & limitations")
 text(s, 0.6, 1.4, 12, 5.5, [
@@ -152,6 +160,7 @@ text(s, 0.6, 1.4, 12, 5.5, [
     "- Designed for review: jumps to moments, doesn't summarise lectures",
     "- Team-written queries and small test set (±0.09 CI on Hit@1)",
     "- Learned-segment retrieval reported on dev only (test queries were already used once)",
+    "- Agreement check, manual title rating and user test prepared but not completed",
 ], 20)
 
 # 12 conclusion

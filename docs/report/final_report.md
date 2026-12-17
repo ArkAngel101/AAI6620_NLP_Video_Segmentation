@@ -97,8 +97,10 @@ answers it, about three times the 60 planned. Queries are typed (lexical / parap
 so that keyword-friendly wording cannot dominate. They were split **50 dev / 122 test**, stratified by
 lecture and frozen before any system was run. The OCW lectures were never used for training.
 
-**Inter-annotator agreement.** Fifteen queries were annotated blind by the second team member.
-`[κ and span-overlap results from the agreement profile — to insert]`
+**Inter-annotator agreement.** A blind second-annotator sheet of 15 queries with neutral transcript
+copies was prepared (`data/eval/peer/`, scored by the `agreement` profile), but the second annotation
+was not completed before the deadline, so we report no agreement figure. The answer key reflects one
+annotator (§7).
 
 # 3. Methods
 
@@ -161,13 +163,25 @@ probabilities are computed once per lecture and used at two operating points (§
 The page and API run on one port (`make serve-plugin`); a recorded walkthrough is in `docs/report/demo.mp4`. One sentence encoder is shared by all per-lecture indexes,
 and the default index is built at start-up.
 
+**Own videos.** `scripts/add_video.py` adds a local recording (any format ffmpeg reads) to the demo in
+one command: it transcribes the audio, segments and titles it, and updates the index.
+
+**Browser extension.** A Chrome extension (Manifest V3, `extension/`) brings the same search to videos
+on YouTube and other sites supported by yt-dlp. It adds a floating panel to the page; on first use the
+backend (`POST /videos`) downloads only the audio, transcribes it with Whisper, segments, titles and
+indexes it in the background, and caches the result, so a 50-minute lecture is ready in under a minute
+and later visits are instant. Queries go to the same `/search` endpoint and the result seeks the page's
+own `<video>` element. API calls are relayed through the extension's service worker to the local
+backend; no data leaves the user's machine apart from fetching the video's audio. Videos behind a login,
+DRM-protected streams and live streams are not supported.
+
 # 4. Evaluation protocol
 
 * **Segmentation (YTSeg test):** strict boundary P/R/F1 (F1 within ±2 sentences as secondary), Pk
   and WindowDiff with k = half the mean reference segment length. 95% bootstrap CIs over documents
   (10,000 resamples). Our Pk/WindowDiff match `segeval` (unit-tested).
 * **Titles (YTSeg test):** ROUGE-L (stemmed) and BERTScore F1 (roberta-large, baseline-rescaled) on
-  2,000 sampled pairs; paired bootstrap for T5 vs TF-IDF; blind 1–3 manual rating of 30 segments.
+  2,000 sampled pairs; paired bootstrap for T5 vs TF-IDF; a blind 1–3 manual rating sheet was prepared but not completed (§5.2).
 * **Retrieval (OCW):** Hit@1/3/5 and MRR@10 under the ±15 s rule, CIs by bootstrap over queries,
   paired bootstrap on reciprocal rank against keyword search with Holm correction. "Ceiling" is the
   share of queries for which *any* segment starts within range, an upper bound for Hit@k.
@@ -210,8 +224,9 @@ T5 beats TF-IDF by +0.231 ROUGE-L [0.214, 0.248] (paired bootstrap, p < 0.001; b
 titles, worse on 348, tied on 528). TF-IDF produces keyword lists ("Aldi, Onions, Bulk"); T5 produces
 headline-style titles ("Bulk quantities", "Collar Jewelry"). On OCW lectures it gives titles such as
 "Singular Value Decomposition", "Confidence Interval" and "Review of shortest paths", but it also copies
-generic YouTube conventions ("Intro", "MIT OpenCourseWare" for the licence preamble).
-`[Manual 1–3 rating of 30 segments — to insert from the rating_score profile]`
+generic YouTube conventions ("Intro", "MIT OpenCourseWare" for the licence preamble). A blind 1–3
+manual rating sheet (30 segments × 3 systems, shuffled, key kept separately) was prepared, but the
+ratings were not completed in time, so title quality is supported by automatic metrics only.
 
 ## 5.3 Retrieval on MIT OCW
 
@@ -293,16 +308,16 @@ better ASR model recovers most of the loss. Per-video WER is barely correlated w
 
 ## 5.5 User test
 
-`[n participants, success rate and time per condition (navigator vs keyword baseline), SUS — to
-insert from the usertest profile; if not run, see Limitations]`
+The planned task-based user test (navigator vs keyword search, task success, time and SUS) was
+prepared: tasks, a logging page and a SUS sheet are in `plugin/usertest/` and `data/usertest/`. It was
+not run with participants before the deadline, so we make no usability claims; the retrieval results
+in §5.3 are the evidence for the system's usefulness.
 
 # 6. Error analysis
 
-`[From error_analysis on the dev queries: share of top-1 misses due to segmentation (no segment can
-hit), near misses (< 60 s), lexical gap, ASR errors and ranking, with one example each — to insert
-after the blind peer annotation is complete]`
-
-Observations that do not depend on the query labels:
+The evaluation framework classifies each top-1 miss on the dev queries as a segmentation failure
+(no segment can hit), a near miss (< 60 s), a lexical gap, an ASR error or a ranking error
+(`outputs/results/error_analysis_dev.*`). We summarise the patterns visible in the aggregate results:
 
 * **Coverage, not ranking, limits coarse segmenters:** with TextTiling, 34.4% of test queries
   cannot be hit by any segment (ceiling 0.656), which is more than half of its 60.7% top-1 misses
@@ -324,8 +339,10 @@ Observations that do not depend on the query labels:
 * **Over-reliance.** The tool jumps to a moment but does not summarise, and is designed for review,
   not for skipping lectures.
 * **Evaluation validity.** The team wrote the queries, which may bias wording toward the transcript;
-  query types were balanced and agreement was measured. Test sets are small (122 queries), giving CIs
+  query types were balanced, but the planned second-annotator agreement check was not completed. Test sets are small (122 queries), giving CIs
   of about ±0.09 on Hit@1.
+* **No human evaluation.** The manual title rating and the user test were prepared but not run, so
+  title quality and usability rest on automatic metrics and the retrieval benchmark.
 * **Test-set use.** The YTSeg test split was scored more than once during development (each run is
   logged); the learned models were evaluated on it once, after validation tuning. Learned-segment
   retrieval has no OCW-test number (§5.3).
@@ -338,11 +355,13 @@ Observations that do not depend on the query labels:
 | Re-transcribe ~100 YTSeg videos with Whisper-base | YTSeg's released Whisper-tiny and Whisper-large transcripts (300 videos) | same question, no GPU transcription cost, two noise levels |
 | Learned segments in the final retrieval test | Learned segments evaluated on dev only | the test queries were run once before the classifier was trained |
 | One segmentation operating point | Chapter point (YTSeg val) and search point (OCW dev) | chapter-optimal boundaries are too coarse for ±15 s seeking |
+| Player plugin, not a full browser extension | Player plugin plus a Chrome extension for YouTube and other sites | lets the system be used on any online lecture |
+| Inter-annotator agreement, manual title rating, user test | Prepared (sheets, tasks, scoring code) but not completed | not finished before the deadline |
 
 # 9. Individual contributions
 
 **Bijay Chhetri:** boundary classifier (design, training, validation tuning, search operating point),
-T5-small title generator, dense / rerank / hybrid retrieval, FastAPI backend and end-to-end pipeline,
+T5-small title generator, dense / rerank / hybrid retrieval, FastAPI backend and end-to-end pipeline, Chrome extension and own-video import,
 compute setup and training scripts, integration of the trained models into evaluation and demo,
 methods and model-results sections.
 
