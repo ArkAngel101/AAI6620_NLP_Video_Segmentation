@@ -362,12 +362,68 @@ The evaluation framework classifies each top-1 miss on the dev queries as a segm
 
 # 9. Individual contributions
 
-**Bijay Chhetri:** boundary classifier (design, training, validation tuning, search operating point),
-T5-small title generator, dense / rerank / hybrid retrieval, FastAPI backend and end-to-end pipeline, Chrome extension and own-video import,
-compute setup and training scripts, integration of the trained models into evaluation and demo,
-methods and model-results sections.
+## Bijay Chhetri
 
-**Abhishek Thadem:** YTSeg preprocessing and EDA, OCW evaluation set (lecture selection, licence
+**What I did and how.**
+
+* **Boundary classifier (main segmentation model).** I framed topic segmentation as binary
+  classification of every sentence gap: the input is the three sentences before and after the gap
+  joined by `[SEP]`. I fine-tuned MiniLM-L12-H384 on YTSeg train. Boundaries are rare, so I
+  subsampled negatives 1:5 and used a positive-class weight of 2. Training ran for 3 epochs (about
+  1.5 h on a 12 GB laptop GPU), and gap F1 on validation rose from 0.600 to 0.619. I wrote the
+  decoding step (`pick_boundaries`: threshold, minimum segment length and local-maximum window) and
+  tuned it on YTSeg validation only (threshold 0.9, minimum length 3). On the test split it reaches
+  WindowDiff 0.336 and boundary F1 0.389, against 0.479 and 0.106 for the best baseline.
+* **Two operating points.** The chapter-optimal setting gave a retrieval ceiling of only 0.26 on the
+  OCW dev queries. I wrote a dev-only sweep (`scripts/tune_learned_retrieval.py`, 36 settings) and
+  found that a fine setting (threshold 0.1) gives the best dev MRR (0.655). The pipeline now computes
+  the boundary probabilities once and uses them twice: coarse chapters for display and fine units for
+  search.
+* **Title generator.** I fine-tuned T5-small on YTSeg segment–title pairs with the prefix
+  "generate title:". Validation loss fell from 2.386 to 2.296. On test it reaches ROUGE-L 0.392
+  against 0.161 for TF-IDF, with a paired-bootstrap gain of +0.231.
+* **Retrieval.** I implemented dense retrieval (Sentence-BERT all-MiniLM-L6-v2), cross-encoder
+  reranking of the top 20 (ms-marco-MiniLM-L-6-v2) and a BM25 + dense hybrid with reciprocal-rank
+  fusion. The sentence encoder is shared across per-lecture indexes to keep memory and start-up time
+  low.
+* **Backend and pipeline.** I built the end-to-end pipeline (ASR → sentences → segmentation →
+  titles → index) and the FastAPI service (`/lectures`, `/segments`, `/search`, `/videos`), with
+  the index warmed at start-up so the first query answers in about 50 ms.
+* **Integration and evaluation runs.** I merged the team's work, added validation-only profiles to
+  the evaluation runner, ran the YTSeg validation tuning and the single test run for the learned
+  models (recorded in the test ledger), and plugged the trained models into the baseline index and
+  the demo.
+* **Beyond the proposal.** I wrote `scripts/add_video.py`, which adds any local recording to the
+  demo in one command; on a 77-minute class recording it took about a minute. I also built a Chrome
+  extension (Manifest V3, shadow-DOM panel, service-worker relay to the local API) that downloads a
+  YouTube video's audio with yt-dlp, transcribes and indexes it in the background, and seeks the
+  page's own video. On a 50-minute MIT lecture it was ready in 46 s.
+* **Deliverables.** I wrote the methods and model-results sections and assembled the report, the
+  slides and the recorded demo.
+
+**Lessons learned.**
+
+* **Tune for the task, not only the benchmark.** The setting that was best for segmentation metrics
+  was close to useless for search. Segment coverage mattered more than segment quality, and only
+  measuring on the downstream task exposed this.
+* **Class imbalance needs explicit handling.** Fewer than one gap in twenty is a boundary. Without
+  negative subsampling and class weighting the classifier predicted almost no boundaries.
+* **Protect the test set.** Tuning only on validation and dev data, and logging every test run,
+  kept our numbers honest. It also meant accepting a gap: learned-segment retrieval has no OCW test
+  number because those queries had already been used once.
+* **Small fine-tuned models go far.** A 33M-parameter MiniLM and a 60M-parameter T5-small beat
+  every classical baseline, trained in hours on a laptop GPU, and run fast enough for interactive
+  use.
+* **Engineering details matter in practice.** Library upgrades (transformers 5), job time limits on
+  long training runs, browser CORS rules and video formats each cost time. Reproducible scripts and
+  cached intermediate results made recovery quick.
+* **Plan human evaluation early.** The agreement check, manual title rating and user study were
+  prepared but not completed. Next time they should be scheduled in the first half of the project,
+  not at the end.
+
+## Abhishek Thadem
+
+YTSeg preprocessing and EDA, OCW evaluation set (lecture selection, licence
 audit, Whisper transcription, 172 queries), all baselines, evaluation framework (metrics, bootstrap
 CIs, test ledger), ASR-noise experiment, JavaScript plugin and user-test tooling, retrieval
 evaluation and error analysis.
