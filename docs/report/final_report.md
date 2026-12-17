@@ -424,10 +424,54 @@ The evaluation framework classifies each top-1 miss on the dev queries as a segm
 
 ## Abhishek Thadem
 
-YTSeg preprocessing and EDA, OCW evaluation set (lecture selection, licence
-audit, Whisper transcription, 172 queries), all baselines, evaluation framework (metrics, bootstrap
-CIs, test ledger), ASR-noise experiment, JavaScript plugin and user-test tooling, retrieval
-evaluation and error analysis.
+**What he did and how.**
+
+* **YTSeg data pipeline and EDA.** He wrote the loader and preprocessing for YTSeg
+  (`data/ytseg.py`): it converts creator chapters into binary sentence-boundary labels from the
+  `[CSTART] title [CEND]` markers, checks them against the released binary targets (100% agreement)
+  and builds 149,365 / 13,371 / 13,296 segment–title pairs for train / val / test. His EDA
+  (`data/eda.py`) produced the dataset statistics in §2.1. It found the 4.2% boundary rate that drove
+  our class-imbalance handling, and the train-split priors (11 sentences / 71 s, minimum segment
+  length 4) used by the baselines.
+* **MIT OCW evaluation set.** YTSeg has no search queries, so he built a new retrieval benchmark
+  (`data/eval_set.py`). He selected eight MIT OCW lectures (7.9 hours, ten lecturers, four computer
+  science and four mathematics/statistics) and audited every licence. He transcribed the audio with
+  faster-whisper `small` with word timestamps and measured WER against the official transcripts
+  (0.036–0.158). He wrote 172 natural-language queries with time-range answers, about three times
+  the 60 in the proposal, typed as lexical, paraphrase or conceptual. He split them into 50 dev and
+  122 test, stratified by lecture and frozen before any system was run. He also prepared the blind
+  peer-annotation sheet with neutral transcript copies.
+* **ASR utilities.** He wrote the Whisper wrapper, the sentence splitter that keeps word timestamps,
+  WER scoring and the noise utilities (`asr/`).
+* **Baselines.** He implemented every baseline the learned models are compared against:
+  * segmentation: fixed windows, TextTiling and Sentence-BERT embedding dips
+    (`segmentation/baselines/`), with hyper-parameters tuned on YTSeg validation;
+  * titles: TF-IDF keyword titles (IDF fit on YTSeg train);
+  * retrieval: BM25 and the transcript keyword search that stands for what students do today.
+* **Evaluation framework.** He wrote the metric code (`evaluation/`), unit-tested against `segeval`:
+  * segmentation: Pk, WindowDiff and strict and tolerant boundary F1;
+  * titles: ROUGE-L and BERTScore;
+  * retrieval: Hit@k, MRR and the ceiling under the ±15 s rule.
+  
+  He added bootstrap confidence intervals, paired bootstrap tests with Holm correction, and
+  inter-annotator agreement (κ and span overlap). He built a test ledger that logs every test-set
+  evaluation, and table generators that write the Markdown and LaTeX result tables.
+* **Experiment runner.** He wrote `scripts/run.py`, a single config-driven runner (`configs/eval.yaml`
+  with named profiles). It reproduces every stage from data preparation to the collected result
+  tables. He also wrote the Makefile targets and continuous integration (lint and tests).
+* **Experiments.**
+  * ASR noise: he ran the study on 300 paired YTSeg test videos, comparing captions with
+    Whisper-tiny and Whisper-large transcripts.
+  * Retrieval test: he ran the single held-out OCW test, where 71-second windows with dense
+    retrieval and reranking reach Hit@1 0.648 and MRR 0.737, against 0.459 and 0.576 for keyword
+    search.
+  * Error analysis: he set up the error-analysis tooling that sorts retrieval misses by cause.
+* **Player plugin and user-test tooling.** He built the JavaScript player widget
+  (`plugin/lecture-navigator.js`): search box, ranked results, chapter list, timeline ticks and seek.
+  It supports HTML5 and YouTube players. He also wrote the one-port server that serves the page and
+  the API together (`scripts/serve_plugin.py`). For the user study he built a test mode that logs
+  task success and time per condition, plus a SUS questionnaire.
+* **Report.** He wrote the data, baselines, evaluation-protocol and ASR-noise sections.
 
 # References
 
