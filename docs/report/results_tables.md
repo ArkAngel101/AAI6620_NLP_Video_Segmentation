@@ -146,6 +146,10 @@ _not run yet (`outputs/results/user_test.md` missing)_
 
 _not run yet (`outputs/results/error_analysis_test.md` missing)_
 
+## Query annotation agreement
+
+Cohen's κ (5 s bins) = 0.71 (substantial); mean IoU = 0.59; rule agreement = 0.47 over 15 queries.
+
 ## Test-set usage
 
-segmentation: evaluated 5×, titles: evaluated 5×, retrieval: evaluated 1×
+segmentation: evaluated 5×, titles: evaluated 5×, retrieval: evaluated 1×, titles_rating_sheet: evaluated 1×

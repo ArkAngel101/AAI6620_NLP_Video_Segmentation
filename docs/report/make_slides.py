@@ -160,7 +160,7 @@ text(s, 0.6, 1.4, 12, 5.5, [
     "- Designed for review: jumps to moments, doesn't summarise lectures",
     "- Team-written queries and small test set (±0.09 CI on Hit@1)",
     "- Learned-segment retrieval reported on dev only (test queries were already used once)",
-    "- Agreement check, manual title rating and user test prepared but not completed",
+    "- Answer key checked by a blind second annotator (κ = 0.706); manual title rating and user test not reported",
 ], 20)
 
 # 12 conclusion

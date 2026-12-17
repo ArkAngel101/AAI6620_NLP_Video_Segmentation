@@ -10,7 +10,7 @@ Pipeline: Whisper ASR → sentence splitting → **boundary classifier** (segmen
 
 | Deliverable | File |
 |---|---|
-| Final report | [`docs/report/final_report.pdf`](docs/report/final_report.pdf) (source: `final_report.md`) |
+| Final report | [`docs/report/Group_9_AAI6620_FinalProject.pdf`](docs/report/Group_9_AAI6620_FinalProject.pdf) and `.docx` (source: `final_report.md`, build: `docs/report/build_report.py`) |
 | Presentation | [`docs/report/final_presentation.pptx`](docs/report/final_presentation.pptx) |
 | Demo video | [`docs/report/demo.mp4`](docs/report/demo.mp4) |
 | All result tables | [`docs/report/results_tables.md`](docs/report/results_tables.md) |

@@ -97,10 +97,15 @@ answers it, about three times the 60 planned. Queries are typed (lexical / parap
 so that keyword-friendly wording cannot dominate. They were split **50 dev / 122 test**, stratified by
 lecture and frozen before any system was run. The OCW lectures were never used for training.
 
-**Inter-annotator agreement.** A blind second-annotator sheet of 15 queries with neutral transcript
-copies was prepared (`data/eval/peer/`, scored by the `agreement` profile), but the second annotation
-was not completed before the deadline, so we report no agreement figure. The answer key reflects one
-annotator (§7).
+**Inter-annotator agreement.** A second annotator located the answers to 15 queries (two per
+lecture, mixed types) blind, from neutral timestamped transcripts, without seeing the original answer
+ranges. Agreement is **substantial: Cohen's κ = 0.706** over 5-second bins, with a mean span IoU of
+**0.589** [0.481, 0.696]. Every pair of spans overlaps. The two annotators' start times fall within
+±15 s of each other on 47% of the queries [20%, 73%], and the remaining 8 differ by 18–59 s, mostly
+about where an explanation begins (the set-up sentence or the key statement). Humans therefore agree
+on *where* an answer is, but a start-time tolerance of ±15 s is strict relative to human variation,
+which makes our Hit@k numbers conservative. Disagreements were not adjudicated; the answer key
+keeps the first annotator's ranges.
 
 # 3. Methods
 
@@ -319,7 +324,23 @@ in §5.3 are the evidence for the system's usefulness.
 
 The evaluation framework classifies each top-1 miss on the dev queries as a segmentation failure
 (no segment can hit), a near miss (< 60 s), a lexical gap, an ASR error or a ranking error
-(`outputs/results/error_analysis_dev.*`). We summarise the patterns visible in the aggregate results:
+(`outputs/results/error_analysis_dev.*`). For the best dev system in that run (learned segments +
+BM25), **22 of the 50 dev queries are top-1 misses**:
+
+| Cause | Misses | Share | Example |
+|---|---|---|---|
+| Ranking (a correct segment exists but ranks lower) | 7 | 32% | "How can a two-edge route be shorter than a direct edge…?" — top-1 is the neighbouring triangle-inequality passage 1:46 earlier |
+| Lexical gap (query and answer share few words) | 5 | 23% | "…recover the actual sequence of stops taken?" — the lecture says "predecessor" and "path", never "stops" |
+| ASR suspect (the answer's transcript is garbled) | 5 | 23% | a mis-transcribed sentence ("our chore this wrong term") hides the answer to a course-outcome question |
+| Near miss (top-1 starts < 60 s from the answer) | 4 | 18% | "Why did it take about 30 years for the kernel idea to be appreciated?" — top-1 is 19 s early |
+| No segment can hit (segmentation) | 1 | 5% | no segment starts within ±15 s of the answer; the nearest begins 19 s early |
+
+: Causes of top-1 misses on OCW dev (learned + BM25).
+
+Lexical gaps are the failure that dense retrieval and reranking target, and on the held-out test the
+dense + rerank systems clearly beat keyword search (§5.3). Near misses would mostly count as hits under a looser
+tolerance, consistent with the human start-time variation measured in §2.2. Only one miss is a pure
+segmentation failure at the search operating point. Further patterns from the aggregate results:
 
 * **Coverage, not ranking, limits coarse segmenters:** with TextTiling, 34.4% of test queries
   cannot be hit by any segment (ceiling 0.656), which is more than half of its 60.7% top-1 misses
@@ -341,10 +362,10 @@ The evaluation framework classifies each top-1 miss on the dev queries as a segm
 * **Over-reliance.** The tool jumps to a moment but does not summarise, and is designed for review,
   not for skipping lectures.
 * **Evaluation validity.** The team wrote the queries, which may bias wording toward the transcript;
-  query types were balanced, but the planned second-annotator agreement check was not completed. Test sets are small (122 queries), giving CIs
+  query types were balanced and a blind second annotation of 15 queries gave κ = 0.706. Test sets are small (122 queries), giving CIs
   of about ±0.09 on Hit@1.
-* **No human evaluation.** The manual title rating and the user test were prepared but not run, so
-  title quality and usability rest on automatic metrics and the retrieval benchmark.
+* **Limited human evaluation.** The manual title rating and the user test were prepared but are not
+  reported, so title quality and usability rest on automatic metrics and the retrieval benchmark.
 * **Test-set use.** The YTSeg test split was scored more than once during development (each run is
   logged); the learned models were evaluated on it once, after validation tuning. Learned-segment
   retrieval has no OCW-test number (§5.3).
@@ -358,7 +379,8 @@ The evaluation framework classifies each top-1 miss on the dev queries as a segm
 | Learned segments in the final retrieval test | Learned segments evaluated on dev only | the test queries were run once before the classifier was trained |
 | One segmentation operating point | Chapter point (YTSeg val) and search point (OCW dev) | chapter-optimal boundaries are too coarse for ±15 s seeking |
 | Player plugin, not a full browser extension | Player plugin plus a Chrome extension for YouTube and other sites | lets the system be used on any online lecture |
-| Inter-annotator agreement, manual title rating, user test | Prepared (sheets, tasks, scoring code) but not completed | not finished before the deadline |
+| Inter-annotator agreement | Done on 15 queries (κ = 0.706) | — |
+| Manual title rating, user test | Prepared (sheets, tasks, scoring code) but not reported | not finished before the deadline |
 
 # 9. Individual contributions
 
