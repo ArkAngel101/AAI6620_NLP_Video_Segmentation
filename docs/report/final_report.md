@@ -163,6 +163,8 @@ probabilities are computed once per lecture and used at two operating points (§
 The page and API run on one port (`make serve-plugin`); a recorded walkthrough is in `docs/report/demo.mp4`. One sentence encoder is shared by all per-lecture indexes,
 and the default index is built at start-up.
 
+![The player widget: query "how do we build a confidence interval", ranked auto-titled segments, and the chapter bar under the video (MIT 18.650, Lecture 4).](figures/player.png){width=95%}
+
 **Own videos.** `scripts/add_video.py` adds a local recording (any format ffmpeg reads) to the demo in
 one command: it transcribes the audio, segments and titles it, and updates the index.
 
