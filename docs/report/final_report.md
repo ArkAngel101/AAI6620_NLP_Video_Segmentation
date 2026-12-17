@@ -406,8 +406,9 @@ The evaluation framework classifies each top-1 miss on the dev queries as a segm
 * **Tune for the task, not only the benchmark.** The setting that was best for segmentation metrics
   was close to useless for search. Segment coverage mattered more than segment quality, and only
   measuring on the downstream task exposed this.
-* **Class imbalance needs explicit handling.** Fewer than one gap in twenty is a boundary. Without
-  negative subsampling and class weighting the classifier predicted almost no boundaries.
+* **Class imbalance needs explicit handling.** Boundaries are a small minority of sentence
+  gaps, so negative subsampling, class weighting and a tuned decision threshold were essential;
+  the default 0.5 threshold is not the right operating point.
 * **Protect the test set.** Tuning only on validation and dev data, and logging every test run,
   kept our numbers honest. It also meant accepting a gap: learned-segment retrieval has no OCW test
   number because those queries had already been used once.
